@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코인 신호</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mut:#6b7380;--bd:#e3e6ea;--buy:#0a8f4d;--sell:#d6322f;--ac:#2f5bea}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#181c22;--tx:#e8ebef;--mut:#8b94a1;--bd:#2a3039;--buy:#35c27a;--sell:#ff6b66;--ac:#7c9bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:15px;margin:22px 0 8px;color:var(--mut);font-weight:600}
+.sub{color:var(--mut);font-size:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:8px 0}
+input,button{font:inherit;color:inherit}
+input{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+button{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer}
+button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.res{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid var(--bd)}
+.res:last-child{border:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px}
+.buy{color:var(--buy);border:1px solid var(--buy)}.sell{color:var(--sell);border:1px solid var(--sell)}
+.sig{margin:8px 0 0;font-size:14px}.sig small{display:block;color:var(--mut)}
+.k{color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:8px;font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:13px}
+.err{color:var(--sell);font-size:12px}
+.buyin{width:130px;padding:6px 8px}
+</style>
+</head>
+<body>
+<main>
+<h1>코인 신호</h1>
+<div class="sub" id="upd">불러오는 중…</div>
+
+<h2>코인 검색 · 즐겨찾기 추가</h2>
+<input id="q" placeholder="한글 이름 또는 티커 (예: 리플, XRP, 비트)" autocomplete="off" inputmode="search">
+<div class="card" id="results" hidden></div>
+
+<h2>내 즐겨찾기</h2>
+<div id="watch"></div>
+<div class="row" style="margin-top:8px">
+  <button class="pri" id="save">저장 (GitHub에 반영)</button>
+  <button id="copy">JSON 복사</button>
+</div>
+<div class="sub" id="msg" style="margin-top:6px"></div>
+
+<details class="card"><summary>저장 설정 (처음 한 번)</summary>
+  <p class="sub">저장하려면 GitHub fine-grained 토큰(이 저장소 Contents: Read and write)이 필요합니다. 토큰은 이 기기 브라우저에만 저장됩니다. 토큰 없이 쓰려면 "JSON 복사" 후 docs/data/watchlist.json 에 붙여넣으세요.</p>
+  <input id="repo" placeholder="소유자/저장소 (예: me/coin-signal)" style="margin-bottom:6px">
+  <input id="branch" placeholder="브랜치 (기본 main)" style="margin-bottom:6px">
+  <input id="token" type="password" placeholder="GitHub 토큰">
+  <div style="margin-top:8px"><button id="cfg">설정 저장</button></div>
+</details>
+
+<h2>목표가 (일 단위)</h2>
+<div id="targets"></div>
+<h2>최근 신호</h2>
+<div id="signals"></div>
+<p class="sub">투자 판단과 책임은 본인에게 있습니다. 신호·목표가는 규칙 기반 참고 자료이며 수익을 보장하지 않습니다.</p>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const FALLBACK = [["BTC","비트코인"],["ETH","이더리움"],["XRP","리플"],["SOL","솔라나"],["DOGE","도지코인"],["ADA","에이다"],["TRX","트론"],["LINK","체인링크"],["AVAX","아발란체"],["DOT","폴카닷"]].map(([t,k])=>({market:"KRW-"+t,ticker:t,korean:k,english:t}));
+let markets = [], watch = [], signals = null, sha = null;
+const ls = {get(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const fmt = p => p==null ? "-" : p>=1000 ? Math.round(p).toLocaleString("ko-KR") : p>=100 ? p.toFixed(1) : p>=1 ? p.toFixed(2) : p.toFixed(4);
+function el(tag, attrs, ...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids)e.append(c);return e}
+const nameOf = m => (markets.find(x=>x.market===m)||{}).korean || m;
+
+async function jget(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
+
+async function init(){
+  const cfgRepo = ls.get("repo") || guessRepo();
+  $("repo").value = cfgRepo; $("branch").value = ls.get("branch")||"main"; $("token").value = ls.get("token");
+  try { markets = await jget("data/markets.json"); } catch(e){}
+  if(!markets.length){
+    try{ const j = await jget("https://api.upbit.com/v1/market/all?isDetails=false");
+      markets = j.filter(m=>m.market.startsWith("KRW-")).map(m=>({market:m.market,ticker:m.market.split("-")[1],korean:m.korean_name,english:m.english_name})) }catch(e){ markets = FALLBACK }
+  }
+  try { watch = (await jget("data/watchlist.json")).coins || []; } catch(e){ watch = []; }
+  try { signals = await jget("data/signals.json"); } catch(e){ signals = null; }
+  render();
+}
+function guessRepo(){const h=location.hostname;if(h.endsWith(".github.io")){const p=location.pathname.split("/")[1];if(p)return h.split(".")[0]+"/"+p}return ""}
+
+function search(){
+  const q=$("q").value.trim().toLowerCase(), box=$("results");
+  if(!q){box.hidden=true;return}
+  const hit=markets.filter(m=>m.korean.toLowerCase().includes(q)||m.ticker.toLowerCase().includes(q)||(m.english||"").toLowerCase().includes(q)).slice(0,8);
+  box.replaceChildren(...(hit.length?hit.map(m=>{
+    const has=watch.some(w=>w.market===m.market);
+    return el("div",{class:"res"},el("span",{},`${m.korean} `,el("span",{class:"k"},m.ticker)),el("button",{onclick:()=>{if(!has){watch.push({market:m.market});render()}$("q").value="";box.hidden=true}},has?"★ 추가됨":"☆ 추가"))
+  }):[el("div",{class:"k"},"검색 결과 없음")]));
+  box.hidden=false;
+}
+
+function sigFor(m){return signals&&signals.coins&&signals.coins.find(c=>c.market===m)}
+
+function render(){
+  $("upd").textContent = signals ? `마지막 분석: ${signals.updated_at.replace("T"," ").slice(0,16)} KST · 일봉 마감 09:00 KST` : "아직 분석 결과가 없습니다 (Actions 첫 실행 후 표시)";
+  $("watch").replaceChildren(...watch.map((w,i)=>{
+    const inp=el("input",{class:"buyin num",inputmode:"decimal",placeholder:"매수가(선택)",value:w.buy_price??""});
+    inp.addEventListener("input",()=>{const v=parseFloat(inp.value.replace(/,/g,""));if(v>0)w.buy_price=v;else delete w.buy_price});
+    const s=sigFor(w.market);
+    return el("div",{class:"card"},el("div",{class:"row"},el("div",{},el("b",{},nameOf(w.market))," ",el("span",{class:"k"},w.market.split("-")[1]),s&&s.price?el("div",{class:"k num"},`현재가 ${fmt(s.price)}원`):""),el("div",{class:"row"},inp,el("button",{onclick:()=>{watch.splice(i,1);render()}},"삭제"))));
+  }));
+  if(!watch.length)$("watch").append(el("div",{class:"sub"},"검색해서 ☆ 를 눌러 추가하세요."));
+
+  const T=$("targets"),S=$("signals");T.replaceChildren();S.replaceChildren();
+  if(!signals){return}
+  if(signals.errors&&signals.errors.length)T.append(el("div",{class:"err"},"데이터 수집 경고: "+signals.errors.slice(-3).join(" / ")));
+  for(const c of signals.coins||[]){
+    if(c.error){S.append(el("div",{class:"card err"},`${c.name}: ${c.error}`));continue}
+    const t=c.target;
+    if(t){
+      const g=el("div",{class:"grid num"},
+        el("div",{},el("span",{class:"k"},"예상 중심 "),fmt(t.target_mid)),el("div",{},el("span",{class:"k"},"판단 "),`${t.stance} (${t.score})`),
+        el("div",{},el("span",{class:"k"},"상단 "),fmt(t.target_high)),el("div",{},el("span",{class:"k"},"하단 "),fmt(t.target_low)),
+        el("div",{},el("span",{class:"k"},"저항 "),t.next_resistance?`${fmt(t.next_resistance.price)} (${t.next_resistance.label})`:"-"),
+        el("div",{},el("span",{class:"k"},"지지 "),t.next_support?`${fmt(t.next_support.price)} (${t.next_support.label})`:"-"));
+      const d=el("details",{},el("summary",{},"계산 근거"),...Object.entries(t.factors).map(([k,f])=>el("div",{class:"k"},`${k} ${f.score??"-"} (가중 ${f.weight}) ${f.note||""}`)));
+      T.append(el("div",{class:"card"},el("b",{},`${c.name} `),el("span",{class:"k"},`기준 종가 ${fmt(t.close)} · ${t.base_date} 마감`),g,d,el("div",{class:"k",style:"margin-top:6px"},t.note)));
+    }
+    const list=c.signals||[];
+    const box=el("div",{class:"card"},el("b",{},c.name));
+    if(!list.length)box.append(el("div",{class:"k"},"현재 발생한 신호 없음 · "+stateLine(c.status)));
+    for(const s of list)box.append(el("div",{class:"sig"},el("span",{class:"tag "+(s.side==="BUY"?"buy":"sell")},s.side==="BUY"?"매수":"매도"),s.text,el("small",{},`규칙 ${s.rule_id} · ${s.rule}`)));
+    S.append(box);
+  }
+}
+function stateLine(st){if(!st)return"";return `RSI ${st.rsi??"-"} · 50일선 ${st.vs_sma50??"-"} · 150일EMA ${st.vs_ema150??"-"} · ${st.cross_20_100??""}`}
+
+const payload=()=>JSON.stringify({coins:watch.map(w=>({...w}))},null,2)+"\n";
+$("q").addEventListener("input",search);
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(payload());$("msg").textContent="복사됨 — docs/data/watchlist.json 에 붙여넣고 커밋하세요."}catch(e){$("msg").textContent=payload()}};
+$("cfg").onclick=()=>{ls.set("repo",$("repo").value.trim());ls.set("branch",$("branch").value.trim()||"main");ls.set("token",$("token").value.trim());$("msg").textContent="설정 저장됨"};
+$("save").onclick=async()=>{
+  const repo=ls.get("repo")||$("repo").value.trim(), tok=ls.get("token")||$("token").value.trim(), br=ls.get("branch")||"main";
+  if(!repo||!tok){$("msg").textContent="저장 설정(저장소·토큰)을 먼저 입력하세요. 또는 'JSON 복사'를 사용하세요.";return}
+  const url=`https://api.github.com/repos/${repo}/contents/docs/data/watchlist.json`, H={Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"};
+  try{
+    const cur=await fetch(`${url}?ref=${encodeURIComponent(br)}`,{headers:H});
+    const sha=cur.ok?(await cur.json()).sha:undefined;
+    const b64=btoa(String.fromCharCode(...new TextEncoder().encode(payload())));
+    const r=await fetch(url,{method:"PUT",headers:H,body:JSON.stringify({message:"watchlist: update",content:b64,sha,branch:br})});
+    $("msg").textContent=r.ok?"저장 완료 — 잠시 후 Actions가 새로 분석합니다.":`저장 실패 (${r.status}). 토큰 권한/저장소 이름을 확인하세요.`;
+  }catch(e){$("msg").textContent="저장 실패: "+e.message}
+};
+init();
+</script>
+</body>
+</html>

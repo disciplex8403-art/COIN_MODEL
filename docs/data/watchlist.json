@@ -1,0 +1,6 @@
+{
+  "coins": [
+    { "market": "KRW-BTC" },
+    { "market": "KRW-XRP" }
+  ]
+}

@@ -1,0 +1,376 @@
+import json
+import math
+import os
+import sys
+import tempfile
+import unittest
+from datetime import date, timedelta, datetime, timezone
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from engine import indicators as ind, rules, upbit, derivs, net, targets, run, notify  # noqa: E402
+from engine.rules import Ctx  # noqa: E402
+
+START = date(2025, 1, 1)
+
+
+def mk(closes, vols=None, start=START, spread=0.005):
+    out, prev = [], closes[0]
+    for i, c in enumerate(closes):
+        o = prev
+        out.append(dict(t=start + timedelta(days=i), o=o, h=max(o, c) * (1 + spread), l=min(o, c) * (1 - spread),
+                        c=c, v=(vols[i] if vols else 100.0)))
+        prev = c
+    return out
+
+
+def candle(i, o, h, l, c, v=100.0, start=START):
+    return dict(t=start + timedelta(days=i), o=o, h=h, l=l, c=c, v=v)
+
+
+def ctx(candles):
+    today = candles[-1]["t"] + timedelta(days=1)
+    return Ctx(candles, ind.to_weekly(candles, today), ind.to_monthly(candles, today))
+
+
+def scan(fn, candles, first=110):
+    """모든 접두 구간에서 규칙을 돌려 (인덱스, side) 를 모은다."""
+    hits = []
+    for n in range(first, len(candles) + 1):
+        for s in fn(ctx(candles[:n])):
+            hits.append((n - 1, s.side))
+    return hits
+
+
+def wave(*legs):
+    """(목표가, 일수) 구간들을 이어 붙인 종가 배열."""
+    out = [legs[0][0]]
+    for target, days in legs[1:]:
+        a = out[-1]
+        out += [a + (target - a) * (i + 1) / days for i in range(days)]
+    return out
+
+
+class TestIndicators(unittest.TestCase):
+    def test_sma_ema(self):
+        self.assertEqual(ind.sma([1, 2, 3, 4], 2), [None, 1.5, 2.5, 3.5])
+        e = ind.ema([1, 2, 3, 4, 5], 3)
+        self.assertAlmostEqual(e[2], 2.0)
+        self.assertAlmostEqual(e[3], 3.0)
+
+    def test_rsi_bounds(self):
+        up = ind.rsi([float(i) for i in range(1, 40)])
+        self.assertEqual(up[-1], 100.0)
+        down = ind.rsi([float(i) for i in range(40, 1, -1)])
+        self.assertAlmostEqual(down[-1], 0.0, places=6)
+        flat_osc = ind.rsi([100 + (i % 2) for i in range(60)])
+        self.assertTrue(40 < flat_osc[-1] < 60)
+
+    def test_atr_constant_range(self):
+        h = [11.0] * 30
+        l = [9.0] * 30
+        c = [10.0] * 30
+        self.assertAlmostEqual(ind.atr(h, l, c)[-1], 2.0)
+
+    def test_cross(self):
+        self.assertTrue(ind.crossed_up([1, 3], [2, 2]))
+        self.assertFalse(ind.crossed_up([3, 4], [2, 2]))
+        self.assertTrue(ind.crossed_down([3, 1], [2, 2]))
+
+    def test_pivots(self):
+        c = mk([5, 4, 3, 2, 3, 4, 5, 6, 5, 4])
+        lows, highs = ind.pivots(c, 2)
+        self.assertEqual([i for i, _ in lows], [3])
+        self.assertEqual([i for i, _ in highs], [7])
+
+    def test_weekly_monthly_boundaries(self):
+        days = mk([100 + i for i in range(60)], start=date(2025, 1, 6))  # 월요일 시작
+        today = date(2025, 3, 6)
+        w = ind.to_weekly(days, today)
+        self.assertEqual(w[0]["t"], date(2025, 1, 6))
+        self.assertEqual(w[0]["c"], 106)                  # 일주일 마지막 날 종가
+        self.assertTrue(all(x["t"] + timedelta(days=7) <= today for x in w))
+        m = ind.to_monthly(days, today)
+        self.assertEqual([x["t"] for x in m], [date(2025, 2, 1)])   # 1월은 불완전(6일 시작), 3월은 진행 중
+
+    def test_atr_trailing_flips(self):
+        closes = wave((100, 1), (200, 60), (140, 20), (210, 40))
+        h = [c * 1.005 for c in closes]
+        l = [c * 0.995 for c in closes]
+        flips, _, _ = ind.atr_trailing_flips(closes, ind.atr(h, l, closes))
+        sides = [s for _, s in flips]
+        self.assertIn("SELL", sides)
+        self.assertEqual(sides[-1], "BUY")
+
+
+class TestRules(unittest.TestCase):
+    def test_rule1_stop_and_tp(self):
+        s = rules.rule1("테스트", 94.9, 100, True, 5, 10)
+        self.assertEqual([x.side for x in s], ["SELL"])
+        self.assertIn("손절", s[0].text)
+        s = rules.rule1("테스트", 110, 100, True, 5, 10)
+        self.assertIn("익절", s[0].text)
+        self.assertEqual(rules.rule1("테스트", 94, 100, False, 5, 10), [])   # 손절 비활성(비트코인 모으기)
+        self.assertEqual(rules.rule1("테스트", 94, None, True, 5, 10), [])     # 매수가 없으면 없음
+
+    def test_rule8_50ma_up_down(self):
+        up = mk([100] * 55 + [98, 98, 98, 98, 103])
+        s = rules.rule8("코인", ctx(up))
+        self.assertEqual([x.side for x in s], ["BUY"])
+        self.assertIn("50일선", s[0].text)
+        self.assertIn("위로 올라갔습니다", s[0].text)
+        dn = mk([100] * 55 + [102, 102, 102, 102, 97])
+        s = rules.rule8("코인", ctx(dn))
+        self.assertEqual([x.side for x in s], ["SELL"])
+        self.assertIn("아래로 내려갔습니다", s[0].text)
+
+    def test_rule8_no_signal_when_already_above(self):
+        self.assertEqual(rules.rule8("코인", ctx(mk([100] * 55 + [105] * 5))), [])
+
+    def test_rule9_ema150(self):
+        closes = wave((100, 1), (60, 160), (130, 40))
+        hits = scan(lambda x: rules.rule9("코인", x), mk(closes), first=151)
+        self.assertIn("BUY", [s for _, s in hits])
+
+    def test_rule10_golden_dead_cross(self):
+        closes = wave((200, 1), (100, 120), (220, 120), (90, 120))
+        hits = scan(lambda x: rules.rule10("코인", x), mk(closes), first=110)
+        sides = [s for _, s in hits]
+        self.assertEqual(sides.count("BUY"), 1)
+        self.assertIn("SELL", sides)
+        self.assertLess([i for i, s in hits if s == "BUY"][0], [i for i, s in hits if s == "SELL"][-1])
+
+    def test_rule2_and_11_rsi(self):
+        closes = wave((200, 1), (100, 80), (125, 12), (90, 25), (105, 15))
+        c = mk(closes)
+        buy2 = [i for i, s in scan(lambda x: rules.rule2("코인", x, False), c, 60) if s == "BUY"]
+        self.assertTrue(buy2, "RSI 30 복귀 매수 신호 없음")
+        enter11 = [i for i, s in scan(lambda x: rules.rule11("코인", x, False), c, 60) if s == "BUY"]
+        self.assertTrue(enter11, "RSI 30 이하 매수 신호 없음")
+        self.assertEqual(scan(lambda x: rules.rule11("코인", x, True), c, 60), [])   # 보유 중이면 규칙 11 없음
+        # 규칙 11 진입일이 규칙 2 복귀일보다 앞서야 함
+        self.assertLess(enter11[0], buy2[-1])
+
+    def test_rule2_sell_only_when_holding(self):
+        closes = wave((100, 1), (60, 40), (110, 40))
+        c = mk(closes)
+        hold = [s for _, s in scan(lambda x: rules.rule2("코인", x, True), c, 20) if s == "SELL"]
+        none = [s for _, s in scan(lambda x: rules.rule2("코인", x, False), c, 20) if s == "SELL"]
+        self.assertTrue(hold)
+        self.assertEqual(none, [])
+
+    def test_rule4_volume_breakout_and_fail(self):
+        base = [100.0] * 25
+        vols = [100.0] * 25
+        c = mk(base, vols)
+        c.append(candle(25, 100, 111, 99.5, 110, v=160))        # 1.6배 -> 돌파
+        s = rules.rule4("코인", ctx(c))
+        self.assertEqual([x.side for x in s], ["BUY"])
+        c2 = mk(base, vols)
+        c2.append(candle(25, 100, 111, 99.5, 110, v=120))       # 1.2배 -> 거래량 부족
+        self.assertEqual(rules.rule4("코인", ctx(c2)), [])
+        c.append(candle(26, 110, 110.5, 98, 99, v=100))          # 돌파선(100.5 부근) 아래로 이탈 마감
+        s = rules.rule4("코인", ctx(c))
+        self.assertEqual([x.side for x in s], ["SELL"])
+
+    def test_rule5_capitulation_and_blowoff(self):
+        closes = wave((100, 1), (90, 30))
+        c = mk(closes)
+        c.append(candle(30, 90, 90.2, 84, 85, v=300))             # 하락 중 거래량 3배
+        c.append(candle(31, 85, 86, 84.5, 85.5, v=110))
+        c.append(candle(32, 85.5, 86, 81, 85.8, v=100))           # 거래량 감소 + 긴 아랫꼬리
+        s = rules.rule5("코인", ctx(c))
+        self.assertEqual([x.side for x in s], ["BUY"])
+        up = mk(wave((100, 1), (110, 30)))
+        up.append(candle(30, 110, 118, 109.8, 117, v=300))
+        up.append(candle(31, 117, 118, 116, 117.5, v=110))
+        up.append(candle(32, 117.5, 124, 117, 118, v=100))        # 긴 윗꼬리
+        s = rules.rule5("코인", ctx(up))
+        self.assertEqual([x.side for x in s], ["SELL"])
+
+    def test_rule3_support_wick_buy_and_break_sell(self):
+        closes = wave((130, 1), (100, 40), (130, 40), (106, 30))
+        c = mk(closes)
+        x = ctx(c)
+        support = min(l for l in x.l)
+        last = c[-1]
+        c_buy = c + [candle(len(c), last["c"], last["c"] + 0.3, support + 0.05, last["c"] + 1.5, v=100)]
+        s = rules.rule3("코인", ctx(c_buy), False, None)
+        self.assertIn("BUY", [y.side for y in s], [y.text for y in s])
+        self.assertIn("아랫꼬리", " ".join(y.text for y in s))
+        c_sell = c + [candle(len(c), last["c"], last["c"] + 0.2, support - 8, support - 6)]
+        s = rules.rule3("코인", ctx(c_sell), True, 110)
+        self.assertIn("SELL", [y.side for y in s])
+        self.assertIn("이탈", " ".join(y.text for y in s))
+
+    def test_rule7_atr_trailing(self):
+        closes = wave((100, 1), (200, 60), (140, 20), (210, 40))
+        hits = scan(lambda x: rules.rule7("코인", x), mk(closes), first=30)
+        sides = [s for _, s in hits]
+        self.assertIn("SELL", sides)
+        self.assertEqual(sides[-1], "BUY")
+
+    def test_rule6_and_12_derivs(self):
+        closes = wave((100, 1), (80, 60))
+        c = mk(closes)
+        c.append(candle(60, 80, 80.5, 74, 79.5))      # 긴 아랫꼬리
+        x = ctx(c)
+        days = [str(START + timedelta(days=i)) for i in range(61)]
+        dv = dict(source="TEST", funding_daily=[(d, -0.0002) for d in days], oi_daily=[(d, 100 + i * 1.0) for i, d in enumerate(days)])
+        s6 = rules.rule6("코인", x, dv)
+        self.assertTrue(any(y.side == "BUY" and "숏 과밀" in y.text for y in s6))
+        s12 = rules.rule12("코인", x, dv)
+        self.assertEqual([y.side for y in s12], ["BUY"])
+        dv_hot = dict(source="TEST", funding_daily=[(d, 0.0004) for d in days], oi_daily=dv["oi_daily"])
+        self.assertTrue(any(y.side == "SELL" and "롱 과열" in y.text for y in rules.rule6("코인", x, dv_hot)))
+        self.assertEqual([y.side for y in rules.rule12("코인", x, dv_hot)], ["SELL"])
+        self.assertEqual(rules.rule6("코인", x, None), [])
+        short = dict(dv, funding_daily=dv["funding_daily"][-10:])
+        self.assertEqual(rules.rule12("코인", x, short), [])      # 45일 미만이면 신호 없음
+
+    def test_rule6_liquidation_then_volume_fade(self):
+        c = mk([100.0] * 30)
+        c.append(candle(30, 100, 100.5, 88, 90, v=300))   # 청산성 급락
+        c.append(candle(31, 90, 91, 89, 90.5, v=110))
+        c.append(candle(32, 90.5, 91, 89.5, 90.8, v=100))
+        days = [str(START + timedelta(days=i)) for i in range(33)]
+        oi = [(d, 100.0) for d in days]
+        oi[30] = (days[30], 90.0)                          # OI -10%
+        dv = dict(source="TEST", funding_daily=[(d, 0.0001) for d in days], oi_daily=oi)
+        s = rules.rule6("코인", ctx(c), dv)
+        self.assertTrue(any("대량 청산" in y.text for y in s), [y.text for y in s])
+
+    def test_evaluate_priority_order_and_text(self):
+        closes = wave((100, 1), (100, 55), (97, 4), (104, 1))
+        sigs = rules.evaluate("비트코인", ctx(mk(closes)), 104, None, None)
+        ids = [s.rule_id for s in sigs]
+        self.assertEqual(ids, sorted(ids))
+        self.assertTrue(all(s.text and s.rule for s in sigs))
+
+
+class TestData(unittest.TestCase):
+    def setUp(self):
+        net.LOG.clear()
+
+    def test_closed_only_drops_forming_candle(self):
+        c = mk([1, 2, 3])
+        today = c[-1]["t"]       # 마지막 봉 날짜 == 오늘(UTC) -> 진행 중
+        self.assertEqual(len(upbit.closed_only(c, today)), 2)
+
+    def test_fetch_daily_paging_and_parse(self):
+        calls = []
+
+        def fake(url, params=None, **kw):
+            calls.append(params)
+            n = params["count"]
+            end = datetime(2025, 6, 1) if "to" not in params else datetime.fromisoformat(params["to"]) - timedelta(days=1)
+            return [dict(candle_date_time_utc=(end - timedelta(days=i)).strftime("%Y-%m-%dT00:00:00"), opening_price=1, high_price=2,
+                         low_price=0.5, trade_price=1.5, candle_acc_trade_volume=10) for i in range(n)]
+        orig, upbit.net.get_json = upbit.net.get_json, fake
+        try:
+            out = upbit.fetch_daily("KRW-BTC", 400)
+        finally:
+            upbit.net.get_json = orig
+        self.assertEqual(len(out), 400)
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(all(out[i]["t"] < out[i + 1]["t"] for i in range(399)))
+
+    def test_derivs_buckets_use_0900_kst_boundary(self):
+        ts = lambda y, m, d, h: int(datetime(y, m, d, h, tzinfo=timezone.utc).timestamp() * 1000)
+        rows = [(ts(2026, 1, 1, 16), 0.0001), (ts(2026, 1, 2, 0), 0.0003), (ts(2026, 1, 2, 8), 0.0005)]
+        got = derivs.daily_buckets(rows)
+        self.assertEqual([d for d, _ in got], ["2026-01-01", "2026-01-02"])
+        self.assertAlmostEqual(got[1][1], 0.0004)
+
+    def test_derivs_provider_fallback(self):
+        def bad(sym):
+            raise RuntimeError("blocked")
+        good = lambda sym: ([(1_700_000_000_000, 0.0001)], [(1_700_000_000_000, 5.0)])
+        r = derivs.fetch("XRP", [("OKX", bad), ("Bybit", good)])
+        self.assertEqual(r["source"], "Bybit")
+        self.assertIsNone(derivs.fetch("XRP", [("OKX", bad)]))
+
+    def test_get_json_gives_up_after_3(self):
+        n = {"c": 0}
+        import urllib.request
+        orig = urllib.request.urlopen
+
+        def boom(*a, **k):
+            n["c"] += 1
+            raise OSError("down")
+        urllib.request.urlopen = boom
+        try:
+            self.assertIsNone(net.get_json("https://example.invalid/x", retries=3))
+        finally:
+            urllib.request.urlopen = orig
+        self.assertEqual(n["c"], 3)
+        self.assertTrue(net.LOG)
+
+
+class TestTargets(unittest.TestCase):
+    def test_target_structure_and_bias(self):
+        up = ctx(mk(wave((50, 1), (150, 200))))
+        down = ctx(mk(wave((150, 1), (50, 200))))
+        mac = dict(macro={"달러지수(5일)": (0.0, "+0%")}, sentiment={})
+        tu = targets.compute(up, up.close, None, mac)
+        td = targets.compute(down, down.close, None, mac)
+        self.assertGreater(tu["score"], td["score"])
+        self.assertLess(tu["target_low"], tu["target_mid"])
+        self.assertLess(tu["target_mid"], tu["target_high"])
+        self.assertIn(tu["stance"], ("상승 우위", "중립", "하락 우위"))
+        self.assertTrue(-1 <= tu["score"] <= 1)
+
+
+class TestEndToEnd(unittest.TestCase):
+    def test_run_main_dedup_and_files(self):
+        closes = wave((100, 1), (100, 120), (101, 80), (96, 5), (104, 1))
+        base = mk(closes, start=date(2026, 1, 1))
+        today = base[-1]["t"] + timedelta(days=1)
+        forming = candle(len(base), 104, 105, 103, 104, start=date(2026, 1, 1))
+        forming["t"] = today                                    # 진행 중 봉은 무시되어야 함
+        candles = base + [forming]
+
+        sent = []
+        fakes = dict(
+            fetch_markets=lambda: [dict(market="KRW-XRP", ticker="XRP", korean="리플", english="Ripple")],
+            fetch_daily=lambda m, total=400: candles,
+            fetch_tickers=lambda ms: {"KRW-XRP": 104.0, "KRW-BTC": 1.3e8, "USDT-BTC": 90000.0, "KRW-USDT": 1400.0},
+        )
+        saved = {k: getattr(upbit, k) for k in fakes}
+        for k, v in fakes.items():
+            setattr(upbit, k, v)
+        orig_d, orig_m, orig_s = derivs.fetch, run.macro.collect, notify.send
+        derivs.fetch = lambda t: None
+        run.macro.collect = lambda prices, path=None: dict(macro={}, sentiment={})
+        notify.send = lambda title, msg, priority=3: sent.append((title, msg)) or ["ntfy"]
+        orig_dt = run.datetime
+
+        class FakeDT(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return datetime(today.year, today.month, today.day, 1, 0, tzinfo=timezone.utc)
+        run.datetime = FakeDT
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                json.dump({"coins": [{"market": "KRW-XRP", "buy_price": 100}]}, open(os.path.join(d, "watchlist.json"), "w"))
+                out1 = run.main(["--data", d])
+                n1 = len(out1["coins"][0]["new_signals"])
+                out2 = run.main(["--data", d])
+                n2 = len(out2["coins"][0]["new_signals"])
+                for f in ("signals.json", "state.json", "markets.json", "target_history.json"):
+                    self.assertTrue(os.path.exists(os.path.join(d, f)), f)
+                coin = out1["coins"][0]
+                self.assertEqual(coin["name"], "리플")
+                self.assertIsNotNone(coin["target"])
+                self.assertEqual(coin["status"]["date"], str(base[-1]["t"]))
+        finally:
+            for k, v in saved.items():
+                setattr(upbit, k, v)
+            derivs.fetch, run.macro.collect, notify.send, run.datetime = orig_d, orig_m, orig_s, orig_dt
+        self.assertGreater(n1, 0)
+        self.assertEqual(n2, 0)          # 같은 신호는 다시 보내지 않음
+        self.assertEqual(len(sent), 1)
+        self.assertIn("규칙", sent[0][1])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
