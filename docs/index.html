@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- ui v2: 장중/확정 신호 표기 -->
+<!-- ui v3: 상장 예정 + 특이 코인 실시간 스캐너(점수표·4구간) -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>코인 신호</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -39,6 +39,13 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:13px}
 button.sm{padding:3px 9px;font-size:12px;margin-top:4px}
 a{text-decoration:none;color:inherit}
 button:disabled{opacity:.5}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 6px;margin:2px 4px 2px 0;border:1px solid var(--mut);color:var(--mut)}
+.badge.up{border-color:var(--sell);color:var(--sell)}.badge.dn{border-color:var(--ac);color:var(--ac)}.badge.hot{border-color:#d98a00;color:#d98a00}
+.hit{padding:9px 2px;border-bottom:1px solid var(--bd)}.hit:last-child{border:0}
+.why{margin:4px 0 0;padding-left:16px;font-size:12.5px;color:var(--mut)}.why li{margin:1px 0}
+#toast{position:fixed;left:8px;right:8px;top:8px;z-index:9;display:none;max-width:624px;margin:0 auto;background:var(--sell);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#toast.dnc{background:var(--ac)}#toast.lst{background:#0a8f4d}
+.set{display:grid;grid-template-columns:1fr 120px;gap:6px 10px;align-items:center;font-size:13px;margin-top:8px}.set input{padding:6px 8px}
 </style>
 </head>
 <body>
@@ -75,8 +82,24 @@ button:disabled{opacity:.5}
   <div class="row" style="margin-top:8px;justify-content:flex-start"><button id="ukeysave">키 저장</button><button id="ukeydel">키 삭제</button></div>
 </details>
 
-<h2>특이 코인 <span class="k">거래대금 상위 20개 중 전일 종가 대비 ±10% 이상</span></h2>
+<h2>상장 예정 <span class="k">업비트 공지 · 7일 이내 거래지원 개시</span></h2>
+<div id="listings"><div class="sub">불러오는 중…</div></div>
+
+<h2>특이 코인 <span class="k">30분봉 실시간 스캔 · 점수 80점↑ 또는 4구간 조건</span></h2>
+<div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button id="scanbtn">지금 스캔</button><label class="k" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="autoscan" style="width:auto"> 1분마다 자동</label><label class="k" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="sound" style="width:auto"> 알람 소리</label></div>
+<div class="sub" id="scanst"></div>
 <div id="movers"></div>
+<details class="card"><summary>스캔 설정</summary>
+  <div class="set">
+    <span>스캔 대상: 거래대금 상위 N개</span><input id="s_n" class="num" inputmode="numeric">
+    <span>점수표 '30분 거래대금' 최소 기준(원)</span><input id="s_v2" class="num" inputmode="numeric">
+    <span>4구간 판별: 24시간 평균 30분 거래대금 하한(원)</span><input id="s_v3" class="num" inputmode="numeric">
+    <span>알람 점수 기준</span><input id="s_th" class="num" inputmode="numeric">
+  </div>
+  <div class="row" style="margin-top:8px;justify-content:flex-start"><button id="s_save">설정 저장</button><button id="s_clear">특이 코인 기록 지우기</button></div>
+  <p class="sub">앱 화면이 켜져 있는 동안만 스캔·알람이 동작합니다. 업비트 요청 한도 때문에 대상 30개 기준 1회 스캔에 약 8~10초 걸립니다.</p>
+</details>
+<div id="toast"></div>
 
 <h2>목표가 (일 단위)</h2>
 <div id="targets"></div>
@@ -84,6 +107,7 @@ button:disabled{opacity:.5}
 <div id="signals"></div>
 <p class="sub">투자 판단과 책임은 본인에게 있습니다. 신호·목표가는 규칙 기반 참고 자료이며 수익을 보장하지 않습니다.</p>
 </main>
+<script src="scanner.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -116,9 +140,9 @@ async function init(){
   }
   try { watch = (await dget("watchlist.json")).coins || []; } catch(e){ watch = []; }
   try { signals = await dget("signals.json"); } catch(e){ signals = null; }
-  try { movers = await dget("movers.json"); } catch(e){ movers = null; }
   $("ukey").value = ls.get("ukey"); $("usec").value = ls.get("usec");
   render();
+  scanInit();
 }
 function guessRepo(){const h=location.hostname;if(h.endsWith(".github.io")){const p=location.pathname.split("/")[1];if(p)return h.split(".")[0]+"/"+p}return ""}
 
@@ -180,22 +204,162 @@ function statesBlock(c){
   return wrap}
 function stateLine(st){if(!st)return"";return `RSI ${st.rsi??"-"} · 50일선 ${st.vs_sma50??"-"} · 150일EMA ${st.vs_ema150??"-"} · ${st.cross_20_100??""}`}
 
-// ---------- 특이 코인
+// ---------- 특이 코인: 실시간 스캐너 (점수표 80점↑ + 30분봉 4구간) / 상장 예정
+const CS=window.CoinScan, UPB="https://api.upbit.com/v1", NOTICE="https://api-manager.upbit.com/api/v1/announcements";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const cfgN=()=>parseInt(ls.get("s_n"))||30, cfgV2=()=>parseFloat(ls.get("s_v2"))||1e8, cfgV3=()=>parseFloat(ls.get("s_v3"))||3e7, cfgTh=()=>parseFloat(ls.get("s_th"))||80;
+const HIT_KEEP=6*3600e3, KST=9*3600e3, WD="일월화수목금토";
+const hhmm=t=>{const d=new Date(t+KST);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")};
+const mdw=t=>{const d=new Date(t+KST);return `${d.getUTCMonth()+1}/${d.getUTCDate()}(${WD[d.getUTCDay()]})`};
+const ago=t=>{const m=Math.round((Date.now()-t)/60e3);return m<1?"방금":m<60?`${m}분 전`:`${Math.floor(m/60)}시간 ${m%60}분 전`};
+let lastCall=0;
+async function upget(path){ // 업비트 시세 API: 초당 8회 이하로 순차 호출
+  for(let k=0;k<3;k++){
+    const w=lastCall+125-Date.now();if(w>0)await sleep(w);lastCall=Date.now();
+    const r=await fetch(UPB+path,{cache:"no-store"});
+    if(r.status===429){await sleep(700*(k+1));continue}
+    if(!r.ok)throw new Error("업비트 "+r.status);
+    return r.json();
+  }
+  throw new Error("업비트 요청 한도 초과");
+}
+async function topMarkets(n){
+  let t=[];
+  try{t=await upget("/ticker/all?quote_currencies=KRW")}catch(e){
+    const ms=(markets.length?markets:FALLBACK).map(m=>m.market).filter(m=>m.startsWith("KRW-"));
+    for(let i=0;i<ms.length;i+=100)t.push(...await upget("/ticker?markets="+ms.slice(i,i+100).join(",")));
+  }
+  return t.filter(x=>x.market.startsWith("KRW-")).sort((a,b)=>b.acc_trade_price_24h-a.acc_trade_price_24h).slice(0,n);
+}
+async function analyze(tk){
+  const m=tk.market,now=Date.now();
+  const b30=CS.toBars(await upget(`/candles/minutes/30?market=${m}&count=200`));
+  const b1=CS.toBars(await upget(`/candles/minutes/1?market=${m}&count=200`));
+  const base={market:m,ticker:m.split("-")[1],name:nameOf(m),price:tk.trade_price,t:now},out=[];
+  const sc=CS.evalScore(b30,b1,tk.trade_price,now,cfgV2()).filter(h=>h.score>=cfgTh()).sort((a,b)=>b.score-a.score);
+  if(sc.length){const h={...base,...sc[0]};delete h.raw;out.push(h)}
+  for(const p of CS.evalPattern(b30,now,cfgV3()))out.push({...p,...base}); // base.name(코인명) 우선
+  return out;
+}
+
+// 기록·알람 (이 기기에 저장)
+const jls=(k,d)=>{try{return JSON.parse(ls.get(k)||"")}catch(e){return d}};
+let hits=jls("hits",[]);
+let scanning=false,lastScan=0,scanErr="";
+const hitKey=h=>`${h.market}|${h.kind}|${h.kind==="score"?h.dir:h.label}`;
+function processHits(found){
+  const meta=jls("alarms",{}),now=Date.now(),ring=[];
+  for(const h of found){
+    hits=hits.filter(x=>hitKey(x)!==hitKey(h));hits.unshift(h);
+    if(h.kind==="score"){ // 같은 코인·같은 방향 30분 내 1회, 점수가 10점 이상 오르면 재알림
+      const k=`${h.market}|S|${h.dir}`,p=meta[k];
+      if(!p||now-p.t>=30*60e3||h.score>=p.score+10){meta[k]={t:now,score:h.score};ring.push(h)}
+    }else{const k=`${h.market}|P|${h.label}|${h.barT}`;if(!meta[k]){meta[k]={t:now};ring.push(h)}}
+  }
+  hits=hits.filter(x=>now-x.t<24*3600e3).slice(0,80);ls.set("hits",JSON.stringify(hits));
+  for(const k in meta)if(now-meta[k].t>2*86400e3)delete meta[k];ls.set("alarms",JSON.stringify(meta));
+  if(ring.length){
+    const txt=ring.slice(0,4).map(h=>`${h.name} ${h.kind==="score"?`${h.label} ${h.score}점`:labelName(h)}`).join(" · ")+(ring.length>4?` 외 ${ring.length-4}건`:"");
+    alarm(`🔔 특이 코인 ${ring.length}건: ${txt}`,ring[0].dir>0?"":"dnc",ring[0].dir);
+  }
+}
+const labelName=h=>`${({SURGE_START:"급등 초입",SHORT_TOP:"단기 고점",CRASH_START:"급락 초입",PANIC_BOTTOM:"투매 마무리"})[h.label]||h.label}`;
+let actx=null,toastT=null;
+function unlockAudio(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==="suspended")actx.resume()}catch(e){}}
+document.addEventListener("click",unlockAudio,true);document.addEventListener("touchstart",unlockAudio,true);
+function beep(dir){
+  if(!$("sound").checked||!actx)return;
+  try{const t0=actx.currentTime;[0,.28,.56].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=dir>0?880:540;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.35,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.22);o.connect(g);g.connect(actx.destination);o.start(t0+d);o.stop(t0+d+.24)})}catch(e){}
+}
+let toastMsgs=[];
+function hideToast(){$("toast").style.display="none";toastMsgs=[]}
+function alarm(text,cls,dir){const t=$("toast");toastMsgs.push(text);t.replaceChildren(...toastMsgs.slice(-3).map(x=>el("div",{},x)),el("div",{style:"font-size:11px;opacity:.8;margin-top:2px"},"눌러서 닫기"));t.className=cls||"";t.style.display="block";clearTimeout(toastT);toastT=setTimeout(hideToast,20000);beep(dir)}
+
+async function scan(){
+  if(scanning)return;scanning=true;$("scanbtn").disabled=true;
+  const found=[];
+  try{
+    const tops=await topMarkets(cfgN());
+    for(let k=0;k<tops.length;k++){$("scanst").textContent=`스캔 중… ${k+1}/${tops.length}`;try{found.push(...await analyze(tops[k]))}catch(e){}}
+    lastScan=Date.now();scanErr="";
+  }catch(e){scanErr=e.message||String(e)}
+  processHits(found);
+  scanning=false;$("scanbtn").disabled=false;renderMovers();
+}
 function renderMovers(){
-  const box=$("movers");box.replaceChildren();
-  if(!movers){box.append(el("div",{class:"sub"},"아직 데이터가 없습니다 (다음 분석 후 표시)"));return}
-  const ms=movers.movers||[];
-  const row=m=>{const up=m.change_pct>0,has=watch.some(w=>w.market===m.market);
-    return el("div",{class:"res"},el("span",{},el("b",{},m.name)," ",el("span",{class:"k"},m.ticker),el("div",{class:"k num"},`거래대금 ${m.rank}위 · ${fmt(m.price)}원`)),
-      el("span",{class:"row"},el("span",{class:(up?"up":"dn")+" num"},`${up?"▲":"▼"} ${Math.abs(m.change_pct).toFixed(1)}%`),
-        el("button",{class:"sm",onclick:()=>{if(!has){watch.push({market:m.market});render()}}},has?"★":"☆ 추가")))};
-  const card=el("div",{class:"card"});
-  if(!ms.length)card.append(el("div",{class:"k"},"지금은 기준(±"+(movers.threshold_pct||10)+"%)을 넘은 코인이 없습니다."));
-  for(const m of ms)card.append(row(m));
-  card.append(el("div",{class:"k",style:"margin-top:6px"},`업데이트 ${String(movers.updated_at||"").replace("T"," ").slice(0,16)} KST`));
-  if((movers.top||[]).length)card.append(el("details",{},el("summary",{},"거래대금 상위 20개 전체 보기"),...movers.top.map(m=>el("div",{class:"k num"},`${m.rank}. ${m.name} ${fmt(m.price)}원 `,el("span",{class:m.change_pct>0?"up":m.change_pct<0?"dn":""},`${m.change_pct>0?"+":""}${m.change_pct.toFixed(1)}%`)))));
+  const box=$("movers"),now=Date.now();box.replaceChildren();
+  if(!scanning)$("scanst").textContent=(lastScan?`마지막 스캔 ${hhmm(lastScan)} · 거래대금 상위 ${cfgN()}개 · 점수 ${cfgTh()}점↑`:"스캔 대기 중")+(scanErr?` · 오류: ${scanErr}`:"");
+  const list=hits.filter(h=>now-h.t<HIT_KEEP).sort((a,b)=>b.t-a.t),card=el("div",{class:"card"});
+  if(!list.length)card.append(el("div",{class:"k"},"최근 6시간 동안 조건에 해당한 코인이 없습니다."));
+  for(const h of list){
+    const has=watch.some(w=>w.market===h.market),up=h.dir>0;
+    const badges=h.kind==="score"
+      ?[el("span",{class:"badge "+(up?"up":"dn")},`점수표 ${h.label} ${h.score}점`),el("span",{class:"badge"},h.stage==="live"?"장중·잠정":"30분봉 확정"),h.hot?el("span",{class:"badge hot"},`과열 주의 (2시간 ${up?"+":"−"}8%↑)`):""]
+      :[el("span",{class:"badge "+(up?"up":"dn")},`4구간 ${labelName(h)} (${h.label})`),el("span",{class:"badge"},"30분봉 확정")];
+    const why=h.kind==="score"?h.items.map(i=>`${i.name} ${i.txt} → ${i.pts}/${i.max}점`):h.conds;
+    card.append(el("div",{class:"hit"},
+      el("div",{class:"row"},el("span",{},el("b",{},h.name)," ",el("span",{class:"k"},h.ticker)),
+        el("span",{class:"row"},el("span",{class:"k num"},`${fmt(h.price)}원`),el("button",{class:"sm",onclick:()=>{if(!has){watch.push({market:h.market});render()}}},has?"★":"☆ 추가"))),
+      el("div",{},...badges,el("span",{class:"k"},`${ago(h.t)} (${hhmm(h.t)})`)),
+      el("div",{class:"k",style:"margin-top:3px"},h.kind==="score"?"해당 조건 (점수표):":"해당 조건 (모두 충족):"),
+      el("ul",{class:"why"},...why.map(x=>el("li",{},x)))));
+  }
   box.append(card);
 }
+
+// 상장 예정 (업비트 거래 공지 → 거래지원 개시 시점 파싱)
+let listings=null,listErr="";
+async function loadListings(){
+  try{
+    const j=await jget(`${NOTICE}?os=android&page=1&per_page=30&category=trade`);
+    const d=j.data||j,arr=[...(d.fixed_notices||[]),...(d.notices||d.list||[])],now=Date.now(),seen=new Set(),out=[];
+    for(const n of arr){
+      if(!n||seen.has(n.id)||!CS.isListing(n.title))continue;seen.add(n.id);
+      const posted=n.listed_at||n.first_listed_at||n.created_at;
+      if(posted&&Date.parse(posted)<now-14*864e5)continue;
+      if(out.length>=10)break;
+      let body="";try{const dd=await jget(`${NOTICE}/${n.id}`);const x=dd.data||dd;body=x.body||x.content||""}catch(e){}
+      out.push({id:n.id,title:n.title,posted,start:CS.parseStart(body,posted),tickers:CS.tickersOf(n.title)});
+    }
+    listings=out.filter(x=>x.start?(x.start.t>now-6*3600e3&&x.start.t<=now+7*864e5):(x.posted&&Date.parse(x.posted)>now-7*864e5));
+    listErr="";
+    const meta=jls("alarms",{}),fresh=listings.filter(x=>!meta["L|"+x.id]&&(!x.start||x.start.t>now));
+    for(const x of fresh)meta["L|"+x.id]={t:now};ls.set("alarms",JSON.stringify(meta));
+    if(fresh.length)alarm(`🆕 상장 예정 ${fresh.length}건: `+fresh.slice(0,3).map(x=>`${x.tickers.join("/")||x.title} ${x.start?mdw(x.start.t)+(x.start.timeKnown?" "+hhmm(x.start.t):""):"(일정 공지 확인)"}`).join(" · "),"lst",1);
+  }catch(e){listErr=IN_APP?"업비트 공지를 불러오지 못했습니다 ("+(e.message||e)+")":"웹 브라우저에서는 업비트 공지를 읽을 수 없습니다. 설치한 앱에서 확인하세요."}
+  renderListings();
+}
+function renderListings(){
+  const box=$("listings"),now=Date.now();box.replaceChildren();
+  if(listErr){box.append(el("div",{class:"sub err"},listErr));return}
+  if(!listings){box.append(el("div",{class:"sub"},"불러오는 중…"));return}
+  const card=el("div",{class:"card"});
+  if(!listings.length)card.append(el("div",{class:"k"},"7일 안에 거래지원이 시작되는 신규 상장 공지가 없습니다."));
+  for(const x of [...listings].sort((a,b)=>(a.start?a.start.t:9e15)-(b.start?b.start.t:9e15))){
+    let when="개시 일정: 공지 본문 확인 필요",dd="";
+    if(x.start){const t=x.start.t,days=Math.floor((t+KST)/864e5)-Math.floor((now+KST)/864e5);
+      when=`거래지원 개시 ${mdw(t)}${x.start.timeKnown?" "+hhmm(t):""} KST`;dd=t<=now?"개시됨":days===0?"오늘":`D-${days}`}
+    card.append(el("div",{class:"hit"},el("div",{class:"row"},el("b",{},x.tickers.length?x.tickers.join(", "):"신규 상장"),dd?el("span",{class:"badge up"},dd):""),
+      el("div",{class:"num",style:"font-size:13.5px"},when),el("div",{class:"k"},x.title+(x.posted?` · 공지 ${mdw(Date.parse(x.posted))}`:""))));
+  }
+  box.append(card);
+}
+
+function scanInit(){
+  $("autoscan").checked=ls.get("auto")!=="0";$("sound").checked=ls.get("sound")!=="0";
+  $("s_n").value=cfgN();$("s_v2").value=cfgV2();$("s_v3").value=cfgV3();$("s_th").value=cfgTh();
+  $("autoscan").onchange=()=>ls.set("auto",$("autoscan").checked?"1":"0");
+  $("sound").onchange=()=>{ls.set("sound",$("sound").checked?"1":"0");unlockAudio()};
+  $("scanbtn").onclick=()=>{unlockAudio();scan()};
+  $("toast").onclick=hideToast;
+  $("s_save").onclick=()=>{const n=Math.max(5,Math.min(150,parseInt($("s_n").value)||30));ls.set("s_n",n);ls.set("s_v2",parseFloat($("s_v2").value.replace(/,/g,""))||1e8);ls.set("s_v3",parseFloat($("s_v3").value.replace(/,/g,""))||3e7);ls.set("s_th",parseFloat($("s_th").value)||80);scanInit2();$("msg").textContent="스캔 설정 저장됨";renderMovers()};
+  $("s_clear").onclick=()=>{hits=[];ls.set("hits","[]");renderMovers()};
+  renderMovers();loadListings();scan();
+  setInterval(()=>{if($("autoscan").checked&&document.visibilityState==="visible")scan()},60e3);
+  setInterval(()=>{if(document.visibilityState==="visible")loadListings()},30*60e3);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&$("autoscan").checked&&Date.now()-lastScan>50e3)scan()});
+}
+function scanInit2(){$("s_n").value=cfgN();$("s_v2").value=cfgV2();$("s_v3").value=cfgV3();$("s_th").value=cfgTh()}
 
 // ---------- 업비트 평단 불러오기 (자산조회 API)
 const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -257,7 +421,7 @@ $("save").onclick=async()=>{
 };
 $("refresh").onclick=async()=>{
   const b=$("refresh");b.disabled=true;b.textContent="불러오는 중…";
-  try{signals=await dget("signals.json");try{movers=await dget("movers.json")}catch(e){}render();const t=new Date();$("msg").textContent=`새로고침 완료 (${t.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})})`}
+  try{signals=await dget("signals.json");render();scan();loadListings();const t=new Date();$("msg").textContent=`새로고침 완료 (${t.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})})`}
   catch(e){$("msg").textContent="새로고침 실패: 네트워크나 토큰을 확인하세요."}
   b.disabled=false;b.textContent="↻ 새로고침"};
 init();
