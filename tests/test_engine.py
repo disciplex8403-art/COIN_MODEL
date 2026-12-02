@@ -372,5 +372,38 @@ class TestEndToEnd(unittest.TestCase):
         self.assertIn("규칙", sent[0][1])
 
 
+class TestIntraday(unittest.TestCase):
+    def _run(self, forming_close):
+        base = mk([100] * 55 + [98, 98, 98, 98], start=date(2026, 1, 1))
+        today = base[-1]["t"] + timedelta(days=1)
+        f = candle(0, 98, max(98, forming_close) + 0.2, min(98, forming_close) - 0.2, forming_close)
+        f["t"] = today
+        info = {"KRW-XRP": dict(market="KRW-XRP", ticker="XRP", korean="리플")}
+        return run.analyze_coin({"market": "KRW-XRP"}, info, base + [f], forming_close, None, dict(macro={}, sentiment={}), today)
+
+    def test_live_signal_before_close_and_labels(self):
+        r = self._run(103)                       # 장중 현재가가 50일선(약 99.7) 위
+        live = [s for s in r["_sigs"] if s.stage == "live" and s.rule_id == 8]
+        self.assertEqual([s.side for s in live], ["BUY"])
+        self.assertTrue(live[0].key.startswith("i|"))
+        self.assertIn("장중", live[0].text)
+        self.assertEqual([s for s in r["_sigs"] if s.stage == "close" and s.rule_id == 8], [])  # 마감 확정은 아직 없음
+        self.assertIn("장중·미확정", notify.build_message("리플", live))
+        self.assertIn("매수 신호", notify.build_message("리플", live))
+
+    def test_no_live_signal_when_below(self):
+        r = self._run(97)
+        self.assertEqual([s for s in r["_sigs"] if s.rule_id == 8], [])
+
+    def test_target_is_fixed_by_cache(self):
+        r1 = self._run(103)
+        cached = dict(r1["target"], target_mid=12345.0)
+        base = mk([100] * 55 + [98, 98, 98, 98], start=date(2026, 1, 1))
+        today = base[-1]["t"] + timedelta(days=1)
+        f = candle(0, 98, 105, 97, 103); f["t"] = today
+        r2 = run.analyze_coin({"market": "KRW-XRP"}, {}, base + [f], 103, None, dict(macro={}, sentiment={}), today, cached)
+        self.assertEqual(r2["target"]["target_mid"], 12345.0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -25,19 +25,40 @@ def save(path, obj):
         json.dump(obj, f, ensure_ascii=False, indent=1, default=str)
 
 
-def analyze_coin(entry, markets_by_id, candles, price, dv, macro_info, today_utc):
+def analyze_coin(entry, markets_by_id, candles, price, dv, macro_info, today_utc, cached_target=None):
     mk = entry["market"]
     info = markets_by_id.get(mk, {})
     name = info.get("korean") or mk
     closed = upbit.closed_only(candles, today_utc)
+    forming = [c for c in candles if c["t"] >= today_utc]
     if len(closed) < 60:
         return dict(market=mk, name=name, error=f"일봉 데이터 부족({len(closed)}개)")
     weekly, monthly = ind.to_weekly(closed, today_utc), ind.to_monthly(closed, today_utc)
     x = Ctx(closed, weekly, monthly)
     is_btc = mk == "KRW-BTC"
     stop_on = entry.get("stop_enabled", not is_btc)   # BTC 는 모으는 코인이라 기본 손절 없음
-    sigs = evaluate(name, x, price, entry.get("buy_price"), dv, stop_on, entry.get("stop_pct"), entry.get("tp_pct"))
-    tgt = targets.compute(x, price or x.close, dv, macro_info)
+    args = (entry.get("buy_price"), dv, stop_on, entry.get("stop_pct"), entry.get("tp_pct"))
+    # 1) 마감 확정 신호 (규칙 2~12, 마감된 일봉)
+    sigs = evaluate(name, x, price, *args, include_rule1=False)
+    for sg in sigs:
+        sg.stage = "close"
+    # 2) 장중 신호: 진행 중인 오늘 봉(현재가 반영)까지 포함해 규칙 2~12를 평가 (미확정)
+    if forming:
+        xl = Ctx(closed + forming[-1:], weekly, monthly)
+        live = evaluate(name, xl, price, *args, include_rule1=False)
+        for sg in live:
+            sg.stage = "live"
+            sg.key = "i|" + sg.key
+            sg.text += " [장중 현재가 기준·마감 시 달라질 수 있음]"
+        sigs += live
+    # 3) 규칙 1: 현재가 기준
+    r1 = evaluate(name, x, price, *args, include_rule1=True)
+    for sg in r1:
+        if sg.rule_id == 1:
+            sg.stage = "price"
+            sigs.append(sg)
+    # 목표가·지지·저항: 09:00 마감 기준으로 하루 한 번 고정
+    tgt = cached_target or targets.compute(x, x.close, dv, macro_info)
     return dict(market=mk, name=name, ticker=info.get("ticker"), buy_price=entry.get("buy_price"),
                 price=price, status=status(x), signals=[s.to_dict() for s in sigs],
                 target=tgt, deriv_source=(dv or {}).get("source"), _sigs=sigs)
@@ -64,13 +85,18 @@ def main(argv=None):
     prices = upbit.fetch_tickers(sorted(set(need)))
     macro_info = macro.collect(prices, os.path.join(a.data, "macro_manual.json"))
 
+    hist_path = os.path.join(a.data, "target_history.json")
+    hist = load(hist_path, {})
     results, notes = [], []
     for e in coins:
         mk = e["market"]
         candles = upbit.fetch_daily(mk, 400)
         ticker = mk.split("-")[1]
         dv = derivs.fetch(ticker)
-        r = analyze_coin(e, by_id, candles, prices.get(mk), dv, macro_info, today_utc)
+        closed_dates = [c["t"] for c in upbit.closed_only(candles, today_utc)]
+        base = str(closed_dates[-1]) if closed_dates else None
+        cached = hist.get(mk, {}).get(base, {}).get("full") if base else None
+        r = analyze_coin(e, by_id, candles, prices.get(mk), dv, macro_info, today_utc, cached)
         results.append(r)
 
     # 알림 (중복 방지)
@@ -88,7 +114,7 @@ def main(argv=None):
         r["new_signals"] = [s.to_dict() for s in fresh]
         if fresh and not a.no_notify:
             title = f"{r['name']} ({r['market'].split('-')[1]}) 신호 {len(fresh)}건"
-            r["notified_via"] = notify.send(title, notify.build_message(r["name"], fresh), 4 if any(s.side == "SELL" and s.rule_id in (1, 3) for s in fresh) else 3)
+            r["notified_via"] = notify.send(title, notify.build_message(r["name"], fresh), 4 if any(s.side == "SELL" and (s.rule_id == 1 or s.stage == "close") for s in fresh) else 3)
     # 오래된 키 정리
     state["sent"] = {k: v for k, v in sent.items() if now - datetime.fromisoformat(v) < timedelta(days=370)}
 
@@ -98,12 +124,13 @@ def main(argv=None):
     save(os.path.join(a.data, "signals.json"), out)
     save(os.path.join(a.data, "state.json"), state)
     # 일별 목표가 이력 (하루 한 번 덮어씀)
-    hist_path = os.path.join(a.data, "target_history.json")
-    hist = load(hist_path, {})
     for r in results:
         t = r.get("target")
         if t:
-            hist.setdefault(r["market"], {})[t["base_date"]] = {k: t[k] for k in ("close", "target_mid", "target_high", "target_low", "score", "stance")}
+            slot = hist.setdefault(r["market"], {}).setdefault(t["base_date"], {})
+            if "full" not in slot:      # 그날 처음 계산한 값을 고정
+                slot.update({k: t[k] for k in ("close", "target_mid", "target_high", "target_low", "score", "stance")})
+                slot["full"] = t
     save(hist_path, hist)
     print(f"완료: {len(results)}개 코인, 새 신호 {sum(len(r.get('new_signals', [])) for r in results)}건, 오류 {len(net.LOG)}건")
     return out

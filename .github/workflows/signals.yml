@@ -2,7 +2,7 @@ name: coin-signals
 
 on:
   schedule:
-    - cron: "*/30 * * * *"      # 30분마다 (지정가 도달은 현재가 기준, 나머지는 09:00 KST 마감 일봉 기준)
+    - cron: "*/10 * * * *"      # 10분마다 (장중 신호는 현재가 기준, 확정 신호는 09:00 KST 마감 일봉 기준)
   workflow_dispatch:
   push:
     paths:

@@ -6,8 +6,9 @@ from . import net
 def build_message(coin_label, sigs):
     lines = []
     for s in sigs:
-        icon = "🟢 매수" if s.side == "BUY" else "🔴 매도"
-        lines.append(f"{icon} [규칙{s.rule_id} {s.rule}]\n{s.text}")
+        icon = "🟢 매수 신호" if s.side == "BUY" else "🔴 매도 신호"
+        tag = {"live": "장중·미확정", "close": "마감 확정", "price": "현재가"}.get(s.stage, "")
+        lines.append(f"{icon} ({tag}) [규칙{s.rule_id} {s.rule}]\n{s.text}")
     return "\n\n".join(lines)
 
 

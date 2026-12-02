@@ -25,6 +25,7 @@ class Signal:
     text: str
     key: str            # 중복 알림 방지 키
     ttl_hours: int = 24 * 30
+    stage: str = "close"   # close=마감 확정 / live=장중(미확정) / price=현재가 기준
 
     @property
     def rule(self):
@@ -78,9 +79,10 @@ class Ctx:
             out += [(p, f"{name} 저점") for _, p in lows]
             out += [(p, f"{name} 고점") for _, p in highs]
         n = self.cfg["box_days"]
-        if len(self.d) >= n:
-            out.append((min(self.l[-n:]), f"{n}일 박스권 하단"))
-            out.append((max(self.h[-n:]), f"{n}일 박스권 상단"))
+        if len(self.d) >= n + 1:
+            # 박스권은 마지막 봉 직전 n일 기준 (마지막 봉 자신이 기준선이 되지 않도록)
+            out.append((min(self.l[-n - 1:-1]), f"{n}일 박스권 하단"))
+            out.append((max(self.h[-n - 1:-1]), f"{n}일 박스권 상단"))
         return out
 
 
@@ -296,13 +298,14 @@ def rule12(name, x, dv):
 
 # ------------------------------------------------------------------ 종합
 
-def evaluate(name, x: Ctx, price, buy=None, dv=None, stop_on=True, stop_pct=None, tp_pct=None):
+def evaluate(name, x: Ctx, price, buy=None, dv=None, stop_on=True, stop_pct=None, tp_pct=None, include_rule1=True):
     """buy 가 있으면 '보유 중'으로 본다. 규칙 1·2의 매도는 보유 중일 때만, 규칙 11은 미보유일 때만."""
     holding = bool(buy)
     stop_pct = stop_pct if stop_pct is not None else P["default_stop_pct"]
     tp_pct = tp_pct if tp_pct is not None else P["default_tp_pct"]
     sigs = []
-    sigs += rule1(name, price, buy, stop_on, stop_pct, tp_pct)
+    if include_rule1:
+        sigs += rule1(name, price, buy, stop_on, stop_pct, tp_pct)
     sigs += rule2(name, x, holding)
     sigs += rule3(name, x, holding, buy)
     sigs += rule4(name, x)

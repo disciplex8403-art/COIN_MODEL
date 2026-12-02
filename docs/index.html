@@ -144,7 +144,7 @@ function render(){
     const list=c.signals||[];
     const box=el("div",{class:"card"},el("b",{},c.name));
     if(!list.length)box.append(el("div",{class:"k"},"현재 발생한 신호 없음 · "+stateLine(c.status)));
-    for(const s of list)box.append(el("div",{class:"sig"},el("span",{class:"tag "+(s.side==="BUY"?"buy":"sell")},s.side==="BUY"?"매수":"매도"),s.text,el("small",{},`규칙 ${s.rule_id} · ${s.rule}`)));
+    for(const s of list)box.append(el("div",{class:"sig"},el("span",{class:"tag "+(s.side==="BUY"?"buy":"sell")},s.side==="BUY"?"매수 신호":"매도 신호"),s.text,el("small",{},`규칙 ${s.rule_id} · ${s.rule} · ${({live:"장중·미확정",close:"마감 확정",price:"현재가"})[s.stage]||""}`)));
     S.append(box);
   }
 }
