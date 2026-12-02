@@ -52,3 +52,17 @@ def fetch_tickers(markets):
         return {}
     data = net.get_json(f"{BASE}/ticker", {"markets": ",".join(markets)})
     return {t["market"]: t["trade_price"] for t in (data or [])}
+
+
+def fetch_all_tickers(markets=None):
+    """원화마켓 전체 현재가. /ticker/all 이 안 되면 마켓 목록으로 /ticker 를 호출."""
+    data = net.get_json(f"{BASE}/ticker/all", {"quote_currencies": "KRW"})
+    if data:
+        return data
+    if markets:
+        out = []
+        for i in range(0, len(markets), 100):
+            part = net.get_json(f"{BASE}/ticker", {"markets": ",".join(markets[i:i + 100])})
+            out += part or []
+        return out
+    return []

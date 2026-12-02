@@ -35,6 +35,8 @@ button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
 details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:13px}
 .err{color:var(--sell);font-size:12px}
 .buyin{width:130px;padding:6px 8px}
+.up{color:var(--sell);font-weight:700}.dn{color:var(--ac);font-weight:700}
+button.sm{padding:3px 9px;font-size:12px;margin-top:4px}
 a{text-decoration:none;color:inherit}
 button:disabled{opacity:.5}
 </style>
@@ -55,6 +57,8 @@ button:disabled{opacity:.5}
   <button id="copy">JSON 복사</button>
 </div>
 <div class="sub" id="msg" style="margin-top:6px"></div>
+<div style="margin-top:8px"><button id="holdings">업비트 내 평단에서 선택</button></div>
+<div class="card" id="hold" hidden></div>
 
 <details class="card"><summary>저장 설정 (처음 한 번)</summary>
   <p class="sub">저장하려면 GitHub fine-grained 토큰(이 저장소 Contents: Read and write)이 필요합니다. 토큰은 이 기기 브라우저에만 저장됩니다. 토큰 없이 쓰려면 "JSON 복사" 후 docs/data/watchlist.json 에 붙여넣으세요.</p>
@@ -63,6 +67,16 @@ button:disabled{opacity:.5}
   <input id="token" type="password" placeholder="GitHub 토큰">
   <div style="margin-top:8px"><button id="cfg">설정 저장</button></div>
 </details>
+
+<details class="card"><summary>업비트 평단 불러오기 설정</summary>
+  <p class="sub">업비트 Open API 키를 <b>자산조회 권한만</b> 주고 만드세요(주문·출금 권한 금지). 키는 이 기기에만 저장되고 업비트 서버로만 전송됩니다. 업비트는 키마다 <b>허용 IP 등록</b>을 요구하므로, 오류가 나면 지금 쓰는 네트워크의 IP를 업비트에서 등록해야 합니다. 웹 브라우저는 업비트가 직접 호출을 막을 수 있어 <b>설치한 앱(APK)</b>에서 사용하세요.</p>
+  <input id="ukey" placeholder="Access Key" style="margin-bottom:6px" autocomplete="off">
+  <input id="usec" type="password" placeholder="Secret Key" autocomplete="off">
+  <div class="row" style="margin-top:8px;justify-content:flex-start"><button id="ukeysave">키 저장</button><button id="ukeydel">키 삭제</button></div>
+</details>
+
+<h2>특이 코인 <span class="k">거래대금 상위 20개 중 전일 종가 대비 ±10% 이상</span></h2>
+<div id="movers"></div>
 
 <h2>목표가 (일 단위)</h2>
 <div id="targets"></div>
@@ -74,7 +88,7 @@ button:disabled{opacity:.5}
 "use strict";
 const $ = id => document.getElementById(id);
 const FALLBACK = [["BTC","비트코인"],["ETH","이더리움"],["XRP","리플"],["SOL","솔라나"],["DOGE","도지코인"],["ADA","에이다"],["TRX","트론"],["LINK","체인링크"],["AVAX","아발란체"],["DOT","폴카닷"]].map(([t,k])=>({market:"KRW-"+t,ticker:t,korean:k,english:t}));
-let markets = [], watch = [], signals = null, sha = null;
+let markets = [], watch = [], signals = null, movers = null, holdings = null, sha = null;
 const ls = {get(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 const fmt = p => p==null ? "-" : p>=1000 ? Math.round(p).toLocaleString("ko-KR") : p>=100 ? p.toFixed(1) : p>=1 ? p.toFixed(2) : p.toFixed(4);
@@ -102,6 +116,8 @@ async function init(){
   }
   try { watch = (await dget("watchlist.json")).coins || []; } catch(e){ watch = []; }
   try { signals = await dget("signals.json"); } catch(e){ signals = null; }
+  try { movers = await dget("movers.json"); } catch(e){ movers = null; }
+  $("ukey").value = ls.get("ukey"); $("usec").value = ls.get("usec");
   render();
 }
 function guessRepo(){const h=location.hostname;if(h.endsWith(".github.io")){const p=location.pathname.split("/")[1];if(p)return h.split(".")[0]+"/"+p}return ""}
@@ -120,12 +136,13 @@ function search(){
 function sigFor(m){return signals&&signals.coins&&signals.coins.find(c=>c.market===m)}
 
 function render(){
+  renderMovers();
   $("upd").textContent = signals ? `마지막 분석: ${signals.updated_at.replace("T"," ").slice(0,16)} KST · 일봉 마감 09:00 KST` : (IN_APP?"데이터를 불러오지 못했습니다. 비공개 저장소라면 '저장 설정'에 GitHub 토큰을 입력하세요.":"아직 분석 결과가 없습니다 (Actions 첫 실행 후 표시)");
   $("watch").replaceChildren(...watch.map((w,i)=>{
     const inp=el("input",{class:"buyin num",inputmode:"decimal",placeholder:"매수가(선택)",value:w.buy_price??""});
     inp.addEventListener("input",()=>{const v=parseFloat(inp.value.replace(/,/g,""));if(v>0)w.buy_price=v;else delete w.buy_price});
     const s=sigFor(w.market);
-    return el("div",{class:"card"},el("div",{class:"row"},el("div",{},el("b",{},nameOf(w.market))," ",el("span",{class:"k"},w.market.split("-")[1]),s&&s.price?el("div",{class:"k num"},`현재가 ${fmt(s.price)}원`):""),el("div",{class:"row"},inp,el("button",{onclick:()=>{watch.splice(i,1);render()}},"삭제"))));
+    return el("div",{class:"card"},el("div",{class:"row"},el("div",{},el("b",{},nameOf(w.market))," ",el("span",{class:"k"},w.market.split("-")[1]),s&&s.price?el("div",{class:"k num"},`현재가 ${fmt(s.price)}원`):"",holdBtn(w)),el("div",{class:"row"},inp,el("button",{onclick:()=>{watch.splice(i,1);render()}},"삭제"))));
   }));
   if(!watch.length)$("watch").append(el("div",{class:"sub"},"검색해서 ☆ 를 눌러 추가하세요."));
 
@@ -163,6 +180,64 @@ function statesBlock(c){
   return wrap}
 function stateLine(st){if(!st)return"";return `RSI ${st.rsi??"-"} · 50일선 ${st.vs_sma50??"-"} · 150일EMA ${st.vs_ema150??"-"} · ${st.cross_20_100??""}`}
 
+// ---------- 특이 코인
+function renderMovers(){
+  const box=$("movers");box.replaceChildren();
+  if(!movers){box.append(el("div",{class:"sub"},"아직 데이터가 없습니다 (다음 분석 후 표시)"));return}
+  const ms=movers.movers||[];
+  const row=m=>{const up=m.change_pct>0,has=watch.some(w=>w.market===m.market);
+    return el("div",{class:"res"},el("span",{},el("b",{},m.name)," ",el("span",{class:"k"},m.ticker),el("div",{class:"k num"},`거래대금 ${m.rank}위 · ${fmt(m.price)}원`)),
+      el("span",{class:"row"},el("span",{class:(up?"up":"dn")+" num"},`${up?"▲":"▼"} ${Math.abs(m.change_pct).toFixed(1)}%`),
+        el("button",{class:"sm",onclick:()=>{if(!has){watch.push({market:m.market});render()}}},has?"★":"☆ 추가")))};
+  const card=el("div",{class:"card"});
+  if(!ms.length)card.append(el("div",{class:"k"},"지금은 기준(±"+(movers.threshold_pct||10)+"%)을 넘은 코인이 없습니다."));
+  for(const m of ms)card.append(row(m));
+  card.append(el("div",{class:"k",style:"margin-top:6px"},`업데이트 ${String(movers.updated_at||"").replace("T"," ").slice(0,16)} KST`));
+  if((movers.top||[]).length)card.append(el("details",{},el("summary",{},"거래대금 상위 20개 전체 보기"),...movers.top.map(m=>el("div",{class:"k num"},`${m.rank}. ${m.name} ${fmt(m.price)}원 `,el("span",{class:m.change_pct>0?"up":m.change_pct<0?"dn":""},`${m.change_pct>0?"+":""}${m.change_pct.toFixed(1)}%`)))));
+  box.append(card);
+}
+
+// ---------- 업비트 평단 불러오기 (자산조회 API)
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const enc=new TextEncoder();
+const uuid=()=>(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());
+async function upbitJWT(access,secret){
+  const h=b64u(enc.encode(JSON.stringify({alg:"HS256",typ:"JWT"}))), p=b64u(enc.encode(JSON.stringify({access_key:access,nonce:uuid()})));
+  const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  return `${h}.${p}.${b64u(await crypto.subtle.sign("HMAC",key,enc.encode(h+"."+p)))}`;
+}
+async function fetchHoldings(){
+  const ak=ls.get("ukey"),sk=ls.get("usec");
+  if(!ak||!sk)throw new Error("NOKEY");
+  const r=await fetch("https://api.upbit.com/v1/accounts",{headers:{Authorization:"Bearer "+await upbitJWT(ak,sk)}});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok){const e=new Error((j&&j.error&&j.error.message)||("HTTP "+r.status));e.code=r.status;e.name2=j&&j.error&&j.error.name;throw e}
+  return j.filter(a=>a.currency!=="KRW"&&parseFloat(a.avg_buy_price)>0&&(a.unit_currency||"KRW")==="KRW")
+    .map(a=>({market:"KRW-"+a.currency,ticker:a.currency,qty:parseFloat(a.balance)+parseFloat(a.locked||0),avg:parseFloat(a.avg_buy_price)}));
+}
+function setBuy(market,avg){
+  let w=watch.find(x=>x.market===market);if(!w){w={market};watch.push(w)}
+  w.buy_price=Math.round(avg*100)/100;render();
+  $("msg").textContent=`${nameOf(market)} 평단 ${fmt(avg)}원 입력됨 — '저장 (GitHub에 반영)'을 눌러야 적용됩니다.`;
+}
+function holdBtn(w){
+  const h=holdings&&holdings.find(x=>x.market===w.market);
+  return h?el("div",{},el("button",{class:"sm",onclick:()=>setBuy(w.market,h.avg)},`내 평단 ${fmt(h.avg)} 입력`)):"";
+}
+function renderHoldings(){
+  const box=$("hold");box.hidden=false;box.replaceChildren(el("div",{class:"k"},"업비트 보유 코인 (원화 평단) — 선택하면 매수가에 입력됩니다"));
+  if(!holdings.length)box.append(el("div",{class:"k"},"평단이 있는 보유 코인이 없습니다."));
+  for(const h of holdings)box.append(el("div",{class:"res"},el("span",{},el("b",{},nameOf(h.market))," ",el("span",{class:"k"},h.ticker),el("div",{class:"k num"},`수량 ${h.qty} · 평단 ${fmt(h.avg)}원`)),el("button",{onclick:()=>setBuy(h.market,h.avg)},"선택")));
+}
+$("holdings").onclick=async()=>{
+  const b=$("holdings");b.disabled=true;
+  try{holdings=await fetchHoldings();renderHoldings();render();$("msg").textContent=`보유 코인 ${holdings.length}개를 불러왔습니다.`}
+  catch(e){$("msg").textContent=e.message==="NOKEY"?"먼저 '업비트 평단 불러오기 설정'에서 Access/Secret 키를 저장하세요.":
+    (e.code===401?`업비트 인증 실패: ${e.name2||""} ${e.message}. 허용 IP 등록(현재 네트워크 IP)과 키 권한(자산조회)을 확인하세요.`:`불러오기 실패: ${e.message}. 웹 브라우저는 업비트가 호출을 막을 수 있으니 설치한 앱에서 시도하세요.`)}
+  b.disabled=false};
+$("ukeysave").onclick=()=>{ls.set("ukey",$("ukey").value.trim());ls.set("usec",$("usec").value.trim());$("msg").textContent="업비트 키 저장됨 (이 기기에만 보관)"};
+$("ukeydel").onclick=()=>{ls.set("ukey","");ls.set("usec","");$("ukey").value="";$("usec").value="";holdings=null;$("hold").hidden=true;render();$("msg").textContent="업비트 키 삭제됨"};
+
 const payload=()=>JSON.stringify({coins:watch.map(w=>({...w}))},null,2)+"\n";
 $("q").addEventListener("input",search);
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(payload());$("msg").textContent="복사됨 — docs/data/watchlist.json 에 붙여넣고 커밋하세요."}catch(e){$("msg").textContent=payload()}};
@@ -182,7 +257,7 @@ $("save").onclick=async()=>{
 };
 $("refresh").onclick=async()=>{
   const b=$("refresh");b.disabled=true;b.textContent="불러오는 중…";
-  try{signals=await dget("signals.json");render();const t=new Date();$("msg").textContent=`새로고침 완료 (${t.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})})`}
+  try{signals=await dget("signals.json");try{movers=await dget("movers.json")}catch(e){}render();const t=new Date();$("msg").textContent=`새로고침 완료 (${t.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})})`}
   catch(e){$("msg").textContent="새로고침 실패: 네트워크나 토큰을 확인하세요."}
   b.disabled=false;b.textContent="↻ 새로고침"};
 init();

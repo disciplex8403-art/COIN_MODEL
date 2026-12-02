@@ -5,7 +5,7 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 
-from . import upbit, derivs, macro, targets, notify, net
+from . import upbit, derivs, macro, targets, notify, net, movers
 from .rules import Ctx, evaluate, status, fmt
 from .config import RULE_NAMES
 from . import indicators as ind
@@ -158,6 +158,19 @@ def main(argv=None):
         if fresh and not a.no_notify:
             title = f"{r['name']} ({r['market'].split('-')[1]}) 신호 {len(fresh)}건"
             r["notified_via"] = notify.send(title, notify.build_message(r["name"], fresh), 4 if any(s.side == "SELL" and (s.rule_id == 1 or s.stage == "close") for s in fresh) else 3)
+    # 특이 코인 (거래대금 상위 20개 중 ±10% 이상)
+    mv = movers.compute(upbit.fetch_all_tickers([m["market"] for m in markets]), by_id)
+    mv["updated_at"] = now.astimezone(KST).isoformat(timespec="minutes")
+    new_mv = []
+    for m in mv["movers"]:
+        k = f"MOVER|{m['market']}|{'up' if m['change_pct'] > 0 else 'down'}|{today_utc}"
+        if k not in sent:
+            sent[k] = now.isoformat()
+            new_mv.append(m)
+    mv["new"] = [m["market"] for m in new_mv]
+    if new_mv and not a.no_notify:
+        notify.send(f"특이 코인 {len(new_mv)}개", "\n".join(movers.alert_text(m) for m in new_mv), 4)
+    save(os.path.join(a.data, "movers.json"), mv)
     # 오래된 키 정리
     state["sent"] = {k: v for k, v in sent.items() if now - datetime.fromisoformat(v) < timedelta(days=370)}
 

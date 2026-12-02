@@ -2,5 +2,12 @@
   "appId": "com.disciplex.coinsignal",
   "appName": "코인신호",
   "webDir": "docs",
-  "server": { "androidScheme": "https" }
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }
