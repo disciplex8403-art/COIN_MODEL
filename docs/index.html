@@ -168,7 +168,7 @@ $("q").addEventListener("input",search);
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(payload());$("msg").textContent="복사됨 — docs/data/watchlist.json 에 붙여넣고 커밋하세요."}catch(e){$("msg").textContent=payload()}};
 $("cfg").onclick=()=>{ls.set("repo",$("repo").value.trim());ls.set("branch",$("branch").value.trim()||"main");ls.set("token",$("token").value.trim());$("msg").textContent="설정 저장됨"};
 $("save").onclick=async()=>{
-  const repo=ls.get("repo")||$("repo").value.trim(), tok=ls.get("token")||$("token").value.trim(), br=ls.get("branch")||"main";
+  const repo=$("repo").value.trim()||ls.get("repo"), tok=$("token").value.trim()||ls.get("token"), br=$("branch").value.trim()||ls.get("branch")||"main";
   if(!repo||!tok){$("msg").textContent="저장 설정(저장소·토큰)을 먼저 입력하세요. 또는 'JSON 복사'를 사용하세요.";return}
   const url=`https://api.github.com/repos/${repo}/contents/docs/data/watchlist.json`, H={Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"};
   try{
@@ -176,7 +176,8 @@ $("save").onclick=async()=>{
     const sha=cur.ok?(await cur.json()).sha:undefined;
     const b64=btoa(String.fromCharCode(...new TextEncoder().encode(payload())));
     const r=await fetch(url,{method:"PUT",headers:H,body:JSON.stringify({message:"watchlist: update",content:b64,sha,branch:br})});
-    $("msg").textContent=r.ok?"저장 완료 — 잠시 후 Actions가 새로 분석합니다.":`저장 실패 (${r.status}). 토큰 권한/저장소 이름을 확인하세요.`;
+    if(r.ok){ls.set("repo",repo);ls.set("branch",br);ls.set("token",tok)}
+    $("msg").textContent=r.ok?"저장 완료 — 잠시 후 Actions가 새로 분석합니다.":(r.status===401||r.status===403?`저장 실패 (${r.status}). 토큰에 Contents: Read and write 권한이 없거나 다른 토큰이 입력되어 있습니다. 새 토큰을 붙여넣고 다시 저장하세요.`:`저장 실패 (${r.status}). 저장소 이름과 브랜치를 확인하세요.`);
   }catch(e){$("msg").textContent="저장 실패: "+e.message}
 };
 $("refresh").onclick=async()=>{
