@@ -1,0 +1,1808 @@
+[
+ {
+  "market": "KRW-GEOD",
+  "ticker": "GEOD",
+  "korean": "지오드넷",
+  "english": "GEODNET"
+ },
+ {
+  "market": "KRW-WAXP",
+  "ticker": "WAXP",
+  "korean": "왁스",
+  "english": "WAX"
+ },
+ {
+  "market": "KRW-CARV",
+  "ticker": "CARV",
+  "korean": "카브",
+  "english": "CARV"
+ },
+ {
+  "market": "KRW-LSK",
+  "ticker": "LSK",
+  "korean": "리스크",
+  "english": "Lisk"
+ },
+ {
+  "market": "KRW-0G",
+  "ticker": "0G",
+  "korean": "제로지",
+  "english": "0G"
+ },
+ {
+  "market": "KRW-WIF",
+  "ticker": "WIF",
+  "korean": "도그위프햇",
+  "english": "dogwifhat"
+ },
+ {
+  "market": "KRW-TRAC",
+  "ticker": "TRAC",
+  "korean": "오리진트레일",
+  "english": "OriginTrail"
+ },
+ {
+  "market": "KRW-BORA",
+  "ticker": "BORA",
+  "korean": "보라",
+  "english": "BORA"
+ },
+ {
+  "market": "KRW-PUNDIX",
+  "ticker": "PUNDIX",
+  "korean": "펀디엑스",
+  "english": "Pundi X"
+ },
+ {
+  "market": "KRW-PROS",
+  "ticker": "PROS",
+  "korean": "파로스",
+  "english": "Pharos"
+ },
+ {
+  "market": "KRW-USD1",
+  "ticker": "USD1",
+  "korean": "월드리버티파이낸셜유에스디",
+  "english": "World Liberty Financial USD"
+ },
+ {
+  "market": "KRW-PROM",
+  "ticker": "PROM",
+  "korean": "프롬",
+  "english": "Prom"
+ },
+ {
+  "market": "KRW-BAT",
+  "ticker": "BAT",
+  "korean": "베이직어텐션토큰",
+  "english": "Basic Attention Token"
+ },
+ {
+  "market": "KRW-HUNT",
+  "ticker": "HUNT",
+  "korean": "헌트",
+  "english": "HUNT"
+ },
+ {
+  "market": "KRW-PENGU",
+  "ticker": "PENGU",
+  "korean": "펏지펭귄",
+  "english": "Pudgy Penguins"
+ },
+ {
+  "market": "KRW-FIL",
+  "ticker": "FIL",
+  "korean": "파일코인",
+  "english": "Filecoin"
+ },
+ {
+  "market": "KRW-BEAM",
+  "ticker": "BEAM",
+  "korean": "빔",
+  "english": "Beam"
+ },
+ {
+  "market": "KRW-META2",
+  "ticker": "META2",
+  "korean": "메타다오",
+  "english": "MetaDAO"
+ },
+ {
+  "market": "KRW-DOOD",
+  "ticker": "DOOD",
+  "korean": "두들즈",
+  "english": "Doodles"
+ },
+ {
+  "market": "KRW-WAVES",
+  "ticker": "WAVES",
+  "korean": "웨이브",
+  "english": "Waves"
+ },
+ {
+  "market": "KRW-USDC",
+  "ticker": "USDC",
+  "korean": "유에스디코인",
+  "english": "USD Coin"
+ },
+ {
+  "market": "KRW-MOVE",
+  "ticker": "MOVE",
+  "korean": "무브먼트",
+  "english": "Movement"
+ },
+ {
+  "market": "KRW-TREE",
+  "ticker": "TREE",
+  "korean": "트리하우스",
+  "english": "Treehouse"
+ },
+ {
+  "market": "KRW-USDE",
+  "ticker": "USDE",
+  "korean": "유에스디이",
+  "english": "Ethena USDe"
+ },
+ {
+  "market": "KRW-USDG",
+  "ticker": "USDG",
+  "korean": "글로벌달러",
+  "english": "Global Dollar"
+ },
+ {
+  "market": "KRW-WET",
+  "ticker": "WET",
+  "korean": "휴미디파이",
+  "english": "HumidiFi"
+ },
+ {
+  "market": "KRW-USDT",
+  "ticker": "USDT",
+  "korean": "테더",
+  "english": "Tether"
+ },
+ {
+  "market": "KRW-USDS",
+  "ticker": "USDS",
+  "korean": "유에스디에스",
+  "english": "USDS"
+ },
+ {
+  "market": "KRW-2Z",
+  "ticker": "2Z",
+  "korean": "더블제로",
+  "english": "DoubleZero"
+ },
+ {
+  "market": "KRW-BOUNTY",
+  "ticker": "BOUNTY",
+  "korean": "체인바운티",
+  "english": "Chainbounty"
+ },
+ {
+  "market": "KRW-KAITO",
+  "ticker": "KAITO",
+  "korean": "카이토",
+  "english": "KAITO"
+ },
+ {
+  "market": "KRW-LPT",
+  "ticker": "LPT",
+  "korean": "라이브피어",
+  "english": "Livepeer"
+ },
+ {
+  "market": "KRW-FOLD",
+  "ticker": "FOLD",
+  "korean": "인터폴드",
+  "english": "The Interfold"
+ },
+ {
+  "market": "KRW-ETHFI",
+  "ticker": "ETHFI",
+  "korean": "이더파이",
+  "english": "Ether.fi"
+ },
+ {
+  "market": "KRW-DKA",
+  "ticker": "DKA",
+  "korean": "디카르고",
+  "english": "dKargo"
+ },
+ {
+  "market": "KRW-ANKR",
+  "ticker": "ANKR",
+  "korean": "앵커",
+  "english": "Ankr"
+ },
+ {
+  "market": "KRW-ALGO",
+  "ticker": "ALGO",
+  "korean": "알고랜드",
+  "english": "Algorand"
+ },
+ {
+  "market": "KRW-SHIB",
+  "ticker": "SHIB",
+  "korean": "시바이누",
+  "english": "Shiba Inu"
+ },
+ {
+  "market": "KRW-QUID",
+  "ticker": "QUID",
+  "korean": "스퀴드",
+  "english": "Squid"
+ },
+ {
+  "market": "KRW-UNI",
+  "ticker": "UNI",
+  "korean": "유니스왑",
+  "english": "Uniswap"
+ },
+ {
+  "market": "KRW-BIO",
+  "ticker": "BIO",
+  "korean": "바이오프로토콜",
+  "english": "Bio Protocol"
+ },
+ {
+  "market": "KRW-WLFI",
+  "ticker": "WLFI",
+  "korean": "월드리버티파이낸셜",
+  "english": "World Liberty Financial"
+ },
+ {
+  "market": "KRW-UP2",
+  "ticker": "UP2",
+  "korean": "슈퍼폼",
+  "english": "Superform"
+ },
+ {
+  "market": "KRW-TOKAMAK",
+  "ticker": "TOKAMAK",
+  "korean": "토카막네트워크",
+  "english": "Tokamak Network"
+ },
+ {
+  "market": "KRW-SKY",
+  "ticker": "SKY",
+  "korean": "스카이프로토콜",
+  "english": "Sky Protocol"
+ },
+ {
+  "market": "KRW-CYBER",
+  "ticker": "CYBER",
+  "korean": "사이버",
+  "english": "Cyber"
+ },
+ {
+  "market": "KRW-SKR",
+  "ticker": "SKR",
+  "korean": "시커",
+  "english": "Seeker"
+ },
+ {
+  "market": "KRW-DOGE",
+  "ticker": "DOGE",
+  "korean": "도지코인",
+  "english": "Dogecoin"
+ },
+ {
+  "market": "KRW-WLD",
+  "ticker": "WLD",
+  "korean": "월드코인",
+  "english": "Worldcoin"
+ },
+ {
+  "market": "KRW-PEPE",
+  "ticker": "PEPE",
+  "korean": "페페",
+  "english": "Pepe"
+ },
+ {
+  "market": "KRW-HBAR",
+  "ticker": "HBAR",
+  "korean": "헤데라",
+  "english": "Hedera"
+ },
+ {
+  "market": "KRW-KMNO",
+  "ticker": "KMNO",
+  "korean": "카미노파이낸스",
+  "english": "Kamino Finance"
+ },
+ {
+  "market": "KRW-BCH",
+  "ticker": "BCH",
+  "korean": "비트코인캐시",
+  "english": "Bitcoin Cash"
+ },
+ {
+  "market": "KRW-NEWT",
+  "ticker": "NEWT",
+  "korean": "뉴턴프로토콜",
+  "english": "Newton Protocol"
+ },
+ {
+  "market": "KRW-SEI",
+  "ticker": "SEI",
+  "korean": "세이",
+  "english": "Sei"
+ },
+ {
+  "market": "KRW-JPYC",
+  "ticker": "JPYC",
+  "korean": "제이피와이코인",
+  "english": "JPY Coin"
+ },
+ {
+  "market": "KRW-JST",
+  "ticker": "JST",
+  "korean": "저스트",
+  "english": "JUST"
+ },
+ {
+  "market": "KRW-AAVE",
+  "ticker": "AAVE",
+  "korean": "에이브",
+  "english": "Aave"
+ },
+ {
+  "market": "KRW-JTO",
+  "ticker": "JTO",
+  "korean": "지토",
+  "english": "Jito"
+ },
+ {
+  "market": "KRW-HYPE",
+  "ticker": "HYPE",
+  "korean": "하이퍼리퀴드",
+  "english": "Hyperliquid"
+ },
+ {
+  "market": "KRW-JUP",
+  "ticker": "JUP",
+  "korean": "주피터",
+  "english": "Jupiter"
+ },
+ {
+  "market": "KRW-BFC",
+  "ticker": "BFC",
+  "korean": "바이프로스트",
+  "english": "Bifrost"
+ },
+ {
+  "market": "KRW-VVV",
+  "ticker": "VVV",
+  "korean": "베니스토큰",
+  "english": "Venice Token"
+ },
+ {
+  "market": "KRW-AI",
+  "ticker": "AI",
+  "korean": "젠신",
+  "english": "Gensyn"
+ },
+ {
+  "market": "KRW-PIEVERSE",
+  "ticker": "PIEVERSE",
+  "korean": "파이버스",
+  "english": "Pieverse"
+ },
+ {
+  "market": "KRW-ALT",
+  "ticker": "ALT",
+  "korean": "알트레이어",
+  "english": "Altlayer"
+ },
+ {
+  "market": "KRW-B3",
+  "ticker": "B3",
+  "korean": "비쓰리",
+  "english": "B3"
+ },
+ {
+  "market": "KRW-LAYER",
+  "ticker": "LAYER",
+  "korean": "솔레이어",
+  "english": "Solayer"
+ },
+ {
+  "market": "KRW-TRX",
+  "ticker": "TRX",
+  "korean": "트론",
+  "english": "TRON"
+ },
+ {
+  "market": "KRW-POWR",
+  "ticker": "POWR",
+  "korean": "파워렛저",
+  "english": "Power ledger"
+ },
+ {
+  "market": "KRW-EUL",
+  "ticker": "EUL",
+  "korean": "오일러",
+  "english": "Euler"
+ },
+ {
+  "market": "KRW-ATOM",
+  "ticker": "ATOM",
+  "korean": "코스모스",
+  "english": "Cosmos"
+ },
+ {
+  "market": "KRW-ARKM",
+  "ticker": "ARKM",
+  "korean": "아캄",
+  "english": "Arkham"
+ },
+ {
+  "market": "KRW-CRV",
+  "ticker": "CRV",
+  "korean": "커브",
+  "english": "Curve"
+ },
+ {
+  "market": "KRW-CRO",
+  "ticker": "CRO",
+  "korean": "크로노스",
+  "english": "Cronos"
+ },
+ {
+  "market": "KRW-NXPC",
+  "ticker": "NXPC",
+  "korean": "넥스페이스",
+  "english": "Nexpace"
+ },
+ {
+  "market": "KRW-A",
+  "ticker": "A",
+  "korean": "볼타",
+  "english": "Vaulta"
+ },
+ {
+  "market": "KRW-TRUMP",
+  "ticker": "TRUMP",
+  "korean": "오피셜트럼프",
+  "english": "Official Trump"
+ },
+ {
+  "market": "KRW-F",
+  "ticker": "F",
+  "korean": "신퓨처스",
+  "english": "SynFutures"
+ },
+ {
+  "market": "KRW-G",
+  "ticker": "G",
+  "korean": "그래비티",
+  "english": "Gravity"
+ },
+ {
+  "market": "KRW-CELO",
+  "ticker": "CELO",
+  "korean": "셀로",
+  "english": "Celo"
+ },
+ {
+  "market": "KRW-AERO",
+  "ticker": "AERO",
+  "korean": "에어로드롬파이낸스",
+  "english": "Aerodrome Finance"
+ },
+ {
+  "market": "KRW-CTC",
+  "ticker": "CTC",
+  "korean": "크레딧코인",
+  "english": "Creditcoin"
+ },
+ {
+  "market": "KRW-NIL",
+  "ticker": "NIL",
+  "korean": "닐리온",
+  "english": "Nillion"
+ },
+ {
+  "market": "KRW-ANIME",
+  "ticker": "ANIME",
+  "korean": "애니메코인",
+  "english": "Animecoin"
+ },
+ {
+  "market": "KRW-APT",
+  "ticker": "APT",
+  "korean": "앱토스",
+  "english": "Aptos"
+ },
+ {
+  "market": "KRW-MOCA",
+  "ticker": "MOCA",
+  "korean": "모카네트워크",
+  "english": "Moca Network"
+ },
+ {
+  "market": "KRW-API3",
+  "ticker": "API3",
+  "korean": "에이피아이쓰리",
+  "english": "API3"
+ },
+ {
+  "market": "KRW-AHT",
+  "ticker": "AHT",
+  "korean": "아하토큰",
+  "english": "AhaToken"
+ },
+ {
+  "market": "KRW-EGLD",
+  "ticker": "EGLD",
+  "korean": "멀티버스엑스",
+  "english": "MultiversX"
+ },
+ {
+  "market": "KRW-BLEND",
+  "ticker": "BLEND",
+  "korean": "플루언트",
+  "english": "Fluent"
+ },
+ {
+  "market": "KRW-ERA",
+  "ticker": "ERA",
+  "korean": "칼데라",
+  "english": "Caldera"
+ },
+ {
+  "market": "KRW-NCT",
+  "ticker": "NCT",
+  "korean": "폴리스웜",
+  "english": "Polyswarm"
+ },
+ {
+  "market": "KRW-FF",
+  "ticker": "FF",
+  "korean": "팔콘파이낸스",
+  "english": "Falcon Finance"
+ },
+ {
+  "market": "KRW-CP",
+  "ticker": "CP",
+  "korean": "클러스터프로토콜",
+  "english": "Cluster Protocol"
+ },
+ {
+  "market": "KRW-CASHCAT",
+  "ticker": "CASHCAT",
+  "korean": "캐시캣",
+  "english": "Cash Cat"
+ },
+ {
+  "market": "KRW-CT",
+  "ticker": "CT",
+  "korean": "콘크리트",
+  "english": "Concrete"
+ },
+ {
+  "market": "KRW-PLUME",
+  "ticker": "PLUME",
+  "korean": "플룸",
+  "english": "Plume"
+ },
+ {
+  "market": "KRW-ESP",
+  "ticker": "ESP",
+  "korean": "에스프레소",
+  "english": "Espresso"
+ },
+ {
+  "market": "KRW-CC",
+  "ticker": "CC",
+  "korean": "캔톤",
+  "english": "Canton"
+ },
+ {
+  "market": "KRW-NEO",
+  "ticker": "NEO",
+  "korean": "네오",
+  "english": "NEO"
+ },
+ {
+  "market": "KRW-ETC",
+  "ticker": "ETC",
+  "korean": "이더리움클래식",
+  "english": "Ethereum Classic"
+ },
+ {
+  "market": "KRW-IOTA",
+  "ticker": "IOTA",
+  "korean": "아이오타",
+  "english": "IOTA"
+ },
+ {
+  "market": "KRW-IOST",
+  "ticker": "IOST",
+  "korean": "아이오에스티",
+  "english": "IOST"
+ },
+ {
+  "market": "KRW-AKT",
+  "ticker": "AKT",
+  "korean": "아카시네트워크",
+  "english": "Akash Network"
+ },
+ {
+  "market": "KRW-COW",
+  "ticker": "COW",
+  "korean": "카우프로토콜",
+  "english": "CoW Protocol"
+ },
+ {
+  "market": "KRW-VIRTUAL",
+  "ticker": "VIRTUAL",
+  "korean": "버추얼프로토콜",
+  "english": "Virtuals Protocol"
+ },
+ {
+  "market": "KRW-RLUSD",
+  "ticker": "RLUSD",
+  "korean": "리플유에스디",
+  "english": "Ripple USD"
+ },
+ {
+  "market": "KRW-ETH",
+  "ticker": "ETH",
+  "korean": "이더리움",
+  "english": "Ethereum"
+ },
+ {
+  "market": "KRW-IQ",
+  "ticker": "IQ",
+  "korean": "아이큐",
+  "english": "IQ.wiki"
+ },
+ {
+  "market": "KRW-NEAR",
+  "ticker": "NEAR",
+  "korean": "니어프로토콜",
+  "english": "NEAR Protocol"
+ },
+ {
+  "market": "KRW-PRL",
+  "ticker": "PRL",
+  "korean": "펄",
+  "english": "Perle"
+ },
+ {
+  "market": "KRW-AGLD",
+  "ticker": "AGLD",
+  "korean": "어드벤처골드",
+  "english": "Adventure Gold"
+ },
+ {
+  "market": "KRW-ID",
+  "ticker": "ID",
+  "korean": "스페이스아이디",
+  "english": "SPACE ID"
+ },
+ {
+  "market": "KRW-IO",
+  "ticker": "IO",
+  "korean": "아이오넷",
+  "english": "io.net"
+ },
+ {
+  "market": "KRW-IN",
+  "ticker": "IN",
+  "korean": "인피닛",
+  "english": "Infinit"
+ },
+ {
+  "market": "KRW-HAEDAL",
+  "ticker": "HAEDAL",
+  "korean": "해달프로토콜",
+  "english": "Haedal Protocol"
+ },
+ {
+  "market": "KRW-MANTRA",
+  "ticker": "MANTRA",
+  "korean": "만트라",
+  "english": "MANTRA"
+ },
+ {
+  "market": "KRW-WAL",
+  "ticker": "WAL",
+  "korean": "월러스",
+  "english": "Walrus"
+ },
+ {
+  "market": "KRW-PENDLE",
+  "ticker": "PENDLE",
+  "korean": "펜들",
+  "english": "Pendle"
+ },
+ {
+  "market": "KRW-PYUSD",
+  "ticker": "PYUSD",
+  "korean": "페이팔유에스디",
+  "english": "PayPal USD"
+ },
+ {
+  "market": "KRW-AWE",
+  "ticker": "AWE",
+  "korean": "에이더블유이",
+  "english": "AWE Network"
+ },
+ {
+  "market": "KRW-THETA",
+  "ticker": "THETA",
+  "korean": "쎄타토큰",
+  "english": "Theta Token"
+ },
+ {
+  "market": "KRW-AXL",
+  "ticker": "AXL",
+  "korean": "엑셀라",
+  "english": "Axelar"
+ },
+ {
+  "market": "KRW-HP",
+  "ticker": "HP",
+  "korean": "히포프로토콜",
+  "english": "Hippo Protocol"
+ },
+ {
+  "market": "KRW-SAND",
+  "ticker": "SAND",
+  "korean": "샌드박스",
+  "english": "The Sandbox"
+ },
+ {
+  "market": "KRW-WCT",
+  "ticker": "WCT",
+  "korean": "월렛커넥트",
+  "english": "WalletConnect"
+ },
+ {
+  "market": "KRW-SANC",
+  "ticker": "SANC",
+  "korean": "생텀",
+  "english": "Sanctum"
+ },
+ {
+  "market": "KRW-YGG",
+  "ticker": "YGG",
+  "korean": "일드길드게임즈",
+  "english": "Yield Guild Games"
+ },
+ {
+  "market": "KRW-AXS",
+  "ticker": "AXS",
+  "korean": "엑시인피니티",
+  "english": "Axie Infinity"
+ },
+ {
+  "market": "KRW-ARDR",
+  "ticker": "ARDR",
+  "korean": "아더",
+  "english": "Ardor"
+ },
+ {
+  "market": "KRW-CARDS",
+  "ticker": "CARDS",
+  "korean": "콜렉터크립트",
+  "english": "Collector Crypt"
+ },
+ {
+  "market": "KRW-POD",
+  "ticker": "POD",
+  "korean": "돌핀",
+  "english": "Dolphin"
+ },
+ {
+  "market": "KRW-ME",
+  "ticker": "ME",
+  "korean": "매직에덴",
+  "english": "Magic Eden"
+ },
+ {
+  "market": "KRW-TRUST",
+  "ticker": "TRUST",
+  "korean": "인튜이션",
+  "english": "Intuition"
+ },
+ {
+  "market": "KRW-SONIC",
+  "ticker": "SONIC",
+  "korean": "소닉SVM",
+  "english": "Sonic SVM"
+ },
+ {
+  "market": "KRW-ARB",
+  "ticker": "ARB",
+  "korean": "아비트럼",
+  "english": "Arbitrum"
+ },
+ {
+  "market": "KRW-RSR",
+  "ticker": "RSR",
+  "korean": "리저브라이트",
+  "english": "Reserve Rights"
+ },
+ {
+  "market": "KRW-POL",
+  "ticker": "POL",
+  "korean": "폴리곤에코시스템토큰",
+  "english": "Polygon Ecosystem Token"
+ },
+ {
+  "market": "KRW-CVC",
+  "ticker": "CVC",
+  "korean": "시빅",
+  "english": "Civic"
+ },
+ {
+  "market": "KRW-T",
+  "ticker": "T",
+  "korean": "쓰레스홀드",
+  "english": "Threshold"
+ },
+ {
+  "market": "KRW-ARX",
+  "ticker": "ARX",
+  "korean": "아르키움",
+  "english": "Arcium"
+ },
+ {
+  "market": "KRW-W",
+  "ticker": "W",
+  "korean": "웜홀",
+  "english": "Wormhole"
+ },
+ {
+  "market": "KRW-ARK",
+  "ticker": "ARK",
+  "korean": "아크",
+  "english": "Ark"
+ },
+ {
+  "market": "KRW-AVNT",
+  "ticker": "AVNT",
+  "korean": "베란타",
+  "english": "Veranta"
+ },
+ {
+  "market": "KRW-O",
+  "ticker": "O",
+  "korean": "오원익스체인지",
+  "english": "o1.exchange"
+ },
+ {
+  "market": "KRW-LA",
+  "ticker": "LA",
+  "korean": "라그랑주",
+  "english": "Lagrange"
+ },
+ {
+  "market": "KRW-HYPER",
+  "ticker": "HYPER",
+  "korean": "하이퍼레인",
+  "english": "Hyperlane"
+ },
+ {
+  "market": "KRW-ATH",
+  "ticker": "ATH",
+  "korean": "에이셔",
+  "english": "Aethir"
+ },
+ {
+  "market": "KRW-LIT",
+  "ticker": "LIT",
+  "korean": "라이터",
+  "english": "Lighter"
+ },
+ {
+  "market": "KRW-NMR",
+  "ticker": "NMR",
+  "korean": "뉴메레르",
+  "english": "Numeraire"
+ },
+ {
+  "market": "KRW-TAIKO",
+  "ticker": "TAIKO",
+  "korean": "타이코",
+  "english": "Taiko"
+ },
+ {
+  "market": "KRW-RE",
+  "ticker": "RE",
+  "korean": "리",
+  "english": "Re"
+ },
+ {
+  "market": "KRW-AVAX",
+  "ticker": "AVAX",
+  "korean": "아발란체",
+  "english": "Avalanche"
+ },
+ {
+  "market": "KRW-XAUT",
+  "ticker": "XAUT",
+  "korean": "테더골드",
+  "english": "Tether Gold"
+ },
+ {
+  "market": "KRW-CPOOL",
+  "ticker": "CPOOL",
+  "korean": "클리어풀",
+  "english": "Clearpool"
+ },
+ {
+  "market": "KRW-CAP",
+  "ticker": "CAP",
+  "korean": "캡",
+  "english": "Cap"
+ },
+ {
+  "market": "KRW-IMX",
+  "ticker": "IMX",
+  "korean": "이뮤터블엑스",
+  "english": "Immutable X"
+ },
+ {
+  "market": "KRW-SC",
+  "ticker": "SC",
+  "korean": "시아코인",
+  "english": "Siacoin"
+ },
+ {
+  "market": "KRW-INJ",
+  "ticker": "INJ",
+  "korean": "인젝티브",
+  "english": "Injective"
+ },
+ {
+  "market": "KRW-MVL",
+  "ticker": "MVL",
+  "korean": "엠블",
+  "english": "MVL"
+ },
+ {
+  "market": "KRW-HIVE",
+  "ticker": "HIVE",
+  "korean": "하이브",
+  "english": "Hive"
+ },
+ {
+  "market": "KRW-CBK",
+  "ticker": "CBK",
+  "korean": "코박토큰",
+  "english": "Cobak Token"
+ },
+ {
+  "market": "KRW-PUFFER",
+  "ticker": "PUFFER",
+  "korean": "퍼퍼",
+  "english": "Puffer"
+ },
+ {
+  "market": "KRW-XLM",
+  "ticker": "XLM",
+  "korean": "스텔라루멘",
+  "english": "Lumen"
+ },
+ {
+  "market": "KRW-OP",
+  "ticker": "OP",
+  "korean": "옵티미즘",
+  "english": "Optimism"
+ },
+ {
+  "market": "KRW-ON",
+  "ticker": "ON",
+  "korean": "오로치네트워크",
+  "english": "Orochi Network"
+ },
+ {
+  "market": "KRW-SAFE",
+  "ticker": "SAFE",
+  "korean": "세이프",
+  "english": "Safe"
+ },
+ {
+  "market": "KRW-GLM",
+  "ticker": "GLM",
+  "korean": "골렘",
+  "english": "Golem"
+ },
+ {
+  "market": "KRW-SUPER",
+  "ticker": "SUPER",
+  "korean": "슈퍼버스",
+  "english": "SuperVerse"
+ },
+ {
+  "market": "KRW-LINEA",
+  "ticker": "LINEA",
+  "korean": "리네아",
+  "english": "Linea"
+ },
+ {
+  "market": "KRW-DATA",
+  "ticker": "DATA",
+  "korean": "데이터네트워크",
+  "english": "Data Network"
+ },
+ {
+  "market": "KRW-KERNEL",
+  "ticker": "KERNEL",
+  "korean": "커널다오",
+  "english": "KernelDAO"
+ },
+ {
+  "market": "KRW-POKT",
+  "ticker": "POKT",
+  "korean": "포켓네트워크",
+  "english": "Pocket Network"
+ },
+ {
+  "market": "KRW-AXIS",
+  "ticker": "AXIS",
+  "korean": "액시스로보틱스",
+  "english": "Axis Robotics"
+ },
+ {
+  "market": "KRW-SENT",
+  "ticker": "SENT",
+  "korean": "센티언트",
+  "english": "Sentient"
+ },
+ {
+  "market": "KRW-ZKC",
+  "ticker": "ZKC",
+  "korean": "바운드리스",
+  "english": "Boundless"
+ },
+ {
+  "market": "KRW-KNC",
+  "ticker": "KNC",
+  "korean": "카이버네트워크",
+  "english": "Kyber Network"
+ },
+ {
+  "market": "KRW-ZKP",
+  "ticker": "ZKP",
+  "korean": "지케이패스",
+  "english": "zkPass"
+ },
+ {
+  "market": "KRW-AUCTION",
+  "ticker": "AUCTION",
+  "korean": "바운스토큰",
+  "english": "Bounce"
+ },
+ {
+  "market": "KRW-ORDER",
+  "ticker": "ORDER",
+  "korean": "오덜리",
+  "english": "Orderly"
+ },
+ {
+  "market": "KRW-FCT2",
+  "ticker": "FCT2",
+  "korean": "피르마체인",
+  "english": "FirmaChain"
+ },
+ {
+  "market": "KRW-MTL",
+  "ticker": "MTL",
+  "korean": "메탈",
+  "english": "Metal"
+ },
+ {
+  "market": "KRW-VET",
+  "ticker": "VET",
+  "korean": "비체인",
+  "english": "VeChain"
+ },
+ {
+  "market": "KRW-PONS",
+  "ticker": "PONS",
+  "korean": "폰즈",
+  "english": "Pons"
+ },
+ {
+  "market": "KRW-TAO",
+  "ticker": "TAO",
+  "korean": "비트텐서",
+  "english": "Bittensor"
+ },
+ {
+  "market": "KRW-QTUM",
+  "ticker": "QTUM",
+  "korean": "퀀텀",
+  "english": "Qtum"
+ },
+ {
+  "market": "KRW-LINK",
+  "ticker": "LINK",
+  "korean": "체인링크",
+  "english": "Chainlink"
+ },
+ {
+  "market": "KRW-XRP",
+  "ticker": "XRP",
+  "korean": "엑스알피(리플)",
+  "english": "XRP"
+ },
+ {
+  "market": "KRW-CHZ",
+  "ticker": "CHZ",
+  "korean": "칠리즈",
+  "english": "Chiliz"
+ },
+ {
+  "market": "KRW-ASTR",
+  "ticker": "ASTR",
+  "korean": "아스타",
+  "english": "Astar"
+ },
+ {
+  "market": "KRW-ZK",
+  "ticker": "ZK",
+  "korean": "지케이싱크",
+  "english": "ZKsync"
+ },
+ {
+  "market": "KRW-ENA",
+  "ticker": "ENA",
+  "korean": "에테나",
+  "english": "Ethena"
+ },
+ {
+  "market": "KRW-MANA",
+  "ticker": "MANA",
+  "korean": "디센트럴랜드",
+  "english": "Decentraland"
+ },
+ {
+  "market": "KRW-OPEN",
+  "ticker": "OPEN",
+  "korean": "오픈렛저",
+  "english": "OpenLedger"
+ },
+ {
+  "market": "KRW-PYTH",
+  "ticker": "PYTH",
+  "korean": "피스네트워크",
+  "english": "Pyth Network"
+ },
+ {
+  "market": "KRW-MPLX",
+  "ticker": "MPLX",
+  "korean": "메타플렉스",
+  "english": "Metaplex"
+ },
+ {
+  "market": "KRW-ENS",
+  "ticker": "ENS",
+  "korean": "이더리움네임서비스",
+  "english": "Ethereum Name Service"
+ },
+ {
+  "market": "KRW-GRT",
+  "ticker": "GRT",
+  "korean": "더그래프",
+  "english": "The Graph"
+ },
+ {
+  "market": "KRW-PUMP",
+  "ticker": "PUMP",
+  "korean": "펌프펀",
+  "english": "Pump.fun"
+ },
+ {
+  "market": "KRW-XTZ",
+  "ticker": "XTZ",
+  "korean": "테조스",
+  "english": "Tezos"
+ },
+ {
+  "market": "KRW-CKB",
+  "ticker": "CKB",
+  "korean": "너보스",
+  "english": "Nervos Network"
+ },
+ {
+  "market": "KRW-GTC",
+  "ticker": "GTC",
+  "korean": "깃코인",
+  "english": "Gitcoin"
+ },
+ {
+  "market": "KRW-KAVA",
+  "ticker": "KAVA",
+  "korean": "카바",
+  "english": "Kava"
+ },
+ {
+  "market": "KRW-TOSHI",
+  "ticker": "TOSHI",
+  "korean": "토시",
+  "english": "Toshi"
+ },
+ {
+  "market": "KRW-BARD",
+  "ticker": "BARD",
+  "korean": "롬바드",
+  "english": "Lombard"
+ },
+ {
+  "market": "KRW-ZRO",
+  "ticker": "ZRO",
+  "korean": "레이어제로",
+  "english": "LayerZero"
+ },
+ {
+  "market": "KRW-RAY",
+  "ticker": "RAY",
+  "korean": "레이디움",
+  "english": "Raydium"
+ },
+ {
+  "market": "KRW-ONDO",
+  "ticker": "ONDO",
+  "korean": "온도파이낸스",
+  "english": "Ondo Finance"
+ },
+ {
+  "market": "KRW-ZRX",
+  "ticker": "ZRX",
+  "korean": "제로엑스",
+  "english": "0x Protocol"
+ },
+ {
+  "market": "KRW-GMT",
+  "ticker": "GMT",
+  "korean": "스테픈",
+  "english": "Stepn"
+ },
+ {
+  "market": "KRW-TFUEL",
+  "ticker": "TFUEL",
+  "korean": "쎄타퓨엘",
+  "english": "Theta Fuel"
+ },
+ {
+  "market": "KRW-CFG",
+  "ticker": "CFG",
+  "korean": "센트리퓨즈",
+  "english": "Centrifuge"
+ },
+ {
+  "market": "KRW-AZTEC",
+  "ticker": "AZTEC",
+  "korean": "아즈텍",
+  "english": "Aztec"
+ },
+ {
+  "market": "KRW-CFX",
+  "ticker": "CFX",
+  "korean": "콘플럭스",
+  "english": "Conflux"
+ },
+ {
+  "market": "KRW-XPL",
+  "ticker": "XPL",
+  "korean": "플라즈마",
+  "english": "Plasma"
+ },
+ {
+  "market": "KRW-ZAMA",
+  "ticker": "ZAMA",
+  "korean": "자마",
+  "english": "Zama"
+ },
+ {
+  "market": "KRW-MASK",
+  "ticker": "MASK",
+  "korean": "마스크네트워크",
+  "english": "Mask Network"
+ },
+ {
+  "market": "KRW-EURC",
+  "ticker": "EURC",
+  "korean": "이유알코인",
+  "english": "EURC"
+ },
+ {
+  "market": "KRW-COMP",
+  "ticker": "COMP",
+  "korean": "컴파운드",
+  "english": "Compound"
+ },
+ {
+  "market": "KRW-ZETA",
+  "ticker": "ZETA",
+  "korean": "제타체인",
+  "english": "ZetaChain"
+ },
+ {
+  "market": "KRW-RED",
+  "ticker": "RED",
+  "korean": "레드스톤",
+  "english": "RedStone"
+ },
+ {
+  "market": "KRW-TIA",
+  "ticker": "TIA",
+  "korean": "셀레스티아",
+  "english": "Celestia"
+ },
+ {
+  "market": "KRW-ADA",
+  "ticker": "ADA",
+  "korean": "에이다",
+  "english": "Ada"
+ },
+ {
+  "market": "KRW-ELF",
+  "ticker": "ELF",
+  "korean": "엘프",
+  "english": "aelf"
+ },
+ {
+  "market": "KRW-SOON",
+  "ticker": "SOON",
+  "korean": "쑨",
+  "english": "SOON"
+ },
+ {
+  "market": "KRW-STEEM",
+  "ticker": "STEEM",
+  "korean": "스팀",
+  "english": "Steem"
+ },
+ {
+  "market": "KRW-ELSA",
+  "ticker": "ELSA",
+  "korean": "헤이엘사",
+  "english": "HeyElsa"
+ },
+ {
+  "market": "KRW-SPK",
+  "ticker": "SPK",
+  "korean": "스파크",
+  "english": "Spark"
+ },
+ {
+  "market": "KRW-SPX",
+  "ticker": "SPX",
+  "korean": "에스피엑스6900",
+  "english": "SPX6900"
+ },
+ {
+  "market": "KRW-MED",
+  "ticker": "MED",
+  "korean": "메디블록",
+  "english": "MediBloc"
+ },
+ {
+  "market": "KRW-1INCH",
+  "ticker": "1INCH",
+  "korean": "1인치네트워크",
+  "english": "1inch Network"
+ },
+ {
+  "market": "KRW-KAT",
+  "ticker": "KAT",
+  "korean": "카타나",
+  "english": "Katana"
+ },
+ {
+  "market": "KRW-MEW",
+  "ticker": "MEW",
+  "korean": "캣인어독스월드",
+  "english": "cat in a dogs world"
+ },
+ {
+  "market": "KRW-ORBS",
+  "ticker": "ORBS",
+  "korean": "오브스",
+  "english": "Orbs"
+ },
+ {
+  "market": "KRW-RENDER",
+  "ticker": "RENDER",
+  "korean": "렌더토큰",
+  "english": "Render Token"
+ },
+ {
+  "market": "KRW-ORCA",
+  "ticker": "ORCA",
+  "korean": "오르카",
+  "english": "Orca"
+ },
+ {
+  "market": "KRW-BERA",
+  "ticker": "BERA",
+  "korean": "베라체인",
+  "english": "Berachain"
+ },
+ {
+  "market": "KRW-SIGN",
+  "ticker": "SIGN",
+  "korean": "사인",
+  "english": "Sign"
+ },
+ {
+  "market": "KRW-DOS",
+  "ticker": "DOS",
+  "korean": "댑오에스",
+  "english": "DAPPOS"
+ },
+ {
+  "market": "KRW-SLX",
+  "ticker": "SLX",
+  "korean": "솔스티스",
+  "english": "Solstice"
+ },
+ {
+  "market": "KRW-VANA",
+  "ticker": "VANA",
+  "korean": "바나",
+  "english": "Vana"
+ },
+ {
+  "market": "KRW-DOT",
+  "ticker": "DOT",
+  "korean": "폴카닷",
+  "english": "Polkadot"
+ },
+ {
+  "market": "KRW-EDGE",
+  "ticker": "EDGE",
+  "korean": "디피니티브",
+  "english": "Definitive"
+ },
+ {
+  "market": "KRW-MET2",
+  "ticker": "MET2",
+  "korean": "메테오라",
+  "english": "Meteora"
+ },
+ {
+  "market": "KRW-MBL",
+  "ticker": "MBL",
+  "korean": "무비블록",
+  "english": "MovieBloc"
+ },
+ {
+  "market": "KRW-FLUID",
+  "ticker": "FLUID",
+  "korean": "플루이드",
+  "english": "Fluid"
+ },
+ {
+  "market": "KRW-BIGTIME",
+  "ticker": "BIGTIME",
+  "korean": "빅타임",
+  "english": "Big Time"
+ },
+ {
+  "market": "KRW-SNT",
+  "ticker": "SNT",
+  "korean": "스테이터스네트워크토큰",
+  "english": "Status Network Token"
+ },
+ {
+  "market": "KRW-SOL",
+  "ticker": "SOL",
+  "korean": "솔라나",
+  "english": "Solana"
+ },
+ {
+  "market": "KRW-QKC",
+  "ticker": "QKC",
+  "korean": "쿼크체인",
+  "english": "QuarkChain"
+ },
+ {
+  "market": "KRW-BMT",
+  "ticker": "BMT",
+  "korean": "버블맵스",
+  "english": "Bubblemaps"
+ },
+ {
+  "market": "KRW-DRV",
+  "ticker": "DRV",
+  "korean": "디라이브",
+  "english": "Derive"
+ },
+ {
+  "market": "KRW-META",
+  "ticker": "META",
+  "korean": "메타디움",
+  "english": "Metadium"
+ },
+ {
+  "market": "KRW-IRYS",
+  "ticker": "IRYS",
+  "korean": "아이리스",
+  "english": "Irys"
+ },
+ {
+  "market": "KRW-SAHARA",
+  "ticker": "SAHARA",
+  "korean": "사하라에이아이",
+  "english": "Sahara AI"
+ },
+ {
+  "market": "KRW-MLK",
+  "ticker": "MLK",
+  "korean": "밀크",
+  "english": "MiL.k"
+ },
+ {
+  "market": "KRW-VTHO",
+  "ticker": "VTHO",
+  "korean": "비토르토큰",
+  "english": "VeThor Token"
+ },
+ {
+  "market": "KRW-KITE",
+  "ticker": "KITE",
+  "korean": "카이트",
+  "english": "Kite"
+ },
+ {
+  "market": "KRW-MINA",
+  "ticker": "MINA",
+  "korean": "미나",
+  "english": "Mina"
+ },
+ {
+  "market": "KRW-MMT",
+  "ticker": "MMT",
+  "korean": "모멘텀",
+  "english": "Momentum"
+ },
+ {
+  "market": "KRW-CHIP",
+  "ticker": "CHIP",
+  "korean": "유에스디에이아이",
+  "english": "USD.AI"
+ },
+ {
+  "market": "KRW-ZORA",
+  "ticker": "ZORA",
+  "korean": "조라",
+  "english": "Zora"
+ },
+ {
+  "market": "KRW-XCN",
+  "ticker": "XCN",
+  "korean": "오닉스코인",
+  "english": "Onyxcoin"
+ },
+ {
+  "market": "KRW-GAS",
+  "ticker": "GAS",
+  "korean": "가스",
+  "english": "GAS"
+ },
+ {
+  "market": "KRW-MEGA",
+  "ticker": "MEGA",
+  "korean": "메가이더",
+  "english": "MegaETH"
+ },
+ {
+  "market": "KRW-MNT",
+  "ticker": "MNT",
+  "korean": "맨틀",
+  "english": "Mantle"
+ },
+ {
+  "market": "KRW-MOC",
+  "ticker": "MOC",
+  "korean": "모스코인",
+  "english": "Moss Coin"
+ },
+ {
+  "market": "KRW-MOODENG",
+  "ticker": "MOODENG",
+  "korean": "무뎅",
+  "english": "Moo Deng"
+ },
+ {
+  "market": "KRW-XEC",
+  "ticker": "XEC",
+  "korean": "이캐시",
+  "english": "eCash"
+ },
+ {
+  "market": "KRW-MON",
+  "ticker": "MON",
+  "korean": "모나드",
+  "english": "Monad"
+ },
+ {
+  "market": "KRW-MORPHO",
+  "ticker": "MORPHO",
+  "korean": "모포",
+  "english": "Morpho"
+ },
+ {
+  "market": "KRW-GAME2",
+  "ticker": "GAME2",
+  "korean": "게임빌드",
+  "english": "GameBuild"
+ },
+ {
+  "market": "KRW-STX",
+  "ticker": "STX",
+  "korean": "스택스",
+  "english": "Stacks"
+ },
+ {
+  "market": "KRW-FLOCK",
+  "ticker": "FLOCK",
+  "korean": "플록",
+  "english": "FLock.io"
+ },
+ {
+  "market": "KRW-BSB",
+  "ticker": "BSB",
+  "korean": "블록스트리트",
+  "english": "Block Street"
+ },
+ {
+  "market": "KRW-PROVE",
+  "ticker": "PROVE",
+  "korean": "서싱트",
+  "english": "Succinct"
+ },
+ {
+  "market": "KRW-BSV",
+  "ticker": "BSV",
+  "korean": "비트코인에스브이",
+  "english": "Bitcoin SV"
+ },
+ {
+  "market": "KRW-SUI",
+  "ticker": "SUI",
+  "korean": "수이",
+  "english": "Sui"
+ },
+ {
+  "market": "KRW-SYRUP",
+  "ticker": "SYRUP",
+  "korean": "메이플파이낸스",
+  "english": "Maple Finance"
+ },
+ {
+  "market": "KRW-BTC",
+  "ticker": "BTC",
+  "korean": "비트코인",
+  "english": "Bitcoin"
+ },
+ {
+  "market": "KRW-BABY",
+  "ticker": "BABY",
+  "korean": "바빌론",
+  "english": "Babylon"
+ },
+ {
+  "market": "KRW-HOLO",
+  "ticker": "HOLO",
+  "korean": "홀로월드에이아이",
+  "english": "Holoworld AI"
+ },
+ {
+  "market": "KRW-MIRA",
+  "ticker": "MIRA",
+  "korean": "미라네트워크",
+  "english": "Mira Network"
+ },
+ {
+  "market": "KRW-SUN",
+  "ticker": "SUN",
+  "korean": "썬",
+  "english": "SUN"
+ },
+ {
+  "market": "KRW-ZBT",
+  "ticker": "ZBT",
+  "korean": "제로베이스",
+  "english": "ZEROBASE"
+ },
+ {
+  "market": "KRW-ONG",
+  "ticker": "ONG",
+  "korean": "온톨로지가스",
+  "english": "ONG"
+ },
+ {
+  "market": "KRW-BTT",
+  "ticker": "BTT",
+  "korean": "비트토렌트",
+  "english": "BitTorrent"
+ },
+ {
+  "market": "KRW-ENSO",
+  "ticker": "ENSO",
+  "korean": "엔소",
+  "english": "Enso"
+ },
+ {
+  "market": "KRW-BIRB",
+  "ticker": "BIRB",
+  "korean": "문버드",
+  "english": "Moonbirds"
+ },
+ {
+  "market": "KRW-ONT",
+  "ticker": "ONT",
+  "korean": "온톨로지",
+  "english": "Ontology"
+ },
+ {
+  "market": "KRW-SOMI",
+  "ticker": "SOMI",
+  "korean": "솜니아",
+  "english": "Somnia"
+ },
+ {
+  "market": "KRW-GRVT",
+  "ticker": "GRVT",
+  "korean": "그래비티토큰",
+  "english": "Grvt"
+ },
+ {
+  "market": "KRW-KAIA",
+  "ticker": "KAIA",
+  "korean": "카이아",
+  "english": "Kaia"
+ },
+ {
+  "market": "KRW-DEEP",
+  "ticker": "DEEP",
+  "korean": "딥북",
+  "english": "DeepBook"
+ },
+ {
+  "market": "KRW-HOME",
+  "ticker": "HOME",
+  "korean": "디파이앱",
+  "english": "Defi App"
+ },
+ {
+  "market": "KRW-STRAX",
+  "ticker": "STRAX",
+  "korean": "저트라",
+  "english": "Xertra"
+ },
+ {
+  "market": "KRW-ICP",
+  "ticker": "ICP",
+  "korean": "인터넷컴퓨터",
+  "english": "Internet Computer"
+ },
+ {
+  "market": "KRW-OPG",
+  "ticker": "OPG",
+  "korean": "오픈그라디언트",
+  "english": "OpenGradient"
+ },
+ {
+  "market": "KRW-BREV",
+  "ticker": "BREV",
+  "korean": "브레비스",
+  "english": "Brevis"
+ },
+ {
+  "market": "KRW-POLYX",
+  "ticker": "POLYX",
+  "korean": "폴리매쉬",
+  "english": "Polymesh"
+ }
+]
