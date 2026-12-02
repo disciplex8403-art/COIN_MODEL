@@ -7,9 +7,9 @@
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
    "name": "KRW-RITUAL",
-   "price": 352.0,
-   "change_pct": 1073.33,
-   "value_24h": 274615402385.57013,
+   "price": 335.0,
+   "change_pct": 1016.67,
+   "value_24h": 275907901173.9715,
    "mover": true
   },
   {
@@ -17,9 +17,9 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "KRW-MEME2",
-   "price": 0.809,
-   "change_pct": 127.89,
-   "value_24h": 142502353061.08002,
+   "price": 0.817,
+   "change_pct": 130.14,
+   "value_24h": 144184622941.12012,
    "mover": true
   },
   {
@@ -27,9 +27,9 @@
    "market": "KRW-USDT",
    "ticker": "USDT",
    "name": "테더",
-   "price": 1348.0,
-   "change_pct": 0.3,
-   "value_24h": 107780215633.98137,
+   "price": 1349.0,
+   "change_pct": 0.37,
+   "value_24h": 104738766729.99586,
    "mover": false
   },
   {
@@ -37,9 +37,9 @@
    "market": "KRW-BTC",
    "ticker": "BTC",
    "name": "비트코인",
-   "price": 79947000.0,
-   "change_pct": -0.45,
-   "value_24h": 73928897166.09894,
+   "price": 79763000.0,
+   "change_pct": -0.68,
+   "value_24h": 72373629766.83855,
    "mover": false
   },
   {
@@ -47,9 +47,9 @@
    "market": "KRW-POD",
    "ticker": "POD",
    "name": "돌핀",
-   "price": 535.0,
-   "change_pct": 21.32,
-   "value_24h": 66136741406.54142,
+   "price": 526.0,
+   "change_pct": 19.27,
+   "value_24h": 66278894406.46387,
    "mover": true
   },
   {
@@ -59,7 +59,7 @@
    "name": "엑스알피(리플)",
    "price": 1258.0,
    "change_pct": -1.26,
-   "value_24h": 64385163613.577934,
+   "value_24h": 62612596971.01897,
    "mover": false
   },
   {
@@ -69,7 +69,7 @@
    "name": "파이버스",
    "price": 3930.0,
    "change_pct": 2.5,
-   "value_24h": 48875480860.109314,
+   "value_24h": 48803791798.11791,
    "mover": false
   },
   {
@@ -77,9 +77,9 @@
    "market": "KRW-EUL",
    "ticker": "EUL",
    "name": "오일러",
-   "price": 1373.0,
-   "change_pct": -16.84,
-   "value_24h": 45590357957.40595,
+   "price": 1369.0,
+   "change_pct": -17.08,
+   "value_24h": 45337043859.16508,
    "mover": true
   },
   {
@@ -87,9 +87,9 @@
    "market": "KRW-VANA",
    "ticker": "VANA",
    "name": "바나",
-   "price": 912.0,
-   "change_pct": -8.89,
-   "value_24h": 36364852493.5908,
+   "price": 906.0,
+   "change_pct": -9.49,
+   "value_24h": 36366488211.65058,
    "mover": false
   },
   {
@@ -97,9 +97,9 @@
    "market": "KRW-ETH",
    "ticker": "ETH",
    "name": "이더리움",
-   "price": 2241000.0,
-   "change_pct": 0.13,
-   "value_24h": 33982466517.31654,
+   "price": 2233000.0,
+   "change_pct": -0.22,
+   "value_24h": 32381339194.65571,
    "mover": false
   },
   {
@@ -107,9 +107,9 @@
    "market": "KRW-WLFI",
    "ticker": "WLFI",
    "name": "월드리버티파이낸셜",
-   "price": 18.0,
-   "change_pct": -6.25,
-   "value_24h": 32151214801.734924,
+   "price": 17.8,
+   "change_pct": -7.29,
+   "value_24h": 31494411237.932537,
    "mover": false
   },
   {
@@ -119,7 +119,7 @@
    "name": "플루언트",
    "price": 59.4,
    "change_pct": -1.82,
-   "value_24h": 21308421178.74943,
+   "value_24h": 21338632527.833984,
    "mover": false
   },
   {
@@ -127,9 +127,9 @@
    "market": "KRW-TRUMP",
    "ticker": "TRUMP",
    "name": "오피셜트럼프",
-   "price": 1051.0,
-   "change_pct": -5.14,
-   "value_24h": 20559394256.533764,
+   "price": 1048.0,
+   "change_pct": -5.42,
+   "value_24h": 19878220053.012535,
    "mover": false
   },
   {
@@ -137,10 +137,10 @@
    "market": "KRW-CASHCAT",
    "ticker": "CASHCAT",
    "name": "캐시캣",
-   "price": 80.1,
-   "change_pct": 10.79,
-   "value_24h": 18638850809.48827,
-   "mover": true
+   "price": 79.2,
+   "change_pct": 9.54,
+   "value_24h": 18665262405.156082,
+   "mover": false
   },
   {
    "rank": 15,
@@ -149,7 +149,7 @@
    "name": "롬바드",
    "price": 97.6,
    "change_pct": 3.72,
-   "value_24h": 18061346449.620193,
+   "value_24h": 18105471888.89036,
    "mover": false
   },
   {
@@ -157,9 +157,9 @@
    "market": "KRW-NEAR",
    "ticker": "NEAR",
    "name": "니어프로토콜",
-   "price": 4368.0,
-   "change_pct": 3.12,
-   "value_24h": 17477403328.183113,
+   "price": 4330.0,
+   "change_pct": 2.22,
+   "value_24h": 17543055833.78531,
    "mover": false
   },
   {
@@ -167,9 +167,9 @@
    "market": "KRW-FOLD",
    "ticker": "FOLD",
    "name": "인터폴드",
-   "price": 40.2,
-   "change_pct": 4.42,
-   "value_24h": 16772147164.909983,
+   "price": 40.6,
+   "change_pct": 5.45,
+   "value_24h": 16793441593.452805,
    "mover": false
   },
   {
@@ -177,29 +177,29 @@
    "market": "KRW-MON",
    "ticker": "MON",
    "name": "모나드",
-   "price": 12.3,
-   "change_pct": 6.03,
-   "value_24h": 16266757408.354858,
+   "price": 12.4,
+   "change_pct": 6.9,
+   "value_24h": 16180904356.531897,
    "mover": false
   },
   {
    "rank": 19,
-   "market": "KRW-SANC",
-   "ticker": "SANC",
-   "name": "생텀",
-   "price": 69.9,
-   "change_pct": -14.34,
-   "value_24h": 15198981834.043764,
+   "market": "KRW-SAHARA",
+   "ticker": "SAHARA",
+   "name": "사하라에이아이",
+   "price": 6.84,
+   "change_pct": 12.13,
+   "value_24h": 15101577781.738836,
    "mover": true
   },
   {
    "rank": 20,
-   "market": "KRW-SAHARA",
-   "ticker": "SAHARA",
-   "name": "사하라에이아이",
-   "price": 6.91,
-   "change_pct": 13.28,
-   "value_24h": 15018786842.775196,
+   "market": "KRW-SANC",
+   "ticker": "SANC",
+   "name": "생텀",
+   "price": 69.4,
+   "change_pct": -14.95,
+   "value_24h": 15054418760.009811,
    "mover": true
   }
  ],
@@ -209,9 +209,9 @@
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
    "name": "KRW-RITUAL",
-   "price": 352.0,
-   "change_pct": 1073.33,
-   "value_24h": 274615402385.57013,
+   "price": 335.0,
+   "change_pct": 1016.67,
+   "value_24h": 275907901173.9715,
    "mover": true
   },
   {
@@ -219,9 +219,9 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "KRW-MEME2",
-   "price": 0.809,
-   "change_pct": 127.89,
-   "value_24h": 142502353061.08002,
+   "price": 0.817,
+   "change_pct": 130.14,
+   "value_24h": 144184622941.12012,
    "mover": true
   },
   {
@@ -229,9 +229,9 @@
    "market": "KRW-POD",
    "ticker": "POD",
    "name": "돌핀",
-   "price": 535.0,
-   "change_pct": 21.32,
-   "value_24h": 66136741406.54142,
+   "price": 526.0,
+   "change_pct": 19.27,
+   "value_24h": 66278894406.46387,
    "mover": true
   },
   {
@@ -239,42 +239,32 @@
    "market": "KRW-EUL",
    "ticker": "EUL",
    "name": "오일러",
-   "price": 1373.0,
-   "change_pct": -16.84,
-   "value_24h": 45590357957.40595,
-   "mover": true
-  },
-  {
-   "rank": 14,
-   "market": "KRW-CASHCAT",
-   "ticker": "CASHCAT",
-   "name": "캐시캣",
-   "price": 80.1,
-   "change_pct": 10.79,
-   "value_24h": 18638850809.48827,
+   "price": 1369.0,
+   "change_pct": -17.08,
+   "value_24h": 45337043859.16508,
    "mover": true
   },
   {
    "rank": 19,
-   "market": "KRW-SANC",
-   "ticker": "SANC",
-   "name": "생텀",
-   "price": 69.9,
-   "change_pct": -14.34,
-   "value_24h": 15198981834.043764,
+   "market": "KRW-SAHARA",
+   "ticker": "SAHARA",
+   "name": "사하라에이아이",
+   "price": 6.84,
+   "change_pct": 12.13,
+   "value_24h": 15101577781.738836,
    "mover": true
   },
   {
    "rank": 20,
-   "market": "KRW-SAHARA",
-   "ticker": "SAHARA",
-   "name": "사하라에이아이",
-   "price": 6.91,
-   "change_pct": 13.28,
-   "value_24h": 15018786842.775196,
+   "market": "KRW-SANC",
+   "ticker": "SANC",
+   "name": "생텀",
+   "price": 69.4,
+   "change_pct": -14.95,
+   "value_24h": 15054418760.009811,
    "mover": true
   }
  ],
- "updated_at": "2026-12-03T07:40+09:00",
+ "updated_at": "2026-12-03T08:00+09:00",
  "new": []
 }
