@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-03T06:00+09:00",
+ "updated_at": "2026-12-03T06:06+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
    "달러지수(5일)": {
-    "score": -0.98,
-    "note": "+0.98%"
+    "score": -0.99,
+    "note": "+0.99%"
    },
    "미국10년물(5일)": {
     "score": -0.7,
@@ -13,11 +13,11 @@
    },
    "나스닥선물(5일)": {
     "score": 1.0,
-    "note": "+4.66%"
+    "note": "+4.40%"
    },
    "VIX(5일)": {
     "score": 1.0,
-    "note": "-35.7%"
+    "note": "-35.5%"
    }
   },
   "sentiment": {
@@ -27,7 +27,7 @@
    },
    "김치프리미엄": {
     "score": 0.0,
-    "note": "-0.37%"
+    "note": "-0.48%"
    }
   }
  },
@@ -37,8 +37,8 @@
    "market": "KRW-BTC",
    "name": "비트코인",
    "ticker": "BTC",
-   "buy_price": null,
-   "price": 80160000.0,
+   "buy_price": 88180264,
+   "price": 80015000.0,
    "status": {
     "close": 80306000.0,
     "date": "2026-12-01",
@@ -174,8 +174,8 @@
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
    "ticker": "XRP",
-   "buy_price": 1272,
-   "price": 1263.0,
+   "buy_price": 1269,
+   "price": 1262.0,
    "status": {
     "close": 1274.0,
     "date": "2026-12-01",
