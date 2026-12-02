@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>코인 신호</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2f5bea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="코인신호">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mut:#6b7380;--bd:#e3e6ea;--buy:#0a8f4d;--sell:#d6322f;--ac:#2f5bea}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#181c22;--tx:#e8ebef;--mut:#8b94a1;--bd:#2a3039;--buy:#35c27a;--sell:#ff6b66;--ac:#7c9bff}}
@@ -153,6 +158,7 @@ $("save").onclick=async()=>{
   }catch(e){$("msg").textContent="저장 실패: "+e.message}
 };
 init();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
