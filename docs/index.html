@@ -97,7 +97,7 @@ button:disabled{opacity:.5}
     <span>알람 점수 기준</span><input id="s_th" class="num" inputmode="numeric">
   </div>
   <div class="row" style="margin-top:8px;justify-content:flex-start"><button id="s_save">설정 저장</button><button id="s_clear">특이 코인 기록 지우기</button></div>
-  <p class="sub">앱 화면이 켜져 있는 동안만 스캔·알람이 동작합니다. 업비트 요청 한도 때문에 대상 30개 기준 1회 스캔에 약 8~10초 걸립니다.</p>
+  <p class="sub">앱 안의 스캔·배너 알람은 화면이 켜져 있을 때만 동작합니다. 앱을 닫아도 GitHub 엔진이 30분마다 같은 조건으로 검사해 ntfy/텔레그램으로 알림을 보내고, 그 결과는 목록에 “서버 감지”로 표시됩니다. 업비트 요청 한도 때문에 대상 30개 기준 1회 스캔에 약 8~10초 걸립니다.</p>
 </details>
 <div id="toast"></div>
 
@@ -286,6 +286,18 @@ async function scan(){
   processHits(found);
   scanning=false;$("scanbtn").disabled=false;renderMovers();
 }
+let engineMv=null;
+async function loadEngine(){ // GitHub 엔진(30분마다)이 저장한 결과: 앱이 꺼져 있던 동안의 특이 코인도 목록에 합침
+  try{engineMv=await dget("movers.json")}catch(e){engineMv=null;return}
+  const now=Date.now();let ch=false;
+  for(const h of engineMv.hits||[]){
+    if(!h||now-h.t>=HIT_KEEP)continue;
+    const i=hits.findIndex(x=>hitKey(x)===hitKey(h));
+    if(i<0){hits.push({...h,src:"engine"});ch=true}else if(hits[i].t<h.t){hits[i]={...h,src:"engine"};ch=true}
+  }
+  if(ch){ls.set("hits",JSON.stringify(hits.slice(0,80)));renderMovers()}
+  if(listErr&&engineMv.listings){listings=engineMv.listings;listErr="";renderListings()}
+}
 function renderMovers(){
   const box=$("movers"),now=Date.now();box.replaceChildren();
   if(!scanning)$("scanst").textContent=(lastScan?`마지막 스캔 ${hhmm(lastScan)} · 거래대금 상위 ${cfgN()}개 · 점수 ${cfgTh()}점↑`:"스캔 대기 중")+(scanErr?` · 오류: ${scanErr}`:"");
@@ -300,7 +312,7 @@ function renderMovers(){
     card.append(el("div",{class:"hit"},
       el("div",{class:"row"},el("span",{},el("b",{},h.name)," ",el("span",{class:"k"},h.ticker)),
         el("span",{class:"row"},el("span",{class:"k num"},`${fmt(h.price)}원`),el("button",{class:"sm",onclick:()=>{if(!has){watch.push({market:h.market});render()}}},has?"★":"☆ 추가"))),
-      el("div",{},...badges,el("span",{class:"k"},`${ago(h.t)} (${hhmm(h.t)})`)),
+      el("div",{},...badges,el("span",{class:"k"},`${ago(h.t)} (${hhmm(h.t)})${h.src==="engine"?" · 서버 감지":""}`)),
       el("div",{class:"k",style:"margin-top:3px"},h.kind==="score"?"해당 조건 (점수표):":"해당 조건 (모두 충족):"),
       el("ul",{class:"why"},...why.map(x=>el("li",{},x)))));
   }
@@ -328,6 +340,7 @@ async function loadListings(){
     if(fresh.length)alarm(`🆕 상장 예정 ${fresh.length}건: `+fresh.slice(0,3).map(x=>`${x.tickers.join("/")||x.title} ${x.start?mdw(x.start.t)+(x.start.timeKnown?" "+hhmm(x.start.t):""):"(일정 공지 확인)"}`).join(" · "),"lst",1);
   }catch(e){listErr=IN_APP?"업비트 공지를 불러오지 못했습니다 ("+(e.message||e)+")":"웹 브라우저에서는 업비트 공지를 읽을 수 없습니다. 설치한 앱에서 확인하세요."}
   renderListings();
+  if(listErr&&engineMv&&engineMv.listings){listings=engineMv.listings;listErr="";renderListings()}
 }
 function renderListings(){
   const box=$("listings"),now=Date.now();box.replaceChildren();
@@ -354,7 +367,7 @@ function scanInit(){
   $("toast").onclick=hideToast;
   $("s_save").onclick=()=>{const n=Math.max(5,Math.min(150,parseInt($("s_n").value)||30));ls.set("s_n",n);ls.set("s_v2",parseFloat($("s_v2").value.replace(/,/g,""))||1e8);ls.set("s_v3",parseFloat($("s_v3").value.replace(/,/g,""))||3e7);ls.set("s_th",parseFloat($("s_th").value)||80);scanInit2();$("msg").textContent="스캔 설정 저장됨";renderMovers()};
   $("s_clear").onclick=()=>{hits=[];ls.set("hits","[]");renderMovers()};
-  renderMovers();loadListings();scan();
+  renderMovers();loadEngine();loadListings();scan();
   setInterval(()=>{if($("autoscan").checked&&document.visibilityState==="visible")scan()},60e3);
   setInterval(()=>{if(document.visibilityState==="visible")loadListings()},30*60e3);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&$("autoscan").checked&&Date.now()-lastScan>50e3)scan()});
@@ -421,7 +434,7 @@ $("save").onclick=async()=>{
 };
 $("refresh").onclick=async()=>{
   const b=$("refresh");b.disabled=true;b.textContent="불러오는 중…";
-  try{signals=await dget("signals.json");render();scan();loadListings();const t=new Date();$("msg").textContent=`새로고침 완료 (${t.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})})`}
+  try{signals=await dget("signals.json");render();loadEngine();scan();loadListings();const t=new Date();$("msg").textContent=`새로고침 완료 (${t.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})})`}
   catch(e){$("msg").textContent="새로고침 실패: 네트워크나 토큰을 확인하세요."}
   b.disabled=false;b.textContent="↻ 새로고침"};
 init();

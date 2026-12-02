@@ -158,21 +158,37 @@ def main(argv=None):
         if fresh and not a.no_notify:
             title = f"{r['name']} ({r['market'].split('-')[1]}) 신호 {len(fresh)}건"
             r["notified_via"] = notify.send(title, notify.build_message(r["name"], fresh), 4 if any(s.side == "SELL" and (s.rule_id == 1 or s.stage == "close") for s in fresh) else 3)
-    # 특이 코인 (거래대금 상위 20개 중 ±10% 이상)
-    mv = movers.compute(upbit.fetch_all_tickers([m["market"] for m in markets]), by_id)
-    mv["updated_at"] = now.astimezone(KST).isoformat(timespec="minutes")
-    new_mv = []
-    for m in mv["movers"]:
-        k = f"MOVER|{m['market']}|{'up' if m['change_pct'] > 0 else 'down'}|{today_utc}"
+    # 특이 코인: 거래대금 상위 N개 30분봉 스캔 (점수표 80점↑ / 4구간) + 상장 예정
+    mv_path = os.path.join(a.data, "movers.json")
+    prev_mv = load(mv_path, {})
+    ts = now.timestamp()
+    hits = movers.scan(upbit.fetch_all_tickers([m["market"] for m in markets]), by_id, upbit.fetch_minutes, ts)
+    new_hits = []
+    for h in hits:
+        k = "SCAN|" + movers.hit_key(h)
         if k not in sent:
             sent[k] = now.isoformat()
-            new_mv.append(m)
-    mv["new"] = [m["market"] for m in new_mv]
-    if new_mv and not a.no_notify:
-        notify.send(f"특이 코인 {len(new_mv)}개", "\n".join(movers.alert_text(m) for m in new_mv), 4)
-    save(os.path.join(a.data, "movers.json"), mv)
+            new_hits.append(h)
+    keep = {movers.hit_key(h): h for h in (prev_mv.get("hits") or []) if ts * 1000 - h.get("t", 0) < movers.KEEP_HOURS * 3600e3}
+    for h in hits:
+        keep[movers.hit_key(h)] = h
+    if new_hits and not a.no_notify:
+        notify.send(f"특이 코인 {len(new_hits)}건", "\n\n".join(movers.alert_text(h) for h in new_hits), 4)
+    listings = movers.fetch_listings(net.get_json, ts)
+    if listings is None:
+        listings = prev_mv.get("listings") or []
+    new_ls = [x for x in listings if f"LIST|{x['id']}" not in sent and (not x["start"] or x["start"]["t"] > ts * 1000)]
+    for x in new_ls:
+        sent[f"LIST|{x['id']}"] = now.isoformat()
+    if new_ls and not a.no_notify:
+        notify.send(f"상장 예정 {len(new_ls)}건", "\n\n".join(movers.listing_text(x) for x in new_ls), 4)
+    mv = dict(updated_at=now.astimezone(KST).isoformat(timespec="minutes"), top_n=movers.TOP_N, score_th=movers.SCORE_TH,
+              hits=sorted(keep.values(), key=lambda h: h["t"], reverse=True), new=[movers.hit_key(h) for h in new_hits],
+              listings=listings)
+    save(mv_path, mv)
     # 오래된 키 정리
-    state["sent"] = {k: v for k, v in sent.items() if now - datetime.fromisoformat(v) < timedelta(days=370)}
+    state["sent"] = {k: v for k, v in sent.items()
+                     if now - datetime.fromisoformat(v) < (timedelta(days=2) if k.startswith("SCAN|") else timedelta(days=370))}
 
     out = dict(updated_at=now.astimezone(KST).isoformat(timespec="minutes"), close_basis="매일 09:00 KST 마감 일봉",
                macro={k: {n: dict(score=round(v[0], 2), note=v[1]) for n, v in d.items()} for k, d in macro_info.items()},

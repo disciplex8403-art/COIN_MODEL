@@ -66,3 +66,9 @@ def fetch_all_tickers(markets=None):
             out += part or []
         return out
     return []
+
+
+def fetch_minutes(market, unit, count=200):
+    """분봉 원본 (최신이 먼저). 실패하면 []."""
+    time.sleep(0.12)            # 업비트 시세 요청 한도(초당 10회) 여유
+    return net.get_json(f"{BASE}/candles/minutes/{unit}", {"market": market, "count": count}) or []

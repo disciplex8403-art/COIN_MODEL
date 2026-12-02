@@ -23,6 +23,26 @@ def mk(closes, vols=None, start=START, spread=0.005):
     return out
 
 
+def crash_minutes(unit, now):
+    """업비트 분봉 원본 형식(최신 먼저). 30분봉 마지막 완성봉이 24시간 최저가를 장대음봉으로 이탈."""
+    step = unit * 60
+    end = int(now // step) * step
+    rows, p = [], 1000.0
+    n = 200
+    for k in range(n):
+        t = end - (n - 1 - k) * step
+        o = p
+        c = o * (1 + (0.001 if k % 2 else -0.001))
+        h, l, v = max(o, c) * 1.001, min(o, c) * 0.999, 1000.0
+        if unit == 30 and k == n - 2:          # 마지막 완성봉
+            c, h, l, v = o * 0.95, o * 1.001, o * 0.95 * 0.999, 4500.0
+        rows.append(dict(candle_date_time_utc=datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"),
+                         opening_price=o, high_price=h, low_price=l, trade_price=c,
+                         candle_acc_trade_volume=v, candle_acc_trade_price=v * c * 1000))
+        p = c
+    return rows[::-1]
+
+
 def candle(i, o, h, l, c, v=100.0, start=START):
     return dict(t=start + timedelta(days=i), o=o, h=h, l=l, c=c, v=v)
 
@@ -330,25 +350,28 @@ class TestEndToEnd(unittest.TestCase):
         candles = base + [forming]
 
         sent = []
-        fakes = dict(
-            fetch_markets=lambda: [dict(market="KRW-XRP", ticker="XRP", korean="리플", english="Ripple")],
-            fetch_daily=lambda m, total=400: candles,
-            fetch_tickers=lambda ms: {"KRW-XRP": 104.0, "KRW-BTC": 1.3e8, "USDT-BTC": 90000.0, "KRW-USDT": 1400.0},
-            fetch_all_tickers=lambda ms=None: [dict(market="KRW-XRP", trade_price=104.0, signed_change_rate=0.123, acc_trade_price_24h=9e11)],
-        )
-        saved = {k: getattr(upbit, k) for k in fakes}
-        for k, v in fakes.items():
-            setattr(upbit, k, v)
-        orig_d, orig_m, orig_s = derivs.fetch, run.macro.collect, notify.send
-        derivs.fetch = lambda t: None
-        run.macro.collect = lambda prices, path=None: dict(macro={}, sentiment={})
-        notify.send = lambda title, msg, priority=3: sent.append((title, msg)) or ["ntfy"]
-        orig_dt = run.datetime
 
         class FakeDT(datetime):
             @classmethod
             def now(cls, tz=None):
                 return datetime(today.year, today.month, today.day, 1, 0, tzinfo=timezone.utc)
+        fakes = dict(
+            fetch_markets=lambda: [dict(market="KRW-XRP", ticker="XRP", korean="리플", english="Ripple")],
+            fetch_daily=lambda m, total=400: candles,
+            fetch_tickers=lambda ms: {"KRW-XRP": 104.0, "KRW-BTC": 1.3e8, "USDT-BTC": 90000.0, "KRW-USDT": 1400.0},
+            fetch_all_tickers=lambda ms=None: [dict(market="KRW-XRP", trade_price=104.0, signed_change_rate=0.123, acc_trade_price_24h=9e11)],
+            fetch_minutes=lambda m, unit, count=200: crash_minutes(unit, FakeDT.now().timestamp()),
+        )
+        saved = {k: getattr(upbit, k) for k in fakes}
+        for k, v in fakes.items():
+            setattr(upbit, k, v)
+        orig_d, orig_m, orig_s, orig_l = derivs.fetch, run.macro.collect, notify.send, run.movers.fetch_listings
+        run.movers.fetch_listings = lambda gj, now: [dict(id=1, title="[거래] 테스트(TST) 디지털 자산 추가", posted=None, tickers=["TST"],
+                                                         start=dict(t=(now + 86400) * 1000, timeKnown=True))]
+        derivs.fetch = lambda t: None
+        run.macro.collect = lambda prices, path=None: dict(macro={}, sentiment={})
+        notify.send = lambda title, msg, priority=3: sent.append((title, msg)) or ["ntfy"]
+        orig_dt = run.datetime
         run.datetime = FakeDT
         try:
             with tempfile.TemporaryDirectory() as d:
@@ -358,8 +381,9 @@ class TestEndToEnd(unittest.TestCase):
                 out2 = run.main(["--data", d])
                 n2 = len(out2["coins"][0]["new_signals"])
                 mvj = json.load(open(os.path.join(d, "movers.json")))
-                self.assertEqual([m["market"] for m in mvj["movers"]], ["KRW-XRP"])
-                self.assertEqual(mvj["new"], [])          # 두 번째 실행에서는 이미 알린 코인이라 신규 없음
+                self.assertIn("CRASH_START", [h["label"] for h in mvj["hits"]])
+                self.assertEqual(mvj["new"], [])          # 두 번째 실행에서는 이미 알린 봉이라 신규 없음
+                self.assertEqual(mvj["listings"][0]["tickers"], ["TST"])
                 for f in ("signals.json", "state.json", "markets.json", "target_history.json", "movers.json"):
                     self.assertTrue(os.path.exists(os.path.join(d, f)), f)
                 coin = out1["coins"][0]
@@ -370,31 +394,15 @@ class TestEndToEnd(unittest.TestCase):
             for k, v in saved.items():
                 setattr(upbit, k, v)
             derivs.fetch, run.macro.collect, notify.send, run.datetime = orig_d, orig_m, orig_s, orig_dt
+            run.movers.fetch_listings = orig_l
         self.assertGreater(n1, 0)
         self.assertEqual(n2, 0)          # 같은 신호는 다시 보내지 않음
-        self.assertEqual(len([x for x in sent if "특이 코인" in x[0]]), 1)   # 같은 특이 코인은 한 번만 알림
-        self.assertEqual(len([x for x in sent if "특이 코인" not in x[0]]), 1)
-        self.assertIn("규칙", [x for x in sent if "특이 코인" not in x[0]][0][1])
-
-
-class TestMovers(unittest.TestCase):
-    def test_top20_by_trade_value_and_threshold(self):
-        ticks = [dict(market=f"KRW-C{i}", trade_price=100, signed_change_rate=0.0, acc_trade_price_24h=1000 - i) for i in range(30)]
-        ticks[3]["signed_change_rate"] = 0.10        # 정확히 10% -> 포함
-        ticks[5]["signed_change_rate"] = -0.15
-        ticks[25]["signed_change_rate"] = 0.50       # 거래대금 순위 밖 -> 제외
-        ticks[7]["signed_change_rate"] = 0.0999
-        ticks.append(dict(market="BTC-ETH", trade_price=1, signed_change_rate=0.9, acc_trade_price_24h=9999))   # 원화마켓 아님
-        r = movers.compute(ticks, {"KRW-C5": dict(korean="테스트")})
-        self.assertEqual(len(r["top"]), 20)
-        self.assertEqual([m["market"] for m in r["movers"]], ["KRW-C3", "KRW-C5"])
-        self.assertEqual(r["movers"][1]["name"], "테스트")
-        self.assertLess(r["movers"][1]["change_pct"], 0)
-        self.assertIn("급락", movers.alert_text(r["movers"][1]))
-        self.assertIn("급등", movers.alert_text(r["movers"][0]))
-
-    def test_empty(self):
-        self.assertEqual(movers.compute([])["movers"], [])
+        self.assertEqual(len([x for x in sent if "특이 코인" in x[0]]), 1)   # 같은 봉의 특이 코인은 한 번만 알림
+        self.assertIn("급락 초입", [x for x in sent if "특이 코인" in x[0]][0][1])
+        self.assertEqual(len([x for x in sent if "상장 예정" in x[0]]), 1)
+        sig = [x for x in sent if "특이 코인" not in x[0] and "상장 예정" not in x[0]]
+        self.assertEqual(len(sig), 1)
+        self.assertIn("규칙", sig[0][1])
 
 
 class TestIntraday(unittest.TestCase):
