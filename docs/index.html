@@ -78,18 +78,27 @@ const fmt = p => p==null ? "-" : p>=1000 ? Math.round(p).toLocaleString("ko-KR")
 function el(tag, attrs, ...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids)e.append(c);return e}
 const nameOf = m => (markets.find(x=>x.market===m)||{}).korean || m;
 
-async function jget(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
+async function jget(url,headers){const r=await fetch(url,{cache:"no-store",headers});if(!r.ok)throw new Error(r.status);return r.json()}
+// 설치형 앱(APK)에서는 번들에 데이터가 없으므로 GitHub API로 최신 데이터를 읽는다 (비공개 저장소는 토큰 필요)
+const DEFAULT_REPO="disciplex8403-art/COIN_MODEL";
+const IN_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||(location.hostname==="localhost"&&location.protocol==="https:");
+function dget(name){
+  if(!IN_APP)return jget("data/"+name);
+  const repo=ls.get("repo")||DEFAULT_REPO, br=ls.get("branch")||"main", tok=ls.get("token");
+  const h={Accept:"application/vnd.github.raw+json"};if(tok)h.Authorization="Bearer "+tok;
+  return jget(`https://api.github.com/repos/${repo}/contents/docs/data/${name}?ref=${encodeURIComponent(br)}`,h);
+}
 
 async function init(){
-  const cfgRepo = ls.get("repo") || guessRepo();
+  const cfgRepo = ls.get("repo") || (IN_APP?DEFAULT_REPO:guessRepo());
   $("repo").value = cfgRepo; $("branch").value = ls.get("branch")||"main"; $("token").value = ls.get("token");
-  try { markets = await jget("data/markets.json"); } catch(e){}
+  try { markets = await dget("markets.json"); } catch(e){}
   if(!markets.length){
     try{ const j = await jget("https://api.upbit.com/v1/market/all?isDetails=false");
       markets = j.filter(m=>m.market.startsWith("KRW-")).map(m=>({market:m.market,ticker:m.market.split("-")[1],korean:m.korean_name,english:m.english_name})) }catch(e){ markets = FALLBACK }
   }
-  try { watch = (await jget("data/watchlist.json")).coins || []; } catch(e){ watch = []; }
-  try { signals = await jget("data/signals.json"); } catch(e){ signals = null; }
+  try { watch = (await dget("watchlist.json")).coins || []; } catch(e){ watch = []; }
+  try { signals = await dget("signals.json"); } catch(e){ signals = null; }
   render();
 }
 function guessRepo(){const h=location.hostname;if(h.endsWith(".github.io")){const p=location.pathname.split("/")[1];if(p)return h.split(".")[0]+"/"+p}return ""}
@@ -108,7 +117,7 @@ function search(){
 function sigFor(m){return signals&&signals.coins&&signals.coins.find(c=>c.market===m)}
 
 function render(){
-  $("upd").textContent = signals ? `마지막 분석: ${signals.updated_at.replace("T"," ").slice(0,16)} KST · 일봉 마감 09:00 KST` : "아직 분석 결과가 없습니다 (Actions 첫 실행 후 표시)";
+  $("upd").textContent = signals ? `마지막 분석: ${signals.updated_at.replace("T"," ").slice(0,16)} KST · 일봉 마감 09:00 KST` : (IN_APP?"데이터를 불러오지 못했습니다. 비공개 저장소라면 '저장 설정'에 GitHub 토큰을 입력하세요.":"아직 분석 결과가 없습니다 (Actions 첫 실행 후 표시)");
   $("watch").replaceChildren(...watch.map((w,i)=>{
     const inp=el("input",{class:"buyin num",inputmode:"decimal",placeholder:"매수가(선택)",value:w.buy_price??""});
     inp.addEventListener("input",()=>{const v=parseFloat(inp.value.replace(/,/g,""));if(v>0)w.buy_price=v;else delete w.buy_price});

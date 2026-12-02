@@ -56,3 +56,12 @@
 - 개발 환경에서 업비트·거래소 API에 접속할 수 없어 **합성 데이터로만 테스트**했습니다(`python -m unittest discover -s tests`, 28개 통과). 첫 Actions 실행 후 `signals.json`의 `errors` 항목을 확인하세요.
 - Actions cron은 수 분~수십 분 지연될 수 있습니다. 실시간 가격 알림은 업비트 앱 알림이 더 정확합니다.
 - 자동 주문은 하지 않습니다(신호만). 신호와 목표가는 참고용입니다.
+
+## 안드로이드 APK 만들기
+1. 저장소 **Actions** 탭 → 왼쪽 `build-apk` → **Run workflow** (5~10분 소요).
+2. 완료 후 저장소 메인 화면 오른쪽 **Releases → Android APK** 에서 `coin-signal.apk` 를 폰으로 다운로드.
+3. 파일을 열어 설치 (처음에는 "출처를 알 수 없는 앱 설치 허용" 필요).
+- 앱은 `docs/` 웹앱을 감싼 것이며, 데이터는 GitHub API로 최신 `docs/data` 를 읽습니다.
+- **저장소가 비공개이면** 앱의 '저장 설정'에 GitHub 토큰(Contents 읽기/쓰기)을 한 번 입력해야 데이터가 보입니다.
+- 서명 키(`debug.keystore`)를 고정해 두어 새 빌드를 기존 앱 위에 덮어 설치할 수 있습니다. (개인용 디버그 키)
+- 알림은 앱이 아니라 ntfy 앱이 담당합니다.

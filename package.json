@@ -1,0 +1,11 @@
+{
+  "name": "coin-signal-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "코인 신호 안드로이드 앱 (Capacitor 래퍼)",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
