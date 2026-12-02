@@ -1,8 +1,46 @@
 {
- "updated_at": "2026-12-03T08:29+09:00",
+ "updated_at": "2026-12-03T08:30+09:00",
  "top_n": 30,
  "score_th": 80,
- "hits": [],
- "new": [],
+ "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796252400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "24시간 최저가 이탈 (96,200 → 95,400)",
+    "거래량 4.4배 (≥3.0)",
+    "음봉 몸통비율 0.75 (≥0.65)"
+   ],
+   "market": "KRW-SOL",
+   "ticker": "SOL",
+   "name": "솔라나",
+   "price": 95400.0,
+   "t": 1796254237003
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796252400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "24시간 최저가 이탈 (78.30 → 77.90)",
+    "거래량 4.7배 (≥3.0)",
+    "음봉 몸통비율 0.67 (≥0.65)"
+   ],
+   "market": "KRW-DOGE",
+   "ticker": "DOGE",
+   "name": "도지코인",
+   "price": 77.9,
+   "t": 1796254237003
+  }
+ ],
+ "new": [
+  "KRW-SOL|pattern|CRASH_START|1796252400000",
+  "KRW-DOGE|pattern|CRASH_START|1796252400000"
+ ],
  "listings": []
 }
