@@ -374,7 +374,7 @@ class TestEndToEnd(unittest.TestCase):
 
 class TestIntraday(unittest.TestCase):
     def _run(self, forming_close):
-        base = mk([100] * 55 + [98, 98, 98, 98], start=date(2026, 1, 1))
+        base = mk([100] * 70 + [98, 98, 98, 98], start=date(2026, 1, 1))
         today = base[-1]["t"] + timedelta(days=1)
         f = candle(0, 98, max(98, forming_close) + 0.2, min(98, forming_close) - 0.2, forming_close)
         f["t"] = today
@@ -398,7 +398,7 @@ class TestIntraday(unittest.TestCase):
     def test_target_is_fixed_by_cache(self):
         r1 = self._run(103)
         cached = dict(r1["target"], target_mid=12345.0)
-        base = mk([100] * 55 + [98, 98, 98, 98], start=date(2026, 1, 1))
+        base = mk([100] * 70 + [98, 98, 98, 98], start=date(2026, 1, 1))
         today = base[-1]["t"] + timedelta(days=1)
         f = candle(0, 98, 105, 97, 103); f["t"] = today
         r2 = run.analyze_coin({"market": "KRW-XRP"}, {}, base + [f], 103, None, dict(macro={}, sentiment={}), today, cached)
