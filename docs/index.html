@@ -35,11 +35,13 @@ button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
 details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:13px}
 .err{color:var(--sell);font-size:12px}
 .buyin{width:130px;padding:6px 8px}
+a{text-decoration:none;color:inherit}
+button:disabled{opacity:.5}
 </style>
 </head>
 <body>
 <main>
-<h1>코인 신호</h1>
+<div class="row"><h1>코인 신호</h1><div class="row"><button id="refresh">↻ 새로고침</button><a href="rules.html"><button type="button">전략 설명</button></a></div></div>
 <div class="sub" id="upd">불러오는 중…</div>
 
 <h2>코인 검색 · 즐겨찾기 추가</h2>
@@ -146,9 +148,19 @@ function render(){
     const box=el("div",{class:"card"},el("b",{},c.name));
     if(!list.length)box.append(el("div",{class:"k"},"현재 발생한 신호 없음 · "+stateLine(c.status)));
     for(const s of list)box.append(el("div",{class:"sig"},el("span",{class:"tag "+(s.side==="BUY"?"buy":"sell")},s.side==="BUY"?"매수 신호":"매도 신호"),s.text,el("small",{},`규칙 ${s.rule_id} · ${s.rule} · ${({live:"장중·미확정",close:"마감 확정",price:"현재가"})[s.stage]||""}`)));
+    box.append(statesBlock(c));
     S.append(box);
   }
 }
+const STAGE={live:"장중·미확정",close:"마감 확정",price:"현재가"};
+function statesBlock(c){
+  const rs=c.rules||[],wrap=el("div",{style:"margin-top:10px;border-top:1px solid var(--bd);padding-top:8px"},el("div",{class:"k"},"전략별 상태 · 최근 3일 안에 실제 발생한 이벤트만"));
+  if(!rs.length){wrap.append(el("div",{class:"k"},"(다음 분석 후 표시됩니다)"));return wrap}
+  const hit=rs.filter(r=>r.events.length),none=rs.filter(r=>!r.events.length);
+  for(const r of hit)for(const e of r.events)wrap.append(el("div",{class:"sig"},el("span",{class:"tag "+(e.side==="BUY"?"buy":"sell")},e.side==="BUY"?"매수":"매도"),`규칙 ${r.rule_id} ${r.rule}`,el("small",{},`${e.date} · ${STAGE[e.stage]||""} — ${e.text}`)));
+  if(!hit.length)wrap.append(el("div",{class:"k",style:"margin-top:4px"},"최근 3일 안에 발생한 전략 이벤트가 없습니다."));
+  if(none.length)wrap.append(el("details",{},el("summary",{},`이벤트 없는 전략 ${none.length}개`),...none.map(r=>el("div",{class:"k"},`규칙 ${r.rule_id} ${r.rule}`))));
+  return wrap}
 function stateLine(st){if(!st)return"";return `RSI ${st.rsi??"-"} · 50일선 ${st.vs_sma50??"-"} · 150일EMA ${st.vs_ema150??"-"} · ${st.cross_20_100??""}`}
 
 const payload=()=>JSON.stringify({coins:watch.map(w=>({...w}))},null,2)+"\n";
@@ -167,6 +179,11 @@ $("save").onclick=async()=>{
     $("msg").textContent=r.ok?"저장 완료 — 잠시 후 Actions가 새로 분석합니다.":`저장 실패 (${r.status}). 토큰 권한/저장소 이름을 확인하세요.`;
   }catch(e){$("msg").textContent="저장 실패: "+e.message}
 };
+$("refresh").onclick=async()=>{
+  const b=$("refresh");b.disabled=true;b.textContent="불러오는 중…";
+  try{signals=await dget("signals.json");render();const t=new Date();$("msg").textContent=`새로고침 완료 (${t.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})})`}
+  catch(e){$("msg").textContent="새로고침 실패: 네트워크나 토큰을 확인하세요."}
+  b.disabled=false;b.textContent="↻ 새로고침"};
 init();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>

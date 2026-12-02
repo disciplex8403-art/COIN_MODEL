@@ -405,5 +405,34 @@ class TestIntraday(unittest.TestCase):
         self.assertEqual(r2["target"]["target_mid"], 12345.0)
 
 
+class TestRecentEvents(unittest.TestCase):
+    def _events(self, tail_days):
+        closes = [100] * 70 + [98, 98, 98, 98, 103] + [104] * tail_days
+        closed = mk(closes, start=date(2026, 1, 1))
+        today = closed[-1]["t"] + timedelta(days=1)
+        rules_ = run.recent_events("리플", closed, [], [], {}, None, True, today)
+        return {r["rule_id"]: r["events"] for r in rules_}, closed
+
+    def test_event_within_3_days_is_listed(self):
+        ev, closed = self._events(2)             # 50일선 돌파가 2일 전 (최근 3개 마감봉 안)
+        self.assertEqual([e["side"] for e in ev[8]], ["BUY"])
+        self.assertEqual(ev[8][0]["date"], str(closed[-3]["t"]))
+        self.assertEqual(ev[8][0]["stage"], "close")
+        self.assertEqual(len(ev), 12)
+
+    def test_older_event_is_not_listed(self):
+        ev, _ = self._events(3)                  # 3일 전 돌파 -> 최근 3개 마감봉 밖
+        self.assertEqual(ev[8], [])
+
+    def test_analyze_coin_includes_rules(self):
+        closes = [100] * 70 + [98, 98, 98, 98, 103]
+        base = mk(closes, start=date(2026, 1, 1))
+        today = base[-1]["t"] + timedelta(days=1)
+        f = candle(0, 103, 104, 102, 103); f["t"] = today
+        r = run.analyze_coin({"market": "KRW-XRP", "buy_price": 100}, {}, base + [f], 103, None, dict(macro={}, sentiment={}), today)
+        self.assertEqual([x["rule_id"] for x in r["rules"]], list(range(1, 13)))
+        json.dumps(r["rules"], default=str)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

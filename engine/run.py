@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 from . import upbit, derivs, macro, targets, notify, net
 from .rules import Ctx, evaluate, status, fmt
+from .config import RULE_NAMES
 from . import indicators as ind
 
 KST = timezone(timedelta(hours=9))
@@ -23,6 +24,45 @@ def load(path, default):
 def save(path, obj):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1, default=str)
+
+
+def dv_upto(dv, d):
+    """파생 데이터를 날짜 d(YYYY-MM-DD)까지로 자른다 (과거 시점 재평가용)."""
+    if not dv:
+        return dv
+    return dict(dv, funding_daily=[x for x in (dv.get("funding_daily") or []) if x[0] <= d],
+                oi_daily=[x for x in (dv.get("oi_daily") or []) if x[0] <= d])
+
+
+RECENT_DAYS = 3
+
+
+def recent_events(name, closed, live_sigs, price_sigs, entry, dv, stop_on, today_utc, days=RECENT_DAYS):
+    """최근 days 개 마감봉(+오늘 장중)에서 '실제로 발생한' 규칙 이벤트를 모아 규칙별로 정리."""
+    events = []
+    n = len(closed)
+    for k in range(days):
+        prefix = closed[:n - k]
+        if len(prefix) < 60:
+            break
+        d = prefix[-1]["t"]
+        nxt = d + timedelta(days=1)
+        xk = Ctx(prefix, ind.to_weekly(prefix, nxt), ind.to_monthly(prefix, nxt))
+        for sg in evaluate(name, xk, None, entry.get("buy_price"), dv_upto(dv, str(d)), stop_on,
+                           entry.get("stop_pct"), entry.get("tp_pct"), include_rule1=False):
+            events.append(dict(rule_id=sg.rule_id, side=sg.side, date=str(d), stage="close", text=sg.text))
+    for sg in live_sigs:
+        events.append(dict(rule_id=sg.rule_id, side=sg.side, date=str(today_utc), stage="live", text=sg.text))
+    for sg in price_sigs:
+        events.append(dict(rule_id=1, side=sg.side, date=str(today_utc), stage="price", text=sg.text))
+    rules = []
+    for rid, rname in RULE_NAMES.items():
+        mine = [e for e in events if e["rule_id"] == rid]
+        latest = {}
+        for e in sorted(mine, key=lambda e: (e["date"], e["stage"] == "close"), reverse=True):
+            latest.setdefault(e["side"], e)        # 매수/매도 각각 가장 최근 것만
+        rules.append(dict(rule_id=rid, rule=rname, events=sorted(latest.values(), key=lambda e: e["date"], reverse=True)))
+    return rules
 
 
 def analyze_coin(entry, markets_by_id, candles, price, dv, macro_info, today_utc, cached_target=None):
@@ -57,11 +97,14 @@ def analyze_coin(entry, markets_by_id, candles, price, dv, macro_info, today_utc
         if sg.rule_id == 1:
             sg.stage = "price"
             sigs.append(sg)
+    live_sigs = [sg for sg in sigs if sg.stage == "live"]
+    price_sigs = [sg for sg in sigs if sg.stage == "price"]
+    rules_state = recent_events(name, closed, live_sigs, price_sigs, entry, dv, stop_on, today_utc)
     # 목표가·지지·저항: 09:00 마감 기준으로 하루 한 번 고정
     tgt = cached_target or targets.compute(x, x.close, dv, macro_info)
     return dict(market=mk, name=name, ticker=info.get("ticker"), buy_price=entry.get("buy_price"),
                 price=price, status=status(x), signals=[s.to_dict() for s in sigs],
-                target=tgt, deriv_source=(dv or {}).get("source"), _sigs=sigs)
+                target=tgt, rules=rules_state, deriv_source=(dv or {}).get("source"), _sigs=sigs)
 
 
 def main(argv=None):

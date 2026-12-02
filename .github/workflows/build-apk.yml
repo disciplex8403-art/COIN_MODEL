@@ -5,6 +5,7 @@ on:
   push:
     paths:                       # 화면 파일이 바뀌면 APK 자동 재빌드
       - "docs/index.html"
+      - "docs/rules.html"
       - "docs/*.png"
       - "docs/manifest.webmanifest"
       - "capacitor.config.json"

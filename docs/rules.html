@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전략 설명</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mut:#6b7380;--bd:#e3e6ea;--buy:#0a8f4d;--sell:#d6322f;--ac:#2f5bea}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#181c22;--tx:#e8ebef;--mut:#8b94a1;--bd:#2a3039;--buy:#35c27a;--sell:#ff6b66;--ac:#7c9bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:15px;margin:20px 0 8px;color:var(--mut);font-weight:600}
+a.back{display:inline-block;margin:2px 0 8px;color:var(--ac);text-decoration:none;font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:8px 0}
+.card b.n{font-size:16px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin:6px 6px 0 0}
+.buy{color:var(--buy);border:1px solid var(--buy)}.sell{color:var(--sell);border:1px solid var(--sell)}
+.row{margin:2px 0 6px;font-size:14px}.k{color:var(--mut);font-size:12.5px}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← 돌아가기</a>
+<h1>12개 전략 세부 조건</h1>
+<div class="k">엑셀 '매매 전략 요약'의 모호한 부분은 아래 수치로 구체화했습니다. (수치 변경: engine/config.py)</div>
+
+<h2>공통 기준</h2>
+<div class="card"><ul>
+<li><b>일봉 마감 = 매일 09:00 KST</b> (업비트 일봉 경계). 주봉은 월요일 09:00, 월봉은 1일 09:00 시작.</li>
+<li><b>마감 확정</b>: 마감된 일봉으로 판단. <b>장중·미확정</b>: 오늘 진행 중인 봉에 현재가를 반영해 판단(마감 때 달라질 수 있음). 규칙 1은 현재가 기준.</li>
+<li><b>매수가 입력 = 보유 중</b>: 규칙 1·2의 매도가 켜지고 규칙 11은 꺼짐. 입력 안 하면 미보유로 보고 나머지 매도 신호는 '보유자 기준'으로 표시.</li>
+<li>손절 −5% / 익절 +10% 기본. 비트코인은 모으는 코인이라 손절 기본 꺼짐.</li>
+<li>'평균 거래량' = 직전 20일 평균. '꼬리를 남겼다' = 꼬리 길이가 봉 전체 길이의 40% 이상. '직전 저점' = 좌우 2봉보다 낮은 가장 최근 저점.</li>
+<li>코인별 전략 상태는 <b>최근 3일 안에 실제 발생한 이벤트</b>만 표시합니다.</li>
+</ul></div>
+
+<h2>전략 목록 (표의 우선순위 순)</h2>
+
+<div class="card"><b class="n">1. 지정가격 도달</b>
+<div><span class="tag sell">매도</span></div>
+<div class="row">현재가가 입력한 매수가 대비 <b>−5%(손절)</b> 또는 <b>+10%(익절)</b>에 도달.</div></div>
+
+<div class="card"><b class="n">2. 평균회귀 (RSI)</b>
+<div><span class="tag buy">매수</span></div>
+<div class="row">RSI(14)가 전일 30 미만 → 오늘 30 이상으로 복귀.</div>
+<div><span class="tag sell">매도</span><span class="k">보유 중일 때</span></div>
+<div class="row">아래 중 하나: RSI가 50 이상으로 상승 / 종가가 20일선 아래로 이탈 / 종가가 직전 저점 아래로 이탈.</div></div>
+
+<div class="card"><b class="n">3. 지지·저항 + 아랫꼬리</b>
+<div><span class="tag buy">매수</span></div>
+<div class="row">주봉(좌우 2개)·월봉(좌우 1개) 피벗 고저점 또는 직전 30일 박스 상·하단을 지지선으로 보고, 저가가 지지선 ±0.5 ATR 구간에 닿으며 아랫꼬리 비율 ≥ 40%, 종가가 지지선 위.</div>
+<div><span class="tag sell">매도</span></div>
+<div class="row">손절: 지지선 아래로 0.25 ATR 넘게 종가 마감. 익절: 위쪽 저항선(피벗 고점·박스 상단)의 0.25 ATR 이내까지 갔지만 종가가 못 넘음.</div></div>
+
+<div class="card"><b class="n">4. 거래량 확인① (돌파)</b>
+<div><span class="tag buy">매수</span></div>
+<div class="row">종가가 직전 20일 최고가를 넘고, 거래량이 평균의 <b>1.5배 이상</b>.</div>
+<div><span class="tag sell">매도</span></div>
+<div class="row">그런 돌파가 있었던 뒤 10일 안에 종가가 돌파선 아래로 마감.</div></div>
+
+<div class="card"><b class="n">5. 거래량 확인② (투매/과열 종료)</b>
+<div><span class="tag buy">매수</span></div>
+<div class="row">5일 안에 하락봉(20일선 아래)에서 거래량이 평균의 2배 이상 폭발한 뒤, 오늘 거래량이 폭발일의 60% 미만으로 줄고 아랫꼬리 ≥ 40%.</div>
+<div><span class="tag sell">매도</span></div>
+<div class="row">상승봉에서 같은 방식으로 폭발 후 거래량 감소 + 윗꼬리 ≥ 40%.</div></div>
+
+<div class="card"><b class="n">6. 파생 지표 (펀딩비·청산)</b>
+<div><span class="tag buy">매수</span></div>
+<div class="row">숏 과밀(일평균 펀딩비 3일 연속 음수) + 아랫꼬리, 또는 대량 청산(미결제약정 하루 −5% 이하 + 거래량 2배) 뒤 3일 안에 거래량 감소.</div>
+<div><span class="tag sell">매도</span></div>
+<div class="row">종가가 직전 저점 아래로 이탈, 또는 롱 과열(일평균 8시간 펀딩비 ≥ 0.03%).</div>
+<div class="k">선물 시장이 없는 코인은 이 규칙이 적용되지 않습니다. (OKX → Bybit → Binance 순으로 데이터 시도)</div></div>
+
+<div class="card"><b class="n">7. ATR 추적매매</b>
+<div class="k">표의 문구가 앞뒤가 맞지 않아 슈퍼트렌드식으로 해석했습니다.</div>
+<div><span class="tag buy">매수</span></div>
+<div class="row">관망 중 최저 종가 + 2.5×ATR(14) 위로 종가 마감.</div>
+<div><span class="tag sell">매도</span></div>
+<div class="row">보유 중 최고 종가 − 2.5×ATR 아래로 종가 마감.</div></div>
+
+<div class="card"><b class="n">8. 50일선</b>
+<div><span class="tag buy">매수</span></div><div class="row">종가가 50일 단순이동평균을 아래에서 위로 돌파.</div>
+<div><span class="tag sell">매도</span></div><div class="row">종가가 50일선 아래로 이탈.</div></div>
+
+<div class="card"><b class="n">9. 150일 지수이동평균</b>
+<div><span class="tag buy">매수</span></div><div class="row">종가가 150일 EMA를 위로 돌파.</div>
+<div><span class="tag sell">매도</span></div><div class="row">종가가 150일 EMA 아래로 이탈.</div></div>
+
+<div class="card"><b class="n">10. 20/100일선 교차</b>
+<div><span class="tag buy">매수</span></div><div class="row">20일선이 100일선을 위로 돌파 (골든크로스).</div>
+<div><span class="tag sell">매도</span></div><div class="row">20일선이 100일선 아래로 하락 (데드크로스).</div></div>
+
+<div class="card"><b class="n">11. RSI 과매도 역추세</b>
+<div><span class="tag buy">매수</span><span class="k">미보유일 때</span></div>
+<div class="row">RSI(14)가 전일 30 초과 → 오늘 30 이하로 하락. 매도 조건 없음(손절 −5%로 관리).</div></div>
+
+<div class="card"><b class="n">12. 펀딩비 장기 추세</b>
+<div><span class="tag buy">매수</span></div><div class="row">일평균 펀딩비가 <b>45일 연속 음수</b> + 미결제약정이 최근 7일간 3% 이상 증가.</div>
+<div><span class="tag sell">매도</span></div><div class="row">45일 연속 양수 + 미결제약정 7일간 3% 이상 증가.</div>
+<div class="k">조건이 매우 엄격해 거의 발생하지 않습니다.</div></div>
+
+<p class="k">신호는 규칙 기반 참고 자료이며 수익을 보장하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>
+</main>
+</body>
+</html>
