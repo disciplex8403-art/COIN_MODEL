@@ -56,5 +56,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk coin-signal.apk
-          gh release view apk >/dev/null 2>&1 || gh release create apk --title "Android APK" --notes "최신 빌드: coin-signal.apk"
-          gh release upload apk coin-signal.apk --clobber
+          # 매 빌드마다 릴리즈를 새로 만들어 표시 시각도 갱신
+          gh release delete apk --cleanup-tag --yes 2>/dev/null || true
+          gh release create apk coin-signal.apk --title "Android APK ($(TZ=Asia/Seoul date '+%m/%d %H:%M') KST)" --notes "최신 빌드: coin-signal.apk (commit ${GITHUB_SHA::7})"
