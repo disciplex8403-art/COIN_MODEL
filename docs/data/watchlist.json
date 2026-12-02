@@ -1,6 +1,6 @@
 {
   "coins": [
     { "market": "KRW-BTC" },
-    { "market": "KRW-XRP" }
+    { "market": "KRW-XRP" , 1272 }
   ]
 }
