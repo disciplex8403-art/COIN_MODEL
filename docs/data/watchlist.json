@@ -1,11 +1,12 @@
 {
   "coins": [
     {
-      "market": "KRW-BTC"
+      "market": "KRW-BTC",
+      "buy_price": 88180264
     },
     {
       "market": "KRW-XRP",
-      "buy_price": 1272
+      "buy_price": 1269
     }
   ]
 }
