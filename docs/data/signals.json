@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T23:26+09:00",
+ "updated_at": "2026-12-02T23:27+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
@@ -13,7 +13,7 @@
    },
    "나스닥선물(5일)": {
     "score": 1.0,
-    "note": "+4.43%"
+    "note": "+4.42%"
    },
    "VIX(5일)": {
     "score": 1.0,
@@ -32,5 +32,280 @@
   }
  },
  "errors": [],
- "coins": []
+ "coins": [
+  {
+   "market": "KRW-BTC",
+   "name": "비트코인",
+   "ticker": "BTC",
+   "buy_price": null,
+   "price": 80111000.0,
+   "status": {
+    "close": 80306000.0,
+    "date": "2026-12-01",
+    "rsi": 24.2,
+    "atr": 3391085.889294575,
+    "sma20": 84814550.0,
+    "sma50": 98030920.0,
+    "sma100": 104350420.0,
+    "ema150": 101270748.27351844,
+    "vs_sma50": "아래",
+    "vs_ema150": "아래",
+    "cross_20_100": "20일선<100일선"
+   },
+   "signals": [],
+   "target": {
+    "base_date": "2026-12-01",
+    "close": 80306000.0,
+    "price": 80306000.0,
+    "atr": 3391085.889294575,
+    "score": -0.24,
+    "stance": "중립",
+    "target_mid": 79899412.60943216,
+    "target_high": 82612281.32086782,
+    "target_low": 77186543.8979965,
+    "next_resistance": {
+     "price": 88342000.0,
+     "label": "월봉 저점"
+    },
+    "next_support": {
+     "price": 76433000.0,
+     "label": "30일 박스권 하단"
+    },
+    "factors": {
+     "trend": {
+      "score": -1.0,
+      "note": "종가>50일선:X 종가>150일EMA:X 20일선>100일선:X",
+      "weight": 0.35
+     },
+     "momentum": {
+      "score": 0.5,
+      "note": "RSI 24",
+      "weight": 0.15
+     },
+     "volume": {
+      "score": -0.2,
+      "note": "5일 -2.3%, 거래량 감소",
+      "weight": 0.1
+     },
+     "deriv": {
+      "score": 0.0,
+      "note": "펀딩비 0.0084%",
+      "weight": 0.1
+     },
+     "macro": {
+      "score": 0.15,
+      "note": "달러지수(5일) +0.84%, 미국10년물(5일) +2.77%, 나스닥선물(5일) +3.76%, VIX(5일) -26.9%",
+      "weight": 0.2
+     },
+     "sentiment": {
+      "score": 0.25,
+      "note": "공포탐욕지수 12, 김치프리미엄 +0.48%",
+      "weight": 0.1
+     }
+    },
+    "note": "다음 09:00(KST) 마감 기준 시나리오 추정치이며 투자 조언이 아닙니다."
+   },
+   "rules": [
+    {
+     "rule_id": 1,
+     "rule": "지정가격 도달",
+     "events": []
+    },
+    {
+     "rule_id": 2,
+     "rule": "평균회귀(RSI)",
+     "events": []
+    },
+    {
+     "rule_id": 3,
+     "rule": "지지·저항 + 아랫꼬리",
+     "events": []
+    },
+    {
+     "rule_id": 4,
+     "rule": "거래량 확인① (돌파)",
+     "events": []
+    },
+    {
+     "rule_id": 5,
+     "rule": "거래량 확인② (투매/과열 종료)",
+     "events": []
+    },
+    {
+     "rule_id": 6,
+     "rule": "파생 지표(펀딩비·청산)",
+     "events": []
+    },
+    {
+     "rule_id": 7,
+     "rule": "ATR 추적매매",
+     "events": []
+    },
+    {
+     "rule_id": 8,
+     "rule": "50일선",
+     "events": []
+    },
+    {
+     "rule_id": 9,
+     "rule": "150일 지수이동평균",
+     "events": []
+    },
+    {
+     "rule_id": 10,
+     "rule": "20/100일선 교차",
+     "events": []
+    },
+    {
+     "rule_id": 11,
+     "rule": "RSI 과매도 역추세",
+     "events": []
+    },
+    {
+     "rule_id": 12,
+     "rule": "펀딩비 장기 추세",
+     "events": []
+    }
+   ],
+   "deriv_source": "OKX",
+   "new_signals": []
+  },
+  {
+   "market": "KRW-XRP",
+   "name": "엑스알피(리플)",
+   "ticker": "XRP",
+   "buy_price": null,
+   "price": 1263.0,
+   "status": {
+    "close": 1274.0,
+    "date": "2026-12-01",
+    "rsi": 32.9,
+    "atr": 63.54656326584596,
+    "sma20": 1296.65,
+    "sma50": 1537.54,
+    "sma100": 1743.66,
+    "ema150": 1704.8837422796687,
+    "vs_sma50": "아래",
+    "vs_ema150": "아래",
+    "cross_20_100": "20일선<100일선"
+   },
+   "signals": [],
+   "target": {
+    "base_date": "2026-12-01",
+    "close": 1274.0,
+    "price": 1274.0,
+    "atr": 63.54656326584596,
+    "score": -0.36,
+    "stance": "하락 우위",
+    "target_mid": 1262.5680446194426,
+    "target_high": 1313.4052952321194,
+    "target_low": 1211.7307940067658,
+    "next_resistance": {
+     "price": 1392.0,
+     "label": "월봉 저점"
+    },
+    "next_support": {
+     "price": 1191.0,
+     "label": "30일 박스권 하단"
+    },
+    "factors": {
+     "trend": {
+      "score": -1.0,
+      "note": "종가>50일선:X 종가>150일EMA:X 20일선>100일선:X",
+      "weight": 0.35
+     },
+     "momentum": {
+      "score": -0.3,
+      "note": "RSI 33",
+      "weight": 0.15
+     },
+     "volume": {
+      "score": -0.2,
+      "note": "5일 -0.5%, 거래량 감소",
+      "weight": 0.1
+     },
+     "deriv": {
+      "score": 0.0,
+      "note": "펀딩비 0.0100%",
+      "weight": 0.1
+     },
+     "macro": {
+      "score": 0.15,
+      "note": "달러지수(5일) +0.84%, 미국10년물(5일) +2.77%, 나스닥선물(5일) +3.76%, VIX(5일) -26.9%",
+      "weight": 0.2
+     },
+     "sentiment": {
+      "score": 0.25,
+      "note": "공포탐욕지수 12, 김치프리미엄 +0.48%",
+      "weight": 0.1
+     }
+    },
+    "note": "다음 09:00(KST) 마감 기준 시나리오 추정치이며 투자 조언이 아닙니다."
+   },
+   "rules": [
+    {
+     "rule_id": 1,
+     "rule": "지정가격 도달",
+     "events": []
+    },
+    {
+     "rule_id": 2,
+     "rule": "평균회귀(RSI)",
+     "events": []
+    },
+    {
+     "rule_id": 3,
+     "rule": "지지·저항 + 아랫꼬리",
+     "events": []
+    },
+    {
+     "rule_id": 4,
+     "rule": "거래량 확인① (돌파)",
+     "events": []
+    },
+    {
+     "rule_id": 5,
+     "rule": "거래량 확인② (투매/과열 종료)",
+     "events": []
+    },
+    {
+     "rule_id": 6,
+     "rule": "파생 지표(펀딩비·청산)",
+     "events": []
+    },
+    {
+     "rule_id": 7,
+     "rule": "ATR 추적매매",
+     "events": []
+    },
+    {
+     "rule_id": 8,
+     "rule": "50일선",
+     "events": []
+    },
+    {
+     "rule_id": 9,
+     "rule": "150일 지수이동평균",
+     "events": []
+    },
+    {
+     "rule_id": 10,
+     "rule": "20/100일선 교차",
+     "events": []
+    },
+    {
+     "rule_id": 11,
+     "rule": "RSI 과매도 역추세",
+     "events": []
+    },
+    {
+     "rule_id": 12,
+     "rule": "펀딩비 장기 추세",
+     "events": []
+    }
+   ],
+   "deriv_source": "OKX",
+   "new_signals": []
+  }
+ ]
 }
