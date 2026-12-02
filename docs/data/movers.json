@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T08:30+09:00",
+ "updated_at": "2026-12-03T08:34+09:00",
  "top_n": 30,
  "score_th": 80,
  "hits": [
@@ -18,7 +18,7 @@
    "ticker": "SOL",
    "name": "솔라나",
    "price": 95400.0,
-   "t": 1796254237003
+   "t": 1796254457600
   },
   {
    "kind": "pattern",
@@ -34,13 +34,10 @@
    "market": "KRW-DOGE",
    "ticker": "DOGE",
    "name": "도지코인",
-   "price": 77.9,
-   "t": 1796254237003
+   "price": 78.0,
+   "t": 1796254457600
   }
  ],
- "new": [
-  "KRW-SOL|pattern|CRASH_START|1796252400000",
-  "KRW-DOGE|pattern|CRASH_START|1796252400000"
- ],
+ "new": [],
  "listings": []
 }

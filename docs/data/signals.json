@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T08:30+09:00",
+ "updated_at": "2026-12-03T08:34+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
@@ -27,20 +27,18 @@
    },
    "김치프리미엄": {
     "score": 0.0,
-    "note": "+0.02%"
+    "note": "+0.12%"
    }
   }
  },
- "errors": [
-  "https://api-manager.upbit.com/api/v1/announcements 실패: HTTP 403"
- ],
+ "errors": [],
  "coins": [
   {
    "market": "KRW-BTC",
    "name": "비트코인",
    "ticker": "BTC",
    "buy_price": 88180264,
-   "price": 79677000.0,
+   "price": 79644000.0,
    "status": {
     "close": 80306000.0,
     "date": "2026-12-01",
