@@ -366,6 +366,7 @@ class TestEndToEnd(unittest.TestCase):
         for k, v in fakes.items():
             setattr(upbit, k, v)
         orig_d, orig_m, orig_s, orig_l = derivs.fetch, run.macro.collect, notify.send, run.movers.fetch_listings
+        run.movers.LISTINGS_ON_SERVER = True
         run.movers.fetch_listings = lambda gj, now: [dict(id=1, title="[거래] 테스트(TST) 디지털 자산 추가", posted=None, tickers=["TST"],
                                                          start=dict(t=(now + 86400) * 1000, timeKnown=True))]
         derivs.fetch = lambda t: None
@@ -395,6 +396,7 @@ class TestEndToEnd(unittest.TestCase):
                 setattr(upbit, k, v)
             derivs.fetch, run.macro.collect, notify.send, run.datetime = orig_d, orig_m, orig_s, orig_dt
             run.movers.fetch_listings = orig_l
+            run.movers.LISTINGS_ON_SERVER = False
         self.assertGreater(n1, 0)
         self.assertEqual(n2, 0)          # 같은 신호는 다시 보내지 않음
         self.assertEqual(len([x for x in sent if "특이 코인" in x[0]]), 1)   # 같은 봉의 특이 코인은 한 번만 알림

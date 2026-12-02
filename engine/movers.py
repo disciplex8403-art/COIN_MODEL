@@ -15,6 +15,7 @@ SCORE_TH = 80               # 점수표 알람 기준
 MIN_VAL_30M = 1e8           # 점수표 '30분 거래대금' 최소 기준 (원)
 MIN_VAL_24H_AVG = 3e7       # 4구간: 24시간 평균 30분 거래대금 하한 (원)
 KEEP_HOURS = 6              # movers.json 에 남기는 기록 시간
+LISTINGS_ON_SERVER = False  # 업비트 공지 서버가 GitHub 서버(해외 IP) 요청을 403으로 막아 꺼 둠 (앱에서 확인)
 LOOKBACK_BARS = 2           # Actions 지연 대비: 마지막 완성봉 2개까지 검사 (봉별 1회만 알림)
 
 MIN, BAR = 60, 1800         # 초

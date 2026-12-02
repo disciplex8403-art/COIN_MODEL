@@ -174,7 +174,7 @@ def main(argv=None):
         keep[movers.hit_key(h)] = h
     if new_hits and not a.no_notify:
         notify.send(f"특이 코인 {len(new_hits)}건", "\n\n".join(movers.alert_text(h) for h in new_hits), 4)
-    listings = movers.fetch_listings(net.get_json, ts)
+    listings = movers.fetch_listings(net.get_json, ts) if movers.LISTINGS_ON_SERVER else []
     if listings is None:
         listings = prev_mv.get("listings") or []
     new_ls = [x for x in listings if f"LIST|{x['id']}" not in sent and (not x["start"] or x["start"]["t"] > ts * 1000)]
