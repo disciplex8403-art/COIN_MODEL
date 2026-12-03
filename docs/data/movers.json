@@ -1,9 +1,147 @@
 {
- "updated_at": "2026-12-03T11:00+09:00",
+ "updated_at": "2026-12-03T11:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796263800000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.3배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-6.82%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 10,
+     "max": 15,
+     "txt": "-0.64%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-8.89%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "14.4억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-BREV",
+   "ticker": "BREV",
+   "name": "브레비스",
+   "price": 78.2,
+   "t": 1796265038389
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796262600000,
+   "dir": 1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "13.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+9.64%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.24%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+10.44%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "11.4억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-BREV",
+   "ticker": "BREV",
+   "name": "브레비스",
+   "price": 78.2,
+   "t": 1796265038389
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796263200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +14.84% (≥8%)",
+    "거래량 29.1배 (≥3.5)",
+    "윗꼬리 비율 0.67 (≥0.55)"
+   ],
+   "market": "KRW-BREV",
+   "ticker": "BREV",
+   "name": "브레비스",
+   "price": 78.2,
+   "t": 1796265038389
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796262600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +12.97% (≥8%)",
+    "거래량 31.2배 (≥3.5)",
+    "RSI 84.2 (≥78)"
+   ],
+   "market": "KRW-BREV",
+   "ticker": "BREV",
+   "name": "브레비스",
+   "price": 78.2,
+   "t": 1796265038389
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1826,8 +1964,10 @@
   }
  ],
  "new": [
-  "KRW-USDT|pattern|CRASH_START|1796262000000",
-  "KRW-CT|pattern|SURGE_START|1796262000000"
+  "KRW-BREV|score|-1|1796263800000",
+  "KRW-BREV|score|1|1796262600000",
+  "KRW-BREV|pattern|SHORT_TOP|1796263200000",
+  "KRW-BREV|pattern|SHORT_TOP|1796262600000"
  ],
  "listings": []
 }
