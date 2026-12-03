@@ -1,9 +1,164 @@
 {
- "updated_at": "2026-12-03T16:30+09:00",
+ "updated_at": "2026-12-03T17:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796283000000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (16.90 → 16.70)",
+    "거래량 3.8배 (≥3.0)",
+    "음봉 몸통비율 1.00 (≥0.65)"
+   ],
+   "market": "KRW-WLFI",
+   "ticker": "WLFI",
+   "name": "월드리버티파이낸셜",
+   "price": 16.7,
+   "t": 1796284847333
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796283000000,
+   "dir": 1,
+   "score": 95,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "8.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+9.07%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+5.71%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+4.98%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "28.2억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-USDS",
+   "ticker": "USDS",
+   "name": "유에스디에스",
+   "price": 4496.0,
+   "t": 1796284847333
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796283000000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+5.19%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 0,
+     "max": 15,
+     "txt": "-4.44%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.90%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "24.2억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 5230.0,
+   "t": 1796284847333
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796284200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +33.35% (≥8%)",
+    "거래량 6.4배 (≥3.5)",
+    "RSI 81.1 (≥78)"
+   ],
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 5230.0,
+   "t": 1796284847333
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796283000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +37.65% (≥8%)",
+    "거래량 13.8배 (≥3.5)",
+    "RSI 78.8 (≥78)"
+   ],
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 5230.0,
+   "t": 1796284847333
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2026,7 +2181,11 @@
   }
  ],
  "new": [
-  "KRW-SOL|pattern|CRASH_START|1796281200000"
+  "KRW-WLFI|pattern|CRASH_START|1796283000000",
+  "KRW-USDS|score|1|1796283000000",
+  "KRW-EGLD|score|1|1796283000000",
+  "KRW-EGLD|pattern|SHORT_TOP|1796284200000",
+  "KRW-EGLD|pattern|SHORT_TOP|1796283000000"
  ],
  "listings": []
 }
