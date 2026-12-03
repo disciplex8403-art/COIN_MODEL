@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-04T04:30+09:00",
+ "updated_at": "2026-12-04T05:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796326200000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "0.5"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-3.45%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-2.46%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.17%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.3억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-HYPE",
+   "ticker": "HYPE",
+   "name": "하이퍼리퀴드",
+   "price": 85850.0,
+   "t": 1796328048983
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -141,198 +193,10 @@
    "name": "오피셜트럼프",
    "price": 1150.0,
    "t": 1796308242420
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796305200000,
-   "dir": 1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.1배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 5,
-     "max": 15,
-     "txt": "1.7"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+2.06%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 10,
-     "max": 15,
-     "txt": "+0.74%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+1.50%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "5.0억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-TRUMP",
-   "ticker": "TRUMP",
-   "name": "오피셜트럼프",
-   "price": 1093.0,
-   "t": 1796306448381
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796305200000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +20.97% (≥8%)",
-    "거래량 8.5배 (≥3.5)",
-    "RSI 80.5 (≥78)"
-   ],
-   "market": "KRW-CKB",
-   "ticker": "CKB",
-   "name": "너보스",
-   "price": 1.41,
-   "t": 1796306448381
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796302200000,
-   "dir": 1,
-   "score": 87,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "12.4배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.8"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+13.02%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+1.67%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 2,
-     "max": 10,
-     "txt": "+0.25%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "76.8억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-USDS",
-   "ticker": "USDS",
-   "name": "유에스디에스",
-   "price": 4805.0,
-   "t": 1796304919034
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796302800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +16.54% (≥8%)",
-    "거래량 4.0배 (≥3.5)",
-    "윗꼬리 비율 0.57 (≥0.55)"
-   ],
-   "market": "KRW-ALGO",
-   "ticker": "ALGO",
-   "name": "알고랜드",
-   "price": 144.0,
-   "t": 1796304919034
-  },
-  {
-   "kind": "score",
-   "stage": "live",
-   "barT": 1796304600000,
-   "dir": 1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 10,
-     "max": 25,
-     "txt": "2.1배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.0"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+2.35%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+1.62%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+5.41%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "13.0억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-NEAR",
-   "ticker": "NEAR",
-   "name": "니어프로토콜",
-   "price": 4446.0,
-   "t": 1796304919034
   }
  ],
- "new": [],
+ "new": [
+  "KRW-HYPE|score|-1|1796326200000"
+ ],
  "listings": []
 }
