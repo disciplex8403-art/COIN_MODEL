@@ -9,12 +9,8 @@
       "buy_price": 1269
     },
     {
-      "market": "KRW-WLFI",
-      "buy_price": 17.8
-    },
-    {
-      "market": "KRW-SANC",
-      "buy_price": 79
+      "market": "KRW-ETH",
+      "buy_price": 2200000
     }
   ]
 }
