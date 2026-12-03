@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T07:30+09:00",
+ "updated_at": "2026-12-04T07:34+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
    "name": "리추얼",
-   "price": 263.0,
-   "t": 1796337040650
+   "price": 259.0,
+   "t": 1796337250226
   },
   {
    "kind": "score",
@@ -105,8 +105,8 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "밈코인",
-   "price": 0.626,
-   "t": 1796337040650
+   "price": 0.628,
+   "t": 1796337250226
   },
   {
    "kind": "score",
@@ -161,9 +161,6 @@
    "t": 1796328048983
   }
  ],
- "new": [
-  "KRW-RITUAL|score|1|1796336400000",
-  "KRW-MEME2|score|1|1796336400000"
- ],
+ "new": [],
  "listings": []
 }
