@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T08:30+09:00",
+ "updated_at": "2026-12-04T08:43+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-SANC",
    "ticker": "SANC",
    "name": "생텀",
-   "price": 78.2,
-   "t": 1796340640199
+   "price": 77.9,
+   "t": 1796341380053
   },
   {
    "kind": "pattern",
@@ -72,8 +72,8 @@
    "market": "KRW-SANC",
    "ticker": "SANC",
    "name": "생텀",
-   "price": 78.2,
-   "t": 1796340640199
+   "price": 77.9,
+   "t": 1796341380053
   },
   {
    "kind": "score",
@@ -284,9 +284,6 @@
    "t": 1796328048983
   }
  ],
- "new": [
-  "KRW-SANC|score|1|1796340000000",
-  "KRW-SANC|pattern|SURGE_START|1796340000000"
- ],
+ "new": [],
  "listings": []
 }
