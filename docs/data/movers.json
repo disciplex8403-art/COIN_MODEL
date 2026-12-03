@@ -1,43 +1,561 @@
 {
- "updated_at": "2026-12-03T09:00+09:00",
+ "updated_at": "2026-12-03T09:06+09:00",
+ "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
   {
-   "kind": "pattern",
+   "kind": "score",
    "stage": "close",
-   "barT": 1796252400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "24시간 최저가 이탈 (96,200 → 95,400)",
-    "거래량 4.4배 (≥3.0)",
-    "음봉 몸통비율 0.75 (≥0.65)"
+   "barT": 1796255400000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+5.57%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+3.65%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+4.00%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "13.8억원"
+    }
    ],
-   "market": "KRW-SOL",
-   "ticker": "SOL",
-   "name": "솔라나",
-   "price": 95200.0,
-   "t": 1796256053797
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 345.0,
+   "t": 1796256407011
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796255400000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.12%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-0.78%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-2.89%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "2.3억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-POD",
+   "ticker": "POD",
+   "name": "돌핀",
+   "price": 507.0,
+   "t": 1796256407011
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796256000000,
+   "dir": -1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "10.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-3.05%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.91%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-4.90%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "4.5억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-EUL",
+   "ticker": "EUL",
+   "name": "오일러",
+   "price": 1335.0,
+   "t": 1796256407011
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796256000000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "-1.14%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 10,
+     "max": 15,
+     "txt": "-0.57%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-1.14%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3.3억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-WLFI",
+   "ticker": "WLFI",
+   "name": "월드리버티파이낸셜",
+   "price": 17.4,
+   "t": 1796256407011
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796256000000,
+   "dir": 1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "38.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "4.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.11%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+3.76%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.99%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8.9억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-CASHCAT",
+   "ticker": "CASHCAT",
+   "name": "캐시캣",
+   "price": 82.8,
+   "t": 1796256407011
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796255400000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "+1.55%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.34%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.65%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.2억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-BARD",
+   "ticker": "BARD",
+   "name": "롬바드",
+   "price": 97.6,
+   "t": 1796256407011
   },
   {
    "kind": "pattern",
    "stage": "close",
-   "barT": 1796252400000,
-   "dir": -1,
-   "label": "CRASH_START",
+   "barT": 1796255400000,
+   "dir": 1,
+   "label": "SURGE_START",
    "conds": [
-    "24시간 최저가 이탈 (78.30 → 77.90)",
-    "거래량 4.7배 (≥3.0)",
-    "음봉 몸통비율 0.67 (≥0.65)"
+    "변동성 수축(BB폭 하위25%)",
+    "48봉(8시간) 최고가 돌파 (98.20 → 98.50)",
+    "12봉(2시간) 상승률 +1.86% (<15%)",
+    "거래량 6.3배 (≥3.0)",
+    "양봉 몸통비율 0.77 (≥0.65)"
    ],
-   "market": "KRW-DOGE",
-   "ticker": "DOGE",
-   "name": "도지코인",
-   "price": 78.0,
-   "t": 1796256053797
+   "market": "KRW-BARD",
+   "ticker": "BARD",
+   "name": "롬바드",
+   "price": 97.6,
+   "t": 1796256407011
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796256000000,
+   "dir": 1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "180.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "4.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+8.63%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+9.40%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+7.48%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "27.4억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-SANC",
+   "ticker": "SANC",
+   "name": "생텀",
+   "price": 76.8,
+   "t": 1796256407011
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796256000000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "8.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "+1.45%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.45%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.31%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "4.1억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-SAHARA",
+   "ticker": "SAHARA",
+   "name": "사하라에이아이",
+   "price": 7.01,
+   "t": 1796256407011
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796256000000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "225.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "6.8"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+4.63%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 0,
+     "max": 15,
+     "txt": "-8.33%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+4.88%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "24.2억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-CP",
+   "ticker": "CP",
+   "name": "클러스터프로토콜",
+   "price": 8.14,
+   "t": 1796256407011
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796253600000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "5.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "+1.00%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.00%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.00%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "6,157만원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-BERA",
+   "ticker": "BERA",
+   "name": "베라체인",
+   "price": 101.0,
+   "t": 1796256407011
   }
  ],
- "new": [],
+ "new": [
+  "KRW-RITUAL|score|1|1796255400000",
+  "KRW-POD|score|-1|1796255400000",
+  "KRW-EUL|score|-1|1796256000000",
+  "KRW-WLFI|score|-1|1796256000000",
+  "KRW-CASHCAT|score|1|1796256000000",
+  "KRW-BARD|score|1|1796255400000",
+  "KRW-BARD|pattern|SURGE_START|1796255400000",
+  "KRW-SANC|score|1|1796256000000",
+  "KRW-SAHARA|score|1|1796256000000",
+  "KRW-CP|score|1|1796256000000",
+  "KRW-BERA|score|1|1796253600000"
+ ],
  "listings": []
 }
