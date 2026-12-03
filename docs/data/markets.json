@@ -1458,6 +1458,12 @@
   "english": "Polkadot"
  },
  {
+  "market": "KRW-MEME2",
+  "ticker": "MEME2",
+  "korean": "밈코인",
+  "english": "Memecoin"
+ },
+ {
   "market": "KRW-EDGE",
   "ticker": "EDGE",
   "korean": "디피니티브",
@@ -1612,6 +1618,12 @@
   "ticker": "MOODENG",
   "korean": "무뎅",
   "english": "Moo Deng"
+ },
+ {
+  "market": "KRW-RITUAL",
+  "ticker": "RITUAL",
+  "korean": "리추얼",
+  "english": "Ritual"
  },
  {
   "market": "KRW-XEC",
