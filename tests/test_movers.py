@@ -1,4 +1,4 @@
-"""특이 코인(점수표·30분봉 4구간)·상장 예정 로직 테스트 (합성 데이터)."""
+"""특이 코인(점수표·10분봉 4구간)·상장 예정 로직 테스트 (합성 데이터)."""
 import os
 import random
 import sys
@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from engine import movers as M  # noqa: E402
 
 BAR, MIN = M.BAR, M.MIN
-NOW = datetime(2026, 12, 3, 0, 20, tzinfo=timezone.utc).timestamp()     # 진행 중 봉 20분 경과
+NOW = datetime(2026, 12, 3, 0, 25, tzinfo=timezone.utc).timestamp()     # 진행 중 10분봉 5분 경과
 CS = int(NOW // BAR) * BAR
 
 
@@ -45,15 +45,16 @@ def relink(d):
 
 class TestScore(unittest.TestCase):
     def test_bins_and_total(self):
-        x = dict(rvol=5.2, z=3.1, r30=4.5, r5=1.6, r30p=1.0, r2h=3.0, val=2e8)
+        x = dict(rvol=5.2, z=3.1, r10=2.5, r5=0.8, r10p=1.0, r40=3.0, val=2e8)
         r = M.score2(x)
         self.assertEqual(r[1]["score"], 25 + 15 + 25 + 15 + 10 + 10)
+        self.assertEqual(r[1]["items"][2]["name"], "10분 변동률")
         self.assertFalse(r[1]["hot"])
-        x2 = dict(rvol=2.5, z=1.6, r30=1.5, r5=0.6, r30p=1.5, r2h=9.0, val=5e7)
+        x2 = dict(rvol=2.5, z=1.6, r10=0.7, r5=0.3, r10p=0.7, r40=5.0, val=1e7)
         r2 = M.score2(x2)[1]
         self.assertEqual([i["pts"] for i in r2["items"]], [10, 5, 5, 5, 0, 0])
         self.assertTrue(r2["hot"])
-        self.assertEqual(M.score2(dict(rvol=1, z=0, r30=-3.5, r5=-1.2, r30p=0, r2h=0, val=0))[-1]["score"], 20 + 10 + 10)
+        self.assertEqual(M.score2(dict(rvol=1, z=0, r10=-1.7, r5=-0.6, r10p=0, r40=0, val=0))[-1]["score"], 20 + 10 + 10)
 
     def test_live_surge_scores_high(self):
         d = series(199)
@@ -69,8 +70,8 @@ class TestScore(unittest.TestCase):
         self.assertGreaterEqual(live["score"], 80)
         self.assertEqual(len(live["items"]), 6)
 
-    def test_live_skipped_before_10min(self):
-        now = CS + 5 * MIN
+    def test_live_skipped_before_3min(self):
+        now = CS + 2 * MIN
         d = series(199)
         cur = dict(t=CS, o=1, h=1, l=1, c=1, v=1, val=1)
         self.assertEqual([h["stage"] for h in M.eval_score(d + [cur], ones(d, now), d[-1]["c"], now)], ["close"])
@@ -154,7 +155,8 @@ class TestScanAndText(unittest.TestCase):
 
         def fm(m, unit, count):
             calls.append(m)
-            return raw(d if unit == 30 else ones(d))
+            self.assertIn(unit, (1, M.BAR_MIN))
+            return raw(d if unit == M.BAR_MIN else ones(d))
         ticks = [dict(market="KRW-A", trade_price=d[-1]["c"], acc_trade_price_24h=10),
                  dict(market="KRW-B", trade_price=1, acc_trade_price_24h=1), dict(market="BTC-X", acc_trade_price_24h=99)]
         hits = M.scan(ticks, {"KRW-A": dict(korean="에이")}, fm, NOW, top_n=1)
@@ -164,7 +166,8 @@ class TestScanAndText(unittest.TestCase):
         self.assertEqual(crash["barT"], d[-1]["t"] * 1000)
         txt = M.alert_text(crash)
         self.assertIn("급락 초입", txt)
-        self.assertIn("24시간 최저가 이탈", txt)
+        self.assertIn("48봉(8시간) 최저가 이탈", txt)
+        self.assertIn("10분봉 확정", txt)
 
 
 class TestListings(unittest.TestCase):

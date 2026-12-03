@@ -24,7 +24,7 @@ def mk(closes, vols=None, start=START, spread=0.005):
 
 
 def crash_minutes(unit, now):
-    """업비트 분봉 원본 형식(최신 먼저). 30분봉 마지막 완성봉이 24시간 최저가를 장대음봉으로 이탈."""
+    """업비트 분봉 원본 형식(최신 먼저). 기준 봉(10분봉)의 마지막 완성봉이 48봉 최저가를 장대음봉으로 이탈."""
     step = unit * 60
     end = int(now // step) * step
     rows, p = [], 1000.0
@@ -34,7 +34,7 @@ def crash_minutes(unit, now):
         o = p
         c = o * (1 + (0.001 if k % 2 else -0.001))
         h, l, v = max(o, c) * 1.001, min(o, c) * 0.999, 1000.0
-        if unit == 30 and k == n - 2:          # 마지막 완성봉
+        if unit != 1 and k == n - 2:           # 마지막 완성봉
             c, h, l, v = o * 0.95, o * 1.001, o * 0.95 * 0.999, 4500.0
         rows.append(dict(candle_date_time_utc=datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"),
                          opening_price=o, high_price=h, low_price=l, trade_price=c,

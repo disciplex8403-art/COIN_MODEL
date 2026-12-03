@@ -85,15 +85,15 @@ button:disabled{opacity:.5}
 <h2>상장 예정 <span class="k">업비트 공지 · 7일 이내 거래지원 개시</span></h2>
 <div id="listings"><div class="sub">불러오는 중…</div></div>
 
-<h2>특이 코인 <span class="k">30분봉 실시간 스캔 · 점수 80점↑ 또는 4구간 조건</span></h2>
+<h2>특이 코인 <span class="k">10분봉 실시간 스캔 · 점수 80점↑ 또는 4구간 조건</span></h2>
 <div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button id="scanbtn">지금 스캔</button><label class="k" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="autoscan" style="width:auto"> 1분마다 자동</label><label class="k" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="sound" style="width:auto"> 알람 소리</label></div>
 <div class="sub" id="scanst"></div>
 <div id="movers"></div>
 <details class="card"><summary>스캔 설정</summary>
   <div class="set">
     <span>스캔 대상: 거래대금 상위 N개</span><input id="s_n" class="num" inputmode="numeric">
-    <span>점수표 '30분 거래대금' 최소 기준(원)</span><input id="s_v2" class="num" inputmode="numeric">
-    <span>4구간 판별: 24시간 평균 30분 거래대금 하한(원)</span><input id="s_v3" class="num" inputmode="numeric">
+    <span>점수표 '10분 거래대금' 최소 기준(원)</span><input id="s_v2" class="num" inputmode="numeric">
+    <span>4구간 판별: 직전 48봉 평균 10분 거래대금 하한(원)</span><input id="s_v3" class="num" inputmode="numeric">
     <span>알람 점수 기준</span><input id="s_th" class="num" inputmode="numeric">
   </div>
   <div class="row" style="margin-top:8px;justify-content:flex-start"><button id="s_save">설정 저장</button><button id="s_clear">특이 코인 기록 지우기</button></div>
@@ -204,10 +204,10 @@ function statesBlock(c){
   return wrap}
 function stateLine(st){if(!st)return"";return `RSI ${st.rsi??"-"} · 50일선 ${st.vs_sma50??"-"} · 150일EMA ${st.vs_ema150??"-"} · ${st.cross_20_100??""}`}
 
-// ---------- 특이 코인: 실시간 스캐너 (점수표 80점↑ + 30분봉 4구간) / 상장 예정
+// ---------- 특이 코인: 실시간 스캐너 (점수표 80점↑ + 10분봉 4구간) / 상장 예정
 const CS=window.CoinScan, UPB="https://api.upbit.com/v1", NOTICE="https://api-manager.upbit.com/api/v1/announcements";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const cfgN=()=>parseInt(ls.get("s_n"))||30, cfgV2=()=>parseFloat(ls.get("s_v2"))||1e8, cfgV3=()=>parseFloat(ls.get("s_v3"))||3e7, cfgTh=()=>parseFloat(ls.get("s_th"))||80;
+const cfgN=()=>parseInt(ls.get("s_n"))||30, cfgV2=()=>parseFloat(ls.get("s_v2"))||3e7, cfgV3=()=>parseFloat(ls.get("s_v3"))||1e7, cfgTh=()=>parseFloat(ls.get("s_th"))||80;
 const HIT_KEEP=6*3600e3, KST=9*3600e3, WD="일월화수목금토";
 const hhmm=t=>{const d=new Date(t+KST);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")};
 const mdw=t=>{const d=new Date(t+KST);return `${d.getUTCMonth()+1}/${d.getUTCDate()}(${WD[d.getUTCDay()]})`};
@@ -233,12 +233,12 @@ async function topMarkets(n){
 }
 async function analyze(tk){
   const m=tk.market,now=Date.now();
-  const b30=CS.toBars(await upget(`/candles/minutes/30?market=${m}&count=200`));
-  const b1=CS.toBars(await upget(`/candles/minutes/1?market=${m}&count=200`));
+  const bb=CS.toBars(await upget(`/candles/minutes/${CS.BARMIN}?market=${m}&count=200`));
+  const b1=CS.toBars(await upget(`/candles/minutes/1?market=${m}&count=100`));
   const base={market:m,ticker:m.split("-")[1],name:nameOf(m),price:tk.trade_price,t:now},out=[];
-  const sc=CS.evalScore(b30,b1,tk.trade_price,now,cfgV2()).filter(h=>h.score>=cfgTh()).sort((a,b)=>b.score-a.score);
+  const sc=CS.evalScore(bb,b1,tk.trade_price,now,cfgV2()).filter(h=>h.score>=cfgTh()).sort((a,b)=>b.score-a.score);
   if(sc.length){const h={...base,...sc[0]};delete h.raw;out.push(h)}
-  for(const p of CS.evalPattern(b30,now,cfgV3()))out.push({...p,...base}); // base.name(코인명) 우선
+  for(const p of CS.evalPattern(bb,now,cfgV3()))out.push({...p,...base}); // base.name(코인명) 우선
   return out;
 }
 
@@ -251,9 +251,9 @@ function processHits(found){
   const meta=jls("alarms",{}),now=Date.now(),ring=[];
   for(const h of found){
     hits=hits.filter(x=>hitKey(x)!==hitKey(h));hits.unshift(h);
-    if(h.kind==="score"){ // 같은 코인·같은 방향 30분 내 1회, 점수가 10점 이상 오르면 재알림
+    if(h.kind==="score"){ // 같은 코인·같은 방향 10분(한 봉) 내 1회, 점수가 10점 이상 오르면 재알림
       const k=`${h.market}|S|${h.dir}`,p=meta[k];
-      if(!p||now-p.t>=30*60e3||h.score>=p.score+10){meta[k]={t:now,score:h.score};ring.push(h)}
+      if(!p||now-p.t>=10*60e3||h.score>=p.score+10){meta[k]={t:now,score:h.score};ring.push(h)}
     }else{const k=`${h.market}|P|${h.label}|${h.barT}`;if(!meta[k]){meta[k]={t:now};ring.push(h)}}
   }
   hits=hits.filter(x=>now-x.t<24*3600e3).slice(0,80);ls.set("hits",JSON.stringify(hits));
@@ -290,6 +290,7 @@ let engineMv=null;
 async function loadEngine(){ // GitHub 엔진(30분마다)이 저장한 결과: 앱이 꺼져 있던 동안의 특이 코인도 목록에 합침
   try{engineMv=await dget("movers.json")}catch(e){engineMv=null;return}
   const now=Date.now();let ch=false;
+  if(engineMv.bar_min!==CS.BARMIN)return; // 기준 봉이 다른 예전 결과는 무시
   for(const h of engineMv.hits||[]){
     if(!h||now-h.t>=HIT_KEEP)continue;
     const i=hits.findIndex(x=>hitKey(x)===hitKey(h));
@@ -306,8 +307,8 @@ function renderMovers(){
   for(const h of list){
     const has=watch.some(w=>w.market===h.market),up=h.dir>0;
     const badges=h.kind==="score"
-      ?[el("span",{class:"badge "+(up?"up":"dn")},`점수표 ${h.label} ${h.score}점`),el("span",{class:"badge"},h.stage==="live"?"장중·잠정":"30분봉 확정"),h.hot?el("span",{class:"badge hot"},`과열 주의 (2시간 ${up?"+":"−"}8%↑)`):""]
-      :[el("span",{class:"badge "+(up?"up":"dn")},`4구간 ${labelName(h)} (${h.label})`),el("span",{class:"badge"},"30분봉 확정")];
+      ?[el("span",{class:"badge "+(up?"up":"dn")},`점수표 ${h.label} ${h.score}점`),el("span",{class:"badge"},h.stage==="live"?"장중·잠정":"10분봉 확정"),h.hot?el("span",{class:"badge hot"},`과열 주의 (40분 ${up?"+":"−"}4%↑)`):""]
+      :[el("span",{class:"badge "+(up?"up":"dn")},`4구간 ${labelName(h)} (${h.label})`),el("span",{class:"badge"},"10분봉 확정")];
     const why=h.kind==="score"?h.items.map(i=>`${i.name} ${i.txt} → ${i.pts}/${i.max}점`):h.conds;
     card.append(el("div",{class:"hit"},
       el("div",{class:"row"},el("span",{},el("b",{},h.name)," ",el("span",{class:"k"},h.ticker)),
@@ -359,13 +360,14 @@ function renderListings(){
 }
 
 function scanInit(){
+  if(ls.get("scan_ver")!=="10m"){ls.set("s_v2","");ls.set("s_v3","");ls.set("hits","[]");hits=[];ls.set("scan_ver","10m")} // 30분봉 시절 설정·기록 초기화
   $("autoscan").checked=ls.get("auto")!=="0";$("sound").checked=ls.get("sound")!=="0";
   $("s_n").value=cfgN();$("s_v2").value=cfgV2();$("s_v3").value=cfgV3();$("s_th").value=cfgTh();
   $("autoscan").onchange=()=>ls.set("auto",$("autoscan").checked?"1":"0");
   $("sound").onchange=()=>{ls.set("sound",$("sound").checked?"1":"0");unlockAudio()};
   $("scanbtn").onclick=()=>{unlockAudio();scan()};
   $("toast").onclick=hideToast;
-  $("s_save").onclick=()=>{const n=Math.max(5,Math.min(150,parseInt($("s_n").value)||30));ls.set("s_n",n);ls.set("s_v2",parseFloat($("s_v2").value.replace(/,/g,""))||1e8);ls.set("s_v3",parseFloat($("s_v3").value.replace(/,/g,""))||3e7);ls.set("s_th",parseFloat($("s_th").value)||80);scanInit2();$("msg").textContent="스캔 설정 저장됨";renderMovers()};
+  $("s_save").onclick=()=>{const n=Math.max(5,Math.min(150,parseInt($("s_n").value)||30));ls.set("s_n",n);ls.set("s_v2",parseFloat($("s_v2").value.replace(/,/g,""))||3e7);ls.set("s_v3",parseFloat($("s_v3").value.replace(/,/g,""))||1e7);ls.set("s_th",parseFloat($("s_th").value)||80);scanInit2();$("msg").textContent="스캔 설정 저장됨";renderMovers()};
   $("s_clear").onclick=()=>{hits=[];ls.set("hits","[]");renderMovers()};
   renderMovers();loadEngine();loadListings();scan();
   setInterval(()=>{if($("autoscan").checked&&document.visibilityState==="visible")scan()},60e3);
