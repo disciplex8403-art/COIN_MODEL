@@ -1,9 +1,216 @@
 {
- "updated_at": "2026-12-03T18:30+09:00",
+ "updated_at": "2026-12-03T19:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796290200000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (75,100,000 → 74,547,000)",
+    "거래량 5.2배 (≥3.0)",
+    "음봉 몸통비율 0.84 (≥0.65)"
+   ],
+   "market": "KRW-BTC",
+   "ticker": "BTC",
+   "name": "비트코인",
+   "price": 75038000.0,
+   "t": 1796292051309
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796290200000,
+   "dir": 1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.2"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+9.68%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+6.15%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+9.68%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "14.4억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-MEME2",
+   "ticker": "MEME2",
+   "name": "밈코인",
+   "price": 0.718,
+   "t": 1796292051309
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796290200000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (1,211 → 1,204)",
+    "거래량 5.3배 (≥3.0)",
+    "음봉 몸통비율 0.69 (≥0.65)"
+   ],
+   "market": "KRW-XRP",
+   "ticker": "XRP",
+   "name": "엑스알피(리플)",
+   "price": 1208.0,
+   "t": 1796292051309
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796290200000,
+   "dir": -1,
+   "score": 81,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "5.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.2"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "-1.28%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.91%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 6,
+     "max": 10,
+     "txt": "-0.65%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8.3억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-XLM",
+   "ticker": "XLM",
+   "name": "스텔라루멘",
+   "price": 155.0,
+   "t": 1796292051309
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796290200000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "-1.67%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.39%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-1.95%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "5.9억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-ONDO",
+   "ticker": "ONDO",
+   "name": "온도파이낸스",
+   "price": 356.0,
+   "t": 1796292051309
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796290200000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (357.0 → 354.0)",
+    "거래량 5.3배 (≥3.0)",
+    "음봉 몸통비율 0.75 (≥0.65)"
+   ],
+   "market": "KRW-ONDO",
+   "ticker": "ONDO",
+   "name": "온도파이낸스",
+   "price": 356.0,
+   "t": 1796292051309
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1900,62 +2107,15 @@
    "name": "액시스로보틱스",
    "price": 100.0,
    "t": 1796274048322
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796268000000,
-   "dir": 1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 10,
-     "max": 25,
-     "txt": "2.9배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.2"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+3.21%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+2.17%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+3.21%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "8.2억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-SAHARA",
-   "ticker": "SAHARA",
-   "name": "사하라에이아이",
-   "price": 6.98,
-   "t": 1796270450370
   }
  ],
  "new": [
-  "KRW-ALGO|pattern|SHORT_TOP|1796287800000"
+  "KRW-BTC|pattern|CRASH_START|1796290200000",
+  "KRW-MEME2|score|1|1796290200000",
+  "KRW-XRP|pattern|CRASH_START|1796290200000",
+  "KRW-XLM|score|-1|1796290200000",
+  "KRW-ONDO|score|-1|1796290200000",
+  "KRW-ONDO|pattern|CRASH_START|1796290200000"
  ],
  "listings": []
 }
