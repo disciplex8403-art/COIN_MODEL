@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-03T23:30+09:00",
+ "updated_at": "2026-12-04T00:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796308200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +12.54% (≥8%)",
+    "거래량 4.9배 (≥3.5)",
+    "RSI 78.0 (≥78)"
+   ],
+   "market": "KRW-TRUMP",
+   "ticker": "TRUMP",
+   "name": "오피셜트럼프",
+   "price": 1154.0,
+   "t": 1796310048525
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1375,9 +1392,7 @@
   }
  ],
  "new": [
-  "KRW-TRUMP|score|1|1796307000000",
-  "KRW-TRUMP|score|1|1796306400000",
-  "KRW-TRUMP|pattern|SHORT_TOP|1796307000000"
+  "KRW-TRUMP|pattern|SHORT_TOP|1796308200000"
  ],
  "listings": []
 }
