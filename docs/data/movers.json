@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T00:00+09:00",
+ "updated_at": "2026-12-04T00:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1391,8 +1391,6 @@
    "t": 1796290250005
   }
  ],
- "new": [
-  "KRW-TRUMP|pattern|SHORT_TOP|1796308200000"
- ],
+ "new": [],
  "listings": []
 }
