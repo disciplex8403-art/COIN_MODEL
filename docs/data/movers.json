@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T22:30+09:00",
+ "updated_at": "2026-12-03T22:35+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-USDS",
    "ticker": "USDS",
    "name": "유에스디에스",
-   "price": 4806.0,
-   "t": 1796304645768
+   "price": 4805.0,
+   "t": 1796304919034
   },
   {
    "kind": "pattern",
@@ -70,8 +70,60 @@
    "market": "KRW-ALGO",
    "ticker": "ALGO",
    "name": "알고랜드",
-   "price": 147.0,
-   "t": 1796304645768
+   "price": 144.0,
+   "t": 1796304919034
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796304600000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.35%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.62%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+5.41%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "13.0억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-NEAR",
+   "ticker": "NEAR",
+   "name": "니어프로토콜",
+   "price": 4446.0,
+   "t": 1796304919034
   },
   {
    "kind": "score",
@@ -1288,7 +1340,7 @@
   }
  ],
  "new": [
-  "KRW-ALGO|pattern|SHORT_TOP|1796302800000"
+  "KRW-NEAR|score|1|1796304600000"
  ],
  "listings": []
 }
