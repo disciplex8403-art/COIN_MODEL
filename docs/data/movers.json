@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T17:00+09:00",
+ "updated_at": "2026-12-03T17:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -19,7 +19,7 @@
    "ticker": "WLFI",
    "name": "월드리버티파이낸셜",
    "price": 16.7,
-   "t": 1796284847333
+   "t": 1796285446272
   },
   {
    "kind": "score",
@@ -70,8 +70,8 @@
    "market": "KRW-USDS",
    "ticker": "USDS",
    "name": "유에스디에스",
-   "price": 4496.0,
-   "t": 1796284847333
+   "price": 4350.0,
+   "t": 1796285446272
   },
   {
    "kind": "score",
@@ -122,8 +122,8 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 5230.0,
-   "t": 1796284847333
+   "price": 4960.0,
+   "t": 1796285446272
   },
   {
    "kind": "pattern",
@@ -139,8 +139,8 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 5230.0,
-   "t": 1796284847333
+   "price": 4960.0,
+   "t": 1796285446272
   },
   {
    "kind": "pattern",
@@ -156,8 +156,8 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 5230.0,
-   "t": 1796284847333
+   "price": 4960.0,
+   "t": 1796285446272
   },
   {
    "kind": "pattern",
@@ -2090,102 +2090,8 @@
    "name": "브레비스",
    "price": 78.2,
    "t": 1796265038389
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796260800000,
-   "dir": 1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.0배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.0"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+6.24%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+2.64%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+7.85%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "9.4억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-VANA",
-   "ticker": "VANA",
-   "name": "바나",
-   "price": 953.0,
-   "t": 1796263248523
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796262000000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (1,344 → 1,343)",
-    "거래량 3.0배 (≥3.0)",
-    "음봉 몸통비율 1.00 (≥0.65)"
-   ],
-   "market": "KRW-USDT",
-   "ticker": "USDT",
-   "name": "테더",
-   "price": 1343.0,
-   "t": 1796263248523
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796262000000,
-   "dir": 1,
-   "label": "SURGE_START",
-   "conds": [
-    "변동성 수축(BB폭 하위25%)",
-    "48봉(8시간) 최고가 돌파 (187.0 → 188.0)",
-    "12봉(2시간) 상승률 +3.30% (<15%)",
-    "거래량 5.3배 (≥3.0)",
-    "양봉 몸통비율 0.67 (≥0.65)"
-   ],
-   "market": "KRW-CT",
-   "ticker": "CT",
-   "name": "콘크리트",
-   "price": 186.0,
-   "t": 1796263248523
   }
  ],
- "new": [
-  "KRW-WLFI|pattern|CRASH_START|1796283000000",
-  "KRW-USDS|score|1|1796283000000",
-  "KRW-EGLD|score|1|1796283000000",
-  "KRW-EGLD|pattern|SHORT_TOP|1796284200000",
-  "KRW-EGLD|pattern|SHORT_TOP|1796283000000"
- ],
+ "new": [],
  "listings": []
 }
