@@ -1,0 +1,112 @@
+"""규칙 검증(백테스트) 테스트 (합성 일봉)."""
+import json
+import math
+import os
+import sys
+import tempfile
+import unittest
+from datetime import date, datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from engine import backtest as BT, net  # noqa: E402
+
+TODAY = date(2026, 12, 4)
+
+
+def daily(n=500, seed=0):
+    """오르내림이 있는 일봉 (오래된 것부터, 오늘 봉 포함)."""
+    out, p = [], 1000.0
+    for k in range(n):
+        d = TODAY - timedelta(days=n - 1 - k)
+        drift = 0.03 * math.sin(k / 9.0 + seed) + 0.004 * math.cos(k / 2.3)
+        o, c = p, p * (1 + drift)
+        out.append(dict(t=d, o=o, h=max(o, c) * 1.01, l=min(o, c) * 0.99, c=c, v=100 + 80 * (k % 7 == 0)))
+        p = c
+    return out
+
+
+class TestRun(unittest.TestCase):
+    def setUp(self):
+        self.c = daily()
+        self.fd = lambda m, total: self.c[-total:]
+
+    def test_events_and_stats(self):
+        r = BT.run("KRW-XRP", "2026-06-01", "2026-11-30", "리플", today=TODAY, fetch_daily=self.fd, fetch_dv=lambda t: None)
+        self.assertNotIn("error", r)
+        self.assertEqual(r["start"], "2026-06-01")
+        self.assertEqual(r["end"], "2026-11-30")
+        self.assertEqual(len(r["prices"]), (date(2026, 11, 30) - date(2026, 6, 1)).days + 1)
+        self.assertTrue(r["events"], "이 데이터에서는 신호가 나야 함")
+        for e in r["events"]:
+            self.assertTrue("2026-06-01" <= e["date"] <= "2026-11-30")
+            self.assertNotEqual(e["rule_id"], 1)
+            i = [p[0] for p in r["prices"]].index(e["date"])
+            if e["fwd"]["7"] is not None and i + 7 < len(r["prices"]):
+                self.assertAlmostEqual(e["fwd"]["7"], (r["prices"][i + 7][1] / e["price"] - 1) * 100, places=1)
+        st = r["stats"]
+        self.assertTrue(st)
+        keys = [(s["enough"], s["hit"] if s["hit"] is not None else -1) for s in st]
+        self.assertEqual(keys, sorted(keys, reverse=True))           # 신뢰도 높은 순
+        for s in st:
+            self.assertEqual(s["n"], len([e for e in r["events"] if e["rule_id"] == s["rule_id"] and e["side"] == s["side"]]))
+
+    def test_end_capped_to_yesterday_and_errors(self):
+        r = BT.run("KRW-XRP", "2026-11-20", "2026-12-31", today=TODAY, fetch_daily=self.fd, fetch_dv=lambda t: None)
+        self.assertEqual(r["end"], "2026-12-03")
+        self.assertIn("error", BT.run("KRW-XRP", "2026-12-04", "2026-12-04", today=TODAY, fetch_daily=self.fd, fetch_dv=lambda t: None))
+        short = lambda m, total: self.c[-20:]  # noqa: E731
+        self.assertIn("60일", BT.run("KRW-NEW", "2026-11-20", "2026-12-01", today=TODAY, fetch_daily=short, fetch_dv=lambda t: None)["error"])
+
+    def test_stats_direction(self):
+        ev = [dict(rule_id=2, side="BUY", fwd={"1": 1, "3": 2, "7": 5, "14": 1}),
+              dict(rule_id=2, side="BUY", fwd={"1": 1, "3": 2, "7": -1, "14": 1}),
+              dict(rule_id=2, side="BUY", fwd={"1": 1, "3": 2, "7": 3, "14": None}),
+              dict(rule_id=8, side="SELL", fwd={"1": -1, "3": -2, "7": -4, "14": -1})]
+        st = BT.stats(ev)
+        self.assertEqual((st[0]["rule_id"], st[0]["side"], st[0]["hit"], st[0]["n"]), (2, "BUY", 66.67, 3))
+        self.assertTrue(st[0]["enough"])
+        sell = [s for s in st if s["side"] == "SELL"][0]
+        self.assertEqual((sell["hit"], sell["avg"]["7"], sell["enough"]), (100.0, 4.0, False))   # 매도는 하락이 '적중'
+        self.assertEqual(st[0]["avg"]["14"], 1.0)                                                  # 없는 값은 평균에서 제외
+
+
+class TestProcess(unittest.TestCase):
+    def test_request_to_result_and_cleanup(self):
+        c = daily()
+        orig = BT.upbit.fetch_daily, BT.derivs.fetch
+        BT.upbit.fetch_daily, BT.derivs.fetch = (lambda m, total: c[-total:]), (lambda t: None)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                os.makedirs(os.path.join(d, "bt"))
+                json.dump([dict(market="KRW-XRP", korean="리플")], open(os.path.join(d, "markets.json"), "w"))
+                now = datetime(2026, 12, 4, 3, 0, tzinfo=timezone.utc)
+                rid = f"{int(now.timestamp() * 1000)}-xrp"
+                json.dump(dict(market="KRW-XRP", start="2026-10-01", end="2026-11-30"), open(os.path.join(d, "bt", f"req_{rid}.json"), "w"))
+                json.dump(dict(market="KRW-X", start="bad", end="2026-11-30"), open(os.path.join(d, "bt", f"req_{rid}-bad.json"), "w"))
+                old = os.path.join(d, "bt", f"{int((now.timestamp() - 8 * 86400) * 1000)}-old.json")
+                json.dump({}, open(old, "w"))
+                done = BT.process(d, today=TODAY, now=now)
+                self.assertEqual(sorted(done), sorted([rid, f"{rid}-bad"]))
+                res = json.load(open(os.path.join(d, "bt", f"{rid}.json")))
+                self.assertEqual((res["id"], res["name"], res["request"]["market"]), (rid, "리플", "KRW-XRP"))
+                self.assertIn("분석 실패", json.load(open(os.path.join(d, "bt", f"{rid}-bad.json")))["error"])
+                self.assertFalse([p for p in os.listdir(os.path.join(d, "bt")) if p.startswith("req_")])
+                self.assertFalse(os.path.exists(old))                                              # 7일 지난 결과 삭제
+        finally:
+            BT.upbit.fetch_daily, BT.derivs.fetch = orig
+
+
+class TestDerivsQuiet(unittest.TestCase):
+    def test_fallback_errors_not_logged(self):
+        from engine import derivs
+
+        def blocked(t):
+            net.LOG.append("https://api.bybit.com/v5/market/open-interest 실패: HTTP 403")
+            return [], []
+        n = len(net.LOG)
+        self.assertIsNone(derivs.fetch("SANC", [("Bybit", blocked), ("Binance", blocked)]))
+        self.assertEqual(len(net.LOG), n)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

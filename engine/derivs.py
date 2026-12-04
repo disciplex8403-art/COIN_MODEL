@@ -56,12 +56,17 @@ def normalize(funding, oi, source):
 
 
 def fetch(ticker, providers=None):
-    for name, fn in (providers or PROVIDERS):
-        try:
-            f, oi = fn(ticker)
-        except Exception as e:  # noqa
-            net.LOG.append(f"{name} {ticker} 파생 데이터 오류: {type(e).__name__}")
-            continue
-        if f:
-            return normalize(f, oi, name)
-    return None
+    """여러 거래소를 순서대로 시도. 선물이 없는 코인이거나 해외 거래소가 GitHub 서버(미국 IP)를 막는 경우가 흔해서
+    실패 기록은 '데이터 수집 경고'에 남기지 않는다. 못 받으면 None -> 앱 카드에 '선물 데이터 없음'으로 표시."""
+    mark = len(net.LOG)
+    try:
+        for name, fn in (providers or PROVIDERS):
+            try:
+                f, oi = fn(ticker)
+            except Exception:  # noqa
+                continue
+            if f:
+                return normalize(f, oi, name)
+        return None
+    finally:
+        del net.LOG[mark:]

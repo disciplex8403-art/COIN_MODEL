@@ -61,6 +61,11 @@ nav.tabs .dot{position:absolute;top:5px;left:calc(50% + 9px);min-width:16px;heig
 .mdet{padding:4px 2px 10px;border-bottom:1px solid var(--bd);background:var(--bg);border-radius:8px;margin:0 -6px;padding:8px 10px}
 .mlist>:last-child{border-bottom:0}
 .more{width:100%;margin-top:6px}
+select{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:inherit;font:inherit}
+input[type=date]{padding:7px 8px}
+table.bt{width:100%;border-collapse:collapse;font-size:12.5px}table.bt th{color:var(--mut);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1px solid var(--bd)}
+table.bt td{padding:6px 3px;border-bottom:1px solid var(--bd);vertical-align:middle}table.bt tr[data-i]{cursor:pointer}
+table.bt tr.few{opacity:.5}table.bt tr.on{background:var(--bg);outline:2px solid var(--ac);opacity:1}
 iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)}
 </style>
 </head>
@@ -121,7 +126,17 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
 <!-- 2. 특이 코인 -->
 <section class="tab" id="t2">
   <h2>특이 코인 <span class="k">10분봉 · 점수 80점↑ 또는 4구간 · 최근 6시간</span></h2>
-  <div class="row" style="justify-content:flex-start"><button id="scanbtn" class="sm">지금 스캔</button><span class="sub" id="scanst"></span></div>
+  <div class="row" style="justify-content:flex-start"><button id="scanbtn" class="sm">지금 스캔</button><button id="btbtn" class="sm">📊 분석</button><span class="sub" id="scanst"></span></div>
+  <div class="card" id="btpanel" hidden>
+    <div class="row"><b>규칙 검증 분석</b><button class="sm" id="bt_close">닫기</button></div>
+    <div class="k" style="margin:2px 0 8px">특이 코인을 골라, 기간 동안 12개 매수·매도 규칙(일봉) 중 어떤 규칙이 잘 맞았는지 봅니다. 계산은 GitHub에서 1~2분 걸립니다.</div>
+    <select id="bt_coin"></select>
+    <div id="btpre" style="margin:8px 0 6px;display:flex;gap:6px;flex-wrap:wrap"><button class="sm" data-d="30">1개월</button><button class="sm" data-d="90">3개월</button><button class="sm" data-d="180">6개월</button><button class="sm" data-d="365">1년</button></div>
+    <div class="row"><input type="date" id="bt_start"><span class="k">~</span><input type="date" id="bt_end"></div>
+    <div class="row" style="margin-top:8px;justify-content:flex-start"><button class="pri" id="bt_go">분석 시작</button><span class="sub" id="bt_st"></span></div>
+    <div id="bt_recent" style="margin-top:6px"></div>
+    <div id="bt_res" style="margin-top:8px"></div>
+  </div>
   <div id="movers"></div>
   <h2>상장 예정 <span class="k">업비트 공지 · 7일 이내 거래지원 개시</span></h2>
   <div id="listings"><div class="sub">불러오는 중…</div></div>
@@ -242,6 +257,7 @@ function renderFav(){
           el("div",{class:"k num"},`저항 ${t.next_resistance?`${fmt(t.next_resistance.price)} (${t.next_resistance.label})`:"-"} · 지지 ${t.next_support?`${fmt(t.next_support.price)} (${t.next_support.label})`:"-"}`),
           ...Object.entries(t.factors).map(([k,f])=>el("div",{class:"k"},`${k} ${f.score??"-"} (가중 ${f.weight}) ${f.note||""}`)),
           el("div",{class:"k",style:"margin-top:4px"},`기준 종가 ${fmt(t.close)} · ${t.base_date} 마감 · ${t.note}`)));
+      if(!s.deriv_source)card.append(el("div",{class:"k",style:"margin-top:4px"},"선물 데이터 없음 (해외 선물 미상장 등) — 펀딩비 전략(6·12번)과 목표가의 펀딩비 항목은 빠집니다."));
     }else card.append(el("div",{class:"k",style:"margin-top:6px"},analysisNote(w,s)));
     box.append(card);
   });
@@ -391,13 +407,18 @@ async function scan(){
 let engineMv=null;
 async function loadEngine(){ // GitHub 엔진(30분마다)이 저장한 결과: 앱이 꺼져 있던 동안의 특이 코인도 목록에 합침
   try{engineMv=await dget("movers.json")}catch(e){engineMv=null;return}
-  const now=Date.now();let ch=false;
+  const now=Date.now();let ch=false;const add=[];
   if(engineMv.bar_min!==CS.BARMIN)return; // 기준 봉이 다른 예전 결과는 무시
   for(const h of engineMv.hits||[]){
     if(!h||now-h.t>=HIT_KEEP)continue;
     const i=hits.findIndex(x=>hitKey(x)===hitKey(h));
-    if(i<0){hits.push({...h,src:"engine"});ch=true}else if(hits[i].t<h.t){hits[i]={...h,src:"engine"};ch=true}
+    if(i<0){hits.push({...h,src:"engine"});ch=true;add.push(h)}else if(hits[i].t<h.t){hits[i]={...h,src:"engine"};ch=true;add.push(h)}
   }
+  // 앱이 꺼져 있던 동안 서버가 잡은 것 중 최근 40분 이내 + 아직 안 알린 것만 알림
+  const meta=jls("alarms",{}),ring=add.filter(h=>now-h.t<40*60e3&&!meta["E|"+hitKey(h)+"|"+h.barT]);
+  for(const h of ring)meta["E|"+hitKey(h)+"|"+h.barT]={t:now};ls.set("alarms",JSON.stringify(meta));
+  if(ring.length){const by=new Map();for(const h of ring){if(!by.has(h.market))by.set(h.market,[]);by.get(h.market).push(h)}
+    alarm(`특이 코인 ${by.size}개 (서버 감지)`,[...by.values()].slice(0,5).map(hs=>`${watch.some(w=>w.market===hs[0].market)?"★":""}${hs[0].name} ${hs.map(shortLabel).join("·")}`).join(" / "),ring[0].dir>0?"":"dnc",ring[0].dir)}
   if(ch){ls.set("hits",JSON.stringify(hits.slice(0,80)));renderMovers();updDots()}
   if(listErr&&engineMv.listings){listings=engineMv.listings;listErr="";renderListings()}
 }
@@ -426,7 +447,8 @@ function renderMovers(){
 }
 function detail(g,fav){
   const d=el("div",{class:"mdet"},el("div",{class:"row"},el("span",{class:"num"},el("span",{class:"k"},"현재가 "),`${fmt(g.price)}원`),
-    el("button",{class:"sm",onclick:e=>{e.stopPropagation();addWatch(g.market)}},fav?"★ 즐겨찾기 중":"☆ 즐겨찾기 추가")));
+    el("span",{},el("button",{class:"sm",onclick:e=>{e.stopPropagation();btOpen(g.market)}},"📊 분석")," ",
+      el("button",{class:"sm",onclick:e=>{e.stopPropagation();addWatch(g.market)}},fav?"★ 즐겨찾기 중":"☆ 즐겨찾기 추가"))));
   for(const h of g.list){
     const up=h.dir>0,why=h.kind==="score"?h.items.filter(i=>i.pts).map(i=>`${i.name} ${i.txt} → ${i.pts}/${i.max}점`):h.conds;
     d.append(el("div",{style:"margin-top:8px"},
@@ -538,6 +560,124 @@ $("holdings").onclick=async()=>{
 $("ukeysave").onclick=()=>{ls.set("ukey",$("ukey").value.trim());ls.set("usec",$("usec").value.trim());$("msg").textContent="업비트 키 저장됨 (이 기기에만 보관)"};
 $("ukeydel").onclick=()=>{ls.set("ukey","");ls.set("usec","");$("ukey").value="";$("usec").value="";holdings=null;$("hold").hidden=true;render();$("msg").textContent="업비트 키 삭제됨"};
 
+// ---------- 즐찾 신호 알림 (새로 생긴 전략 신호 → 휴대폰 알림). 처음 실행 때는 기존 신호를 '본 것'으로만 기록
+function notifySignals(){
+  if(!signals||!signals.coins)return;
+  const seen=jls("sigseen",null),first=!seen,now=Date.now(),S=seen||{},fresh=[];
+  for(const c of signals.coins){
+    if(!watch.some(w=>w.market===c.market))continue;
+    for(const s of c.signals||[]){const k=`${c.market}|${s.key||s.rule_id+"|"+s.side+"|"+s.stage}`;if(!S[k]){S[k]=now;fresh.push([c,s])}}
+  }
+  for(const k in S)if(now-S[k]>4*86400e3)delete S[k];
+  ls.set("sigseen",JSON.stringify(S));
+  if(first||!fresh.length)return;
+  const by=new Map();for(const[c,s]of fresh){if(!by.has(c.market))by.set(c.market,{c,l:[]});by.get(c.market).l.push(s)}
+  const lines=[...by.values()].map(({c,l})=>`${c.name} ${l.map(s=>`${s.side==="BUY"?"매수":"매도"}(규칙${s.rule_id})`).join("·")}`);
+  alarm(`즐겨찾기 신호 ${fresh.length}건`,lines.join(" / "),fresh[0][1].side==="BUY"?"lst":"",fresh[0][1].side==="BUY"?1:-1);
+}
+
+// ---------- 규칙 검증(분석): 요청 파일을 GitHub에 올리면 엔진(Actions)이 계산해 결과를 저장
+const BT={market:"",cur:null,sel:null,timer:null};
+const ymd=t=>new Date(t+KST).toISOString().slice(0,10);
+function btOpen(market){
+  const p=$("btpanel");p.hidden=false;if(market)BT.market=market;
+  if(!$("bt_end").value){const y=ymd(Date.now()-864e5);$("bt_end").value=y;btPreset(90)}
+  btCoins();btRecent();p.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function btCoins(){
+  const sel=$("bt_coin"),now=Date.now(),seen=new Set(),opts=[];
+  for(const h of [...hits].sort((a,b)=>b.t-a.t))if(now-h.t<HIT_KEEP&&!seen.has(h.market)){seen.add(h.market);opts.push([h.market,`${h.name} (${h.ticker}) · ${shortLabel(h)}`])}
+  if(BT.market&&!seen.has(BT.market))opts.unshift([BT.market,`${nameOf(BT.market)} (${tickOf(BT.market)})`]);
+  sel.replaceChildren(...(opts.length?opts.map(([m,t])=>el("option",{value:m},t)):[el("option",{value:""},"특이 코인 목록이 비어 있습니다")]));
+  if(BT.market)sel.value=BT.market;
+}
+function btPreset(days){const e=Date.parse($("bt_end").value||ymd(Date.now()-864e5));$("bt_start").value=ymd(e-days*864e5);
+  document.querySelectorAll("#btpre button").forEach(b=>b.classList.toggle("pri",+b.dataset.d===days))}
+async function btStart(){
+  const m=$("bt_coin").value,s=$("bt_start").value,e=$("bt_end").value,st=$("bt_st");
+  if(!m){st.textContent="분석할 코인을 고르세요.";return}
+  if(!s||!e||s>e){st.textContent="기간을 확인하세요 (시작일 ≤ 종료일).";return}
+  const tok=ls.get("token"),repo=ls.get("repo")||DEFAULT_REPO,br=ls.get("branch")||"main";
+  if(!tok){st.textContent="분석은 GitHub에서 계산합니다. 즐겨찾기 탭 > 설정 > GitHub 저장 설정에 토큰을 먼저 넣어 주세요.";return}
+  const id=`${Date.now()}-${tickOf(m).toLowerCase()}`;
+  const body=JSON.stringify({market:m,start:s,end:e,requested_at:new Date().toISOString()});
+  $("bt_go").disabled=true;st.textContent="분석 요청 보내는 중…";
+  try{
+    const r=await fetch(`https://api.github.com/repos/${repo}/contents/docs/data/bt/req_${id}.json`,{method:"PUT",
+      headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"},
+      body:JSON.stringify({message:`backtest: ${tickOf(m)} ${s}~${e}`,content:btoa(String.fromCharCode(...new TextEncoder().encode(body))),branch:br})});
+    if(!r.ok)throw new Error(r.status===401||r.status===403?`권한 없음(${r.status}) — 토큰 권한을 확인하세요`:`HTTP ${r.status}`);
+    const L=jls("btlist",[]);L.unshift({id,market:m,name:nameOf(m),start:s,end:e});ls.set("btlist",JSON.stringify(L.slice(0,8)));
+    btWait(id);
+  }catch(err){st.textContent="요청 실패: "+err.message;$("bt_go").disabled=false}
+}
+function btWait(id){
+  clearInterval(BT.timer);const t0=Date.now(),st=$("bt_st");let busy=false;
+  const tick=async()=>{
+    const sec=Math.round((Date.now()-t0)/1000);
+    if(sec>420){clearInterval(BT.timer);st.textContent="시간이 오래 걸립니다. 잠시 뒤 '최근 분석'에서 다시 열어 보세요.";$("bt_go").disabled=false;return}
+    st.textContent=`GitHub에서 계산 중… ${sec}초 (보통 1~2분)`;
+    if(busy||sec<25)return;busy=true;
+    try{const r=await dget(`bt/${id}.json`);clearInterval(BT.timer);$("bt_go").disabled=false;st.textContent="";btShow(r);btRecent()}catch(e){}
+    busy=false;
+  };
+  tick();BT.timer=setInterval(tick,5000);
+}
+async function btLoad(id){const st=$("bt_st");st.textContent="불러오는 중…";
+  try{btShow(await dget(`bt/${id}.json`));st.textContent=""}catch(e){st.textContent="아직 결과가 없거나 7일이 지나 삭제되었습니다.";btWait(id)}}
+function btRecent(){
+  const L=jls("btlist",[]),b=$("bt_recent");b.replaceChildren();
+  if(L.length)b.append(el("span",{class:"k"},"최근 분석 "),...L.map(x=>el("button",{class:"sm",style:"margin:2px",onclick:()=>btLoad(x.id)},`${tickOf(x.market)} ${x.start.slice(2)}~${x.end.slice(2)}`)));
+}
+const SIDE={BUY:"매수",SELL:"매도"};
+function btShow(r){
+  BT.cur=r;BT.sel=null;const box=$("bt_res");box.replaceChildren();
+  if(r.error){box.append(el("div",{class:"err"},r.error));return}
+  const top=r.stats.find(s=>s.enough);
+  box.append(el("div",{class:"row"},el("b",{},`${r.name} (${tickOf(r.market)})`),el("span",{class:"k"},`${r.start} ~ ${r.end}`)),
+    el("div",{class:"k"},`기간 수익률 `,el("span",{class:r.baseline>=0?"pu":"pd"},`${r.baseline>=0?"+":""}${r.baseline}%`),` · 신호 ${r.events.length}건 · 분석 ${r.generated_at.slice(5,16).replace("T"," ")}`),
+    el("div",{style:"margin:8px 0;font-size:14px"},...(top?["가장 주효한 규칙: ",el("b",{},`규칙 ${top.rule_id} ${top.rule} (${SIDE[top.side]})`),` — 7일 뒤 적중 ${top.hit}% (${top.n_eval}건), 평균 ${top.avg["7"]>=0?"+":""}${top.avg["7"]}%`]:["표본(규칙당 3건 이상)이 부족해 어떤 규칙이 주효했는지 판단하기 어렵습니다. 기간을 늘려 보세요."])),
+    el("div",{id:"bt_chart"}),el("div",{class:"k",id:"bt_leg"}));
+  if(!r.deriv_source)box.append(el("div",{class:"k"},"선물 데이터 없음 — 규칙 6·12(펀딩비)는 평가되지 않았습니다."));
+  const tb=el("table",{class:"bt"},el("tr",{},...["순위","규칙","건수","7일 적중","평균 3일","평균 7일"].map(h=>el("th",{},h))));
+  r.stats.forEach((s,i)=>{
+    const tr=el("tr",{class:s.enough?"":"few",onclick:()=>{BT.sel=BT.sel===i?null:i;btDraw();btEvents()}},
+      el("td",{},String(i+1)),el("td",{},el("span",{class:"tag "+(s.side==="BUY"?"buy":"sell")},SIDE[s.side]),`${s.rule_id}. ${s.rule}`),
+      el("td",{class:"num"},String(s.n)),el("td",{class:"num"},s.hit==null?"-":`${s.hit}%`),
+      el("td",{class:"num"},pc(s.avg["3"])),el("td",{class:"num"},pc(s.avg["7"])));
+    tr.dataset.i=i;tb.append(tr);
+  });
+  box.append(el("h2",{},"규칙별 성과 ",el("span",{class:"k"},"신뢰도 높은 순 · 줄을 누르면 차트에 그 규칙만 표시")),r.stats.length?tb:el("div",{class:"k"},"이 기간에 발생한 신호가 없습니다."),
+    el("div",{id:"bt_ev"}),el("p",{class:"sub"},r.note+" 흐린 줄은 표본 3건 미만. 매도 신호의 수익률은 '하락 폭'(매도했다면 피한 손실)입니다."));
+  btDraw();
+}
+const pc=v=>v==null?"-":`${v>=0?"+":""}${v}%`;
+function btDraw(){
+  const r=BT.cur,W=360,H=210,L=44,R=8,T=12,B=26,ps=r.prices,n=ps.length;
+  const lo=Math.min(...ps.map(p=>p[1])),hi=Math.max(...ps.map(p=>p[1])),pad=(hi-lo)*0.08||hi*0.02;
+  const y0=lo-pad,y1=hi+pad,X=i=>L+(n<2?0:i*(W-L-R)/(n-1)),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B),idx=Object.fromEntries(ps.map((p,i)=>[p[0],i]));
+  const sel=BT.sel==null?null:r.stats[BT.sel];
+  const evs=r.events.filter(e=>!sel||(e.rule_id===sel.rule_id&&e.side===sel.side));
+  const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg"),add=(tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.append(e);return e};
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("style","width:100%;height:auto;display:block");
+  for(const v of [y0+pad,(y0+y1)/2,y1-pad]){add("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"var(--bd)","stroke-width":1});add("text",{x:L-4,y:Y(v)+3,"text-anchor":"end","font-size":9,fill:"var(--mut)"},fmt(v))}
+  add("path",{d:ps.map((p,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(""),fill:"none",stroke:"var(--tx)","stroke-width":1.4});
+  add("text",{x:L,y:H-8,"font-size":9,fill:"var(--mut)"},r.start);add("text",{x:W-R,y:H-8,"text-anchor":"end","font-size":9,fill:"var(--mut)"},r.end);
+  for(const e of evs){const i=idx[e.date];if(i==null)continue;const x=X(i),y=Y(e.price),b=e.side==="BUY",o=b?9:-9;
+    const tri=b?`${x},${y+o-5} ${x-4.5},${y+o+3} ${x+4.5},${y+o+3}`:`${x},${y+o+5} ${x-4.5},${y+o-3} ${x+4.5},${y+o-3}`;
+    add("polygon",{points:tri,fill:b?"var(--buy)":"var(--sell)",opacity:sel?1:.8});}
+  $("bt_chart").replaceChildren(svg);
+  $("bt_leg").textContent=sel?`표시 중: 규칙 ${sel.rule_id} ${sel.rule} (${SIDE[sel.side]}) ${evs.length}건 — 다시 누르면 전체`:`▲ 매수 신호 ▼ 매도 신호 (전체 ${evs.length}건)`;
+  document.querySelectorAll("table.bt tr[data-i]").forEach(tr=>tr.classList.toggle("on",+tr.dataset.i===BT.sel));
+}
+function btEvents(){
+  const r=BT.cur,b=$("bt_ev");b.replaceChildren();if(BT.sel==null)return;const s=r.stats[BT.sel];
+  const ev=r.events.filter(e=>e.rule_id===s.rule_id&&e.side===s.side),sg=s.side==="BUY"?1:-1;
+  b.append(el("div",{class:"card",style:"margin-top:6px"},el("div",{class:"k"},`규칙 ${s.rule_id} ${SIDE[s.side]} 신호 ${ev.length}건 (7일 뒤 결과)`),
+    ...ev.map(e=>{const v=e.fwd["7"];return el("div",{class:"sig"},el("span",{class:v==null?"k":(sg*v>0?"pu":"pd")},v==null?"7일 미경과 ":(sg*v>0?"✔ 적중 ":"✘ 빗나감 ")),
+      `${e.date} · ${fmt(e.price)}원 → 7일 뒤 ${pc(v)}`,el("small",{},e.text))})));
+}
+
 // ---------- 저장 (즐겨찾기 → GitHub). 토큰이 있으면 추가·삭제 때 자동 저장
 const payload=()=>JSON.stringify({coins:watch.map(w=>({...w}))},null,2)+"\n";
 let saveT=null;
@@ -570,7 +710,7 @@ function pollSignals(){
   },s*1000));
 }
 async function refreshSignals(quiet){
-  try{signals=await dget("signals.json");try{savedMarkets=new Set(((await dget("watchlist.json")).coins||[]).map(c=>c.market))}catch(e){}render();return true}
+  try{signals=await dget("signals.json");try{savedMarkets=new Set(((await dget("watchlist.json")).coins||[]).map(c=>c.market))}catch(e){}render();notifySignals();return true}
   catch(e){if(!quiet)msg("새로고침 실패: 네트워크나 토큰을 확인하세요.");return false}
 }
 $("q").addEventListener("input",search);
@@ -597,6 +737,12 @@ async function init(){
   try { signals = await dget("signals.json"); } catch(e){ signals = null; }
   render();
   scanInit();
+  notifySignals();
+  $("btbtn").onclick=()=>{const p=$("btpanel");if(p.hidden)btOpen();else p.hidden=true};
+  $("bt_close").onclick=()=>{$("btpanel").hidden=true};
+  $("bt_go").onclick=btStart;
+  $("bt_coin").onchange=()=>{BT.market=$("bt_coin").value};
+  document.querySelectorAll("#btpre button").forEach(b=>b.onclick=()=>btPreset(+b.dataset.d));
 }
 init();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

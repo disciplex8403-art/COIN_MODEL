@@ -1,0 +1,36 @@
+name: rule-backtest
+
+# 앱의 '분석' 버튼이 docs/data/bt/req_<id>.json 을 커밋하면 실행되어 docs/data/bt/<id>.json 결과를 저장한다.
+on:
+  push:
+    paths:
+      - "docs/data/bt/req_*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rule-backtest
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Backtest requested rules
+        run: python -m engine.backtest --data docs/data
+      - name: Commit results
+        run: |
+          git config user.name "coin-signal-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A docs/data/bt
+          git diff --cached --quiet && exit 0
+          git commit -m "data: rule backtest [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
