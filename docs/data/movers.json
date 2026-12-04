@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T11:30+09:00",
+ "updated_at": "2026-12-04T11:59+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -18,8 +18,94 @@
    "market": "KRW-USDS",
    "ticker": "USDS",
    "name": "유에스디에스",
-   "price": 5260.0,
-   "t": 1796351442102
+   "price": 5185.0,
+   "t": 1796353178909
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796351400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +29.88% (≥8%)",
+    "거래량 7.4배 (≥3.5)",
+    "RSI 78.0 (≥78)"
+   ],
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 6530.0,
+   "t": 1796353178909
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796352000000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.3배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.81%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.35%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-2.37%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.2억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-CASHCAT",
+   "ticker": "CASHCAT",
+   "name": "캐시캣",
+   "price": 65.8,
+   "t": 1796353178909
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796352000000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (66.40 → 65.70)",
+    "거래량 5.0배 (≥3.0)",
+    "음봉 몸통비율 0.83 (≥0.65)"
+   ],
+   "market": "KRW-CASHCAT",
+   "ticker": "CASHCAT",
+   "name": "캐시캣",
+   "price": 65.8,
+   "t": 1796353178909
   },
   {
    "kind": "score",
@@ -2104,8 +2190,9 @@
   }
  ],
  "new": [
-  "KRW-USDS|pattern|SHORT_TOP|1796350200000",
-  "KRW-EGLD|score|1|1796349600000"
+  "KRW-EGLD|pattern|SHORT_TOP|1796351400000",
+  "KRW-CASHCAT|score|-1|1796352000000",
+  "KRW-CASHCAT|pattern|CRASH_START|1796352000000"
  ],
  "listings": []
 }
