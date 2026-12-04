@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T17:57+09:00",
+ "updated_at": "2026-12-04T18:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -18,8 +18,8 @@
    "market": "KRW-DOGE",
    "ticker": "DOGE",
    "name": "도지코인",
-   "price": 75.0,
-   "t": 1796374637185
+   "price": 75.3,
+   "t": 1796374845213
   },
   {
    "kind": "score",
@@ -70,8 +70,8 @@
    "market": "KRW-HYPE",
    "ticker": "HYPE",
    "name": "하이퍼리퀴드",
-   "price": 84200.0,
-   "t": 1796374637185
+   "price": 84400.0,
+   "t": 1796374845213
   },
   {
    "kind": "pattern",
@@ -87,8 +87,60 @@
    "market": "KRW-HYPE",
    "ticker": "HYPE",
    "name": "하이퍼리퀴드",
-   "price": 84200.0,
-   "t": 1796374637185
+   "price": 84400.0,
+   "t": 1796374845213
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796374200000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "+1.50%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.50%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+4.19%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "2.6억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-HYPE",
+   "ticker": "HYPE",
+   "name": "하이퍼리퀴드",
+   "price": 84400.0,
+   "t": 1796374845213
   },
   {
    "kind": "score",
@@ -935,28 +987,10 @@
    "name": "캐시캣",
    "price": 66.3,
    "t": 1796353253116
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796350200000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +11.44% (≥8%)",
-    "거래량 4.4배 (≥3.5)",
-    "윗꼬리 비율 0.59 (≥0.55)"
-   ],
-   "market": "KRW-USDS",
-   "ticker": "USDS",
-   "name": "유에스디에스",
-   "price": 5185.0,
-   "t": 1796353178909
   }
  ],
  "new": [
-  "KRW-HYPE|score|-1|1796373600000",
-  "KRW-HYPE|pattern|CRASH_START|1796373600000"
+  "KRW-HYPE|score|1|1796374200000"
  ],
  "listings": []
 }
