@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T19:30+09:00",
+ "updated_at": "2026-12-04T19:57+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-ENA",
    "ticker": "ENA",
    "name": "에테나",
-   "price": 133.0,
-   "t": 1796380241293
+   "price": 132.0,
+   "t": 1796381848103
   },
   {
    "kind": "score",
@@ -105,8 +105,77 @@
    "market": "KRW-XLM",
    "ticker": "XLM",
    "name": "스텔라루멘",
-   "price": 154.0,
-   "t": 1796380241293
+   "price": 153.0,
+   "t": 1796381848103
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796380200000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.03%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.83%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.73%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "4.0억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 3829.0,
+   "t": 1796381848103
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796380800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +8.76% (≥8%)",
+    "거래량 7.8배 (≥3.5)",
+    "RSI 79.7 (≥78)"
+   ],
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 3829.0,
+   "t": 1796381848103
   },
   {
    "kind": "score",
@@ -781,167 +850,11 @@
    "name": "빅타임",
    "price": 6.94,
    "t": 1796360445303
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796356200000,
-   "dir": 1,
-   "score": 100,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "25.3배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.7"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+10.87%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+4.34%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+2.67%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "26.6억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-BIGTIME",
-   "ticker": "BIGTIME",
-   "name": "빅타임",
-   "price": 7.16,
-   "t": 1796358642071
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796356200000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +25.56% (≥8%)",
-    "거래량 49.0배 (≥3.5)",
-    "RSI 92.7 (≥78)"
-   ],
-   "market": "KRW-BIGTIME",
-   "ticker": "BIGTIME",
-   "name": "빅타임",
-   "price": 7.16,
-   "t": 1796358642071
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796356800000,
-   "dir": 1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "12.9배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.3"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+5.79%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 10,
-     "max": 15,
-     "txt": "+0.56%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 0,
-     "max": 10,
-     "txt": "-5.08%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "33.7억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-BIGTIME",
-   "ticker": "BIGTIME",
-   "name": "빅타임",
-   "price": 7.16,
-   "t": 1796358642071
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796356800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +33.33% (≥8%)",
-    "거래량 28.1배 (≥3.5)",
-    "RSI 94.3 (≥78)"
-   ],
-   "market": "KRW-BIGTIME",
-   "ticker": "BIGTIME",
-   "name": "빅타임",
-   "price": 7.16,
-   "t": 1796358642071
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796357400000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +31.89% (≥8%)",
-    "거래량 7.4배 (≥3.5)",
-    "RSI 89.4 (≥78)"
-   ],
-   "market": "KRW-BIGTIME",
-   "ticker": "BIGTIME",
-   "name": "빅타임",
-   "price": 7.16,
-   "t": 1796358642071
   }
  ],
  "new": [
-  "KRW-ENA|score|1|1796379600000",
-  "KRW-XLM|score|1|1796379600000",
-  "KRW-PIEVERSE|score|1|1796378400000"
+  "KRW-PIEVERSE|score|1|1796380200000",
+  "KRW-PIEVERSE|pattern|SHORT_TOP|1796380800000"
  ],
  "listings": []
 }
