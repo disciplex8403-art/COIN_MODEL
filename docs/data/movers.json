@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T08:43+09:00",
+ "updated_at": "2026-12-04T09:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-SANC",
    "ticker": "SANC",
    "name": "생텀",
-   "price": 77.9,
-   "t": 1796341380053
+   "price": 77.5,
+   "t": 1796342452529
   },
   {
    "kind": "pattern",
@@ -72,8 +72,60 @@
    "market": "KRW-SANC",
    "ticker": "SANC",
    "name": "생텀",
-   "price": 77.9,
-   "t": 1796341380053
+   "price": 77.5,
+   "t": 1796342452529
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796341800000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "-1.58%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.75%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-1.98%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.3억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 3500.0,
+   "t": 1796342452529
   },
   {
    "kind": "score",
@@ -284,6 +336,8 @@
    "t": 1796328048983
   }
  ],
- "new": [],
+ "new": [
+  "KRW-PIEVERSE|score|-1|1796341800000"
+ ],
  "listings": []
 }
