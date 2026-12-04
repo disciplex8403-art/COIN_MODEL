@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T17:00+09:00",
+ "updated_at": "2026-12-04T17:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,77 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 5800.0,
-   "t": 1796371246499
+   "price": 5910.0,
+   "t": 1796373042388
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796370600000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.8"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-7.35%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-8.15%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-16.82%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "12.8억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-USDS",
+   "ticker": "USDS",
+   "name": "유에스디에스",
+   "price": 4522.0,
+   "t": 1796373042388
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796372400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (74.90 → 74.70)",
+    "거래량 3.9배 (≥3.0)",
+    "음봉 몸통비율 1.00 (≥0.65)"
+   ],
+   "market": "KRW-DOGE",
+   "ticker": "DOGE",
+   "name": "도지코인",
+   "price": 74.6,
+   "t": 1796373042388
   },
   {
    "kind": "score",
@@ -106,58 +175,6 @@
    "ticker": "EGLD",
    "name": "멀티버스엑스",
    "price": 5800.0,
-   "t": 1796371246499
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796370600000,
-   "dir": -1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.5배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 5,
-     "max": 15,
-     "txt": "1.8"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-7.35%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-8.15%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-16.82%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "12.8억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-USDS",
-   "ticker": "USDS",
-   "name": "유에스디에스",
-   "price": 4324.0,
    "t": 1796371246499
   },
   {
@@ -814,116 +831,10 @@
    "name": "유에스디에스",
    "price": 5185.0,
    "t": 1796353178909
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796349600000,
-   "dir": 1,
-   "score": 100,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "9.8배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.3"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+12.65%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+7.39%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+12.65%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "28.5억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-EGLD",
-   "ticker": "EGLD",
-   "name": "멀티버스엑스",
-   "price": 6610.0,
-   "t": 1796351442102
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796348400000,
-   "dir": -1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "4.7배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.5"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-3.03%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-4.48%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-4.57%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "3.3억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-CKB",
-   "ticker": "CKB",
-   "name": "너보스",
-   "price": 1.28,
-   "t": 1796349647450
   }
  ],
  "new": [
-  "KRW-EGLD|score|-1|1796370600000",
-  "KRW-EGLD|score|1|1796370000000",
-  "KRW-USDS|score|-1|1796370600000"
+  "KRW-DOGE|pattern|CRASH_START|1796372400000"
  ],
  "listings": []
 }
