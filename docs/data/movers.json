@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-04T14:00+09:00",
+ "updated_at": "2026-12-04T14:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796361000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +30.11% (≥8%)",
+    "거래량 6.0배 (≥3.5)",
+    "윗꼬리 비율 0.74 (≥0.55)"
+   ],
+   "market": "KRW-BIGTIME",
+   "ticker": "BIGTIME",
+   "name": "빅타임",
+   "price": 7.0,
+   "t": 1796362240821
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2376,166 +2393,10 @@
    "name": "생텀",
    "price": 77.5,
    "t": 1796342452529
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796336400000,
-   "dir": 1,
-   "score": 100,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "9.5배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.4"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+12.03%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+10.20%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+6.79%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "6.0억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 253.0,
-   "t": 1796338849909
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796336400000,
-   "dir": 1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "5.1배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 5,
-     "max": 15,
-     "txt": "1.8"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 20,
-     "max": 25,
-     "txt": "+1.62%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+1.29%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+1.46%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "1.3억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-MEME2",
-   "ticker": "MEME2",
-   "name": "밈코인",
-   "price": 0.627,
-   "t": 1796338849909
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796337000000,
-   "dir": -1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "5.0배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.6"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-2.96%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-1.13%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-15.00%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "4.4억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 253.0,
-   "t": 1796338849909
   }
  ],
  "new": [
-  "KRW-BIGTIME|score|-1|1796358600000"
+  "KRW-BIGTIME|pattern|SHORT_TOP|1796361000000"
  ],
  "listings": []
 }
