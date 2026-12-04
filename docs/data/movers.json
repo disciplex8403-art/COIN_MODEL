@@ -1,9 +1,113 @@
 {
- "updated_at": "2026-12-05T07:19+09:00",
+ "updated_at": "2026-12-05T07:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796422800000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "9.6배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "1.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "-1.98%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.59%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-1.19%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "5,280만원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-MEME2",
+   "ticker": "MEME2",
+   "name": "밈코인",
+   "price": 0.496,
+   "t": 1796423448973
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796422800000,
+   "dir": 1,
+   "score": 95,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "11.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+4.65%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.68%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+5.58%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.0억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-VANA",
+   "ticker": "VANA",
+   "name": "바나",
+   "price": 787.0,
+   "t": 1796423448973
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -527,6 +631,9 @@
    "t": 1796405440617
   }
  ],
- "new": [],
+ "new": [
+  "KRW-MEME2|score|-1|1796422800000",
+  "KRW-VANA|score|1|1796422800000"
+ ],
  "listings": []
 }
