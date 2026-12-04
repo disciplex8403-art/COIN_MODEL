@@ -70,6 +70,38 @@ class TestRun(unittest.TestCase):
         self.assertEqual(st[0]["avg"]["14"], 1.0)                                                  # 없는 값은 평균에서 제외
 
 
+class TestForecast(unittest.TestCase):
+    def test_forecast_shape_and_order(self):
+        c = daily()
+        r = BT.run("KRW-XRP", "2026-06-01", "2026-12-03", today=TODAY, fetch_daily=lambda m, n: c[-n:], fetch_dv=lambda t: None)
+        f = r["forecast"]
+        self.assertEqual(f["base_date"], "2026-12-03")
+        self.assertEqual([h["h"] for h in f["horizons"]], [1, 3, 7])
+        for h in f["horizons"]:
+            self.assertTrue(0 <= h["p_up"] <= 100)
+            p = h["price"]
+            self.assertTrue(p["p10"] <= p["p25"] <= p["p50"] <= p["p75"] <= p["p90"])
+            self.assertAlmostEqual(p["p50"], f["price"] * (1 + h["ret"]["p50"] / 100), delta=f["price"] * 1e-3)
+
+    def test_no_signal_equals_base(self):
+        c = [dict(t=TODAY - timedelta(days=400 - k), o=100.0, h=101.0, l=99.0, c=100.0 * (1.01 if k % 2 else 1.0), v=100) for k in range(400)]
+        f = BT.forecast(c[:-1], [], [], [])
+        for h in f["horizons"]:
+            self.assertEqual((h["n_sig"], h["weight"]), (0, 0.0))
+            self.assertEqual(h["p_up"], h["p_up_base"])
+
+    def test_signal_shifts_probability(self):
+        c = daily()[:-1]
+        ev = [dict(rule_id=8, side="BUY", fwd={"1": 2.0, "3": 3.0, "7": 5.0, "14": 6.0}) for _ in range(20)]
+        st = BT.stats(ev)
+        f = BT.forecast(c, ev, [dict(rule_id=8, rule="50일선", side="BUY", date="2026-12-03", text="")], st)
+        h7 = [h for h in f["horizons"] if h["h"] == 7][0]
+        self.assertEqual(h7["n_sig"], 20)
+        self.assertAlmostEqual(h7["weight"], 0.8)
+        self.assertGreater(h7["p_up"], h7["p_up_base"])                    # 과거에 전부 오른 신호 -> 상승 확률 증가
+        self.assertEqual(f["active"][0]["hit"], 100.0)
+
+
 class TestProcess(unittest.TestCase):
     def test_request_to_result_and_cleanup(self):
         c = daily()

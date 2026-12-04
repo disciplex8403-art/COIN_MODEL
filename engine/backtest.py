@@ -58,12 +58,74 @@ def run(market, start, end, name=None, today=None, fetch_daily=None, fetch_dv=No
     period = [c for c in candles if s <= c["t"] <= e]
     if not period:
         return dict(error="선택한 기간에 일봉이 없습니다.")
+    st = stats(events)
+    active = _active(candles, name, dv)
     return dict(market=market, name=name, start=str(period[0]["t"]), end=str(period[-1]["t"]),
+                forecast=forecast(candles, events, active, st),
                 prices=[[str(c["t"]), c["c"]] for c in period],
                 baseline=_round(_ret(period[-1]["c"], period[0]["c"])),
-                events=events, stats=stats(events), deriv_source=(dv or {}).get("source"),
+                events=events, stats=st, deriv_source=(dv or {}).get("source"),
                 note=f"신뢰도 = 신호가 난 날 종가 대비 {MAIN_H}일 뒤 가격이 신호 방향(매수=상승, 매도=하락)으로 움직인 비율. "
                      f"같은 신호는 실제 알림처럼 일정 기간 한 번만 셉니다. 표본이 {MIN_N}건 미만이면 신뢰하기 어렵습니다.")
+
+
+FC_H = (1, 3, 7)        # 예측 기간(일)
+FC_BASE_DAYS = 365      # 기본 분포: 최근 1년 일봉
+FC_K = 5                # 신호 표본이 이 정도면 기본 분포와 반반 반영 (표본이 적을수록 기본 분포 쪽으로)
+FC_RECENT = 3           # 최근 3일 안에 난 신호를 '현재 활성 신호'로 봄
+
+
+def _active(candles, name, dv):
+    """가장 최근 마감 일봉 기준 최근 FC_RECENT 일 동안 난 신호 (규칙, 방향) 목록."""
+    out = {}
+    for i in range(max(60, len(candles) - FC_RECENT), len(candles)):
+        prefix, d = candles[:i + 1], candles[i]["t"]
+        nxt = d + timedelta(days=1)
+        x = Ctx(prefix, ind.to_weekly(prefix, nxt), ind.to_monthly(prefix, nxt))
+        for sg in evaluate(name, x, None, None, _dv_upto(dv, str(d)), True, None, None, include_rule1=False):
+            out[(sg.rule_id, sg.side)] = dict(rule_id=sg.rule_id, rule=sg.rule, side=sg.side, date=str(d), text=sg.text)
+    return list(out.values())
+
+
+def _q(v, p):
+    v = sorted(v)
+    if not v:
+        return None
+    k = (len(v) - 1) * p
+    f = int(k)
+    return v[f] + (v[min(f + 1, len(v) - 1)] - v[f]) * (k - f)
+
+
+def forecast(candles, events, active, st):
+    """앞으로 1·3·7일 뒤 가격의 확률 범위.
+    기본 = 최근 1년 h일 수익률 분포. 현재 활성 신호가 있으면, 그 규칙이 분석 기간에 신호 뒤 보인 h일 수익률을
+    표본 수 n 에 따라 w = n/(n+K) 만큼 반영 (상승 확률은 가중 평균, 가격 범위는 평균 차이만큼 이동)."""
+    last = candles[-1]
+    closes = [c["c"] for c in candles[-(FC_BASE_DAYS + max(FC_H)):]]
+    sig_ok = {(r["rule_id"], r["side"]): r for r in st}
+    used = [a for a in active if (a["rule_id"], a["side"]) in sig_ok]
+    out = []
+    for h in FC_H:
+        base = [(closes[i + h] / closes[i] - 1) * 100 for i in range(len(closes) - h)]
+        if len(base) < 20:
+            continue
+        cond = [e["fwd"][str(h)] for e in events for a in used
+                if e["rule_id"] == a["rule_id"] and e["side"] == a["side"] and e["fwd"][str(h)] is not None]
+        n = len(cond)
+        w = n / (n + FC_K) if n else 0.0
+        pb = sum(1 for v in base if v > 0) / len(base)
+        pc = sum(1 for v in cond if v > 0) / n if n else pb
+        shift = w * (sum(cond) / n - sum(base) / len(base)) if n else 0.0
+        q = {k: _q(base, p) + shift for k, p in (("p10", .1), ("p25", .25), ("p50", .5), ("p75", .75), ("p90", .9))}
+        out.append(dict(h=h, p_up=_round(100 * ((1 - w) * pb + w * pc)), p_up_base=_round(100 * pb),
+                        n_base=len(base), n_sig=n, weight=_round(w),
+                        ret={k: _round(v) for k, v in q.items()},
+                        price={k: last["c"] * (1 + v / 100) for k, v in q.items()}))
+    return dict(base_date=str(last["t"]), price=last["c"], horizons=out,
+                active=[dict(a, hit=sig_ok[(a["rule_id"], a["side"])]["hit"], n=sig_ok[(a["rule_id"], a["side"])]["n_eval"]) for a in used],
+                active_unrated=[a for a in active if (a["rule_id"], a["side"]) not in sig_ok],
+                note="과거 가격 움직임 분포와 현재 신호의 과거 성과로 낸 '확률 범위'이며 가격을 맞히는 예측이 아닙니다. "
+                     "80% 범위 = 과거라면 10번 중 8번 정도 이 안에 있었을 범위.")
 
 
 def _round(x):
