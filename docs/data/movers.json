@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-05T03:54+09:00",
+ "updated_at": "2026-12-05T04:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796410200000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (68,000,000 → 67,359,000)",
+    "거래량 4.4배 (≥3.0)",
+    "음봉 몸통비율 0.94 (≥0.65)"
+   ],
+   "market": "KRW-BTC",
+   "ticker": "BTC",
+   "name": "비트코인",
+   "price": 67443000.0,
+   "t": 1796410845322
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -855,6 +872,8 @@
    "t": 1796389249698
   }
  ],
- "new": [],
+ "new": [
+  "KRW-BTC|pattern|CRASH_START|1796410200000"
+ ],
  "listings": []
 }
