@@ -1,9 +1,129 @@
 {
- "updated_at": "2026-12-05T00:00+09:00",
+ "updated_at": "2026-12-05T00:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796395800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +8.72% (≥8%)",
+    "거래량 11.5배 (≥3.5)",
+    "RSI 83.7 (≥78)"
+   ],
+   "market": "KRW-MMT",
+   "ticker": "MMT",
+   "name": "모멘텀",
+   "price": 176.0,
+   "t": 1796398240737
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796397000000,
+   "dir": 1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "7.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.2"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+8.02%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+3.55%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+8.02%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "13.0억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-MMT",
+   "ticker": "MMT",
+   "name": "모멘텀",
+   "price": 176.0,
+   "t": 1796398240737
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796397600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +18.92% (≥8%)",
+    "거래량 8.0배 (≥3.5)",
+    "RSI 91.6 (≥78)"
+   ],
+   "market": "KRW-MMT",
+   "ticker": "MMT",
+   "name": "모멘텀",
+   "price": 176.0,
+   "t": 1796398240737
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796397000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +18.24% (≥8%)",
+    "거래량 12.6배 (≥3.5)",
+    "RSI 91.3 (≥78)"
+   ],
+   "market": "KRW-MMT",
+   "ticker": "MMT",
+   "name": "모멘텀",
+   "price": 176.0,
+   "t": 1796398240737
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796396400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +8.72% (≥8%)",
+    "거래량 7.0배 (≥3.5)",
+    "윗꼬리 비율 0.75 (≥0.55)"
+   ],
+   "market": "KRW-MMT",
+   "ticker": "MMT",
+   "name": "모멘텀",
+   "price": 176.0,
+   "t": 1796398240737
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -188,23 +308,6 @@
    ],
    "hot": true,
    "label": "급등 후보",
-   "market": "KRW-MMT",
-   "ticker": "MMT",
-   "name": "모멘텀",
-   "price": 160.0,
-   "t": 1796396451332
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796395800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +8.72% (≥8%)",
-    "거래량 11.5배 (≥3.5)",
-    "RSI 83.7 (≥78)"
-   ],
    "market": "KRW-MMT",
    "ticker": "MMT",
    "name": "모멘텀",
@@ -819,12 +922,10 @@
   }
  ],
  "new": [
-  "KRW-RITUAL|score|-1|1796395200000",
-  "KRW-RITUAL|pattern|CRASH_START|1796395200000",
-  "KRW-MEME2|score|-1|1796395200000",
-  "KRW-MEME2|pattern|CRASH_START|1796395200000",
-  "KRW-MMT|score|1|1796395200000",
-  "KRW-MMT|pattern|SHORT_TOP|1796395800000"
+  "KRW-MMT|score|1|1796397000000",
+  "KRW-MMT|pattern|SHORT_TOP|1796397600000",
+  "KRW-MMT|pattern|SHORT_TOP|1796397000000",
+  "KRW-MMT|pattern|SHORT_TOP|1796396400000"
  ],
  "listings": []
 }
