@@ -129,7 +129,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
   <div class="row" style="justify-content:flex-start"><button id="scanbtn" class="sm">지금 스캔</button><button id="btbtn" class="sm">📊 분석</button><span class="sub" id="scanst"></span></div>
   <div class="card" id="btpanel" hidden>
     <div class="row"><b>규칙 검증 분석</b><button class="sm" id="bt_close">닫기</button></div>
-    <div class="k" style="margin:2px 0 8px">특이 코인을 골라, 기간 동안 12개 매수·매도 규칙(일봉) 중 어떤 규칙이 잘 맞았는지 봅니다. 계산은 GitHub에서 1~2분 걸립니다.</div>
+    <div class="k" style="margin:2px 0 8px">즐겨찾기나 특이 코인을 골라, 기간 동안 12개 매수·매도 규칙(일봉) 중 어떤 규칙이 잘 맞았는지 봅니다. 계산은 GitHub에서 1~2분 걸립니다.</div>
     <select id="bt_coin"></select>
     <div id="btpre" style="margin:8px 0 6px;display:flex;gap:6px;flex-wrap:wrap"><button class="sm" data-d="30">1개월</button><button class="sm" data-d="90">3개월</button><button class="sm" data-d="180">6개월</button><button class="sm" data-d="365">1년</button></div>
     <div class="row"><input type="date" id="bt_start"><span class="k">~</span><input type="date" id="bt_end"></div>
@@ -247,7 +247,8 @@ function renderFav(){
     const nh=hits.filter(h=>h.market===w.market&&Date.now()-h.t<HIT_KEEP).length;
     const card=el("div",{class:"card"},
       el("div",{class:"row"},el("div",{},el("b",{},nameOf(w.market))," ",el("span",{class:"k"},tickOf(w.market)),nh?el("span",{class:"badge hot",style:"margin-left:6px"},`특이 ${nh}`):""),
-        el("button",{class:"sm",onclick:()=>{watch.splice(i,1);render();autoSave()}},"삭제")),
+        el("span",{},el("button",{class:"sm",onclick:()=>{showTab(2);btOpen(w.market)}},"📊 분석")," ",
+          el("button",{class:"sm",onclick:()=>{watch.splice(i,1);render();autoSave()}},"삭제"))),
       el("div",{class:"row",style:"margin-top:4px"},el("div",{class:"num","data-m":w.market}),inp),holdBtn(w));
     if(t){
       card.append(el("div",{class:"grid num"},
@@ -278,7 +279,8 @@ function renderSig(){
   const S=$("signals");S.replaceChildren();
   if(!watch.length){S.append(el("div",{class:"sub"},"즐겨찾기 코인이 없습니다."));return}
   for(const w of watch){
-    const c=sigFor(w.market),box=el("div",{class:"card"},el("b",{},nameOf(w.market))," ",el("span",{class:"k"},tickOf(w.market)));
+    const c=sigFor(w.market),box=el("div",{class:"card"},el("div",{class:"row"},el("span",{},el("b",{},nameOf(w.market))," ",el("span",{class:"k"},tickOf(w.market))),
+      el("button",{class:"sm",onclick:()=>{showTab(2);btOpen(w.market)}},"📊 분석")));
     const mh=hits.filter(h=>h.market===w.market&&Date.now()-h.t<HIT_KEEP);
     if(mh.length)box.append(el("div",{style:"margin-top:6px"},el("span",{class:"k"},"특이 코인 "),...mh.map(chip),el("span",{class:"k"},ago(Math.max(...mh.map(h=>h.t))))));
     if(!c||c.error){box.append(el("div",{class:"k",style:"margin-top:6px"},analysisNote(w,c)));S.append(box);continue}
@@ -585,11 +587,14 @@ function btOpen(market){
   btCoins();btRecent();p.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function btCoins(){
-  const sel=$("bt_coin"),now=Date.now(),seen=new Set(),opts=[];
-  for(const h of [...hits].sort((a,b)=>b.t-a.t))if(now-h.t<HIT_KEEP&&!seen.has(h.market)){seen.add(h.market);opts.push([h.market,`${h.name} (${h.ticker}) · ${shortLabel(h)}`])}
-  if(BT.market&&!seen.has(BT.market))opts.unshift([BT.market,`${nameOf(BT.market)} (${tickOf(BT.market)})`]);
-  sel.replaceChildren(...(opts.length?opts.map(([m,t])=>el("option",{value:m},t)):[el("option",{value:""},"특이 코인 목록이 비어 있습니다")]));
-  if(BT.market)sel.value=BT.market;
+  const sel=$("bt_coin"),now=Date.now(),seen=new Set(),mov=[];
+  for(const h of [...hits].sort((a,b)=>b.t-a.t))if(now-h.t<HIT_KEEP&&!seen.has(h.market)){seen.add(h.market);mov.push([h.market,`${h.name} (${h.ticker}) · ${shortLabel(h)}`])}
+  const fav=watch.map(w=>[w.market,`★ ${nameOf(w.market)} (${tickOf(w.market)})`]);
+  const grp=(label,list)=>list.length?[el("optgroup",{label},...list.map(([m,t])=>el("option",{value:m},t)))]:[];
+  sel.replaceChildren(...grp("즐겨찾기",fav),...grp("특이 코인 (최근 6시간)",mov));
+  if(!fav.length&&!mov.length)sel.append(el("option",{value:""},"즐겨찾기·특이 코인이 없습니다"));
+  if(BT.market&&!fav.some(x=>x[0]===BT.market)&&!seen.has(BT.market))sel.prepend(el("option",{value:BT.market},`${nameOf(BT.market)} (${tickOf(BT.market)})`));
+  if(BT.market)sel.value=BT.market;else BT.market=sel.value;
 }
 function btPreset(days){const e=Date.parse($("bt_end").value||ymd(Date.now()-864e5));$("bt_start").value=ymd(e-days*864e5);
   document.querySelectorAll("#btpre button").forEach(b=>b.classList.toggle("pri",+b.dataset.d===days))}
