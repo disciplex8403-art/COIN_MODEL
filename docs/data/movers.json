@@ -1,9 +1,43 @@
 {
- "updated_at": "2026-12-04T14:38+09:00",
+ "updated_at": "2026-12-04T15:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796363400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (2,124,000 → 2,107,000)",
+    "거래량 5.2배 (≥3.0)",
+    "음봉 몸통비율 0.66 (≥0.65)"
+   ],
+   "market": "KRW-ETH",
+   "ticker": "ETH",
+   "name": "이더리움",
+   "price": 2108000.0,
+   "t": 1796364048982
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796362800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +25.21% (≥8%)",
+    "거래량 5.8배 (≥3.5)",
+    "RSI 78.2 (≥78)"
+   ],
+   "market": "KRW-BIGTIME",
+   "ticker": "BIGTIME",
+   "name": "빅타임",
+   "price": 7.25,
+   "t": 1796364048982
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2395,6 +2429,9 @@
    "t": 1796342452529
   }
  ],
- "new": [],
+ "new": [
+  "KRW-ETH|pattern|CRASH_START|1796363400000",
+  "KRW-BIGTIME|pattern|SHORT_TOP|1796362800000"
+ ],
  "listings": []
 }
