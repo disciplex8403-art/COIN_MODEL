@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T02:00+09:00",
+ "updated_at": "2026-12-05T02:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
    "name": "리추얼",
-   "price": 132.0,
-   "t": 1796403648939
+   "price": 127.0,
+   "t": 1796405440617
   },
   {
    "kind": "pattern",
@@ -767,8 +767,6 @@
    "t": 1796389249698
   }
  ],
- "new": [
-  "KRW-RITUAL|score|-1|1796403000000"
- ],
+ "new": [],
  "listings": []
 }
