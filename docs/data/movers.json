@@ -1,26 +1,9 @@
 {
- "updated_at": "2026-12-05T07:00+09:00",
+ "updated_at": "2026-12-05T07:19+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796419200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (2,082,000 → 2,070,000)",
-    "거래량 3.1배 (≥3.0)",
-    "음봉 몸통비율 0.81 (≥0.65)"
-   ],
-   "market": "KRW-ETH",
-   "ticker": "ETH",
-   "name": "이더리움",
-   "price": 2057000.0,
-   "t": 1796421643860
-  },
   {
    "kind": "score",
    "stage": "close",
@@ -70,8 +53,8 @@
    "market": "KRW-WLFI",
    "ticker": "WLFI",
    "name": "월드리버티파이낸셜",
-   "price": 12.8,
-   "t": 1796421643860
+   "price": 12.9,
+   "t": 1796422772991
   },
   {
    "kind": "pattern",
@@ -87,7 +70,24 @@
    "market": "KRW-WLFI",
    "ticker": "WLFI",
    "name": "월드리버티파이낸셜",
-   "price": 12.8,
+   "price": 12.9,
+   "t": 1796422772991
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796419200000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (2,082,000 → 2,070,000)",
+    "거래량 3.1배 (≥3.0)",
+    "음봉 몸통비율 0.81 (≥0.65)"
+   ],
+   "market": "KRW-ETH",
+   "ticker": "ETH",
+   "name": "이더리움",
+   "price": 2057000.0,
    "t": 1796421643860
   },
   {
@@ -525,99 +525,8 @@
    "name": "리추얼",
    "price": 127.0,
    "t": 1796405440617
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796397600000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +18.92% (≥8%)",
-    "거래량 8.0배 (≥3.5)",
-    "RSI 91.6 (≥78)"
-   ],
-   "market": "KRW-MMT",
-   "ticker": "MMT",
-   "name": "모멘텀",
-   "price": 165.0,
-   "t": 1796400068430
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796398800000,
-   "dir": 1,
-   "label": "PANIC_BOTTOM",
-   "conds": [
-    "직전 봉 기준 12봉(2시간) 하락률 -13.10% (≤-8%)",
-    "신저가 방어 (저가 144.0 ≥ 직전 143.0)",
-    "직전 봉 거래량 3.5배 (≥3.5)",
-    "현재 거래량 직전의 30% (≤45%)",
-    "아랫꼬리 0.50 (≥0.45)"
-   ],
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 144.0,
-   "t": 1796400068430
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796398200000,
-   "dir": -1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.2배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.3"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-2.84%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 10,
-     "max": 15,
-     "txt": "-0.58%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-3.41%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "8.9억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-MMT",
-   "ticker": "MMT",
-   "name": "모멘텀",
-   "price": 165.0,
-   "t": 1796400068430
   }
  ],
- "new": [
-  "KRW-WLFI|score|-1|1796420400000",
-  "KRW-WLFI|pattern|CRASH_START|1796420400000"
- ],
+ "new": [],
  "listings": []
 }
