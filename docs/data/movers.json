@@ -1,9 +1,95 @@
 {
- "updated_at": "2026-12-05T06:30+09:00",
+ "updated_at": "2026-12-05T07:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796419200000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (2,082,000 → 2,070,000)",
+    "거래량 3.1배 (≥3.0)",
+    "음봉 몸통비율 0.81 (≥0.65)"
+   ],
+   "market": "KRW-ETH",
+   "ticker": "ETH",
+   "name": "이더리움",
+   "price": 2057000.0,
+   "t": 1796421643860
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796420400000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.31%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.55%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-2.31%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "2.8억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-WLFI",
+   "ticker": "WLFI",
+   "name": "월드리버티파이낸셜",
+   "price": 12.8,
+   "t": 1796421643860
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796420400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (12.90 → 12.70)",
+    "거래량 3.5배 (≥3.0)",
+    "음봉 몸통비율 1.00 (≥0.65)"
+   ],
+   "market": "KRW-WLFI",
+   "ticker": "WLFI",
+   "name": "월드리버티파이낸셜",
+   "price": 12.8,
+   "t": 1796421643860
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -92,23 +178,6 @@
    "ticker": "CKB",
    "name": "너보스",
    "price": 1.38,
-   "t": 1796419842299
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796419200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (2,082,000 → 2,070,000)",
-    "거래량 3.1배 (≥3.0)",
-    "음봉 몸통비율 0.81 (≥0.65)"
-   ],
-   "market": "KRW-ETH",
-   "ticker": "ETH",
-   "name": "이더리움",
-   "price": 2075000.0,
    "t": 1796419842299
   },
   {
@@ -544,79 +613,11 @@
    "name": "모멘텀",
    "price": 165.0,
    "t": 1796400068430
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796397000000,
-   "dir": 1,
-   "score": 100,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "7.7배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.2"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+8.02%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+3.55%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+8.02%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "13.0억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-MMT",
-   "ticker": "MMT",
-   "name": "모멘텀",
-   "price": 168.0,
-   "t": 1796399669249
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796397000000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +18.24% (≥8%)",
-    "거래량 12.6배 (≥3.5)",
-    "RSI 91.3 (≥78)"
-   ],
-   "market": "KRW-MMT",
-   "ticker": "MMT",
-   "name": "모멘텀",
-   "price": 168.0,
-   "t": 1796399669249
   }
  ],
  "new": [
-  "KRW-ETH|pattern|CRASH_START|1796419200000"
+  "KRW-WLFI|score|-1|1796420400000",
+  "KRW-WLFI|pattern|CRASH_START|1796420400000"
  ],
  "listings": []
 }
