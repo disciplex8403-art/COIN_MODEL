@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T17:30+09:00",
+ "updated_at": "2026-12-04T17:33+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 5910.0,
-   "t": 1796373042388
+   "price": 5800.0,
+   "t": 1796373207610
   },
   {
    "kind": "score",
@@ -105,8 +105,8 @@
    "market": "KRW-USDS",
    "ticker": "USDS",
    "name": "유에스디에스",
-   "price": 4522.0,
-   "t": 1796373042388
+   "price": 4406.0,
+   "t": 1796373207610
   },
   {
    "kind": "pattern",
@@ -122,8 +122,60 @@
    "market": "KRW-DOGE",
    "ticker": "DOGE",
    "name": "도지코인",
-   "price": 74.6,
-   "t": 1796373042388
+   "price": 75.6,
+   "t": 1796373207610
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796373000000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "+1.05%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.52%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.62%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "9,627만원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-SUI",
+   "ticker": "SUI",
+   "name": "수이",
+   "price": 869.0,
+   "t": 1796373207610
   },
   {
    "kind": "score",
@@ -834,7 +886,7 @@
   }
  ],
  "new": [
-  "KRW-DOGE|pattern|CRASH_START|1796372400000"
+  "KRW-SUI|score|1|1796373000000"
  ],
  "listings": []
 }
