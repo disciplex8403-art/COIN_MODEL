@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T15:59+09:00",
+ "updated_at": "2026-12-04T16:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-NEAR",
    "ticker": "NEAR",
    "name": "니어프로토콜",
-   "price": 4531.0,
-   "t": 1796367584930
+   "price": 4500.0,
+   "t": 1796367644778
   },
   {
    "kind": "score",
@@ -105,8 +105,8 @@
    "market": "KRW-HYPE",
    "ticker": "HYPE",
    "name": "하이퍼리퀴드",
-   "price": 85300.0,
-   "t": 1796367584930
+   "price": 85400.0,
+   "t": 1796367644778
   },
   {
    "kind": "score",
@@ -157,8 +157,8 @@
    "market": "KRW-HYPE",
    "ticker": "HYPE",
    "name": "하이퍼리퀴드",
-   "price": 85300.0,
-   "t": 1796367584930
+   "price": 85400.0,
+   "t": 1796367644778
   },
   {
    "kind": "pattern",
@@ -1787,10 +1787,6 @@
    "t": 1796346068517
   }
  ],
- "new": [
-  "KRW-NEAR|score|1|1796365800000",
-  "KRW-HYPE|score|-1|1796366400000",
-  "KRW-HYPE|score|1|1796365800000"
- ],
+ "new": [],
  "listings": []
 }
