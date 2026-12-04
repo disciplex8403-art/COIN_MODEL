@@ -1,26 +1,9 @@
 {
- "updated_at": "2026-12-04T11:59+09:00",
+ "updated_at": "2026-12-04T12:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796350200000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +11.44% (≥8%)",
-    "거래량 4.4배 (≥3.5)",
-    "윗꼬리 비율 0.59 (≥0.55)"
-   ],
-   "market": "KRW-USDS",
-   "ticker": "USDS",
-   "name": "유에스디에스",
-   "price": 5185.0,
-   "t": 1796353178909
-  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -35,8 +18,8 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 6530.0,
-   "t": 1796353178909
+   "price": 6510.0,
+   "t": 1796353253116
   },
   {
    "kind": "score",
@@ -87,8 +70,8 @@
    "market": "KRW-CASHCAT",
    "ticker": "CASHCAT",
    "name": "캐시캣",
-   "price": 65.8,
-   "t": 1796353178909
+   "price": 66.3,
+   "t": 1796353253116
   },
   {
    "kind": "pattern",
@@ -104,7 +87,24 @@
    "market": "KRW-CASHCAT",
    "ticker": "CASHCAT",
    "name": "캐시캣",
-   "price": 65.8,
+   "price": 66.3,
+   "t": 1796353253116
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796350200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +11.44% (≥8%)",
+    "거래량 4.4배 (≥3.5)",
+    "윗꼬리 비율 0.59 (≥0.55)"
+   ],
+   "market": "KRW-USDS",
+   "ticker": "USDS",
+   "name": "유에스디에스",
+   "price": 5185.0,
    "t": 1796353178909
   },
   {
@@ -2189,10 +2189,6 @@
    "t": 1796338849909
   }
  ],
- "new": [
-  "KRW-EGLD|pattern|SHORT_TOP|1796351400000",
-  "KRW-CASHCAT|score|-1|1796352000000",
-  "KRW-CASHCAT|pattern|CRASH_START|1796352000000"
- ],
+ "new": [],
  "listings": []
 }
