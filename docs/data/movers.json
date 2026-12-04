@@ -1,9 +1,113 @@
 {
- "updated_at": "2026-12-04T22:00+09:00",
+ "updated_at": "2026-12-04T22:14+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796389800000,
+   "dir": 1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "7.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+5.64%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+4.09%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+5.04%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "21.0억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "KRW-STABLE",
+   "price": 35.6,
+   "t": 1796390045008
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796389200000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "0.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.06%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.98%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.06%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "19.4억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "KRW-STABLE",
+   "price": 35.6,
+   "t": 1796390045008
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -628,6 +732,9 @@
    "t": 1796371246499
   }
  ],
- "new": [],
+ "new": [
+  "KRW-STABLE|score|1|1796389800000",
+  "KRW-STABLE|score|1|1796389200000"
+ ],
  "listings": []
 }
