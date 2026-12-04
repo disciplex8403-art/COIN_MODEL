@@ -1,26 +1,9 @@
 {
- "updated_at": "2026-12-05T00:30+09:00",
+ "updated_at": "2026-12-05T00:54+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796395800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +8.72% (≥8%)",
-    "거래량 11.5배 (≥3.5)",
-    "RSI 83.7 (≥78)"
-   ],
-   "market": "KRW-MMT",
-   "ticker": "MMT",
-   "name": "모멘텀",
-   "price": 176.0,
-   "t": 1796398240737
-  },
   {
    "kind": "score",
    "stage": "close",
@@ -70,8 +53,8 @@
    "market": "KRW-MMT",
    "ticker": "MMT",
    "name": "모멘텀",
-   "price": 176.0,
-   "t": 1796398240737
+   "price": 168.0,
+   "t": 1796399669249
   },
   {
    "kind": "pattern",
@@ -87,8 +70,8 @@
    "market": "KRW-MMT",
    "ticker": "MMT",
    "name": "모멘텀",
-   "price": 176.0,
-   "t": 1796398240737
+   "price": 168.0,
+   "t": 1796399669249
   },
   {
    "kind": "pattern",
@@ -100,6 +83,94 @@
     "12봉(2시간) 상승률 +18.24% (≥8%)",
     "거래량 12.6배 (≥3.5)",
     "RSI 91.3 (≥78)"
+   ],
+   "market": "KRW-MMT",
+   "ticker": "MMT",
+   "name": "모멘텀",
+   "price": 168.0,
+   "t": 1796399669249
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796398800000,
+   "dir": 1,
+   "label": "PANIC_BOTTOM",
+   "conds": [
+    "직전 봉 기준 12봉(2시간) 하락률 -13.10% (≤-8%)",
+    "신저가 방어 (저가 144.0 ≥ 직전 143.0)",
+    "직전 봉 거래량 3.5배 (≥3.5)",
+    "현재 거래량 직전의 30% (≤45%)",
+    "아랫꼬리 0.50 (≥0.45)"
+   ],
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 144.0,
+   "t": 1796399669249
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796398200000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.2배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.84%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 10,
+     "max": 15,
+     "txt": "-0.58%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.41%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8.9억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-MMT",
+   "ticker": "MMT",
+   "name": "모멘텀",
+   "price": 168.0,
+   "t": 1796399669249
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796395800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +8.72% (≥8%)",
+    "거래량 11.5배 (≥3.5)",
+    "RSI 83.7 (≥78)"
    ],
    "market": "KRW-MMT",
    "ticker": "MMT",
@@ -867,65 +938,11 @@
    "name": "파이버스",
    "price": 3720.0,
    "t": 1796380241293
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796374200000,
-   "dir": 1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.4배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.0"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 20,
-     "max": 25,
-     "txt": "+1.50%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+1.50%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+4.19%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "2.6억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-HYPE",
-   "ticker": "HYPE",
-   "name": "하이퍼리퀴드",
-   "price": 84500.0,
-   "t": 1796376641451
   }
  ],
  "new": [
-  "KRW-MMT|score|1|1796397000000",
-  "KRW-MMT|pattern|SHORT_TOP|1796397600000",
-  "KRW-MMT|pattern|SHORT_TOP|1796397000000",
-  "KRW-MMT|pattern|SHORT_TOP|1796396400000"
+  "KRW-RITUAL|pattern|PANIC_BOTTOM|1796398800000",
+  "KRW-MMT|score|-1|1796398200000"
  ],
  "listings": []
 }
