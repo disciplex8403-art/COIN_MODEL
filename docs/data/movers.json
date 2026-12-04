@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T14:30+09:00",
+ "updated_at": "2026-12-04T14:38+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -18,8 +18,8 @@
    "market": "KRW-BIGTIME",
    "ticker": "BIGTIME",
    "name": "빅타임",
-   "price": 7.0,
-   "t": 1796362240821
+   "price": 6.97,
+   "t": 1796362712820
   },
   {
    "kind": "pattern",
@@ -2395,8 +2395,6 @@
    "t": 1796342452529
   }
  ],
- "new": [
-  "KRW-BIGTIME|pattern|SHORT_TOP|1796361000000"
- ],
+ "new": [],
  "listings": []
 }
