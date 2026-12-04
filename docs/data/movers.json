@@ -1,61 +1,9 @@
 {
- "updated_at": "2026-12-04T22:14+09:00",
+ "updated_at": "2026-12-04T22:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
-  {
-   "kind": "score",
-   "stage": "live",
-   "barT": 1796389800000,
-   "dir": 1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "7.7배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 5,
-     "max": 15,
-     "txt": "1.7"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+5.64%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+4.09%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+5.04%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "21.0억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-STABLE",
-   "ticker": "STABLE",
-   "name": "KRW-STABLE",
-   "price": 35.6,
-   "t": 1796390045008
-  },
   {
    "kind": "score",
    "stage": "close",
@@ -98,6 +46,110 @@
      "pts": 10,
      "max": 10,
      "txt": "19.4억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "KRW-STABLE",
+   "price": 36.9,
+   "t": 1796391041796
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796390400000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "1.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.71%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.25%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.56%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "28.1억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "KRW-STABLE",
+   "price": 36.9,
+   "t": 1796391041796
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796389800000,
+   "dir": 1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "7.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+5.64%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+4.09%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+5.04%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "21.0억원"
     }
    ],
    "hot": true,
@@ -733,8 +785,7 @@
   }
  ],
  "new": [
-  "KRW-STABLE|score|1|1796389800000",
-  "KRW-STABLE|score|1|1796389200000"
+  "KRW-STABLE|score|1|1796390400000"
  ],
  "listings": []
 }
