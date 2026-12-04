@@ -1,9 +1,78 @@
 {
- "updated_at": "2026-12-04T11:00+09:00",
+ "updated_at": "2026-12-04T11:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796350200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +11.44% (≥8%)",
+    "거래량 4.4배 (≥3.5)",
+    "윗꼬리 비율 0.59 (≥0.55)"
+   ],
+   "market": "KRW-USDS",
+   "ticker": "USDS",
+   "name": "유에스디에스",
+   "price": 5260.0,
+   "t": 1796351442102
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796349600000,
+   "dir": 1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "9.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+12.65%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+7.39%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+12.65%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "28.5억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 6610.0,
+   "t": 1796351442102
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2032,62 +2101,11 @@
    "name": "리추얼",
    "price": 253.0,
    "t": 1796338849909
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796326200000,
-   "dir": -1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.4배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 0,
-     "max": 15,
-     "txt": "0.5"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-3.45%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-2.46%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-3.17%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "1.3억원"
-    }
-   ],
-   "hot": true,
-   "label": "급락 후보",
-   "market": "KRW-HYPE",
-   "ticker": "HYPE",
-   "name": "하이퍼리퀴드",
-   "price": 85850.0,
-   "t": 1796328048983
   }
  ],
  "new": [
-  "KRW-CKB|score|-1|1796348400000"
+  "KRW-USDS|pattern|SHORT_TOP|1796350200000",
+  "KRW-EGLD|score|1|1796349600000"
  ],
  "listings": []
 }
