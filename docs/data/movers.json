@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T02:52+09:00",
+ "updated_at": "2026-12-05T03:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-XRP",
    "ticker": "XRP",
    "name": "엑스알피(리플)",
-   "price": 1070.0,
-   "t": 1796406777296
+   "price": 1071.0,
+   "t": 1796407258073
   },
   {
    "kind": "pattern",
@@ -70,8 +70,8 @@
    "market": "KRW-XRP",
    "ticker": "XRP",
    "name": "엑스알피(리플)",
-   "price": 1070.0,
-   "t": 1796406777296
+   "price": 1071.0,
+   "t": 1796407258073
   },
   {
    "kind": "score",
@@ -836,9 +836,6 @@
    "t": 1796389249698
   }
  ],
- "new": [
-  "KRW-XRP|score|-1|1796405400000",
-  "KRW-XRP|pattern|CRASH_START|1796405400000"
- ],
+ "new": [],
  "listings": []
 }
