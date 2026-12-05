@@ -50,7 +50,7 @@ button:disabled{opacity:.5}
 /* 탭 */
 .tab{display:none}.tab.on{display:block}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{flex:1;border:0;border-radius:0;background:none;padding:9px 2px 10px;font-size:12.5px;color:var(--mut);position:relative}
+nav.tabs button{flex:1;border:0;border-radius:0;background:none;padding:9px 1px 10px;font-size:11.5px;white-space:nowrap;color:var(--mut);position:relative}
 nav.tabs button b{display:block;font-size:18px;line-height:1.2;font-weight:400}
 nav.tabs button.on{color:var(--ac);font-weight:700}
 nav.tabs .dot{position:absolute;top:5px;left:calc(50% + 9px);min-width:16px;height:16px;border-radius:8px;background:var(--sell);color:#fff;font-size:10.5px;line-height:16px;padding:0 4px;font-weight:700}
@@ -129,9 +129,9 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
   <div class="row" style="justify-content:flex-start"><button id="scanbtn" class="sm">지금 스캔</button><button id="btbtn" class="sm">📊 분석</button><span class="sub" id="scanst"></span></div>
   <div class="card" id="btpanel" hidden>
     <div class="row"><b>규칙 검증 분석</b><button class="sm" id="bt_close">닫기</button></div>
-    <div class="k" style="margin:2px 0 8px">즐겨찾기나 특이 코인을 골라, 기간 동안 12개 매수·매도 규칙(일봉) 중 어떤 규칙이 잘 맞았는지 봅니다. 계산은 GitHub에서 1~2분 걸립니다.</div>
+    <div class="k" style="margin:2px 0 8px">즐겨찾기나 특이 코인을 골라, 기간 동안 12개 매수·매도 규칙(일봉) 중 어떤 규칙이 잘 맞았는지 봅니다. 기간은 최대 5년, 계산은 GitHub에서 1~2분 걸립니다.</div>
     <select id="bt_coin"></select>
-    <div id="btpre" style="margin:8px 0 6px;display:flex;gap:6px;flex-wrap:wrap"><button class="sm" data-d="30">1개월</button><button class="sm" data-d="90">3개월</button><button class="sm" data-d="180">6개월</button><button class="sm" data-d="365">1년</button></div>
+    <div id="btpre" style="margin:8px 0 6px;display:flex;gap:6px;flex-wrap:wrap"><button class="sm" data-d="30">1개월</button><button class="sm" data-d="90">3개월</button><button class="sm" data-d="180">6개월</button><button class="sm" data-d="365">1년</button><button class="sm" data-d="1095">3년</button><button class="sm" data-d="1826">5년</button></div>
     <div class="row"><input type="date" id="bt_start"><span class="k">~</span><input type="date" id="bt_end"></div>
     <div class="row" style="margin-top:8px;justify-content:flex-start"><button class="pri" id="bt_go">분석 시작</button><span class="sub" id="bt_st"></span></div>
     <div id="bt_recent" style="margin-top:6px"></div>
@@ -149,6 +149,19 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
   <p class="sub">투자 판단과 책임은 본인에게 있습니다. 신호·목표가는 규칙 기반 참고 자료이며 수익을 보장하지 않습니다.</p>
 </section>
 
+<!-- 5. 모의투자 -->
+<section class="tab" id="t5">
+  <h2>모의투자 봇 <span class="k" id="pp_st"></span></h2>
+  <div id="paper"></div>
+  <details class="card"><summary>봇 설정 (사이버머니)</summary>
+    <label class="chk"><input type="checkbox" id="pp_on"> 봇 켜기 (끄면 새로 사고팔지 않음)</label>
+    <div class="set" id="pp_form"></div>
+    <div class="row" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap"><button class="pri" id="pp_save">설정 저장</button><button id="pp_reset">새로 시작 (초기화)</button></div>
+    <div class="sub" id="pp_msg"></div>
+    <p class="sub">봇은 GitHub 엔진에서 30분마다 판단하므로 앱을 꺼도 계속 운용됩니다. 후보는 즐겨찾기 + 최근 3시간 특이 코인. 점수 = 50 + 앞으로 예측(3일 상승 확률·중앙값) + 최근 신호의 과거 적중률 + 특이 코인 조건. 수수료 0.05%와 체결 미끄러짐 0.1%를 반영합니다. 실제 돈은 쓰지 않습니다.</p>
+  </details>
+</section>
+
 <!-- 4. 전략 설명 -->
 <section class="tab" id="t4"><iframe class="rules" id="rulesf" title="전략 설명"></iframe></section>
 </main>
@@ -157,6 +170,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
   <button data-t="1"><b>★</b>즐겨찾기</button>
   <button data-t="2"><b>⚡</b>특이 코인<span class="dot" id="dot2" hidden></span></button>
   <button data-t="3"><b>📈</b>즐찾 신호<span class="dot" id="dot3" hidden></span></button>
+  <button data-t="5"><b>💰</b>모의투자</button>
   <button data-t="4"><b>📖</b>전략 설명</button>
 </nav>
 <script src="scanner.js"></script>
@@ -186,7 +200,7 @@ function guessRepo(){const h=location.hostname;if(h.endsWith(".github.io")){cons
 const msg=t=>{$("msg").textContent=t};
 
 // ---------- 탭
-const TABS={1:"즐겨찾기",2:"특이 코인",3:"즐찾 신호",4:"전략 설명"};
+const TABS={1:"즐겨찾기",2:"특이 코인",3:"즐찾 신호",4:"전략 설명",5:"모의투자"};
 function showTab(n){
   n=String(TABS[n]?n:1);
   for(const k in TABS)$("t"+k).classList.toggle("on",k===n);
@@ -404,7 +418,7 @@ async function scan(){
     lastScan=Date.now();scanErr="";
   }catch(e){scanErr=e.message||String(e)}
   processHits(found);
-  scanning=false;$("scanbtn").disabled=false;renderMovers();renderSig();renderFav();updDots();
+  scanning=false;$("scanbtn").disabled=false;renderMovers();renderSig();renderFav();renderPaper();updDots();
 }
 let engineMv=null;
 async function loadEngine(){ // GitHub 엔진(30분마다)이 저장한 결과: 앱이 꺼져 있던 동안의 특이 코인도 목록에 합침
@@ -516,7 +530,7 @@ function scanInit(){
   notifInit();renderMovers();loadEngine();loadListings();scan();
   setInterval(()=>{if($("autoscan").checked&&document.visibilityState==="visible")scan()},60e3);
   setInterval(()=>{if(document.visibilityState==="visible")loadListings()},30*60e3);
-  setInterval(()=>{if(document.visibilityState==="visible"){loadEngine();refreshSignals(true)}},5*60e3);
+  setInterval(()=>{if(document.visibilityState==="visible"){loadEngine();refreshSignals(true);loadPaper()}},5*60e3);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&$("autoscan").checked&&Date.now()-lastScan>50e3)scan()});
 }
 function scanInit2(){$("s_n").value=cfgN();$("s_v2").value=cfgV2();$("s_v3").value=cfgV3();$("s_th").value=cfgTh()}
@@ -602,6 +616,7 @@ async function btStart(){
   const m=$("bt_coin").value,s=$("bt_start").value,e=$("bt_end").value,st=$("bt_st");
   if(!m){st.textContent="분석할 코인을 고르세요.";return}
   if(!s||!e||s>e){st.textContent="기간을 확인하세요 (시작일 ≤ 종료일).";return}
+  if(Date.parse(e)-Date.parse(s)>1827*864e5){st.textContent="분석 기간은 최대 5년입니다.";return}
   const tok=ls.get("token"),repo=ls.get("repo")||DEFAULT_REPO,br=ls.get("branch")||"main";
   if(!tok){st.textContent="분석은 GitHub에서 계산합니다. 즐겨찾기 탭 > 설정 > GitHub 저장 설정에 토큰을 먼저 넣어 주세요.";return}
   const id=`${Date.now()}-${tickOf(m).toLowerCase()}`;
@@ -707,6 +722,108 @@ function btEvents(){
       `${e.date} · ${fmt(e.price)}원 → 7일 뒤 ${pc(v)}`,el("small",{},e.text))})));
 }
 
+// ---------- 5. 모의투자 봇 (엔진이 30분마다 판단 → paper.json, 설정 → paper_config.json)
+let paperSt=null,ppReset=0;
+const won=v=>v==null?"-":Math.abs(v)>=1e8?`${(v/1e8).toFixed(2)}억`:Math.abs(v)>=1e4?`${Math.round(v/1e4).toLocaleString("ko-KR")}만`:`${Math.round(v).toLocaleString("ko-KR")}`;
+const PP_DEF={enabled:true,initial_cash:10000000,pos_pct:20,max_pos:5,stop_loss:5,take_profit:12,trail:4,max_hold_days:14,buy_score:65,sell_score:40};
+const PP_FIELDS=[["initial_cash","시작 금액(원, 사이버머니)"],["pos_pct","1회 매수 비중(총자산 %)"],["max_pos","최대 보유 코인 수"],["stop_loss","손절(%)"],["take_profit","익절(%)"],["trail","수익 보호: 최고가 대비 되밀림(%)"],["max_hold_days","최대 보유 기간(일)"],["buy_score","매수 점수 기준(50~100)"],["sell_score","매도 점수 기준(0~60)"]];
+async function loadPaper(){try{paperSt=await dget("paper.json")}catch(e){paperSt=null}renderPaper();notifyPaper()}
+function livePx(m,fallback){const t=allTick[m];return t?t.trade_price:fallback}
+function renderPaper(){
+  const B=$("paper");if(!B)return;B.replaceChildren();
+  const P=paperSt,cfg=Object.assign({},PP_DEF,(P&&P.config)||{});
+  ppForm(cfg);
+  if(!P){$("pp_st").textContent="";B.append(el("div",{class:"card k"},"아직 봇 기록이 없습니다. 엔진의 다음 실행(최대 30분 안)부터 시작합니다."));return}
+  const pos=Object.entries(P.positions||{});
+  const posVal=pos.reduce((s,[m,q])=>s+q.qty*livePx(m,q.entry),0),eq=P.cash+posVal,ret=(eq/P.initial_cash-1)*100,S=P.summary||{};
+  $("pp_st").textContent=`${P.enabled===false?"⏸ 정지":"▶ 실행 중"} · 마지막 판단 ${(P.last_run||"").slice(5,16).replace("T"," ")}`;
+  B.append(el("div",{class:"card"},
+    el("div",{class:"row"},el("span",{class:"k"},"총자산 (실시간 평가)"),el("span",{class:"k"},`시작 ${won(P.initial_cash)}원 · ${(P.started_at||"").slice(0,10)}`)),
+    el("div",{style:"font-size:24px;font-weight:700",class:"num"},`${won(eq)}원 `,el("span",{class:ret>=0?"pu":"pd",style:"font-size:16px"},`${ret>=0?"+":""}${ret.toFixed(2)}%`)),
+    el("div",{class:"grid num"},el("div",{},el("span",{class:"k"},"현금 "),`${won(P.cash)}원`),el("div",{},el("span",{class:"k"},"보유 평가 "),`${won(posVal)}원`),
+      el("div",{},el("span",{class:"k"},"실현 손익 "),el("span",{class:(S.realized||0)>=0?"pu":"pd"},`${(S.realized||0)>=0?"+":""}${won(S.realized||0)}원`)),
+      el("div",{},el("span",{class:"k"},"매도 승률 "),S.win_rate==null?"-":`${S.win_rate}% (${S.n_sells}건)`)),
+    ppChart(P)));
+  // 보유
+  B.append(el("h2",{},`보유 ${pos.length}/${cfg.max_pos}`));
+  const pc_=el("div",{class:"card"});
+  if(!pos.length)pc_.append(el("div",{class:"k"},"보유 중인 코인이 없습니다."));
+  for(const [m,q] of pos){const p=livePx(m,q.entry),g=(p/q.entry-1)*100;
+    pc_.append(el("div",{class:"hit"},el("div",{class:"row"},el("b",{},q.name),el("span",{class:g>=0?"pu":"pd"},`${g>=0?"+":""}${g.toFixed(2)}% (${won(q.qty*p*(1-0.0015)-q.cost)}원)`)),
+      el("div",{class:"k num"},`매수 ${fmt(q.entry)} → 현재 ${fmt(p)} · 투입 ${won(q.cost)}원 · ${ago(Date.parse(q.t))} 매수`),
+      el("details",{},el("summary",{},`매수 이유 (점수 ${Math.round(q.score)})`),el("ul",{class:"why"},...(q.reason||[]).map(x=>el("li",{},x))))))}
+  B.append(pc_);
+  // 매매 기록
+  const tr=[...(P.trades||[])].reverse().slice(0,40);
+  B.append(el("h2",{},"매매 기록 ",el("span",{class:"k"},`총 ${(P.trades||[]).length}건`)));
+  const tc=el("div",{class:"card"});
+  if(!tr.length)tc.append(el("div",{class:"k"},"아직 거래가 없습니다. 봇은 점수가 기준을 넘는 코인이 생길 때만 삽니다."));
+  for(const t of tr){const b=t.side==="BUY";
+    tc.append(el("div",{class:"hit"},el("div",{class:"row"},el("span",{},el("span",{class:"tag "+(b?"buy":"sell")},b?"매수":"매도"),el("b",{},t.name)),
+        el("span",{class:"k"},t.t.slice(5,16).replace("T"," "))),
+      el("div",{class:"num",style:"font-size:13.5px"},...(b?[`${won(t.amount)}원 @ ${fmt(t.price)}`]:[`@ ${fmt(t.price)} · 손익 `,el("span",{class:t.pnl>=0?"pu":"pd"},`${t.pnl>=0?"+":""}${won(t.pnl)}원 (${t.pnl_pct>=0?"+":""}${t.pnl_pct}%)`),` · ${t.hold_days}일 보유`])),
+      el("div",{class:"k"},t.reason[0]),
+      t.reason.length>1?el("details",{},el("summary",{},"판단 근거"),el("ul",{class:"why"},...t.reason.slice(1).map(x=>el("li",{},x)))):""))}
+  B.append(tc);
+  // 후보
+  const cs=(P.candidates||[]).slice(0,12);
+  B.append(el("h2",{},"봇이 보고 있는 코인 ",el("span",{class:"k"},`매수 ${cfg.buy_score}점↑ · 매도 ${cfg.sell_score}점↓`)));
+  const cc=el("div",{class:"card"});
+  if(!cs.length)cc.append(el("div",{class:"k"},"후보 없음 (즐겨찾기·최근 특이 코인이 후보가 됩니다)"));
+  for(const c of cs){const sc=c.score;
+    cc.append(el("details",{class:"hit"},el("summary",{style:"display:flex;justify-content:space-between;color:var(--tx)"},
+      el("span",{},(c.held?"💼 ":"")+c.name),el("b",{class:sc==null?"k":sc>=cfg.buy_score?"pu":sc<=cfg.sell_score?"pd":""},sc==null?"분석 불가":`${Math.round(sc)}점`)),
+      el("ul",{class:"why"},...(c.why||[]).map(x=>el("li",{},x)))))}
+  B.append(cc);
+}
+function ppChart(P){
+  const pts=(P.equity||[]).map(x=>[Date.parse(x[0]),x[1]]);if(pts.length<2)return el("div",{class:"k",style:"margin-top:6px"},"자산 그래프는 기록이 쌓이면 표시됩니다.");
+  const W=360,H=130,L=44,R=6,T=8,B=18,t0=pts[0][0],t1=pts.at(-1)[0],v=pts.map(p=>p[1]).concat([P.initial_cash]);
+  const lo=Math.min(...v),hi=Math.max(...v),pad=(hi-lo)*.1||hi*.01,y0=lo-pad,y1=hi+pad;
+  const X=t=>L+(t1===t0?0:(t-t0)/(t1-t0)*(W-L-R)),Y=x=>T+(1-(x-y0)/(y1-y0))*(H-T-B);
+  const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg"),add=(g,a,txt)=>{const e=document.createElementNS(NS,g);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.append(e)};
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("style","width:100%;height:auto;display:block;margin-top:8px");
+  add("line",{x1:L,x2:W-R,y1:Y(P.initial_cash),y2:Y(P.initial_cash),stroke:"var(--mut)","stroke-dasharray":"3 3","stroke-width":1});
+  add("text",{x:L-4,y:Y(P.initial_cash)+3,"text-anchor":"end","font-size":9,fill:"var(--mut)"},won(P.initial_cash));
+  const up=pts.at(-1)[1]>=P.initial_cash;
+  add("path",{d:pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(""),fill:"none",stroke:up?"var(--sell)":"var(--ac)","stroke-width":1.6});
+  for(const t of P.trades||[]){const tt=Date.parse(t.t);if(tt<t0)continue;const i=pts.findIndex(p=>p[0]>=tt);if(i<0)continue;
+    add("circle",{cx:X(pts[i][0]),cy:Y(pts[i][1]),r:2.6,fill:t.side==="BUY"?"var(--buy)":"var(--sell)"})}
+  add("text",{x:L,y:H-4,"font-size":9,fill:"var(--mut)"},new Date(t0+KST).toISOString().slice(5,10));
+  add("text",{x:W-R,y:H-4,"text-anchor":"end","font-size":9,fill:"var(--mut)"},new Date(t1+KST).toISOString().slice(5,16).replace("T"," "));
+  return svg;
+}
+function ppForm(cfg){
+  const g=$("pp_form");if(g.dataset.done)return;g.dataset.done="1";
+  g.replaceChildren(...PP_FIELDS.flatMap(([k,l])=>[el("span",{},l),el("input",{id:"pp_"+k,class:"num",inputmode:"decimal",value:String(cfg[k])})]));
+  $("pp_on").checked=cfg.enabled!==false;
+}
+async function ghPut(path,text,message){
+  const tok=ls.get("token"),repo=ls.get("repo")||DEFAULT_REPO,br=ls.get("branch")||"main";
+  if(!tok)throw new Error("설정 > GitHub 저장 설정에 토큰을 먼저 넣어 주세요");
+  const url=`https://api.github.com/repos/${repo}/contents/${path}`,H={Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"};
+  const cur=await fetch(`${url}?ref=${encodeURIComponent(br)}`,{headers:H,cache:"no-store"});
+  const sha=cur.ok?(await cur.json()).sha:undefined;
+  const r=await fetch(url,{method:"PUT",headers:H,body:JSON.stringify({message,content:btoa(String.fromCharCode(...new TextEncoder().encode(text))),sha,branch:br})});
+  if(!r.ok)throw new Error(r.status===401||r.status===403?`권한 없음(${r.status})`:`HTTP ${r.status}`);
+}
+async function ppSave(reset){
+  const P=paperSt,c={enabled:$("pp_on").checked,reset_id:reset?String(Date.now()):String((P&&P.config&&P.config.reset_id)||(P&&P.reset_id)||"init")};
+  for(const [k] of PP_FIELDS){const v=parseFloat($("pp_"+k).value.replace(/,/g,""));if(isFinite(v))c[k]=v}
+  if(P&&!reset&&c.initial_cash!==P.initial_cash){$("pp_msg").textContent="시작 금액을 바꾸려면 '새로 시작'을 눌러야 합니다 (기록이 초기화됨).";c.initial_cash=P.initial_cash}
+  $("pp_msg").textContent="저장 중…";
+  try{await ghPut("docs/data/paper_config.json",JSON.stringify(c,null,2)+"\n",reset?"paper: reset":"paper: config");
+    $("pp_msg").textContent=reset?"새로 시작 요청됨 — 1~2분 뒤 사이버머니가 초기화되고 다시 시작합니다.":"저장됨 — 1~2분 뒤 봇에 반영됩니다.";
+    [70,120,180].forEach(s=>setTimeout(loadPaper,s*1000));
+  }catch(e){$("pp_msg").textContent="저장 실패: "+e.message}
+}
+function notifyPaper(){ // 새 모의 거래 → 휴대폰 알림 (처음 열 때는 기록만)
+  if(!paperSt)return;const last=ls.get("paperseen"),tr=paperSt.trades||[],latest=tr.length?tr.at(-1).t:"";
+  ls.set("paperseen",latest||last||"-");if(!last||!latest||latest<=last)return;
+  const fresh=tr.filter(t=>t.t>last);if(!fresh.length)return;
+  alarm(`모의투자 거래 ${fresh.length}건`,fresh.slice(-4).map(t=>t.side==="BUY"?`매수 ${t.name} ${won(t.amount)}원`:`매도 ${t.name} ${t.pnl>=0?"+":""}${t.pnl_pct}%`).join(" / "),"lst",1);
+}
+
 // ---------- 저장 (즐겨찾기 → GitHub). 토큰이 있으면 추가·삭제 때 자동 저장
 const payload=()=>JSON.stringify({coins:watch.map(w=>({...w}))},null,2)+"\n";
 let saveT=null;
@@ -748,7 +865,7 @@ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(payload());m
 $("cfg").onclick=()=>{ls.set("repo",$("repo").value.trim());ls.set("branch",$("branch").value.trim()||"main");ls.set("token",$("token").value.trim());msg("설정 저장됨")};
 $("refresh").onclick=async()=>{
   const b=$("refresh");b.disabled=true;b.textContent="불러오는 중…";
-  if(await refreshSignals(false)){loadEngine();scan();loadListings();msg(`새로고침 완료 (${hhmm(Date.now())})`)}
+  if(await refreshSignals(false)){loadEngine();scan();loadListings();loadPaper();msg(`새로고침 완료 (${hhmm(Date.now())})`)}
   b.disabled=false;b.textContent="↻ 새로고침"};
 
 async function init(){
@@ -770,6 +887,10 @@ async function init(){
   $("btbtn").onclick=()=>{const p=$("btpanel");if(p.hidden)btOpen();else p.hidden=true};
   $("bt_close").onclick=()=>{$("btpanel").hidden=true};
   $("bt_go").onclick=btStart;
+  loadPaper();
+  $("pp_save").onclick=()=>ppSave(false);
+  $("pp_reset").onclick=()=>{const b=$("pp_reset");if(Date.now()-ppReset<4000){ppReset=0;b.textContent="새로 시작 (초기화)";ppSave(true)}
+    else{ppReset=Date.now();b.textContent="한 번 더 누르면 초기화";setTimeout(()=>{b.textContent="새로 시작 (초기화)"},4000)}};
   $("bt_coin").onchange=()=>{BT.market=$("bt_coin").value};
   document.querySelectorAll("#btpre button").forEach(b=>b.onclick=()=>btPreset(+b.dataset.d));
 }

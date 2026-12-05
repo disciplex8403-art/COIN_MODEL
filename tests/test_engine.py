@@ -385,6 +385,10 @@ class TestEndToEnd(unittest.TestCase):
                 self.assertIn("CRASH_START", [h["label"] for h in mvj["hits"]])
                 self.assertEqual(mvj["new"], [])          # 두 번째 실행에서는 이미 알린 봉이라 신규 없음
                 self.assertEqual(mvj["listings"][0]["tickers"], ["TST"])
+                pj = json.load(open(os.path.join(d, "paper.json")))           # 모의투자 봇도 실행·저장됨
+                self.assertEqual(pj["initial_cash"], 10_000_000)
+                self.assertEqual(len(pj["equity"]), 2)
+                self.assertIn("KRW-XRP", [c["market"] for c in pj["candidates"]])
                 for f in ("signals.json", "state.json", "markets.json", "target_history.json", "movers.json"):
                     self.assertTrue(os.path.exists(os.path.join(d, f)), f)
                 coin = out1["coins"][0]

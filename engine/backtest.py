@@ -21,6 +21,7 @@ MAIN_H = 7          # 신뢰도(적중률) 판단 기준: 신호 7일 뒤
 MIN_N = 3           # 이보다 적으면 '표본 적음'
 WARMUP = 320        # 지표 계산용 과거 일봉 (150일 EMA·주봉·월봉 여유)
 KEEP_DAYS = 7
+MAX_DAYS = 5 * 366  # 분석 기간 상한 (5년)
 
 
 def _ret(a, b):
@@ -33,9 +34,10 @@ def run(market, start, end, name=None, today=None, fetch_daily=None, fetch_dv=No
     fetch_dv = fetch_dv or derivs.fetch
     s, e = date.fromisoformat(start), date.fromisoformat(end)
     e = min(e, today - timedelta(days=1))                       # 마감된 일봉까지만
+    s = max(s, e - timedelta(days=MAX_DAYS))                    # 최대 5년
     if s > e:
         return dict(error="분석 기간이 올바르지 않습니다 (시작일이 종료일보다 늦거나 오늘입니다).")
-    candles = upbit.closed_only(fetch_daily(market, min((today - s).days + WARMUP, 2500)), today)
+    candles = upbit.closed_only(fetch_daily(market, min((today - s).days + WARMUP, MAX_DAYS + WARMUP + 10)), today)
     if len(candles) < 60:
         return dict(error=f"일봉 데이터가 부족합니다 ({len(candles)}개). 상장 후 60일이 지나야 분석할 수 있습니다.")
     dv = fetch_dv(market.split("-")[1])

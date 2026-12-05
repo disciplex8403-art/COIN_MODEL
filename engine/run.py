@@ -5,7 +5,7 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 
-from . import upbit, derivs, macro, targets, notify, net, movers
+from . import upbit, derivs, macro, targets, notify, net, movers, paper, backtest
 from .rules import Ctx, evaluate, status, fmt
 from .config import RULE_NAMES
 from . import indicators as ind
@@ -107,6 +107,26 @@ def analyze_coin(entry, markets_by_id, candles, price, dv, macro_info, today_utc
                 target=tgt, rules=rules_state, deriv_source=(dv or {}).get("source"), _sigs=sigs)
 
 
+def run_paper(a, now, coins, hits, all_t, prices, by_id):
+    cfg = paper.config(load(os.path.join(a.data, "paper_config.json"), {}))
+    p_path = os.path.join(a.data, "paper.json")
+    st = load(p_path, None)
+    if not st or st.get("reset_id") != cfg["reset_id"]:
+        st = paper.fresh_state(cfg, now)
+    px = {t["market"]: t.get("trade_price") for t in (all_t or [])}
+    for m, v in (prices or {}).items():
+        if px.get(m) is None and isinstance(v, (int, float)):
+            px[m] = v
+    names = {m: (i.get("korean") or m) for m, i in by_id.items()}
+    y = now.date() - timedelta(days=1)
+    trades = paper.step(cfg, st, now, [c["market"] for c in coins], hits, px, names,
+                        lambda m: backtest.run(m, str(y - timedelta(days=364)), str(y), names.get(m), today=now.date()))
+    save(p_path, st)
+    if trades and not a.no_notify:
+        notify.send(f"모의투자 거래 {len(trades)}건", "\n".join(paper.trade_text(t) for t in trades), 3)
+    return trades
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="docs/data")
@@ -162,7 +182,8 @@ def main(argv=None):
     mv_path = os.path.join(a.data, "movers.json")
     prev_mv = load(mv_path, {})
     ts = now.timestamp()
-    hits = movers.scan(upbit.fetch_all_tickers([m["market"] for m in markets]), by_id, upbit.fetch_minutes, ts)
+    all_t = upbit.fetch_all_tickers([m["market"] for m in markets])
+    hits = movers.scan(all_t, by_id, upbit.fetch_minutes, ts)
     new_hits = []
     for h in hits:
         k = "SCAN|" + movers.hit_key(h)
@@ -186,6 +207,11 @@ def main(argv=None):
               hits=sorted(keep.values(), key=lambda h: h["t"], reverse=True), new=[movers.hit_key(h) for h in new_hits],
               listings=listings)
     save(mv_path, mv)
+    # 모의투자 봇 (실패해도 신호 저장은 계속)
+    try:
+        run_paper(a, now, coins, mv["hits"], all_t, prices, by_id)
+    except Exception as ex:  # noqa
+        net.LOG.append(f"모의투자 봇 오류: {type(ex).__name__}: {ex}")
     # 오래된 키 정리
     state["sent"] = {k: v for k, v in sent.items()
                      if now - datetime.fromisoformat(v) < (timedelta(days=2) if k.startswith("SCAN|") else timedelta(days=370))}
