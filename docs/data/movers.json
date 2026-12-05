@@ -1,9 +1,405 @@
 {
- "updated_at": "2026-12-05T21:40+09:00",
+ "updated_at": "2026-12-05T21:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (58,000,000 → 57,627,000)",
+    "거래량 3.1배 (≥3.0)",
+    "음봉 몸통비율 0.91 (≥0.65)"
+   ],
+   "market": "KRW-BTC",
+   "ticker": "BTC",
+   "name": "비트코인",
+   "price": 58003000.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (1,823,000 → 1,809,000)",
+    "거래량 3.5배 (≥3.0)",
+    "음봉 몸통비율 0.82 (≥0.65)"
+   ],
+   "market": "KRW-ETH",
+   "ticker": "ETH",
+   "name": "이더리움",
+   "price": 1817000.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.3배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-3.18%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-2.81%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.83%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "23.4억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-NEAR",
+   "ticker": "NEAR",
+   "name": "니어프로토콜",
+   "price": 3589.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (3,630 → 3,567)",
+    "거래량 4.7배 (≥3.0)",
+    "음봉 몸통비율 0.91 (≥0.65)"
+   ],
+   "market": "KRW-NEAR",
+   "ticker": "NEAR",
+   "name": "니어프로토콜",
+   "price": 3589.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.64%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-2.34%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-17.81%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "35.8억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-O",
+   "ticker": "O",
+   "name": "오원익스체인지",
+   "price": 1288.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (60.10 → 59.50)",
+    "거래량 4.1배 (≥3.0)",
+    "음봉 몸통비율 0.73 (≥0.65)"
+   ],
+   "market": "KRW-DOGE",
+   "ticker": "DOGE",
+   "name": "도지코인",
+   "price": 59.7,
+   "t": 1796475030739
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.2배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "2.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.72%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+4.84%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 0,
+     "max": 10,
+     "txt": "-5.35%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "20.7억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-EUL",
+   "ticker": "EUL",
+   "name": "오일러",
+   "price": 1151.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.78%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-2.10%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.48%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "4.8억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-ALGO",
+   "ticker": "ALGO",
+   "name": "알고랜드",
+   "price": 141.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (143.0 → 142.0)",
+    "거래량 3.4배 (≥3.0)",
+    "음봉 몸통비율 0.67 (≥0.65)"
+   ],
+   "market": "KRW-XLM",
+   "ticker": "XLM",
+   "name": "스텔라루멘",
+   "price": 142.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (37.30 → 36.80)",
+    "거래량 3.0배 (≥3.0)",
+    "음봉 몸통비율 0.85 (≥0.65)"
+   ],
+   "market": "KRW-XPL",
+   "ticker": "XPL",
+   "name": "플라즈마",
+   "price": 37.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.27%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-2.14%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-2.94%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3.2억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-SUI",
+   "ticker": "SUI",
+   "name": "수이",
+   "price": 736.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (740.0 → 733.0)",
+    "거래량 3.5배 (≥3.0)",
+    "음봉 몸통비율 0.84 (≥0.65)"
+   ],
+   "market": "KRW-SUI",
+   "ticker": "SUI",
+   "name": "수이",
+   "price": 736.0,
+   "t": 1796475030739
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796474400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (115.0 → 114.0)",
+    "거래량 3.6배 (≥3.0)",
+    "음봉 몸통비율 0.67 (≥0.65)"
+   ],
+   "market": "KRW-ENA",
+   "ticker": "ENA",
+   "name": "에테나",
+   "price": 115.0,
+   "t": 1796475030739
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2428,9 +2824,19 @@
   }
  ],
  "new": [
-  "KRW-O|score|1|1796473800000",
-  "KRW-EUL|score|1|1796473800000",
-  "KRW-EGLD|score|-1|1796473800000"
+  "KRW-BTC|pattern|CRASH_START|1796474400000",
+  "KRW-ETH|pattern|CRASH_START|1796474400000",
+  "KRW-NEAR|score|-1|1796474400000",
+  "KRW-NEAR|pattern|CRASH_START|1796474400000",
+  "KRW-O|score|-1|1796474400000",
+  "KRW-DOGE|pattern|CRASH_START|1796474400000",
+  "KRW-EUL|score|1|1796474400000",
+  "KRW-ALGO|score|-1|1796474400000",
+  "KRW-XLM|pattern|CRASH_START|1796474400000",
+  "KRW-XPL|pattern|CRASH_START|1796474400000",
+  "KRW-SUI|score|-1|1796474400000",
+  "KRW-SUI|pattern|CRASH_START|1796474400000",
+  "KRW-ENA|pattern|CRASH_START|1796474400000"
  ],
  "listings": []
 }
