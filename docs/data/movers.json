@@ -1,9 +1,28 @@
 {
- "updated_at": "2026-12-05T11:30+09:00",
+ "updated_at": "2026-12-05T11:53+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796436600000,
+   "dir": 1,
+   "label": "PANIC_BOTTOM",
+   "conds": [
+    "직전 봉 기준 12봉(2시간) 하락률 -8.54% (≤-8%)",
+    "신저가 방어 (저가 22.50 ≥ 직전 22.30)",
+    "직전 봉 거래량 23.6배 (≥3.5)",
+    "현재 거래량 직전의 24% (≤45%)",
+    "양봉"
+   ],
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "스테이블",
+   "price": 23.9,
+   "t": 1796439205122
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -67,25 +86,6 @@
    ],
    "hot": false,
    "label": "급락 후보",
-   "market": "KRW-STABLE",
-   "ticker": "STABLE",
-   "name": "스테이블",
-   "price": 23.2,
-   "t": 1796437838339
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796436600000,
-   "dir": 1,
-   "label": "PANIC_BOTTOM",
-   "conds": [
-    "직전 봉 기준 12봉(2시간) 하락률 -8.54% (≤-8%)",
-    "신저가 방어 (저가 22.50 ≥ 직전 22.30)",
-    "직전 봉 거래량 23.6배 (≥3.5)",
-    "현재 거래량 직전의 24% (≤45%)",
-    "양봉"
-   ],
    "market": "KRW-STABLE",
    "ticker": "STABLE",
    "name": "스테이블",
@@ -6689,28 +6689,8 @@
    "name": "에이다",
    "price": 186.0,
    "t": 1796418045834
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796414400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (66,930,000 → 66,640,000)",
-    "거래량 3.1배 (≥3.0)",
-    "음봉 몸통비율 0.81 (≥0.65)"
-   ],
-   "market": "KRW-BTC",
-   "ticker": "BTC",
-   "name": "비트코인",
-   "price": 65950000.0,
-   "t": 1796416238725
   }
  ],
- "new": [
-  "KRW-STABLE|score|-1|1796436000000",
-  "KRW-STABLE|pattern|PANIC_BOTTOM|1796436600000"
- ],
+ "new": [],
  "listings": []
 }
