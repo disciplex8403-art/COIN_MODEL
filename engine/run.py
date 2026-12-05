@@ -192,7 +192,10 @@ def main(argv=None):
             new_hits.append(h)
     keep = {movers.hit_key(h): h for h in (prev_mv.get("hits") or []) if prev_mv.get("bar_min") == movers.BAR_MIN and ts * 1000 - h.get("t", 0) < movers.KEEP_HOURS * 3600e3}
     for h in hits:
-        keep[movers.hit_key(h)] = h
+        k = movers.hit_key(h)
+        if k in keep:                       # 이미 잡힌 것은 처음 감지 시각 유지 (매 실행 커밋 방지)
+            h["t"] = keep[k]["t"]
+        keep[k] = h
     if new_hits and not a.no_notify:
         notify.send(f"특이 코인 {len(new_hits)}건", "\n\n".join(movers.alert_text(h) for h in new_hits), 4)
     listings = movers.fetch_listings(net.get_json, ts) if movers.LISTINGS_ON_SERVER else []
