@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-06T07:30+09:00",
+ "updated_at": "2026-12-06T07:38+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796509800000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "1.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "-1.69%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-0.97%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-1.69%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "6,942만원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-VANA",
+   "ticker": "VANA",
+   "name": "바나",
+   "price": 816.0,
+   "t": 1796510325653
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -143,6 +195,8 @@
    "t": 1796488904985
   }
  ],
- "new": [],
+ "new": [
+  "KRW-VANA|score|-1|1796509800000"
+ ],
  "listings": []
 }
