@@ -2,26 +2,8 @@
  "reset_id": "init",
  "started_at": "2026-12-05T12:09+09:00",
  "initial_cash": 10000000,
- "cash": 8223093.477493934,
- "positions": {
-  "KRW-O": {
-   "name": "오원익스체인지",
-   "qty": 1530.7179641304238,
-   "entry": 1342.341,
-   "cost": 2055773.3693734836,
-   "t": "2026-12-05T21:40+09:00",
-   "peak": 1342.341,
-   "score": 86.9,
-   "reason": [
-    "3일 상승 확률 78% (+17)",
-    "3일 예상 중앙값 +2.8% (+9)",
-    "1일 상승 확률 70%",
-    "규칙 3 매도 신호 (과거 적중 33%, 15건) (+5)",
-    "규칙 6 매도 신호 (과거 적중 33%, 3건) (+2)",
-    "특이 코인 급등 100점 (+5)"
-   ]
-  }
- },
+ "cash": 10145849.174393293,
+ "positions": {},
  "trades": [
   {
    "t": "2026-12-05T12:09+09:00",
@@ -81,6 +63,26 @@
     "특이 코인 급등 100점 (+5)"
    ],
    "score": 86.9
+  },
+  {
+   "t": "2026-12-05T22:50+09:00",
+   "market": "KRW-O",
+   "name": "오원익스체인지",
+   "side": "SELL",
+   "price": 1256.742,
+   "qty": 1530.7179641304238,
+   "amount": 1923718,
+   "fee": 962,
+   "pnl": -133018,
+   "pnl_pct": -6.47,
+   "hold_days": 0.0,
+   "reason": [
+    "손절: 매수가 대비 -6.3% (기준 −5%)",
+    "3일 상승 확률 78% (+17)",
+    "3일 예상 중앙값 +2.8% (+9)",
+    "1일 상승 확률 70%"
+   ],
+   "score": 76.9
   }
  ],
  "equity": [
@@ -187,6 +189,10 @@
   [
    "2026-12-05T22:40+09:00",
    10194658
+  ],
+  [
+   "2026-12-05T22:50+09:00",
+   10145849
   ]
  ],
  "cache": {
@@ -847,7 +853,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1288.0,
+   "price": 1258.0,
    "held": true,
    "score": 76.9,
    "why": [
@@ -863,7 +869,7 @@
   {
    "market": "KRW-EUL",
    "name": "오일러",
-   "price": 1117.0,
+   "price": 1091.0,
    "held": false,
    "score": 47.4,
    "why": [
@@ -878,7 +884,7 @@
   {
    "market": "KRW-PIEVERSE",
    "name": "파이버스",
-   "price": 3909.0,
+   "price": 3928.0,
    "held": false,
    "score": 43.0,
    "why": [
@@ -893,7 +899,7 @@
   {
    "market": "KRW-CKB",
    "name": "너보스",
-   "price": 1.49,
+   "price": 1.56,
    "held": false,
    "score": 31.5,
    "why": [
@@ -908,7 +914,7 @@
   {
    "market": "KRW-NEAR",
    "name": "니어프로토콜",
-   "price": 3607.0,
+   "price": 3681.0,
    "held": false,
    "score": 30.3,
    "why": [
@@ -926,7 +932,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 992.0,
+   "price": 998.0,
    "held": false,
    "score": 28.1,
    "why": [
@@ -942,7 +948,7 @@
   {
    "market": "KRW-ONDO",
    "name": "온도파이낸스",
-   "price": 293.0,
+   "price": 295.0,
    "held": false,
    "score": 25.5,
    "why": [
@@ -960,7 +966,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1777000.0,
+   "price": 1790000.0,
    "held": false,
    "score": 17.0,
    "why": [
@@ -977,7 +983,7 @@
   {
    "market": "KRW-XLM",
    "name": "스텔라루멘",
-   "price": 143.0,
+   "price": 144.0,
    "held": false,
    "score": 16.6,
    "why": [
@@ -993,7 +999,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 58100000.0,
+   "price": 58349000.0,
    "held": false,
    "score": 16.3,
    "why": [
@@ -1009,7 +1015,7 @@
   {
    "market": "KRW-ALGO",
    "name": "알고랜드",
-   "price": 141.0,
+   "price": 140.0,
    "held": false,
    "score": 12.4,
    "why": [
@@ -1029,7 +1035,7 @@
   {
    "market": "KRW-XPL",
    "name": "플라즈마",
-   "price": 37.1,
+   "price": 37.7,
    "held": false,
    "score": 8.6,
    "why": [
@@ -1047,7 +1053,7 @@
   {
    "market": "KRW-LINK",
    "name": "체인링크",
-   "price": 9780.0,
+   "price": 9860.0,
    "held": false,
    "score": 4.6,
    "why": [
@@ -1066,7 +1072,7 @@
   {
    "market": "KRW-TRUMP",
    "name": "오피셜트럼프",
-   "price": 969.0,
+   "price": 974.0,
    "held": false,
    "score": 0.0,
    "why": [
@@ -1083,7 +1089,7 @@
   {
    "market": "KRW-DOGE",
    "name": "도지코인",
-   "price": 59.6,
+   "price": 60.1,
    "held": false,
    "score": 0.0,
    "why": [
@@ -1100,9 +1106,9 @@
   }
  ],
  "last_sell": {
-  "KRW-O": "2026-12-05T15:30+09:00"
+  "KRW-O": "2026-12-05T22:50+09:00"
  },
- "last_run": "2026-12-05T22:40+09:00",
+ "last_run": "2026-12-05T22:50+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
@@ -1118,12 +1124,12 @@
   "reset_id": "init"
  },
  "summary": {
-  "equity": 10194658,
-  "cash": 8223093,
-  "ret_pct": 1.95,
-  "n_trades": 3,
-  "n_sells": 1,
-  "win_rate": 100.0,
-  "realized": 278867
+  "equity": 10145849,
+  "cash": 10145849,
+  "ret_pct": 1.46,
+  "n_trades": 4,
+  "n_sells": 2,
+  "win_rate": 50.0,
+  "realized": 145849
  }
 }
