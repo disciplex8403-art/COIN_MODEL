@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-05T17:07+09:00",
+ "updated_at": "2026-12-05T17:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796457600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +33.26% (≥8%)",
+    "거래량 7.7배 (≥3.5)",
+    "윗꼬리 비율 0.60 (≥0.55)"
+   ],
+   "market": "KRW-MEME2",
+   "ticker": "MEME2",
+   "name": "밈코인",
+   "price": 0.633,
+   "t": 1796458218062
+  },
   {
    "kind": "score",
    "stage": "live",
@@ -1097,6 +1114,8 @@
    "t": 1796437838339
   }
  ],
- "new": [],
+ "new": [
+  "KRW-MEME2|pattern|SHORT_TOP|1796457600000"
+ ],
  "listings": []
 }
