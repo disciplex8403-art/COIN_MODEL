@@ -1,9 +1,251 @@
 {
- "updated_at": "2026-12-05T10:30+09:00",
+ "updated_at": "2026-12-05T10:57+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796433600000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (23.10 → 22.50)",
+    "거래량 3.0배 (≥3.0)",
+    "음봉 몸통비율 0.82 (≥0.65)"
+   ],
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "스테이블",
+   "price": 23.4,
+   "t": 1796435828299
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796433600000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.90%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.15%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-10.11%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "23.0억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-COMP",
+   "ticker": "COMP",
+   "name": "컴파운드",
+   "price": 14100.0,
+   "t": 1796435828299
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796433000000,
+   "dir": 1,
+   "score": 93,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "10.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+7.21%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+13.95%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 8,
+     "max": 10,
+     "txt": "+0.83%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "40.0억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-COMP",
+   "ticker": "COMP",
+   "name": "컴파운드",
+   "price": 14100.0,
+   "t": 1796435828299
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796433600000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "-1.53%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-2.47%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-6.77%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "12.0억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-EUL",
+   "ticker": "EUL",
+   "name": "오일러",
+   "price": 998.0,
+   "t": 1796435828299
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796433600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +11.14% (≥8%)",
+    "거래량 6.9배 (≥3.5)",
+    "윗꼬리 비율 0.63 (≥0.55)"
+   ],
+   "market": "KRW-EUL",
+   "ticker": "EUL",
+   "name": "오일러",
+   "price": 998.0,
+   "t": 1796435828299
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796434200000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.62%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.66%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+5.53%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "15.6억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-COMP",
+   "ticker": "COMP",
+   "name": "컴파운드",
+   "price": 14100.0,
+   "t": 1796435828299
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -76,23 +318,6 @@
   {
    "kind": "pattern",
    "stage": "close",
-   "barT": 1796433600000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (23.10 → 22.50)",
-    "거래량 3.0배 (≥3.0)",
-    "음봉 몸통비율 0.82 (≥0.65)"
-   ],
-   "market": "KRW-STABLE",
-   "ticker": "STABLE",
-   "name": "스테이블",
-   "price": 22.6,
-   "t": 1796434239280
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
    "barT": 1796432400000,
    "dir": -1,
    "label": "SHORT_TOP",
@@ -105,110 +330,6 @@
    "ticker": "EGLD",
    "name": "멀티버스엑스",
    "price": 5820.0,
-   "t": 1796434239280
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796433600000,
-   "dir": -1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.7배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.3"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-2.90%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-1.15%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-10.11%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "23.0억원"
-    }
-   ],
-   "hot": true,
-   "label": "급락 후보",
-   "market": "KRW-COMP",
-   "ticker": "COMP",
-   "name": "컴파운드",
-   "price": 13610.0,
-   "t": 1796434239280
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796433000000,
-   "dir": 1,
-   "score": 93,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "10.1배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.7"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+7.21%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+13.95%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 8,
-     "max": 10,
-     "txt": "+0.83%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "40.0억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-COMP",
-   "ticker": "COMP",
-   "name": "컴파운드",
-   "price": 13610.0,
    "t": 1796434239280
   },
   {
@@ -330,75 +451,6 @@
    "ticker": "COMP",
    "name": "컴파운드",
    "price": 13610.0,
-   "t": 1796434239280
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796433600000,
-   "dir": -1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.0배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 5,
-     "max": 15,
-     "txt": "1.9"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 20,
-     "max": 25,
-     "txt": "-1.53%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-2.47%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-6.77%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "12.0억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-EUL",
-   "ticker": "EUL",
-   "name": "오일러",
-   "price": 1010.0,
-   "t": 1796434239280
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796433600000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +11.14% (≥8%)",
-    "거래량 6.9배 (≥3.5)",
-    "윗꼬리 비율 0.63 (≥0.55)"
-   ],
-   "market": "KRW-EUL",
-   "ticker": "EUL",
-   "name": "오일러",
-   "price": 1010.0,
    "t": 1796434239280
   },
   {
@@ -6566,35 +6618,10 @@
    "name": "비트코인",
    "price": 65950000.0,
    "t": 1796416238725
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796410200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (68,000,000 → 67,359,000)",
-    "거래량 4.4배 (≥3.0)",
-    "음봉 몸통비율 0.94 (≥0.65)"
-   ],
-   "market": "KRW-BTC",
-   "ticker": "BTC",
-   "name": "비트코인",
-   "price": 67795000.0,
-   "t": 1796412641945
   }
  ],
  "new": [
-  "KRW-STABLE|pattern|CRASH_START|1796433600000",
-  "KRW-EGLD|pattern|SHORT_TOP|1796432400000",
-  "KRW-COMP|score|-1|1796433600000",
-  "KRW-COMP|score|1|1796433000000",
-  "KRW-COMP|score|1|1796432400000",
-  "KRW-COMP|score|-1|1796431800000",
-  "KRW-COMP|pattern|CRASH_START|1796431800000",
-  "KRW-EUL|score|-1|1796433600000",
-  "KRW-EUL|pattern|SHORT_TOP|1796433600000"
+  "KRW-COMP|score|1|1796434200000"
  ],
  "listings": []
 }
