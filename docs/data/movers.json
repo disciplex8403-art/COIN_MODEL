@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T21:20+09:00",
+ "updated_at": "2026-12-05T21:21+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -2082,8 +2082,6 @@
    "t": 1796454047290
   }
  ],
- "new": [
-  "KRW-ETH|pattern|CRASH_START|1796472600000"
- ],
+ "new": [],
  "listings": []
 }
