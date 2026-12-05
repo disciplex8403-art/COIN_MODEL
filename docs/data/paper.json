@@ -392,7 +392,7 @@
   {
    "market": "KRW-CKB",
    "name": "너보스",
-   "price": 2.36,
+   "price": 2.35,
    "held": false,
    "score": 36.5,
    "why": [
@@ -406,7 +406,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1825000.0,
+   "price": 1822000.0,
    "held": false,
    "score": 32.0,
    "why": [
@@ -422,7 +422,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 59853000.0,
+   "price": 59674000.0,
    "held": false,
    "score": 31.3,
    "why": [
@@ -437,7 +437,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1005.0,
+   "price": 1004.0,
    "held": false,
    "score": 28.1,
    "why": [
@@ -454,7 +454,7 @@
  "last_sell": {
   "KRW-O": "2026-12-05T22:50+09:00"
  },
- "last_run": "2026-12-06T03:50+09:00",
+ "last_run": "2026-12-06T04:00+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
