@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T22:20+09:00",
+ "updated_at": "2026-12-05T22:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -2996,10 +2996,6 @@
    "t": 1796455842876
   }
  ],
- "new": [
-  "KRW-XPL|score|1|1796476200000",
-  "KRW-LINK|score|-1|1796474400000",
-  "KRW-LINK|pattern|CRASH_START|1796474400000"
- ],
+ "new": [],
  "listings": []
 }
