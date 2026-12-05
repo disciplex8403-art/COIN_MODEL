@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T16:59+09:00",
+ "updated_at": "2026-12-05T17:02+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -7,58 +7,6 @@
   {
    "kind": "score",
    "stage": "close",
-   "barT": 1796454600000,
-   "dir": 1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "9.7배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.4"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+4.72%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 0,
-     "max": 15,
-     "txt": "+0.00%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+1.05%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "15.1억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-VANA",
-   "ticker": "VANA",
-   "name": "바나",
-   "price": 828.0,
-   "t": 1796457599481
-  },
-  {
-   "kind": "score",
-   "stage": "live",
    "barT": 1796457000000,
    "dir": 1,
    "score": 80,
@@ -79,19 +27,19 @@
      "name": "10분 변동률",
      "pts": 25,
      "max": 25,
-     "txt": "+6.07%"
+     "txt": "+3.44%"
     },
     {
      "name": "5분 변동률",
      "pts": 15,
      "max": 15,
-     "txt": "+4.80%"
+     "txt": "+4.12%"
     },
     {
      "name": "가격 가속도",
      "pts": 10,
      "max": 10,
-     "txt": "+8.02%p"
+     "txt": "+1.91%p"
     },
     {
      "name": "10분 거래대금",
@@ -105,8 +53,8 @@
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
    "name": "리추얼",
-   "price": 96.1,
-   "t": 1796457599481
+   "price": 97.4,
+   "t": 1796457720752
   },
   {
    "kind": "score",
@@ -157,8 +105,8 @@
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
    "name": "리추얼",
-   "price": 96.1,
-   "t": 1796457599481
+   "price": 97.4,
+   "t": 1796457720752
   },
   {
    "kind": "score",
@@ -209,15 +157,15 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 5055.0,
-   "t": 1796457599481
+   "price": 5050.0,
+   "t": 1796457720752
   },
   {
    "kind": "score",
-   "stage": "live",
+   "stage": "close",
    "barT": 1796457000000,
    "dir": 1,
-   "score": 90,
+   "score": 80,
    "items": [
     {
      "name": "거래량 배율",
@@ -233,9 +181,9 @@
     },
     {
      "name": "10분 변동률",
-     "pts": 25,
+     "pts": 15,
      "max": 25,
-     "txt": "+2.81%"
+     "txt": "+1.14%"
     },
     {
      "name": "5분 변동률",
@@ -247,7 +195,7 @@
      "name": "가격 가속도",
      "pts": 10,
      "max": 10,
-     "txt": "+6.15%p"
+     "txt": "+1.78%p"
     },
     {
      "name": "10분 거래대금",
@@ -261,8 +209,8 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "밈코인",
-   "price": 0.623,
-   "t": 1796457599481
+   "price": 0.644,
+   "t": 1796457720752
   },
   {
    "kind": "score",
@@ -313,8 +261,8 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "밈코인",
-   "price": 0.623,
-   "t": 1796457599481
+   "price": 0.644,
+   "t": 1796457720752
   },
   {
    "kind": "pattern",
@@ -330,8 +278,8 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "밈코인",
-   "price": 0.623,
-   "t": 1796457599481
+   "price": 0.644,
+   "t": 1796457720752
   },
   {
    "kind": "pattern",
@@ -347,7 +295,76 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "밈코인",
-   "price": 0.623,
+   "price": 0.644,
+   "t": 1796457720752
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796457000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +32.55% (≥8%)",
+    "거래량 7.4배 (≥3.5)",
+    "RSI 87.8 (≥78)"
+   ],
+   "market": "KRW-MEME2",
+   "ticker": "MEME2",
+   "name": "밈코인",
+   "price": 0.644,
+   "t": 1796457720752
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796454600000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "9.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.4"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+4.72%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 0,
+     "max": 15,
+     "txt": "+0.00%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.05%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "15.1억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-VANA",
+   "ticker": "VANA",
+   "name": "바나",
+   "price": 828.0,
    "t": 1796457599481
   },
   {
@@ -974,206 +991,10 @@
    "name": "스테이블",
    "price": 23.2,
    "t": 1796437838339
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796433600000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (23.10 → 22.50)",
-    "거래량 3.0배 (≥3.0)",
-    "음봉 몸통비율 0.82 (≥0.65)"
-   ],
-   "market": "KRW-STABLE",
-   "ticker": "STABLE",
-   "name": "스테이블",
-   "price": 23.0,
-   "t": 1796436043922
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796433600000,
-   "dir": -1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.7배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.3"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-2.90%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-1.15%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-10.11%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "23.0억원"
-    }
-   ],
-   "hot": true,
-   "label": "급락 후보",
-   "market": "KRW-COMP",
-   "ticker": "COMP",
-   "name": "컴파운드",
-   "price": 14220.0,
-   "t": 1796436043922
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796433600000,
-   "dir": -1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.0배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 5,
-     "max": 15,
-     "txt": "1.9"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 20,
-     "max": 25,
-     "txt": "-1.53%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-2.47%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-6.77%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "12.0억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-EUL",
-   "ticker": "EUL",
-   "name": "오일러",
-   "price": 1012.0,
-   "t": 1796436043922
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796433600000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +11.14% (≥8%)",
-    "거래량 6.9배 (≥3.5)",
-    "윗꼬리 비율 0.63 (≥0.55)"
-   ],
-   "market": "KRW-EUL",
-   "ticker": "EUL",
-   "name": "오일러",
-   "price": 1012.0,
-   "t": 1796436043922
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796434200000,
-   "dir": 1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 10,
-     "max": 25,
-     "txt": "2.1배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.0"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+2.62%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+1.66%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+5.53%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "15.6억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-COMP",
-   "ticker": "COMP",
-   "name": "컴파운드",
-   "price": 14220.0,
-   "t": 1796436043922
   }
  ],
  "new": [
-  "KRW-RITUAL|score|1|1796457000000",
-  "KRW-RITUAL|score|1|1796455800000",
-  "KRW-EGLD|score|-1|1796456400000",
-  "KRW-MEME2|score|1|1796457000000",
-  "KRW-MEME2|score|1|1796455800000",
-  "KRW-MEME2|pattern|SHORT_TOP|1796456400000",
-  "KRW-MEME2|pattern|SHORT_TOP|1796455800000"
+  "KRW-MEME2|pattern|SHORT_TOP|1796457000000"
  ],
  "listings": []
 }
