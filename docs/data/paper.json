@@ -458,7 +458,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1147.0,
+   "price": 1136.0,
    "held": false,
    "score": 81.9,
    "why": [
@@ -473,7 +473,7 @@
   {
    "market": "KRW-VANA",
    "name": "바나",
-   "price": 821.0,
+   "price": 833.0,
    "held": false,
    "score": 47.3,
    "why": [
@@ -491,7 +491,7 @@
   {
    "market": "KRW-EUL",
    "name": "오일러",
-   "price": 1101.0,
+   "price": 1120.0,
    "held": false,
    "score": 42.4,
    "why": [
@@ -505,7 +505,7 @@
   {
    "market": "KRW-EGLD",
    "name": "멀티버스엑스",
-   "price": 5135.0,
+   "price": 5300.0,
    "held": false,
    "score": 37.3,
    "why": [
@@ -522,7 +522,7 @@
   {
    "market": "KRW-CKB",
    "name": "너보스",
-   "price": 1.46,
+   "price": 1.47,
    "held": false,
    "score": 36.5,
    "why": [
@@ -536,7 +536,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1940000.0,
+   "price": 1937000.0,
    "held": false,
    "score": 32.0,
    "why": [
@@ -552,7 +552,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 61944000.0,
+   "price": 62000000.0,
    "held": false,
    "score": 31.3,
    "why": [
@@ -567,7 +567,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1033.0,
+   "price": 1034.0,
    "held": false,
    "score": 28.1,
    "why": [
@@ -581,9 +581,9 @@
    "p_up3": 35.91
   },
   {
-   "market": "KRW-RITUAL",
-   "name": "리추얼",
-   "price": 96.0,
+   "market": "KRW-MEME2",
+   "name": "밈코인",
+   "price": 0.638,
    "held": false,
    "score": null,
    "why": [
@@ -591,9 +591,9 @@
    ]
   },
   {
-   "market": "KRW-MEME2",
-   "name": "밈코인",
-   "price": 0.642,
+   "market": "KRW-RITUAL",
+   "name": "리추얼",
+   "price": 96.9,
    "held": false,
    "score": null,
    "why": [
@@ -604,7 +604,7 @@
  "last_sell": {
   "KRW-O": "2026-12-05T15:30+09:00"
  },
- "last_run": "2026-12-05T17:14+09:00",
+ "last_run": "2026-12-05T17:30+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
