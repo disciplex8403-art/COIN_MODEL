@@ -10,7 +10,7 @@
    "entry": 1044.043,
    "cost": 2000000.0,
    "t": "2026-12-05T12:09+09:00",
-   "peak": 1044.043,
+   "peak": 1047.0,
    "score": 81.9,
    "reason": [
     "3일 상승 확률 78% (+17)",
@@ -50,6 +50,10 @@
   [
    "2026-12-05T12:30+09:00",
    9997003
+  ],
+  [
+   "2026-12-05T12:52+09:00",
+   10004662
   ]
  ],
  "cache": {
@@ -457,7 +461,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1043.0,
+   "price": 1047.0,
    "held": true,
    "score": 81.9,
    "why": [
@@ -472,7 +476,7 @@
   {
    "market": "KRW-EUL",
    "name": "오일러",
-   "price": 1008.0,
+   "price": 1002.0,
    "held": false,
    "score": 42.4,
    "why": [
@@ -486,7 +490,7 @@
   {
    "market": "KRW-EGLD",
    "name": "멀티버스엑스",
-   "price": 5575.0,
+   "price": 5435.0,
    "held": false,
    "score": 42.3,
    "why": [
@@ -502,7 +506,7 @@
   {
    "market": "KRW-COMP",
    "name": "컴파운드",
-   "price": 15700.0,
+   "price": 16530.0,
    "held": false,
    "score": 33.1,
    "why": [
@@ -519,7 +523,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1919000.0,
+   "price": 1913000.0,
    "held": false,
    "score": 32.0,
    "why": [
@@ -535,7 +539,7 @@
   {
    "market": "KRW-BIGTIME",
    "name": "빅타임",
-   "price": 6.62,
+   "price": 6.6,
    "held": false,
    "score": 32.0,
    "why": [
@@ -549,7 +553,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 61109000.0,
+   "price": 60663000.0,
    "held": false,
    "score": 31.3,
    "why": [
@@ -564,7 +568,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1000.0,
+   "price": 992.0,
    "held": false,
    "score": 28.1,
    "why": [
@@ -580,7 +584,7 @@
   {
    "market": "KRW-XPL",
    "name": "플라즈마",
-   "price": 39.2,
+   "price": 38.5,
    "held": false,
    "score": 18.6,
    "why": [
@@ -596,7 +600,7 @@
   {
    "market": "KRW-STABLE",
    "name": "스테이블",
-   "price": 28.3,
+   "price": 29.4,
    "held": false,
    "score": null,
    "why": [
@@ -606,7 +610,7 @@
   {
    "market": "KRW-HYPE",
    "name": "하이퍼리퀴드",
-   "price": 81950.0,
+   "price": 81750.0,
    "held": false,
    "score": null,
    "why": [
@@ -616,7 +620,7 @@
   {
    "market": "KRW-RITUAL",
    "name": "리추얼",
-   "price": 99.8,
+   "price": 99.7,
    "held": false,
    "score": null,
    "why": [
@@ -625,7 +629,7 @@
   }
  ],
  "last_sell": {},
- "last_run": "2026-12-05T12:30+09:00",
+ "last_run": "2026-12-05T12:52+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
@@ -641,9 +645,9 @@
   "reset_id": "init"
  },
  "summary": {
-  "equity": 9997003,
+  "equity": 10004662,
   "cash": 8000000,
-  "ret_pct": -0.03,
+  "ret_pct": 0.05,
   "n_trades": 1,
   "n_sells": 0,
   "win_rate": null,
