@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T15:56+09:00",
+ "updated_at": "2026-12-05T16:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-CKB",
    "ticker": "CKB",
    "name": "너보스",
-   "price": 1.52,
-   "t": 1796453777410
+   "price": 1.48,
+   "t": 1796454047290
   },
   {
    "kind": "score",
@@ -105,8 +105,8 @@
    "market": "KRW-CKB",
    "ticker": "CKB",
    "name": "너보스",
-   "price": 1.52,
-   "t": 1796453777410
+   "price": 1.48,
+   "t": 1796454047290
   },
   {
    "kind": "pattern",
@@ -122,8 +122,8 @@
    "market": "KRW-CKB",
    "ticker": "CKB",
    "name": "너보스",
-   "price": 1.52,
-   "t": 1796453777410
+   "price": 1.48,
+   "t": 1796454047290
   },
   {
    "kind": "score",
@@ -973,273 +973,8 @@
    "name": "컴파운드",
    "price": 13610.0,
    "t": 1796434239280
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796430000000,
-   "dir": 1,
-   "score": 81,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.0배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.3"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+2.81%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+1.08%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 1,
-     "max": 10,
-     "txt": "+0.08%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "9.6억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-BIGTIME",
-   "ticker": "BIGTIME",
-   "name": "빅타임",
-   "price": 6.5,
-   "t": 1796432443790
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796430000000,
-   "dir": 1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "18.9배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.1"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+7.26%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+1.25%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 0,
-     "max": 10,
-     "txt": "-3.59%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "30.5억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 1036.0,
-   "t": 1796432443790
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796430000000,
-   "dir": 1,
-   "label": "PANIC_BOTTOM",
-   "conds": [
-    "직전 봉 기준 12봉(2시간) 하락률 -36.17% (≤-8%)",
-    "신저가 방어 (저가 39.30 ≥ 직전 39.10)",
-    "직전 봉 거래량 3.7배 (≥3.5)",
-    "현재 거래량 직전의 39% (≤45%)",
-    "양봉"
-   ],
-   "market": "KRW-XPL",
-   "ticker": "XPL",
-   "name": "플라즈마",
-   "price": 36.5,
-   "t": 1796432443790
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796430000000,
-   "dir": -1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "4.6배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.6"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-6.72%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-1.42%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-4.01%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "9.9억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-EUL",
-   "ticker": "EUL",
-   "name": "오일러",
-   "price": 983.0,
-   "t": 1796432443790
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796431200000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +11.00% (≥8%)",
-    "거래량 3.6배 (≥3.5)",
-    "윗꼬리 비율 0.74 (≥0.55)"
-   ],
-   "market": "KRW-EGLD",
-   "ticker": "EGLD",
-   "name": "멀티버스엑스",
-   "price": 5870.0,
-   "t": 1796432443790
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796430600000,
-   "dir": 1,
-   "score": 95,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "10.3배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.9"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+8.62%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+4.96%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+1.35%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "33.3억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 1036.0,
-   "t": 1796432443790
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796430600000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +23.00% (≥8%)",
-    "거래량 20.5배 (≥3.5)",
-    "RSI 80.8 (≥78)"
-   ],
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 1036.0,
-   "t": 1796432443790
   }
  ],
- "new": [
-  "KRW-CKB|score|-1|1796452800000",
-  "KRW-CKB|score|1|1796452200000",
-  "KRW-CKB|pattern|SHORT_TOP|1796452200000"
- ],
+ "new": [],
  "listings": []
 }
