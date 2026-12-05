@@ -1,9 +1,113 @@
 {
- "updated_at": "2026-12-05T17:02+09:00",
+ "updated_at": "2026-12-05T17:03+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796457600000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.2"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.90%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.13%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+5.50%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "4.8억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 95.9,
+   "t": 1796457793159
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796457600000,
+   "dir": 1,
+   "score": 95,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "3.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+5.61%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.91%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+12.38%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "7.7억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-MEME2",
+   "ticker": "MEME2",
+   "name": "밈코인",
+   "price": 0.64,
+   "t": 1796457793159
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -53,7 +157,7 @@
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
    "name": "리추얼",
-   "price": 97.4,
+   "price": 95.9,
    "t": 1796457720752
   },
   {
@@ -105,7 +209,7 @@
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
    "name": "리추얼",
-   "price": 97.4,
+   "price": 95.9,
    "t": 1796457720752
   },
   {
@@ -157,7 +261,7 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 5050.0,
+   "price": 5125.0,
    "t": 1796457720752
   },
   {
@@ -209,7 +313,7 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "밈코인",
-   "price": 0.644,
+   "price": 0.64,
    "t": 1796457720752
   },
   {
@@ -261,7 +365,7 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "밈코인",
-   "price": 0.644,
+   "price": 0.64,
    "t": 1796457720752
   },
   {
@@ -278,7 +382,7 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "밈코인",
-   "price": 0.644,
+   "price": 0.64,
    "t": 1796457720752
   },
   {
@@ -295,7 +399,7 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "밈코인",
-   "price": 0.644,
+   "price": 0.64,
    "t": 1796457720752
   },
   {
@@ -312,7 +416,7 @@
    "market": "KRW-MEME2",
    "ticker": "MEME2",
    "name": "밈코인",
-   "price": 0.644,
+   "price": 0.64,
    "t": 1796457720752
   },
   {
@@ -994,7 +1098,8 @@
   }
  ],
  "new": [
-  "KRW-MEME2|pattern|SHORT_TOP|1796457000000"
+  "KRW-RITUAL|score|1|1796457600000",
+  "KRW-MEME2|score|1|1796457600000"
  ],
  "listings": []
 }
