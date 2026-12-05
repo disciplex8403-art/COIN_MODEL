@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T20:00+09:00",
+ "updated_at": "2026-12-05T20:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -2325,9 +2325,6 @@
    "t": 1796448639638
   }
  ],
- "new": [
-  "KRW-MEME2|pattern|SHORT_TOP|1796467800000",
-  "KRW-WLD|score|1|1796466600000"
- ],
+ "new": [],
  "listings": []
 }
