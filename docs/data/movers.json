@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-06T01:41+09:00",
+ "updated_at": "2026-12-06T01:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796488800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +46.43% (≥8%)",
+    "거래량 5.3배 (≥3.5)",
+    "윗꼬리 비율 0.60 (≥0.55)"
+   ],
+   "market": "KRW-CKB",
+   "ticker": "CKB",
+   "name": "너보스",
+   "price": 2.52,
+   "t": 1796489430044
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1628,7 +1645,7 @@
   }
  ],
  "new": [
-  "KRW-CKB|pattern|SHORT_TOP|1796488200000"
+  "KRW-CKB|pattern|SHORT_TOP|1796488800000"
  ],
  "listings": []
 }
