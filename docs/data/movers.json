@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-05T23:30+09:00",
+ "updated_at": "2026-12-05T23:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796481000000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.38%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.80%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-6.73%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "6.1억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-CKB",
+   "ticker": "CKB",
+   "name": "너보스",
+   "price": 1.64,
+   "t": 1796481629865
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2424,42 +2476,10 @@
    "name": "빅타임",
    "price": 6.09,
    "t": 1796463628425
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796458800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +30.23% (≥8%)",
-    "거래량 3.9배 (≥3.5)",
-    "윗꼬리 비율 0.70 (≥0.55)"
-   ],
-   "market": "KRW-MEME2",
-   "ticker": "MEME2",
-   "name": "밈코인",
-   "price": 0.638,
-   "t": 1796459440664
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796458200000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +30.23% (≥8%)",
-    "거래량 4.2배 (≥3.5)",
-    "윗꼬리 비율 0.70 (≥0.55)"
-   ],
-   "market": "KRW-MEME2",
-   "ticker": "MEME2",
-   "name": "밈코인",
-   "price": 0.638,
-   "t": 1796459440664
   }
  ],
- "new": [],
+ "new": [
+  "KRW-CKB|score|-1|1796481000000"
+ ],
  "listings": []
 }
