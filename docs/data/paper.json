@@ -861,7 +861,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1263.0,
+   "price": 1299.0,
    "held": false,
    "score": 81.9,
    "why": [
@@ -876,7 +876,7 @@
   {
    "market": "KRW-NEAR",
    "name": "니어프로토콜",
-   "price": 3655.0,
+   "price": 3614.0,
    "held": false,
    "score": 50.3,
    "why": [
@@ -892,7 +892,7 @@
   {
    "market": "KRW-PIEVERSE",
    "name": "파이버스",
-   "price": 3806.0,
+   "price": 3872.0,
    "held": false,
    "score": 48.0,
    "why": [
@@ -906,7 +906,7 @@
   {
    "market": "KRW-EUL",
    "name": "오일러",
-   "price": 1085.0,
+   "price": 1096.0,
    "held": false,
    "score": 42.4,
    "why": [
@@ -920,7 +920,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1807000.0,
+   "price": 1799000.0,
    "held": false,
    "score": 32.0,
    "why": [
@@ -951,7 +951,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 59172000.0,
+   "price": 58958000.0,
    "held": false,
    "score": 31.3,
    "why": [
@@ -966,7 +966,7 @@
   {
    "market": "KRW-ONDO",
    "name": "온도파이낸스",
-   "price": 294.0,
+   "price": 293.0,
    "held": false,
    "score": 30.5,
    "why": [
@@ -983,7 +983,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 995.0,
+   "price": 992.0,
    "held": false,
    "score": 28.1,
    "why": [
@@ -999,7 +999,7 @@
   {
    "market": "KRW-CKB",
    "name": "너보스",
-   "price": 1.63,
+   "price": 1.64,
    "held": false,
    "score": 26.5,
    "why": [
@@ -1015,7 +1015,7 @@
   {
    "market": "KRW-LINK",
    "name": "체인링크",
-   "price": 9795.0,
+   "price": 9755.0,
    "held": false,
    "score": 24.6,
    "why": [
@@ -1032,7 +1032,7 @@
   {
    "market": "KRW-ALGO",
    "name": "알고랜드",
-   "price": 158.0,
+   "price": 157.0,
    "held": false,
    "score": 22.4,
    "why": [
@@ -1052,7 +1052,7 @@
   {
    "market": "KRW-XPL",
    "name": "플라즈마",
-   "price": 36.1,
+   "price": 36.2,
    "held": false,
    "score": 18.6,
    "why": [
@@ -1068,7 +1068,7 @@
   {
    "market": "KRW-DOGE",
    "name": "도지코인",
-   "price": 59.5,
+   "price": 59.2,
    "held": false,
    "score": 12.6,
    "why": [
@@ -1085,7 +1085,7 @@
   {
    "market": "KRW-TRUMP",
    "name": "오피셜트럼프",
-   "price": 962.0,
+   "price": 956.0,
    "held": false,
    "score": 1.8,
    "why": [
@@ -1101,7 +1101,7 @@
  "last_sell": {
   "KRW-O": "2026-12-05T22:50+09:00"
  },
- "last_run": "2026-12-06T00:00+09:00",
+ "last_run": "2026-12-06T00:10+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
