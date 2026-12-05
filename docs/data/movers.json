@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T07:00+09:00",
+ "updated_at": "2026-12-06T07:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -123,96 +123,8 @@
    "name": "너보스",
    "price": 2.16,
    "t": 1796487632585
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796486400000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +29.37% (≥8%)",
-    "거래량 7.9배 (≥3.5)",
-    "RSI 84.0 (≥78)"
-   ],
-   "market": "KRW-CKB",
-   "ticker": "CKB",
-   "name": "너보스",
-   "price": 2.1,
-   "t": 1796487029152
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796485800000,
-   "dir": 1,
-   "score": 95,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "5.1배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.7"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+11.73%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+8.11%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+8.26%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "22.3억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-CKB",
-   "ticker": "CKB",
-   "name": "너보스",
-   "price": 2.01,
-   "t": 1796486445745
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796485800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +29.87% (≥8%)",
-    "거래량 8.6배 (≥3.5)",
-    "RSI 82.1 (≥78)"
-   ],
-   "market": "KRW-CKB",
-   "ticker": "CKB",
-   "name": "너보스",
-   "price": 2.01,
-   "t": 1796486445745
   }
  ],
- "new": [
-  "KRW-RITUAL|score|1|1796507400000"
- ],
+ "new": [],
  "listings": []
 }
