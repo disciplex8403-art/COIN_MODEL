@@ -10,7 +10,8 @@ import subprocess
 import sys
 import time
 
-VOLATILE = {"updated_at", "last_run", "generated_at", "price", "trade_price", "signed_change_rate", "acc_trade_price_24h"}
+# 현재가가 들어간 설명 문구(text·note)도 매번 바뀌므로 무시. 새 신호는 key·rule·side 등 다른 필드로 드러난다.
+VOLATILE = {"updated_at", "last_run", "generated_at", "price", "trade_price", "signed_change_rate", "acc_trade_price_24h", "text", "note"}
 MAX_GAP = 60 * 60       # 초: 변화가 없어도 1시간에 한 번은 커밋
 
 
