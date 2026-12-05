@@ -1,9 +1,113 @@
 {
- "updated_at": "2026-12-05T19:40+09:00",
+ "updated_at": "2026-12-05T19:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796467200000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.3배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.27%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.02%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.04%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3.2억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-HYPE",
+   "ticker": "HYPE",
+   "name": "하이퍼리퀴드",
+   "price": 77800.0,
+   "t": 1796467830991
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796466600000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "22.6배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 5,
+     "max": 25,
+     "txt": "+0.76%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.46%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.27%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "10.5억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-HYPE",
+   "ticker": "HYPE",
+   "name": "하이퍼리퀴드",
+   "price": 77800.0,
+   "t": 1796467830991
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2153,22 +2257,8 @@
   }
  ],
  "new": [
-  "KRW-BTC|score|1|1796466600000",
-  "KRW-XRP|score|1|1796466600000",
-  "KRW-ETH|score|1|1796466600000",
-  "KRW-SOL|score|1|1796466600000",
-  "KRW-NEAR|score|1|1796466600000",
-  "KRW-DOGE|score|1|1796466600000",
-  "KRW-EGLD|score|-1|1796466600000",
-  "KRW-ONDO|score|1|1796466600000",
-  "KRW-XLM|score|1|1796466600000",
-  "KRW-SUI|score|1|1796466600000",
-  "KRW-ENA|score|1|1796466600000",
-  "KRW-ADA|score|1|1796466600000",
-  "KRW-MMT|score|1|1796466600000",
-  "KRW-TRUMP|score|1|1796466600000",
-  "KRW-USDS|score|1|1796466600000",
-  "KRW-POD|score|-1|1796466600000"
+  "KRW-HYPE|score|-1|1796467200000",
+  "KRW-HYPE|score|1|1796466600000"
  ],
  "listings": []
 }
