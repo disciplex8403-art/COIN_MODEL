@@ -1,4 +1,4 @@
-"""모의투자 봇 (사이버머니). 엔진이 30분마다 실행될 때 한 번씩 판단한다.
+"""모의투자 봇 (사이버머니). 엔진이 10분마다 실행될 때 한 번씩 판단한다.
 
 후보 = 즐겨찾기 + 최근 3시간 특이 코인 + 보유 코인
 점수(0~100) = 50 + 앞으로 예측(3일 상승 확률·중앙값) + 최근 신호의 과거 적중률 + 특이 코인 조건
@@ -201,7 +201,7 @@ def step(cfg, st, now, watch, hits, prices, names, analyze):
 
     st["trades"] = (st.get("trades", []) + trades)[-400:]
     eqv = equity()
-    st["equity"] = (st.get("equity", []) + [[iso, round(eqv)]])[-3000:]
+    st["equity"] = thin_equity(st.get("equity", []), iso, round(eqv), now, bool(trades))
     st["last_run"] = iso
     st["enabled"] = cfg["enabled"]
     st["config"] = cfg
@@ -210,6 +210,26 @@ def step(cfg, st, now, watch, hits, prices, names, analyze):
                          n_trades=len(st["trades"]), n_sells=len(sells), win_rate=round(100 * sum(t["pnl"] > 0 for t in sells) / len(sells), 1) if sells else None,
                          realized=round(sum(t["pnl"] for t in sells)))
     return trades
+
+
+EQ_EVERY_MIN = 30      # 자산 기록 간격 (거래가 나면 바로 기록)
+EQ_FULL_HOURS = 48     # 최근 48시간은 30분 간격, 그 이전은 6시간 간격으로 줄여 보관
+
+
+def thin_equity(eq, iso, value, now, traded):
+    eq = list(eq)
+    if not eq or traded or (now - datetime.fromisoformat(eq[-1][0])).total_seconds() >= EQ_EVERY_MIN * 60:
+        eq.append([iso, value])
+    else:
+        eq[-1] = [eq[-1][0], eq[-1][1]]          # 기록 간격 안: 그대로 (커밋 줄이기)
+    cut, out, last_kept = now - timedelta(hours=EQ_FULL_HOURS), [], None
+    for p in eq:
+        t = datetime.fromisoformat(p[0])
+        if t >= cut or last_kept is None or (t - last_kept).total_seconds() >= 6 * 3600:
+            out.append(p)
+            if t < cut:
+                last_kept = t
+    return out[-2000:]
 
 
 def trade_text(t):

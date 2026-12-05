@@ -53,6 +53,34 @@ class TestScore(unittest.TestCase):
         self.assertEqual(P.score(P.summarize(res(0, -20)), [dict(kind="pattern", label="CRASH_START", dir=-1)])[0], 0.0)
 
 
+class TestEquityThin(unittest.TestCase):
+    def test_interval_and_thinning(self):
+        eq, t0 = [], NOW
+        for k in range(6 * 24 * 5):                       # 10분마다 5일
+            t = t0 + timedelta(minutes=10 * k)
+            eq = P.thin_equity(eq, t.astimezone(P.KST).isoformat(timespec="minutes"), 100 + k, t, k == 7)
+        ts = [datetime.fromisoformat(p[0]) for p in eq]
+        end = t0 + timedelta(minutes=10 * (6 * 24 * 5 - 1))
+        recent = [x for x in ts if x >= end - timedelta(hours=48)]
+        self.assertTrue(90 <= len(recent) <= 100)                       # 최근 48시간: 30분 간격(약 97개)
+        old = [x for x in ts if x < end - timedelta(hours=48)]
+        self.assertTrue(all((b - a).total_seconds() >= 6 * 3600 for a, b in zip(old, old[1:])))
+        self.assertLess(len(eq), 120)
+
+
+class TestCommitCheck(unittest.TestCase):
+    def test_volatile_only_is_skipped(self):
+        import json
+        from engine import commitcheck as C
+        old = dict(updated_at="a", coins=[dict(market="KRW-A", price=1.0, signals=[1])], sent={"k": "t"})
+        same = dict(updated_at="b", coins=[dict(market="KRW-A", price=2.0, signals=[1])], sent={"k": "t"})
+        new_sig = dict(updated_at="b", coins=[dict(market="KRW-A", price=2.0, signals=[1, 2])], sent={"k": "t"})
+        H = lambda p: json.dumps(old)  # noqa: E731
+        self.assertIsNone(C.meaningful(["docs/data/signals.json"], H, lambda p: json.dumps(same)))
+        self.assertEqual(C.meaningful(["docs/data/signals.json"], H, lambda p: json.dumps(new_sig)), "docs/data/signals.json")
+        self.assertEqual(C.meaningful(["docs/data/new.json"], lambda p: None, lambda p: "{}"), "docs/data/new.json")
+
+
 class TestTrading(unittest.TestCase):
     def test_buy_accounting_and_daily_cache(self):
         b = Bot(dict(initial_cash=1_000_000, pos_pct=20))

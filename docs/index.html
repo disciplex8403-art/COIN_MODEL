@@ -96,7 +96,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
     <label class="chk"><input type="checkbox" id="sound"> 앱 안 알람 소리</label>
     <label class="chk"><input type="checkbox" id="autoscan"> 특이 코인 1분마다 자동 스캔</label>
     <div class="row" style="justify-content:flex-start"><button id="ntest" class="sm">알림 테스트</button></div>
-    <p class="sub">앱이 켜져 있는 동안 특이 코인·상장 예정이 발견되면 화면 배너와 함께 휴대폰 알림을 띄웁니다. 앱을 닫아도 GitHub 엔진이 30분마다 검사해 ntfy/텔레그램으로 알림을 보냅니다.</p>
+    <p class="sub">앱이 켜져 있는 동안 특이 코인·상장 예정이 발견되면 화면 배너와 함께 휴대폰 알림을 띄웁니다. 앱을 닫아도 GitHub 엔진이 10분마다 검사해 ntfy/텔레그램으로 알림을 보냅니다.</p>
   </details>
   <details class="card"><summary>특이 코인 스캔 설정</summary>
     <div class="set">
@@ -158,7 +158,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
     <div class="set" id="pp_form"></div>
     <div class="row" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap"><button class="pri" id="pp_save">설정 저장</button><button id="pp_reset">새로 시작 (초기화)</button></div>
     <div class="sub" id="pp_msg"></div>
-    <p class="sub">봇은 GitHub 엔진에서 30분마다 판단하므로 앱을 꺼도 계속 운용됩니다. 후보는 즐겨찾기 + 최근 3시간 특이 코인. 점수 = 50 + 앞으로 예측(3일 상승 확률·중앙값) + 최근 신호의 과거 적중률 + 특이 코인 조건. 수수료 0.05%와 체결 미끄러짐 0.1%를 반영합니다. 실제 돈은 쓰지 않습니다.</p>
+    <p class="sub">봇은 GitHub 엔진에서 10분마다 판단하므로 앱을 꺼도 계속 운용됩니다. 후보는 즐겨찾기 + 최근 3시간 특이 코인. 점수 = 50 + 앞으로 예측(3일 상승 확률·중앙값) + 최근 신호의 과거 적중률 + 특이 코인 조건. 수수료 0.05%와 체결 미끄러짐 0.1%를 반영합니다. 실제 돈은 쓰지 않습니다.</p>
   </details>
 </section>
 
@@ -421,7 +421,7 @@ async function scan(){
   scanning=false;$("scanbtn").disabled=false;renderMovers();renderSig();renderFav();renderPaper();updDots();
 }
 let engineMv=null;
-async function loadEngine(){ // GitHub 엔진(30분마다)이 저장한 결과: 앱이 꺼져 있던 동안의 특이 코인도 목록에 합침
+async function loadEngine(){ // GitHub 엔진(10분마다)이 저장한 결과: 앱이 꺼져 있던 동안의 특이 코인도 목록에 합침
   try{engineMv=await dget("movers.json")}catch(e){engineMv=null;return}
   const now=Date.now();let ch=false;const add=[];
   if(engineMv.bar_min!==CS.BARMIN)return; // 기준 봉이 다른 예전 결과는 무시
@@ -722,7 +722,7 @@ function btEvents(){
       `${e.date} · ${fmt(e.price)}원 → 7일 뒤 ${pc(v)}`,el("small",{},e.text))})));
 }
 
-// ---------- 5. 모의투자 봇 (엔진이 30분마다 판단 → paper.json, 설정 → paper_config.json)
+// ---------- 5. 모의투자 봇 (엔진이 10분마다 판단 → paper.json, 설정 → paper_config.json)
 let paperSt=null,ppReset=0;
 const won=v=>v==null?"-":Math.abs(v)>=1e8?`${(v/1e8).toFixed(2)}억`:Math.abs(v)>=1e4?`${Math.round(v/1e4).toLocaleString("ko-KR")}만`:`${Math.round(v).toLocaleString("ko-KR")}`;
 const PP_DEF={enabled:true,initial_cash:10000000,pos_pct:20,max_pos:5,stop_loss:5,take_profit:12,trail:4,max_hold_days:14,buy_score:65,sell_score:40};
