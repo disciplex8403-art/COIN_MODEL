@@ -714,6 +714,12 @@
   "english": "Walrus"
  },
  {
+  "market": "KRW-STABLE",
+  "ticker": "STABLE",
+  "korean": "스테이블",
+  "english": "Stable"
+ },
+ {
   "market": "KRW-PENDLE",
   "ticker": "PENDLE",
   "korean": "펜들",
