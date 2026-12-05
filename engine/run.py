@@ -193,8 +193,11 @@ def main(argv=None):
     keep = {movers.hit_key(h): h for h in (prev_mv.get("hits") or []) if prev_mv.get("bar_min") == movers.BAR_MIN and ts * 1000 - h.get("t", 0) < movers.KEEP_HOURS * 3600e3}
     for h in hits:
         k = movers.hit_key(h)
-        if k in keep:                       # 이미 잡힌 것은 처음 감지 시각 유지 (매 실행 커밋 방지)
-            h["t"] = keep[k]["t"]
+        old = keep.get(k)
+        if old:                             # 이미 잡힌 것: 처음 감지 시각 유지, 점수·단계가 그대로면 기존 기록 유지 (매 실행 커밋 방지)
+            if old.get("score") == h.get("score") and old.get("stage") == h.get("stage"):
+                continue
+            h["t"] = old["t"]
         keep[k] = h
     if new_hits and not a.no_notify:
         notify.send(f"특이 코인 {len(new_hits)}건", "\n\n".join(movers.alert_text(h) for h in new_hits), 4)
