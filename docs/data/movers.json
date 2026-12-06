@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-06T10:20+09:00",
+ "updated_at": "2026-12-06T10:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796520000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +14.05% (≥8%)",
+    "거래량 6.7배 (≥3.5)",
+    "윗꼬리 비율 0.62 (≥0.55)"
+   ],
+   "market": "KRW-BIGTIME",
+   "ticker": "BIGTIME",
+   "name": "빅타임",
+   "price": 6.28,
+   "t": 1796520638549
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2104,7 +2121,7 @@
   }
  ],
  "new": [
-  "KRW-ENA|score|1|1796519400000"
+  "KRW-BIGTIME|pattern|SHORT_TOP|1796520000000"
  ],
  "listings": []
 }
