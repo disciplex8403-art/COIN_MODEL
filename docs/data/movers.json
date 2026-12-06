@@ -1,9 +1,113 @@
 {
- "updated_at": "2026-12-06T10:40+09:00",
+ "updated_at": "2026-12-06T10:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796521200000,
+   "dir": -1,
+   "score": 95,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "5.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-3.53%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-3.63%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-11.72%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "11.4억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-ZK",
+   "ticker": "ZK",
+   "name": "지케이싱크",
+   "price": 9.22,
+   "t": 1796521830340
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796520600000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-7.27%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-5.05%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-4.25%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "12.1억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-XCN",
+   "ticker": "XCN",
+   "name": "오닉스코인",
+   "price": 3.57,
+   "t": 1796521830340
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2209,9 +2313,8 @@
   }
  ],
  "new": [
-  "KRW-SOL|pattern|SURGE_START|1796520600000",
-  "KRW-ZK|score|1|1796520600000",
-  "KRW-ZK|pattern|SHORT_TOP|1796520600000"
+  "KRW-ZK|score|-1|1796521200000",
+  "KRW-XCN|score|-1|1796520600000"
  ],
  "listings": []
 }
