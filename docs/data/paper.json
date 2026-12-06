@@ -341,6 +341,10 @@
   [
    "2026-12-06T12:00+09:00",
    10026814
+  ],
+  [
+   "2026-12-06T12:30+09:00",
+   10026814
   ]
  ],
  "cache": {
@@ -955,7 +959,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1209.0,
+   "price": 1211.0,
    "held": false,
    "score": 89.4,
    "why": [
@@ -971,7 +975,7 @@
   {
    "market": "KRW-VANA",
    "name": "바나",
-   "price": 864.0,
+   "price": 868.0,
    "held": false,
    "score": 47.0,
    "why": [
@@ -986,7 +990,7 @@
   {
    "market": "KRW-EUL",
    "name": "오일러",
-   "price": 1161.0,
+   "price": 1165.0,
    "held": false,
    "score": 46.3,
    "why": [
@@ -1000,7 +1004,7 @@
   {
    "market": "KRW-CPOOL",
    "name": "클리어풀",
-   "price": 23.3,
+   "price": 22.2,
    "held": false,
    "score": 43.5,
    "why": [
@@ -1014,7 +1018,7 @@
   {
    "market": "KRW-BIGTIME",
    "name": "빅타임",
-   "price": 6.01,
+   "price": 6.02,
    "held": false,
    "score": 34.1,
    "why": [
@@ -1029,7 +1033,7 @@
   {
    "market": "KRW-USDT",
    "name": "테더",
-   "price": 1382.0,
+   "price": 1381.0,
    "held": false,
    "score": 33.1,
    "why": [
@@ -1043,7 +1047,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1928000.0,
+   "price": 1942000.0,
    "held": false,
    "score": 31.5,
    "why": [
@@ -1059,7 +1063,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 61410000.0,
+   "price": 61565000.0,
    "held": false,
    "score": 31.0,
    "why": [
@@ -1074,7 +1078,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1036.0,
+   "price": 1037.0,
    "held": false,
    "score": 21.6,
    "why": [
@@ -1108,7 +1112,7 @@
   {
    "market": "KRW-SOL",
    "name": "솔라나",
-   "price": 82100.0,
+   "price": 82450.0,
    "held": false,
    "score": 19.3,
    "why": [
@@ -1125,7 +1129,7 @@
   {
    "market": "KRW-ZK",
    "name": "지케이싱크",
-   "price": 8.87,
+   "price": 8.84,
    "held": false,
    "score": 12.4,
    "why": [
@@ -1142,7 +1146,7 @@
   {
    "market": "KRW-XCN",
    "name": "오닉스코인",
-   "price": 3.59,
+   "price": 3.58,
    "held": false,
    "score": 11.1,
    "why": [
@@ -1158,7 +1162,7 @@
   {
    "market": "KRW-HBAR",
    "name": "헤데라",
-   "price": 69.2,
+   "price": 69.5,
    "held": false,
    "score": 10.4,
    "why": [
@@ -1175,7 +1179,7 @@
   {
    "market": "KRW-MEME2",
    "name": "밈코인",
-   "price": 0.547,
+   "price": 0.549,
    "held": false,
    "score": null,
    "why": [
@@ -1186,7 +1190,7 @@
  "last_sell": {
   "KRW-O": "2026-12-06T11:00+09:00"
  },
- "last_run": "2026-12-06T12:23+09:00",
+ "last_run": "2026-12-06T12:30+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
