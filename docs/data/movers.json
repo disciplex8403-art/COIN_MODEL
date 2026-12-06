@@ -1,9 +1,78 @@
 {
- "updated_at": "2026-12-06T08:50+09:00",
+ "updated_at": "2026-12-06T09:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796514600000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "+1.80%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.25%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.44%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8,979만원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-BIGTIME",
+   "ticker": "BIGTIME",
+   "name": "빅타임",
+   "price": 5.68,
+   "t": 1796515254701
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796514600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +8.25% (≥8%)",
+    "거래량 6.6배 (≥3.5)",
+    "RSI 86.3 (≥78)"
+   ],
+   "market": "KRW-HBAR",
+   "ticker": "HBAR",
+   "name": "헤데라",
+   "price": 73.7,
+   "t": 1796515254701
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -300,9 +369,8 @@
   }
  ],
  "new": [
-  "KRW-XLM|score|1|1796514000000",
-  "KRW-HBAR|pattern|SHORT_TOP|1796514000000",
-  "KRW-HBAR|pattern|SHORT_TOP|1796513400000"
+  "KRW-BIGTIME|score|1|1796514600000",
+  "KRW-HBAR|pattern|SHORT_TOP|1796514600000"
  ],
  "listings": []
 }
