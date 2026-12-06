@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T21:40+09:00",
+ "updated_at": "2026-12-06T21:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1343,71 +1343,8 @@
    "name": "밈코인",
    "price": 0.64,
    "t": 1796540443974
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796538600000,
-   "dir": 1,
-   "score": 95,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "9.5배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.3"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+8.55%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+5.42%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+8.55%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "7.1억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-MEME2",
-   "ticker": "MEME2",
-   "name": "밈코인",
-   "price": 0.576,
-   "t": 1796539230986
   }
  ],
- "new": [
-  "KRW-BTC|score|1|1796560200000",
-  "KRW-XRP|score|1|1796560200000",
-  "KRW-XRP|pattern|SURGE_START|1796560200000",
-  "KRW-ETH|score|1|1796560200000",
-  "KRW-ETH|pattern|SURGE_START|1796560200000",
-  "KRW-SOL|pattern|SURGE_START|1796560200000",
-  "KRW-RITUAL|score|1|1796560200000",
-  "KRW-DOGE|score|1|1796560200000",
-  "KRW-XPL|score|1|1796560200000",
-  "KRW-ENA|score|1|1796560200000"
- ],
+ "new": [],
  "listings": []
 }
