@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-06T09:50+09:00",
+ "updated_at": "2026-12-06T10:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796518200000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+5.65%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+5.56%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+10.00%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "6.7억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-EUL",
+   "ticker": "EUL",
+   "name": "오일러",
+   "price": 1143.0,
+   "t": 1796518843716
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1809,8 +1861,7 @@
   }
  ],
  "new": [
-  "KRW-BIGTIME|pattern|SHORT_TOP|1796517600000",
-  "KRW-VANA|score|-1|1796517600000"
+  "KRW-EUL|score|1|1796518200000"
  ],
  "listings": []
 }
