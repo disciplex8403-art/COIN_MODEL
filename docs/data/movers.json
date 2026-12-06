@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-07T07:00+09:00",
+ "updated_at": "2026-12-07T07:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796594400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (33.20 → 32.90)",
+    "거래량 3.2배 (≥3.0)",
+    "음봉 몸통비율 0.67 (≥0.65)"
+   ],
+   "market": "KRW-XPL",
+   "ticker": "XPL",
+   "name": "플라즈마",
+   "price": 32.8,
+   "t": 1796595029837
+  },
   {
    "kind": "score",
    "stage": "live",
@@ -333,6 +350,8 @@
    "t": 1796574028943
   }
  ],
- "new": [],
+ "new": [
+  "KRW-XPL|pattern|CRASH_START|1796594400000"
+ ],
  "listings": []
 }
