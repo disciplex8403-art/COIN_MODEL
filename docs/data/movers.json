@@ -1,9 +1,216 @@
 {
- "updated_at": "2026-12-07T02:20+09:00",
+ "updated_at": "2026-12-07T02:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796577600000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-4.70%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-4.13%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.73%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "7.2억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 4762.0,
+   "t": 1796578236852
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796576400000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.09%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.68%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 0,
+     "max": 10,
+     "txt": "-1.52%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "7.1억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 4762.0,
+   "t": 1796578236852
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796575800000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.60%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.78%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+4.24%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3.8억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 4762.0,
+   "t": 1796578236852
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796577000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +15.73% (≥8%)",
+    "거래량 4.2배 (≥3.5)",
+    "RSI 82.1 (≥78)"
+   ],
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 4762.0,
+   "t": 1796578236852
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796576400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +17.64% (≥8%)",
+    "거래량 8.0배 (≥3.5)",
+    "RSI 87.4 (≥78)"
+   ],
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 4762.0,
+   "t": 1796578236852
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796575800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +17.25% (≥8%)",
+    "거래량 4.8배 (≥3.5)",
+    "RSI 85.6 (≥78)"
+   ],
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 4762.0,
+   "t": 1796578236852
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -618,6 +825,13 @@
    "t": 1796560829792
   }
  ],
- "new": [],
+ "new": [
+  "KRW-PIEVERSE|score|-1|1796577600000",
+  "KRW-PIEVERSE|score|1|1796576400000",
+  "KRW-PIEVERSE|score|1|1796575800000",
+  "KRW-PIEVERSE|pattern|SHORT_TOP|1796577000000",
+  "KRW-PIEVERSE|pattern|SHORT_TOP|1796576400000",
+  "KRW-PIEVERSE|pattern|SHORT_TOP|1796575800000"
+ ],
  "listings": []
 }
