@@ -903,24 +903,22 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1176.0,
+   "price": 1180.0,
    "held": true,
-   "score": 99.4,
+   "score": 84.4,
    "why": [
     "3일 상승 확률 80% (+18)",
     "3일 예상 중앙값 +7.4% (+10)",
     "1일 상승 확률 73%",
     "규칙 3 매도 신호 (과거 적중 33%, 15건) (+5)",
-    "규칙 6 매도 신호 (과거 적중 33%, 3건) (+2)",
-    "특이 코인 급등 100점 (+5)",
-    "특이 코인 급등 초입 (+10)"
+    "규칙 6 매도 신호 (과거 적중 33%, 3건) (+2)"
    ],
    "p_up3": 79.75
   },
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1967000.0,
+   "price": 1962000.0,
    "held": false,
    "score": 31.5,
    "why": [
@@ -936,7 +934,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 63453000.0,
+   "price": 63230000.0,
    "held": false,
    "score": 31.0,
    "why": [
@@ -951,7 +949,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1062.0,
+   "price": 1059.0,
    "held": false,
    "score": 21.6,
    "why": [
@@ -1001,7 +999,7 @@
   {
    "market": "KRW-SOL",
    "name": "솔라나",
-   "price": 83600.0,
+   "price": 83750.0,
    "held": false,
    "score": 19.3,
    "why": [
@@ -1018,7 +1016,7 @@
   {
    "market": "KRW-DOGE",
    "name": "도지코인",
-   "price": 66.3,
+   "price": 66.6,
    "held": false,
    "score": 12.5,
    "why": [
@@ -1035,7 +1033,7 @@
   {
    "market": "KRW-ZK",
    "name": "지케이싱크",
-   "price": 8.36,
+   "price": 8.35,
    "held": false,
    "score": 7.4,
    "why": [
@@ -1053,7 +1051,7 @@
   {
    "market": "KRW-RITUAL",
    "name": "리추얼",
-   "price": 76.6,
+   "price": 75.9,
    "held": false,
    "score": null,
    "why": [
@@ -1064,7 +1062,7 @@
  "last_sell": {
   "KRW-O": "2026-12-06T11:00+09:00"
  },
- "last_run": "2026-12-06T23:40+09:00",
+ "last_run": "2026-12-06T23:50+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
@@ -1080,9 +1078,9 @@
   "reset_id": "init"
  },
  "summary": {
-  "equity": 9998591,
+  "equity": 10005316,
   "cash": 8021451,
-  "ret_pct": -0.01,
+  "ret_pct": 0.05,
   "n_trades": 7,
   "n_sells": 3,
   "win_rate": 33.3,
