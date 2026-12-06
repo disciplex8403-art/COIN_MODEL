@@ -1,9 +1,200 @@
 {
- "updated_at": "2026-12-06T10:00+09:00",
+ "updated_at": "2026-12-06T10:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796518800000,
+   "dir": 1,
+   "label": "PANIC_BOTTOM",
+   "conds": [
+    "직전 봉 기준 12봉(2시간) 하락률 -8.09% (≤-8%)",
+    "신저가 방어 (저가 1,155 ≥ 직전 1,125)",
+    "직전 봉 거래량 3.7배 (≥3.5)",
+    "현재 거래량 직전의 43% (≤45%)",
+    "양봉"
+   ],
+   "market": "KRW-O",
+   "ticker": "O",
+   "name": "오원익스체인지",
+   "price": 1192.0,
+   "t": 1796519430873
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796518800000,
+   "dir": 1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.4"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.10%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.51%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.68%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "6.0억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-VANA",
+   "ticker": "VANA",
+   "name": "바나",
+   "price": 871.0,
+   "t": 1796519430873
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796518200000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.2"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.11%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 0,
+     "max": 15,
+     "txt": "-2.93%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.72%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "16.4억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-CPOOL",
+   "ticker": "CPOOL",
+   "name": "클리어풀",
+   "price": 25.7,
+   "t": 1796519430873
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796518800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +32.31% (≥8%)",
+    "거래량 4.2배 (≥3.5)",
+    "RSI 79.7 (≥78)"
+   ],
+   "market": "KRW-CPOOL",
+   "ticker": "CPOOL",
+   "name": "클리어풀",
+   "price": 25.7,
+   "t": 1796519430873
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796518200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +35.20% (≥8%)",
+    "거래량 14.6배 (≥3.5)",
+    "윗꼬리 비율 0.59 (≥0.55)"
+   ],
+   "market": "KRW-CPOOL",
+   "ticker": "CPOOL",
+   "name": "클리어풀",
+   "price": 25.7,
+   "t": 1796519430873
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796517600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +27.86% (≥8%)",
+    "거래량 11.2배 (≥3.5)",
+    "RSI 86.5 (≥78)"
+   ],
+   "market": "KRW-CPOOL",
+   "ticker": "CPOOL",
+   "name": "클리어풀",
+   "price": 25.7,
+   "t": 1796519430873
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796517000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +26.11% (≥8%)",
+    "거래량 19.2배 (≥3.5)",
+    "RSI 86.3 (≥78)"
+   ],
+   "market": "KRW-CPOOL",
+   "ticker": "CPOOL",
+   "name": "클리어풀",
+   "price": 25.7,
+   "t": 1796519430873
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1861,7 +2052,13 @@
   }
  ],
  "new": [
-  "KRW-EUL|score|1|1796518200000"
+  "KRW-O|pattern|PANIC_BOTTOM|1796518800000",
+  "KRW-VANA|score|1|1796518800000",
+  "KRW-CPOOL|score|1|1796518200000",
+  "KRW-CPOOL|pattern|SHORT_TOP|1796518800000",
+  "KRW-CPOOL|pattern|SHORT_TOP|1796518200000",
+  "KRW-CPOOL|pattern|SHORT_TOP|1796517600000",
+  "KRW-CPOOL|pattern|SHORT_TOP|1796517000000"
  ],
  "listings": []
 }
