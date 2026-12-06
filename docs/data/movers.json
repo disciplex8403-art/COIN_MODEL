@@ -1,9 +1,43 @@
 {
- "updated_at": "2026-12-07T07:40+09:00",
+ "updated_at": "2026-12-07T07:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796596800000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (83,250 → 82,800)",
+    "거래량 6.8배 (≥3.0)",
+    "음봉 몸통비율 0.93 (≥0.65)"
+   ],
+   "market": "KRW-SOL",
+   "ticker": "SOL",
+   "name": "솔라나",
+   "price": 82850.0,
+   "t": 1796597432822
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796596800000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (3,983 → 3,963)",
+    "거래량 5.5배 (≥3.0)",
+    "음봉 몸통비율 0.82 (≥0.65)"
+   ],
+   "market": "KRW-NEAR",
+   "ticker": "NEAR",
+   "name": "니어프로토콜",
+   "price": 3960.0,
+   "t": 1796597432822
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -503,66 +537,11 @@
    "name": "파이버스",
    "price": 4762.0,
    "t": 1796578236852
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796575200000,
-   "dir": -1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.7배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 0,
-     "max": 15,
-     "txt": "1.4"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-2.48%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-2.48%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-1.66%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "2.6억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-XPL",
-   "ticker": "XPL",
-   "name": "플라즈마",
-   "price": 35.5,
-   "t": 1796575830348
   }
  ],
  "new": [
-  "KRW-BTC|pattern|CRASH_START|1796596200000",
-  "KRW-NEAR|pattern|CRASH_START|1796596200000",
-  "KRW-WLFI|pattern|CRASH_START|1796596200000",
-  "KRW-XPL|score|-1|1796596200000",
-  "KRW-SUI|pattern|CRASH_START|1796596200000"
+  "KRW-SOL|pattern|CRASH_START|1796596800000",
+  "KRW-NEAR|pattern|CRASH_START|1796596800000"
  ],
  "listings": []
 }
