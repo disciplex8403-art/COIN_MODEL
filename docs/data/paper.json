@@ -473,6 +473,10 @@
   [
    "2026-12-07T00:00+09:00",
    10005316
+  ],
+  [
+   "2026-12-07T00:30+09:00",
+   9980097
   ]
  ],
  "cache": {
@@ -907,7 +911,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1156.0,
+   "price": 1165.0,
    "held": true,
    "score": 84.4,
    "why": [
@@ -922,7 +926,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1963000.0,
+   "price": 1978000.0,
    "held": false,
    "score": 31.5,
    "why": [
@@ -938,7 +942,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 63431000.0,
+   "price": 64104000.0,
    "held": false,
    "score": 31.0,
    "why": [
@@ -953,7 +957,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1061.0,
+   "price": 1072.0,
    "held": false,
    "score": 21.6,
    "why": [
@@ -970,7 +974,7 @@
   {
    "market": "KRW-XPL",
    "name": "플라즈마",
-   "price": 35.3,
+   "price": 35.9,
    "held": false,
    "score": 19.5,
    "why": [
@@ -1003,7 +1007,7 @@
   {
    "market": "KRW-SOL",
    "name": "솔라나",
-   "price": 84400.0,
+   "price": 84800.0,
    "held": false,
    "score": 19.3,
    "why": [
@@ -1020,7 +1024,7 @@
   {
    "market": "KRW-DOGE",
    "name": "도지코인",
-   "price": 67.1,
+   "price": 68.1,
    "held": false,
    "score": 12.5,
    "why": [
@@ -1037,9 +1041,9 @@
   {
    "market": "KRW-ZK",
    "name": "지케이싱크",
-   "price": 8.31,
+   "price": 8.34,
    "held": false,
-   "score": 7.4,
+   "score": 12.4,
    "why": [
     "3일 상승 확률 32% (-11)",
     "3일 예상 중앙값 -2.3% (-7)",
@@ -1047,15 +1051,14 @@
     "규칙 2 매수 신호 (과거 적중 33%, 6건) (-3)",
     "규칙 3 매도 신호 (과거 적중 67%, 67건) (-5)",
     "규칙 6 매도 신호 (과거 적중 67%, 21건) (-5)",
-    "규칙 11 매수 신호 (과거 적중 14%, 7건) (-7)",
-    "특이 코인 급락 95점 (-5)"
+    "규칙 11 매수 신호 (과거 적중 14%, 7건) (-7)"
    ],
    "p_up3": 31.94
   },
   {
    "market": "KRW-RITUAL",
    "name": "리추얼",
-   "price": 75.4,
+   "price": 76.3,
    "held": false,
    "score": null,
    "why": [
@@ -1066,7 +1069,7 @@
  "last_sell": {
   "KRW-O": "2026-12-06T11:00+09:00"
  },
- "last_run": "2026-12-07T00:20+09:00",
+ "last_run": "2026-12-07T00:30+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
@@ -1082,9 +1085,9 @@
   "reset_id": "init"
  },
  "summary": {
-  "equity": 9964966,
+  "equity": 9980097,
   "cash": 8021451,
-  "ret_pct": -0.35,
+  "ret_pct": -0.2,
   "n_trades": 7,
   "n_sells": 3,
   "win_rate": 33.3,
