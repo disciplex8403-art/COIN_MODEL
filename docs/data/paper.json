@@ -533,6 +533,10 @@
   [
    "2026-12-07T07:30+09:00",
    9995228
+  ],
+  [
+   "2026-12-07T08:00+09:00",
+   9986822
   ]
  ],
  "cache": {
@@ -992,7 +996,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1166.0,
+   "price": 1169.0,
    "held": true,
    "score": 84.4,
    "why": [
@@ -1007,7 +1011,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1952000.0,
+   "price": 1958000.0,
    "held": false,
    "score": 31.5,
    "why": [
@@ -1023,7 +1027,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1046.0,
+   "price": 1049.0,
    "held": false,
    "score": 21.6,
    "why": [
@@ -1040,7 +1044,7 @@
   {
    "market": "KRW-BSV",
    "name": "비트코인에스브이",
-   "price": 18770.0,
+   "price": 18760.0,
    "held": false,
    "score": 17.4,
    "why": [
@@ -1057,7 +1061,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 62565000.0,
+   "price": 62877000.0,
    "held": false,
    "score": 16.0,
    "why": [
@@ -1092,7 +1096,7 @@
   {
    "market": "KRW-SUI",
    "name": "수이",
-   "price": 796.0,
+   "price": 799.0,
    "held": false,
    "score": 4.6,
    "why": [
@@ -1110,7 +1114,7 @@
   {
    "market": "KRW-SOL",
    "name": "솔라나",
-   "price": 82850.0,
+   "price": 83100.0,
    "held": false,
    "score": 4.3,
    "why": [
@@ -1128,7 +1132,7 @@
   {
    "market": "KRW-WLFI",
    "name": "월드리버티파이낸셜",
-   "price": 9.93,
+   "price": 9.95,
    "held": false,
    "score": 2.9,
    "why": [
@@ -1164,7 +1168,7 @@
  "last_sell": {
   "KRW-O": "2026-12-06T11:00+09:00"
  },
- "last_run": "2026-12-07T07:50+09:00",
+ "last_run": "2026-12-07T08:00+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
@@ -1180,9 +1184,9 @@
   "reset_id": "init"
  },
  "summary": {
-  "equity": 9981778,
+  "equity": 9986822,
   "cash": 8021451,
-  "ret_pct": -0.18,
+  "ret_pct": -0.13,
   "n_trades": 7,
   "n_sells": 3,
   "win_rate": 33.3,
