@@ -1,9 +1,113 @@
 {
- "updated_at": "2026-12-06T12:30+09:00",
+ "updated_at": "2026-12-06T12:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796527800000,
+   "dir": -1,
+   "score": 95,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "5.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-4.60%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-11.07%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-6.55%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "36.1억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-CKB",
+   "ticker": "CKB",
+   "name": "너보스",
+   "price": 2.4,
+   "t": 1796528428621
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796527800000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.5"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "-1.17%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-2.31%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-1.76%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "7.3억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-ALGO",
+   "ticker": "ALGO",
+   "name": "알고랜드",
+   "price": 169.0,
+   "t": 1796528428621
+  },
   {
    "kind": "score",
    "stage": "live",
@@ -2364,6 +2468,9 @@
    "t": 1796508041419
   }
  ],
- "new": [],
+ "new": [
+  "KRW-CKB|score|-1|1796527800000",
+  "KRW-ALGO|score|-1|1796527800000"
+ ],
  "listings": []
 }
