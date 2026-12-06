@@ -485,6 +485,10 @@
   [
    "2026-12-07T01:30+09:00",
    10059115
+  ],
+  [
+   "2026-12-07T02:00+09:00",
+   10040622
   ]
  ],
  "cache": {
@@ -815,7 +819,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1202.0,
+   "price": 1201.0,
    "held": true,
    "score": 84.4,
    "why": [
@@ -830,7 +834,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1993000.0,
+   "price": 1988000.0,
    "held": false,
    "score": 31.5,
    "why": [
@@ -846,7 +850,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 63960000.0,
+   "price": 63847000.0,
    "held": false,
    "score": 31.0,
    "why": [
@@ -861,7 +865,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1069.0,
+   "price": 1067.0,
    "held": false,
    "score": 21.6,
    "why": [
@@ -878,7 +882,7 @@
   {
    "market": "KRW-XPL",
    "name": "플라즈마",
-   "price": 35.5,
+   "price": 35.4,
    "held": false,
    "score": 14.5,
    "why": [
@@ -895,7 +899,7 @@
   {
    "market": "KRW-ZK",
    "name": "지케이싱크",
-   "price": 8.39,
+   "price": 8.35,
    "held": false,
    "score": 12.4,
    "why": [
@@ -912,7 +916,7 @@
   {
    "market": "KRW-ALGO",
    "name": "알고랜드",
-   "price": 179.0,
+   "price": 180.0,
    "held": false,
    "score": 6.4,
    "why": [
@@ -931,7 +935,7 @@
  "last_sell": {
   "KRW-O": "2026-12-06T11:00+09:00"
  },
- "last_run": "2026-12-07T01:50+09:00",
+ "last_run": "2026-12-07T02:00+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
@@ -947,9 +951,9 @@
   "reset_id": "init"
  },
  "summary": {
-  "equity": 10042303,
+  "equity": 10040622,
   "cash": 8021451,
-  "ret_pct": 0.42,
+  "ret_pct": 0.41,
   "n_trades": 7,
   "n_sells": 3,
   "win_rate": 33.3,
