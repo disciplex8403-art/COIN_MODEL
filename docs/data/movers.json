@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T20:00+09:00",
+ "updated_at": "2026-12-06T20:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -976,12 +976,6 @@
    "t": 1796537436604
   }
  ],
- "new": [
-  "KRW-NEAR|pattern|SURGE_START|1796554200000",
-  "KRW-MEME2|score|-1|1796554200000",
-  "KRW-WLFI|score|1|1796554200000",
-  "KRW-WLFI|pattern|SURGE_START|1796554200000",
-  "KRW-WLFI|pattern|SHORT_TOP|1796554200000"
- ],
+ "new": [],
  "listings": []
 }
