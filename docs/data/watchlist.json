@@ -11,6 +11,9 @@
     {
       "market": "KRW-ETH",
       "buy_price": 2200000
+    },
+    {
+      "market": "KRW-O"
     }
   ]
 }
