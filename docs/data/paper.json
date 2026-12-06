@@ -10,7 +10,7 @@
    "entry": 1192.1909999999998,
    "cost": 2005362.8737818315,
    "t": "2026-12-06T17:00+09:00",
-   "peak": 1200.0,
+   "peak": 1201.0,
    "score": 84.4,
    "reason": [
     "3일 상승 확률 80% (+18)",
@@ -793,7 +793,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1200.0,
+   "price": 1201.0,
    "held": true,
    "score": 84.4,
    "why": [
@@ -837,7 +837,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1950000.0,
+   "price": 1953000.0,
    "held": false,
    "score": 31.5,
    "why": [
@@ -853,7 +853,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 61953000.0,
+   "price": 62087000.0,
    "held": false,
    "score": 31.0,
    "why": [
@@ -868,7 +868,7 @@
   {
    "market": "KRW-XEC",
    "name": "이캐시",
-   "price": 0.00763,
+   "price": 0.00753,
    "held": false,
    "score": 24.8,
    "why": [
@@ -904,7 +904,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1031.0,
+   "price": 1033.0,
    "held": false,
    "score": 21.6,
    "why": [
@@ -921,7 +921,7 @@
   {
    "market": "KRW-STABLE",
    "name": "스테이블",
-   "price": 21.9,
+   "price": 21.8,
    "held": false,
    "score": null,
    "why": [
@@ -942,7 +942,7 @@
  "last_sell": {
   "KRW-O": "2026-12-06T11:00+09:00"
  },
- "last_run": "2026-12-06T19:20+09:00",
+ "last_run": "2026-12-06T19:21+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
@@ -958,9 +958,9 @@
   "reset_id": "init"
  },
  "summary": {
-  "equity": 10038940,
+  "equity": 10040622,
   "cash": 8021451,
-  "ret_pct": 0.39,
+  "ret_pct": 0.41,
   "n_trades": 7,
   "n_sells": 3,
   "win_rate": 33.3,
