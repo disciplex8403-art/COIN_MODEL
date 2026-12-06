@@ -441,6 +441,10 @@
   [
    "2026-12-06T20:00+09:00",
    9975053
+  ],
+  [
+   "2026-12-06T20:30+09:00",
+   9944791
   ]
  ],
  "cache": {
@@ -901,7 +905,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1135.0,
+   "price": 1144.0,
    "held": true,
    "score": 84.4,
    "why": [
@@ -916,7 +920,7 @@
   {
    "market": "KRW-NEAR",
    "name": "니어프로토콜",
-   "price": 4040.0,
+   "price": 4059.0,
    "held": false,
    "score": 52.8,
    "why": [
@@ -934,7 +938,7 @@
   {
    "market": "KRW-BIGTIME",
    "name": "빅타임",
-   "price": 5.54,
+   "price": 5.55,
    "held": false,
    "score": 34.1,
    "why": [
@@ -949,7 +953,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1941000.0,
+   "price": 1938000.0,
    "held": false,
    "score": 31.5,
    "why": [
@@ -965,7 +969,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 62089000.0,
+   "price": 62107000.0,
    "held": false,
    "score": 31.0,
    "why": [
@@ -980,7 +984,7 @@
   {
    "market": "KRW-XEC",
    "name": "이캐시",
-   "price": 0.0076,
+   "price": 0.00747,
    "held": false,
    "score": 29.8,
    "why": [
@@ -997,7 +1001,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1032.0,
+   "price": 1031.0,
    "held": false,
    "score": 21.6,
    "why": [
@@ -1014,7 +1018,7 @@
   {
    "market": "KRW-ENA",
    "name": "에테나",
-   "price": 126.0,
+   "price": 127.0,
    "held": false,
    "score": 19.4,
    "why": [
@@ -1050,7 +1054,7 @@
   {
    "market": "KRW-AZTEC",
    "name": "아즈텍",
-   "price": 10.6,
+   "price": 10.2,
    "held": false,
    "score": 10.2,
    "why": [
@@ -1067,7 +1071,7 @@
   {
    "market": "KRW-MEME2",
    "name": "밈코인",
-   "price": 0.566,
+   "price": 0.567,
    "held": false,
    "score": null,
    "why": [
@@ -1077,7 +1081,7 @@
   {
    "market": "KRW-STABLE",
    "name": "스테이블",
-   "price": 21.5,
+   "price": 21.7,
    "held": false,
    "score": null,
    "why": [
@@ -1088,7 +1092,7 @@
  "last_sell": {
   "KRW-O": "2026-12-06T11:00+09:00"
  },
- "last_run": "2026-12-06T20:20+09:00",
+ "last_run": "2026-12-06T20:30+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
@@ -1104,9 +1108,9 @@
   "reset_id": "init"
  },
  "summary": {
-  "equity": 9929660,
+  "equity": 9944791,
   "cash": 8021451,
-  "ret_pct": -0.7,
+  "ret_pct": -0.55,
   "n_trades": 7,
   "n_sells": 3,
   "win_rate": 33.3,
