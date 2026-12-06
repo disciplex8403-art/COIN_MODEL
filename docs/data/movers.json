@@ -1,9 +1,233 @@
 {
- "updated_at": "2026-12-06T18:00+09:00",
+ "updated_at": "2026-12-06T18:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796547000000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "10.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.82%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.91%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 0,
+     "max": 10,
+     "txt": "-8.30%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "32.5억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-XEC",
+   "ticker": "XEC",
+   "name": "이캐시",
+   "price": 0.00797,
+   "t": 1796548230159
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796546400000,
+   "dir": 1,
+   "score": 96,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "18.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+11.13%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+7.89%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 6,
+     "max": 10,
+     "txt": "+0.56%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "28.7억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-XEC",
+   "ticker": "XEC",
+   "name": "이캐시",
+   "price": 0.00797,
+   "t": 1796548230159
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796545800000,
+   "dir": 1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "19.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+10.57%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+7.68%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+5.77%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "13.6억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-XEC",
+   "ticker": "XEC",
+   "name": "이캐시",
+   "price": 0.00797,
+   "t": 1796548230159
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796547600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +37.48% (≥8%)",
+    "거래량 8.6배 (≥3.5)",
+    "RSI 90.1 (≥78)"
+   ],
+   "market": "KRW-XEC",
+   "ticker": "XEC",
+   "name": "이캐시",
+   "price": 0.00797,
+   "t": 1796548230159
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796547000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +40.03% (≥8%)",
+    "거래량 23.8배 (≥3.5)",
+    "RSI 97.5 (≥78)"
+   ],
+   "market": "KRW-XEC",
+   "ticker": "XEC",
+   "name": "이캐시",
+   "price": 0.00797,
+   "t": 1796548230159
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796546400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +36.19% (≥8%)",
+    "거래량 43.7배 (≥3.5)",
+    "RSI 97.2 (≥78)"
+   ],
+   "market": "KRW-XEC",
+   "ticker": "XEC",
+   "name": "이캐시",
+   "price": 0.00797,
+   "t": 1796548230159
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796545800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +22.77% (≥8%)",
+    "거래량 42.6배 (≥3.5)",
+    "RSI 95.4 (≥78)"
+   ],
+   "market": "KRW-XEC",
+   "ticker": "XEC",
+   "name": "이캐시",
+   "price": 0.00797,
+   "t": 1796548230159
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -836,6 +1060,14 @@
    "t": 1796527394810
   }
  ],
- "new": [],
+ "new": [
+  "KRW-XEC|score|1|1796547000000",
+  "KRW-XEC|score|1|1796546400000",
+  "KRW-XEC|score|1|1796545800000",
+  "KRW-XEC|pattern|SHORT_TOP|1796547600000",
+  "KRW-XEC|pattern|SHORT_TOP|1796547000000",
+  "KRW-XEC|pattern|SHORT_TOP|1796546400000",
+  "KRW-XEC|pattern|SHORT_TOP|1796545800000"
+ ],
  "listings": []
 }
