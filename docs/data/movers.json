@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T18:10+09:00",
+ "updated_at": "2026-12-06T18:19+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1060,14 +1060,6 @@
    "t": 1796527394810
   }
  ],
- "new": [
-  "KRW-XEC|score|1|1796547000000",
-  "KRW-XEC|score|1|1796546400000",
-  "KRW-XEC|score|1|1796545800000",
-  "KRW-XEC|pattern|SHORT_TOP|1796547600000",
-  "KRW-XEC|pattern|SHORT_TOP|1796547000000",
-  "KRW-XEC|pattern|SHORT_TOP|1796546400000",
-  "KRW-XEC|pattern|SHORT_TOP|1796545800000"
- ],
+ "new": [],
  "listings": []
 }
