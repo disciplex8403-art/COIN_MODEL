@@ -1,9 +1,130 @@
 {
- "updated_at": "2026-12-06T18:20+09:00",
+ "updated_at": "2026-12-06T18:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796548800000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-3.56%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-3.12%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.56%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3.5억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "스테이블",
+   "price": 21.3,
+   "t": 1796549437314
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796548800000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (22.30 → 21.70)",
+    "거래량 3.7배 (≥3.0)",
+    "음봉 몸통비율 0.80 (≥0.65)"
+   ],
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "스테이블",
+   "price": 21.3,
+   "t": 1796549437314
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796548800000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-9.55%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-9.90%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-9.55%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "18.1억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-XEC",
+   "ticker": "XEC",
+   "name": "이캐시",
+   "price": 0.00708,
+   "t": 1796549437314
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1023,62 +1144,12 @@
    "name": "알고랜드",
    "price": 169.0,
    "t": 1796528428621
-  },
-  {
-   "kind": "score",
-   "stage": "live",
-   "barT": 1796527200000,
-   "dir": 1,
-   "score": 95,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "8.0배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.8"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+11.02%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+13.73%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+11.75%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "11.1억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 1209.0,
-   "t": 1796527394810
   }
  ],
  "new": [
-  "KRW-XEC|pattern|SHORT_TOP|1796548200000"
+  "KRW-STABLE|score|-1|1796548800000",
+  "KRW-STABLE|pattern|CRASH_START|1796548800000",
+  "KRW-XEC|score|-1|1796548800000"
  ],
  "listings": []
 }
