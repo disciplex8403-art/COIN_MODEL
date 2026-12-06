@@ -1,9 +1,97 @@
 {
- "updated_at": "2026-12-06T10:30+09:00",
+ "updated_at": "2026-12-06T10:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796520600000,
+   "dir": 1,
+   "label": "SURGE_START",
+   "conds": [
+    "변동성 수축(BB폭 하위25%)",
+    "48봉(8시간) 최고가 돌파 (80,450 → 80,600)",
+    "12봉(2시간) 상승률 +4.27% (<15%)",
+    "거래량 3.1배 (≥3.0)",
+    "양봉 몸통비율 0.73 (≥0.65)"
+   ],
+   "market": "KRW-SOL",
+   "ticker": "SOL",
+   "name": "솔라나",
+   "price": 80550.0,
+   "t": 1796521233402
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796520600000,
+   "dir": 1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+8.19%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+6.28%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+7.40%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "5.9억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-ZK",
+   "ticker": "ZK",
+   "name": "지케이싱크",
+   "price": 9.78,
+   "t": 1796521233402
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796520600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +14.22% (≥8%)",
+    "거래량 4.5배 (≥3.5)",
+    "RSI 79.4 (≥78)"
+   ],
+   "market": "KRW-ZK",
+   "ticker": "ZK",
+   "name": "지케이싱크",
+   "price": 9.78,
+   "t": 1796521233402
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2121,7 +2209,9 @@
   }
  ],
  "new": [
-  "KRW-BIGTIME|pattern|SHORT_TOP|1796520000000"
+  "KRW-SOL|pattern|SURGE_START|1796520600000",
+  "KRW-ZK|score|1|1796520600000",
+  "KRW-ZK|pattern|SHORT_TOP|1796520600000"
  ],
  "listings": []
 }
