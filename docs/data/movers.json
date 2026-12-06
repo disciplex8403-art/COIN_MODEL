@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T07:10+09:00",
+ "updated_at": "2026-12-07T07:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -331,27 +331,8 @@
    "name": "플라즈마",
    "price": 35.5,
    "t": 1796575830348
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796573400000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +13.02% (≥8%)",
-    "거래량 3.6배 (≥3.5)",
-    "RSI 80.7 (≥78)"
-   ],
-   "market": "KRW-ALGO",
-   "ticker": "ALGO",
-   "name": "알고랜드",
-   "price": 190.0,
-   "t": 1796574028943
   }
  ],
- "new": [
-  "KRW-XPL|pattern|CRASH_START|1796594400000"
- ],
+ "new": [],
  "listings": []
 }
