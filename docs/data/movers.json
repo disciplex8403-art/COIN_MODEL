@@ -1,9 +1,113 @@
 {
- "updated_at": "2026-12-07T07:30+09:00",
+ "updated_at": "2026-12-07T07:38+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796596200000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.28%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.10%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-2.28%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.5억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-WLFI",
+   "ticker": "WLFI",
+   "name": "월드리버티파이낸셜",
+   "price": 9.87,
+   "t": 1796596714229
+  },
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796596200000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "7.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "-1.53%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.58%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-1.74%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "4,252만원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-BSV",
+   "ticker": "BSV",
+   "name": "비트코인에스브이",
+   "price": 18670.0,
+   "t": 1796596714229
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -333,6 +437,9 @@
    "t": 1796575830348
   }
  ],
- "new": [],
+ "new": [
+  "KRW-WLFI|score|-1|1796596200000",
+  "KRW-BSV|score|-1|1796596200000"
+ ],
  "listings": []
 }
