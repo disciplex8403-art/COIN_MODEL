@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-07T01:10+09:00",
+ "updated_at": "2026-12-07T01:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796573400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +13.02% (≥8%)",
+    "거래량 3.6배 (≥3.5)",
+    "RSI 80.7 (≥78)"
+   ],
+   "market": "KRW-ALGO",
+   "ticker": "ALGO",
+   "name": "알고랜드",
+   "price": 190.0,
+   "t": 1796574028943
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -812,6 +829,8 @@
    "t": 1796554844575
   }
  ],
- "new": [],
+ "new": [
+  "KRW-ALGO|pattern|SHORT_TOP|1796573400000"
+ ],
  "listings": []
 }
