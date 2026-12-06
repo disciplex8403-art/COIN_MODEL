@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-06T18:30+09:00",
+ "updated_at": "2026-12-06T18:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796549400000,
+   "dir": 1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "+1.64%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+0.81%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.45%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.8억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-ENA",
+   "ticker": "ENA",
+   "name": "에테나",
+   "price": 124.0,
+   "t": 1796550030724
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1040,116 +1092,10 @@
    "name": "스테이블",
    "price": 23.8,
    "t": 1796529029916
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796527800000,
-   "dir": -1,
-   "score": 95,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "5.5배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.9"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-4.60%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-11.07%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-6.55%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "36.1억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-CKB",
-   "ticker": "CKB",
-   "name": "너보스",
-   "price": 2.4,
-   "t": 1796528428621
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796527800000,
-   "dir": -1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.5배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.5"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 15,
-     "max": 25,
-     "txt": "-1.17%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-2.31%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-1.76%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "7.3억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-ALGO",
-   "ticker": "ALGO",
-   "name": "알고랜드",
-   "price": 169.0,
-   "t": 1796528428621
   }
  ],
  "new": [
-  "KRW-STABLE|score|-1|1796548800000",
-  "KRW-STABLE|pattern|CRASH_START|1796548800000",
-  "KRW-XEC|score|-1|1796548800000"
+  "KRW-ENA|score|1|1796549400000"
  ],
  "listings": []
 }

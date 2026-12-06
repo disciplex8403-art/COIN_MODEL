@@ -733,13 +733,63 @@
   "KRW-STABLE": {
    "error": "일봉 데이터가 부족합니다 (2개). 상장 후 60일이 지나야 분석할 수 있습니다.",
    "date": "2026-12-06"
+  },
+  "KRW-ENA": {
+   "hz": {
+    "1": {
+     "p_up": 41.14,
+     "p50": -1.18,
+     "n_sig": 187
+    },
+    "3": {
+     "p_up": 37.9,
+     "p50": -3.29,
+     "n_sig": 182
+    },
+    "7": {
+     "p_up": 36.49,
+     "p50": -4.56,
+     "n_sig": 178
+    }
+   },
+   "active": [
+    {
+     "rule_id": 3,
+     "rule": "지지·저항 + 아랫·윗꼬리",
+     "side": "BUY",
+     "hit": 37.74,
+     "n": 53
+    },
+    {
+     "rule_id": 3,
+     "rule": "지지·저항 + 아랫·윗꼬리",
+     "side": "SELL",
+     "hit": 64.21,
+     "n": 95
+    },
+    {
+     "rule_id": 6,
+     "rule": "파생 지표(펀딩비·청산)",
+     "side": "SELL",
+     "hit": 58.33,
+     "n": 24
+    },
+    {
+     "rule_id": 11,
+     "rule": "RSI 과매도 역추세",
+     "side": "BUY",
+     "hit": 33.33,
+     "n": 6
+    }
+   ],
+   "date": "2026-12-06"
   }
  },
  "candidates": [
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1180.0,
+   "price": 1185.0,
    "held": true,
    "score": 84.4,
    "why": [
@@ -768,7 +818,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1921000.0,
+   "price": 1937000.0,
    "held": false,
    "score": 31.5,
    "why": [
@@ -784,7 +834,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 60680000.0,
+   "price": 61070000.0,
    "held": false,
    "score": 31.0,
    "why": [
@@ -799,7 +849,7 @@
   {
    "market": "KRW-BIGTIME",
    "name": "빅타임",
-   "price": 5.54,
+   "price": 5.5,
    "held": false,
    "score": 29.1,
    "why": [
@@ -813,9 +863,27 @@
    "p_up3": 39.73
   },
   {
+   "market": "KRW-ENA",
+   "name": "에테나",
+   "price": 124.0,
+   "held": false,
+   "score": 24.4,
+   "why": [
+    "3일 상승 확률 38% (-7)",
+    "3일 예상 중앙값 -3.3% (-10)",
+    "1일 상승 확률 41%",
+    "규칙 3 매수 신호 (과거 적중 38%, 53건) (-4)",
+    "규칙 3 매도 신호 (과거 적중 64%, 95건) (-4)",
+    "규칙 6 매도 신호 (과거 적중 58%, 24건) (-2)",
+    "규칙 11 매수 신호 (과거 적중 33%, 6건) (-3)",
+    "특이 코인 급등 90점 (+5)"
+   ],
+   "p_up3": 37.9
+  },
+  {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1022.0,
+   "price": 1027.0,
    "held": false,
    "score": 21.6,
    "why": [
@@ -832,7 +900,7 @@
   {
    "market": "KRW-XEC",
    "name": "이캐시",
-   "price": 0.00708,
+   "price": 0.00725,
    "held": false,
    "score": 0.0,
    "why": [
@@ -858,7 +926,7 @@
   {
    "market": "KRW-STABLE",
    "name": "스테이블",
-   "price": 21.3,
+   "price": 21.6,
    "held": false,
    "score": null,
    "why": [
@@ -868,7 +936,7 @@
   {
    "market": "KRW-MEME2",
    "name": "밈코인",
-   "price": 0.567,
+   "price": 0.558,
    "held": false,
    "score": null,
    "why": [
@@ -879,7 +947,7 @@
  "last_sell": {
   "KRW-O": "2026-12-06T11:00+09:00"
  },
- "last_run": "2026-12-06T18:30+09:00",
+ "last_run": "2026-12-06T18:40+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
@@ -895,9 +963,9 @@
   "reset_id": "init"
  },
  "summary": {
-  "equity": 10005316,
+  "equity": 10013722,
   "cash": 8021451,
-  "ret_pct": 0.05,
+  "ret_pct": 0.14,
   "n_trades": 7,
   "n_sells": 3,
   "win_rate": 33.3,
