@@ -869,7 +869,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1198.0,
+   "price": 1202.0,
    "held": true,
    "score": 84.4,
    "why": [
@@ -886,7 +886,7 @@
   {
    "market": "KRW-VANA",
    "name": "바나",
-   "price": 880.0,
+   "price": 847.0,
    "held": false,
    "score": 57.0,
    "why": [
@@ -903,14 +903,15 @@
   {
    "market": "KRW-EUL",
    "name": "오일러",
-   "price": 1143.0,
+   "price": 1090.0,
    "held": false,
-   "score": 56.3,
+   "score": 51.3,
    "why": [
     "3일 상승 확률 33% (-10)",
     "3일 예상 중앙값 +2.7% (+8)",
     "1일 상승 확률 21%",
     "규칙 5 매도 신호 (과거 적중 67%, 3건) (-2)",
+    "특이 코인 급락 95점 (-5)",
     "특이 코인 급등 85점 (+5)",
     "특이 코인 급등 100점 (+5)",
     "특이 코인 급등 85점 (+5)",
@@ -921,7 +922,7 @@
   {
    "market": "KRW-USDT",
    "name": "테더",
-   "price": 1382.0,
+   "price": 1381.0,
    "held": false,
    "score": 43.1,
    "why": [
@@ -936,7 +937,7 @@
   {
    "market": "KRW-BIGTIME",
    "name": "빅타임",
-   "price": 6.09,
+   "price": 6.08,
    "held": false,
    "score": 39.1,
    "why": [
@@ -957,7 +958,7 @@
   {
    "market": "KRW-COMP",
    "name": "컴파운드",
-   "price": 15430.0,
+   "price": 15420.0,
    "held": false,
    "score": 33.2,
    "why": [
@@ -976,7 +977,7 @@
   {
    "market": "KRW-EGLD",
    "name": "멀티버스엑스",
-   "price": 4357.0,
+   "price": 4318.0,
    "held": false,
    "score": 32.6,
    "why": [
@@ -997,7 +998,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1847000.0,
+   "price": 1846000.0,
    "held": false,
    "score": 31.5,
    "why": [
@@ -1013,7 +1014,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 59663000.0,
+   "price": 59750000.0,
    "held": false,
    "score": 31.0,
    "why": [
@@ -1045,7 +1046,7 @@
   {
    "market": "KRW-WLFI",
    "name": "월드리버티파이낸셜",
-   "price": 9.84,
+   "price": 9.87,
    "held": false,
    "score": 17.9,
    "why": [
@@ -1061,7 +1062,7 @@
   {
    "market": "KRW-HBAR",
    "name": "헤데라",
-   "price": 75.7,
+   "price": 74.8,
    "held": false,
    "score": 0.0,
    "why": [
@@ -1083,9 +1084,19 @@
    "p_up3": 26.57
   },
   {
+   "market": "KRW-MEME2",
+   "name": "밈코인",
+   "price": 0.567,
+   "held": false,
+   "score": null,
+   "why": [
+    "일봉 데이터가 부족합니다 (4개). 상장 후 60일이 지나야 분석할 수 있습니다."
+   ]
+  },
+  {
    "market": "KRW-RITUAL",
    "name": "리추얼",
-   "price": 71.4,
+   "price": 71.2,
    "held": false,
    "score": null,
    "why": [
@@ -1095,28 +1106,18 @@
   {
    "market": "KRW-STABLE",
    "name": "스테이블",
-   "price": 22.8,
+   "price": 22.9,
    "held": false,
    "score": null,
    "why": [
     "일봉 데이터가 부족합니다 (2개). 상장 후 60일이 지나야 분석할 수 있습니다."
-   ]
-  },
-  {
-   "market": "KRW-MEME2",
-   "name": "밈코인",
-   "price": 0.554,
-   "held": false,
-   "score": null,
-   "why": [
-    "일봉 데이터가 부족합니다 (4개). 상장 후 60일이 지나야 분석할 수 있습니다."
    ]
   }
  ],
  "last_sell": {
   "KRW-O": "2026-12-05T22:50+09:00"
  },
- "last_run": "2026-12-06T09:40+09:00",
+ "last_run": "2026-12-06T09:46+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
@@ -1132,9 +1133,9 @@
   "reset_id": "init"
  },
  "summary": {
-  "equity": 10139432,
+  "equity": 10146185,
   "cash": 8116679,
-  "ret_pct": 1.39,
+  "ret_pct": 1.46,
   "n_trades": 5,
   "n_sells": 2,
   "win_rate": 50.0,
