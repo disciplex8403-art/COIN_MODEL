@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T21:30+09:00",
+ "updated_at": "2026-12-07T21:31+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-ZETA",
    "ticker": "ZETA",
    "name": "제타체인",
-   "price": 59.4,
-   "t": 1796646638923
+   "price": 59.1,
+   "t": 1796646688407
   },
   {
    "kind": "pattern",
@@ -70,8 +70,8 @@
    "market": "KRW-ZETA",
    "ticker": "ZETA",
    "name": "제타체인",
-   "price": 59.4,
-   "t": 1796646638923
+   "price": 59.1,
+   "t": 1796646688407
   },
   {
    "kind": "pattern",
