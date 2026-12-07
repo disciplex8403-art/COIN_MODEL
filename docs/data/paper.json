@@ -950,7 +950,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1159.0,
+   "price": 1161.0,
    "held": false,
    "score": 76.1,
    "why": [
@@ -970,7 +970,7 @@
   {
    "market": "KRW-BSB",
    "name": "블록스트리트",
-   "price": 75.1,
+   "price": 75.0,
    "held": false,
    "score": 66.1,
    "why": [
@@ -1011,7 +1011,7 @@
   {
    "market": "KRW-SOL",
    "name": "솔라나",
-   "price": 80850.0,
+   "price": 80800.0,
    "held": false,
    "score": 39.0,
    "why": [
@@ -1053,7 +1053,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1060.0,
+   "price": 1058.0,
    "held": false,
    "score": 38.1,
    "why": [
@@ -1073,7 +1073,7 @@
   {
    "market": "KRW-G",
    "name": "그래비티",
-   "price": 3.09,
+   "price": 3.08,
    "held": false,
    "score": 35.9,
    "why": [
@@ -1094,7 +1094,7 @@
   {
    "market": "KRW-NEAR",
    "name": "니어프로토콜",
-   "price": 3713.0,
+   "price": 3706.0,
    "held": false,
    "score": 35.2,
    "why": [
@@ -1115,7 +1115,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1953000.0,
+   "price": 1951000.0,
    "held": false,
    "score": 33.7,
    "why": [
@@ -1134,7 +1134,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 64052000.0,
+   "price": 63934000.0,
    "held": false,
    "score": 29.4,
    "why": [
@@ -1153,7 +1153,7 @@
   {
    "market": "KRW-STRK",
    "name": "KRW-STRK",
-   "price": 72.3,
+   "price": 72.2,
    "held": false,
    "score": null,
    "why": [
@@ -1174,7 +1174,7 @@
  "last_sell": {
   "KRW-O": "2026-12-07T09:20+09:00"
  },
- "last_run": "2026-12-08T02:00+09:00",
+ "last_run": "2026-12-08T02:01+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
