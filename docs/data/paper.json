@@ -1167,7 +1167,7 @@
   {
    "market": "KRW-ZETA",
    "name": "제타체인",
-   "price": 59.3,
+   "price": 60.0,
    "held": false,
    "score": 47.2,
    "why": [
@@ -1188,20 +1188,19 @@
   {
    "market": "KRW-PIEVERSE",
    "name": "파이버스",
-   "price": 5410.0,
+   "price": 5500.0,
    "held": false,
-   "score": 45.0,
+   "score": 45.5,
    "why": [
     "3일 상승 확률 47% (-2)",
     "3일 예상 중앙값 -0.2% (-1)",
     "1일 상승 확률 49%",
-    "매수점수 0 · 매도점수 11 → 신호 약함 (상승 추세) (-3)",
-    "매도 · 단기 과열 고점 (10분) 9점",
-    "매도 · 단기 과열 고점 (10분) 7점"
+    "매수점수 0 · 매도점수 9 → 신호 약함 (상승 추세) (-2)",
+    "매도 · 단기 과열 고점 (10분) 9점"
    ],
    "p_up3": 47.37,
    "buy": 0,
-   "sell": 11,
+   "sell": 9,
    "verdict": "신호 약함"
   },
   {
@@ -1228,7 +1227,7 @@
   {
    "market": "KRW-EGLD",
    "name": "멀티버스엑스",
-   "price": 4329.0,
+   "price": 4355.0,
    "held": false,
    "score": 38.8,
    "why": [
@@ -1249,7 +1248,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1059.0,
+   "price": 1061.0,
    "held": false,
    "score": 38.1,
    "why": [
@@ -1269,7 +1268,7 @@
   {
    "market": "KRW-ALGO",
    "name": "알고랜드",
-   "price": 150.0,
+   "price": 151.0,
    "held": false,
    "score": 37.4,
    "why": [
@@ -1290,7 +1289,7 @@
   {
    "market": "KRW-SOL",
    "name": "솔라나",
-   "price": 82500.0,
+   "price": 82750.0,
    "held": false,
    "score": 36.0,
    "why": [
@@ -1311,7 +1310,7 @@
   {
    "market": "KRW-ERA",
    "name": "칼데라",
-   "price": 71.2,
+   "price": 70.7,
    "held": false,
    "score": 35.7,
    "why": [
@@ -1332,7 +1331,7 @@
   {
    "market": "KRW-NEAR",
    "name": "니어프로토콜",
-   "price": 3716.0,
+   "price": 3720.0,
    "held": false,
    "score": 34.7,
    "why": [
@@ -1374,7 +1373,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1968000.0,
+   "price": 1969000.0,
    "held": false,
    "score": 33.7,
    "why": [
@@ -1393,7 +1392,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 63116000.0,
+   "price": 63234000.0,
    "held": false,
    "score": 29.4,
    "why": [
@@ -1432,7 +1431,7 @@
   {
    "market": "KRW-USDS",
    "name": "유에스디에스",
-   "price": 3400.0,
+   "price": 3357.0,
    "held": false,
    "score": 17.9,
    "why": [
@@ -1453,7 +1452,7 @@
  "last_sell": {
   "KRW-O": "2026-12-07T09:20+09:00"
  },
- "last_run": "2026-12-08T00:00+09:00",
+ "last_run": "2026-12-08T00:01+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
