@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T00:40+09:00",
+ "updated_at": "2026-12-08T00:41+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-XLM",
    "ticker": "XLM",
    "name": "스텔라루멘",
-   "price": 170.0,
-   "t": 1796658031233
+   "price": 169.0,
+   "t": 1796658084070
   },
   {
    "kind": "score",
@@ -105,8 +105,8 @@
    "market": "KRW-BSB",
    "ticker": "BSB",
    "name": "블록스트리트",
-   "price": 76.8,
-   "t": 1796658031233
+   "price": 76.3,
+   "t": 1796658084070
   },
   {
    "kind": "score",
