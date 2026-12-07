@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T02:10+09:00",
+ "updated_at": "2026-12-08T02:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1400,109 +1400,6 @@
    "name": "멀티버스엑스",
    "price": 4512.0,
    "t": 1796643097994
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796641800000,
-   "dir": 1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "5.2배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.6"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+2.75%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+7.25%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 0,
-     "max": 10,
-     "txt": "-10.30%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "21.5억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-USDS",
-   "ticker": "USDS",
-   "name": "유에스디에스",
-   "price": 4170.0,
-   "t": 1796642430719
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796641800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +38.80% (≥8%)",
-    "거래량 7.1배 (≥3.5)",
-    "RSI 88.7 (≥78)"
-   ],
-   "market": "KRW-USDS",
-   "ticker": "USDS",
-   "name": "유에스디에스",
-   "price": 4170.0,
-   "t": 1796642430719
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796641800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +18.81% (≥8%)",
-    "거래량 15.3배 (≥3.5)",
-    "RSI 94.4 (≥78)"
-   ],
-   "market": "KRW-PIEVERSE",
-   "ticker": "PIEVERSE",
-   "name": "파이버스",
-   "price": 6010.0,
-   "t": 1796642430719
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796641800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +18.07% (≥8%)",
-    "거래량 11.2배 (≥3.5)",
-    "RSI 85.6 (≥78)"
-   ],
-   "market": "KRW-EGLD",
-   "ticker": "EGLD",
-   "name": "멀티버스엑스",
-   "price": 4740.0,
-   "t": 1796642430719
   }
  ],
  "new": [],
