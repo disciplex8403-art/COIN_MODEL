@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T20:31+09:00",
+ "updated_at": "2026-12-07T20:32+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -2023,11 +2023,6 @@
    "t": 1796625091227
   }
  ],
- "new": [
-  "KRW-PIEVERSE|score|1|1796642400000",
-  "KRW-PIEVERSE|pattern|SHORT_TOP|1796642400000",
-  "KRW-EGLD|score|-1|1796642400000",
-  "KRW-EGLD|pattern|SHORT_TOP|1796642400000"
- ],
+ "new": [],
  "listings": []
 }
