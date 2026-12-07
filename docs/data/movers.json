@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T21:00+09:00",
+ "updated_at": "2026-12-07T21:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -18,8 +18,8 @@
    "market": "KRW-PIEVERSE",
    "ticker": "PIEVERSE",
    "name": "파이버스",
-   "price": 6140.0,
-   "t": 1796644848030
+   "price": 6220.0,
+   "t": 1796644895949
   },
   {
    "kind": "score",
