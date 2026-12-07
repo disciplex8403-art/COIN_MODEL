@@ -1,9 +1,117 @@
 {
- "updated_at": "2026-12-08T07:01+09:00",
+ "updated_at": "2026-12-08T07:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
- "hits": [],
- "new": [],
+ "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796680800000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "9.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "1.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+5.60%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.23%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+4.29%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "7.8억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-STRK",
+   "ticker": "STRK",
+   "name": "KRW-STRK",
+   "price": 74.0,
+   "t": 1796681439057
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796680800000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "0.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-6.21%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-2.42%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-5.90%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "4.6억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-ZETA",
+   "ticker": "ZETA",
+   "name": "제타체인",
+   "price": 58.8,
+   "t": 1796681439057
+  }
+ ],
+ "new": [
+  "KRW-STRK|score|1|1796680800000",
+  "KRW-ZETA|score|-1|1796680800000"
+ ],
  "listings": []
 }
