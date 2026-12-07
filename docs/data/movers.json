@@ -1,9 +1,78 @@
 {
- "updated_at": "2026-12-07T19:20+09:00",
+ "updated_at": "2026-12-07T19:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796638800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +10.12% (≥8%)",
+    "거래량 5.5배 (≥3.5)",
+    "RSI 86.8 (≥78)"
+   ],
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 5475.0,
+   "t": 1796639438987
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796638800000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.63%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.48%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.89%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.7억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-ERA",
+   "ticker": "ERA",
+   "name": "칼데라",
+   "price": 69.1,
+   "t": 1796639438987
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1041,7 +1110,8 @@
   }
  ],
  "new": [
-  "KRW-PIEVERSE|pattern|SHORT_TOP|1796638200000"
+  "KRW-PIEVERSE|pattern|SHORT_TOP|1796638800000",
+  "KRW-ERA|score|1|1796638800000"
  ],
  "listings": []
 }
