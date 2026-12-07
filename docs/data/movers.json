@@ -1,9 +1,95 @@
 {
- "updated_at": "2026-12-07T10:10+09:00",
+ "updated_at": "2026-12-07T10:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796605800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +23.01% (≥8%)",
+    "거래량 3.8배 (≥3.5)",
+    "RSI 82.7 (≥78)"
+   ],
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 91.8,
+   "t": 1796606432519
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796605800000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (1,107 → 1,103)",
+    "거래량 4.8배 (≥3.0)",
+    "음봉 몸통비율 0.70 (≥0.65)"
+   ],
+   "market": "KRW-O",
+   "ticker": "O",
+   "name": "오원익스체인지",
+   "price": 1099.0,
+   "t": 1796606432519
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796605800000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "7.2배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "+1.77%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.77%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 0,
+     "max": 10,
+     "txt": "-0.03%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "6.8억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "스테이블",
+   "price": 23.0,
+   "t": 1796606432519
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2251,17 +2337,9 @@
   }
  ],
  "new": [
-  "KRW-XRP|pattern|CRASH_START|1796605200000",
-  "KRW-ETH|pattern|CRASH_START|1796605200000",
-  "KRW-USDT|pattern|CRASH_START|1796605200000",
-  "KRW-SOL|pattern|CRASH_START|1796605200000",
-  "KRW-RITUAL|score|1|1796605200000",
-  "KRW-RITUAL|pattern|SHORT_TOP|1796605200000",
-  "KRW-NEAR|pattern|CRASH_START|1796605200000",
-  "KRW-HBAR|pattern|CRASH_START|1796605200000",
-  "KRW-STABLE|score|1|1796605200000",
-  "KRW-SUI|pattern|CRASH_START|1796605200000",
-  "KRW-ENA|pattern|CRASH_START|1796605200000"
+  "KRW-RITUAL|pattern|SHORT_TOP|1796605800000",
+  "KRW-O|pattern|CRASH_START|1796605800000",
+  "KRW-STABLE|score|1|1796605800000"
  ],
  "listings": []
 }
