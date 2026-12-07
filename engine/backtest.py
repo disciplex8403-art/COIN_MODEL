@@ -13,8 +13,8 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import upbit, derivs, net
 from . import indicators as ind
-from .config import RULE_NAMES
-from .rules import Ctx, evaluate
+from . import catalog
+from .rules import Ctx, evaluate, status
 
 HORIZONS = (1, 3, 7, 14)
 MAIN_H = 7          # 신뢰도(적중률) 판단 기준: 신호 7일 뒤
@@ -56,14 +56,19 @@ def run(market, start, end, name=None, today=None, fetch_daily=None, fetch_dv=No
                 continue
             seen[sg.key] = d
             fwd = {str(h): _round(_ret(candles[i + h]["c"], c["c"]) if i + h < len(candles) else None) for h in HORIZONS}
-            events.append(dict(rule_id=sg.rule_id, rule=sg.rule, side=sg.side, date=str(d), price=c["c"], text=sg.text, fwd=fwd))
+            code = catalog.code_of_signal(sg.rule_id, sg.key)
+            if not code:
+                continue
+            events.append(dict(code=code, name=catalog.SIGNALS[code][1], side=sg.side, rule_id=sg.rule_id, date=str(d), price=c["c"], text=sg.text, fwd=fwd))
     period = [c for c in candles if s <= c["t"] <= e]
     if not period:
         return dict(error="선택한 기간에 일봉이 없습니다.")
     st = stats(events)
     active = _active(candles, name, dv)
+    nxt = candles[-1]["t"] + timedelta(days=1)
+    reg = catalog.regime(status(Ctx(candles, ind.to_weekly(candles, nxt), ind.to_monthly(candles, nxt))))
     return dict(market=market, name=name, start=str(period[0]["t"]), end=str(period[-1]["t"]),
-                forecast=forecast(candles, events, active, st),
+                forecast=forecast(candles, events, active, st), regime=reg,
                 prices=[[str(c["t"]), c["c"]] for c in period],
                 baseline=_round(_ret(period[-1]["c"], period[0]["c"])),
                 events=events, stats=st, deriv_source=(dv or {}).get("source"),
@@ -85,7 +90,10 @@ def _active(candles, name, dv):
         nxt = d + timedelta(days=1)
         x = Ctx(prefix, ind.to_weekly(prefix, nxt), ind.to_monthly(prefix, nxt))
         for sg in evaluate(name, x, None, None, _dv_upto(dv, str(d)), True, None, None, include_rule1=False):
-            out[(sg.rule_id, sg.side)] = dict(rule_id=sg.rule_id, rule=sg.rule, side=sg.side, date=str(d), text=sg.text)
+            code = catalog.code_of_signal(sg.rule_id, sg.key)
+            if code:
+                out[code] = dict(code=code, name=catalog.SIGNALS[code][1], side=sg.side, date=str(d), text=sg.text,
+                                 age_days=(candles[-1]["t"] - d).days)
     return list(out.values())
 
 
@@ -104,15 +112,15 @@ def forecast(candles, events, active, st):
     표본 수 n 에 따라 w = n/(n+K) 만큼 반영 (상승 확률은 가중 평균, 가격 범위는 평균 차이만큼 이동)."""
     last = candles[-1]
     closes = [c["c"] for c in candles[-(FC_BASE_DAYS + max(FC_H)):]]
-    sig_ok = {(r["rule_id"], r["side"]): r for r in st}
-    used = [a for a in active if (a["rule_id"], a["side"]) in sig_ok]
+    sig_ok = {r["code"]: r for r in st}
+    used = [a for a in active if a["code"] in sig_ok]
     out = []
     for h in FC_H:
         base = [(closes[i + h] / closes[i] - 1) * 100 for i in range(len(closes) - h)]
         if len(base) < 20:
             continue
         cond = [e["fwd"][str(h)] for e in events for a in used
-                if e["rule_id"] == a["rule_id"] and e["side"] == a["side"] and e["fwd"][str(h)] is not None]
+                if e.get("code") == a["code"] and e["fwd"][str(h)] is not None]
         n = len(cond)
         w = n / (n + FC_K) if n else 0.0
         pb = sum(1 for v in base if v > 0) / len(base)
@@ -124,8 +132,9 @@ def forecast(candles, events, active, st):
                         ret={k: _round(v) for k, v in q.items()},
                         price={k: last["c"] * (1 + v / 100) for k, v in q.items()}))
     return dict(base_date=str(last["t"]), price=last["c"], horizons=out,
-                active=[dict(a, hit=sig_ok[(a["rule_id"], a["side"])]["hit"], n=sig_ok[(a["rule_id"], a["side"])]["n_eval"]) for a in used],
-                active_unrated=[a for a in active if (a["rule_id"], a["side"]) not in sig_ok],
+                active=[dict(a, hit=sig_ok[a["code"]]["hit"], n=sig_ok[a["code"]]["n_eval"]) for a in used],
+                active_unrated=[a for a in active if a["code"] not in sig_ok],
+                active_all=active,
                 note="과거 가격 움직임 분포와 현재 신호의 과거 성과로 낸 '확률 범위'이며 가격을 맞히는 예측이 아닙니다. "
                      "80% 범위 = 과거라면 10번 중 8번 정도 이 안에 있었을 범위.")
 
@@ -142,24 +151,22 @@ def _dv_upto(dv, d):
 
 
 def stats(events):
-    """규칙·방향별: 건수, 7일 적중률, 1/3/7/14일 평균 '신호 방향' 수익률. 신뢰도 높은 순 정렬."""
+    """신호별(매수·매도 신호표 코드): 건수, 7일 적중률, 1/3/7/14일 평균 '신호 방향' 수익률. 신뢰도 높은 순 정렬."""
     out = []
-    for rid, rname in RULE_NAMES.items():
-        if rid == 1:
+    for code in catalog.SIGNALS:
+        ev = [x for x in events if x.get("code") == code]
+        if not ev:
             continue
-        for side in ("BUY", "SELL"):
-            ev = [x for x in events if x["rule_id"] == rid and x["side"] == side]
-            if not ev:
-                continue
-            sgn = 1 if side == "BUY" else -1
-            avg = {}
-            for h in HORIZONS:
-                v = [sgn * x["fwd"][str(h)] for x in ev if x["fwd"][str(h)] is not None]
-                avg[str(h)] = _round(sum(v) / len(v)) if v else None
-            m = [sgn * x["fwd"][str(MAIN_H)] for x in ev if x["fwd"][str(MAIN_H)] is not None]
-            hit = _round(100 * sum(1 for v in m if v > 0) / len(m)) if m else None
-            out.append(dict(rule_id=rid, rule=rname, side=side, n=len(ev), n_eval=len(m), hit=hit, avg=avg,
-                            enough=len(m) >= MIN_N))
+        side = catalog.SIGNALS[code][0]
+        sgn = 1 if side == "BUY" else -1
+        avg = {}
+        for h in HORIZONS:
+            v = [sgn * x["fwd"][str(h)] for x in ev if x["fwd"][str(h)] is not None]
+            avg[str(h)] = _round(sum(v) / len(v)) if v else None
+        m = [sgn * x["fwd"][str(MAIN_H)] for x in ev if x["fwd"][str(MAIN_H)] is not None]
+        hit = _round(100 * sum(1 for v in m if v > 0) / len(m)) if m else None
+        out.append(dict(code=code, name=catalog.SIGNALS[code][1], side=side, n=len(ev), n_eval=len(m), hit=hit, avg=avg,
+                        enough=len(m) >= MIN_N, base=catalog.base_score(code)[0]))
     out.sort(key=lambda r: (r["enough"], r["hit"] if r["hit"] is not None else -1, r["avg"][str(MAIN_H)] or -1e9), reverse=True)
     return out
 

@@ -11,9 +11,9 @@ NOW = datetime(2026, 12, 5, 3, 0, tzinfo=timezone.utc)
 NAMES = {"KRW-A": "에이", "KRW-B": "비", "KRW-C": "씨"}
 
 
-def res(p_up3=70, p50=2.0, active=()):
-    return dict(forecast=dict(horizons=[dict(h=h, p_up=p_up3, ret=dict(p50=p50), n_sig=0) for h in (1, 3, 7)],
-                              active=[dict(rule_id=r, rule="x", side=s, hit=hit, n=n) for r, s, hit, n in active]))
+def res(p_up3=70, p50=2.0, active=(), regime="flat"):
+    return dict(regime=regime, forecast=dict(horizons=[dict(h=h, p_up=p_up3, ret=dict(p50=p50), n_sig=0) for h in (1, 3, 7)],
+                                             active_all=[dict(code=c, side=P.catalog.SIGNALS[c][0], age_days=a) for c, a in active]))
 
 
 class Bot:
@@ -44,13 +44,16 @@ class TestConfig(unittest.TestCase):
 
 class TestScore(unittest.TestCase):
     def test_components(self):
-        an = P.summarize(res(70, 2.0, active=[(3, "SELL", 80, 10), (2, "BUY", 90, 2)]))
-        s, why = P.score(an, [dict(kind="pattern", label="SURGE_START", dir=1)])
-        # 50 + (70-50)*0.6=12 + min(10, 2*3)=6 - 규칙3 매도 (80-50)*0.3=9 (규칙2는 표본 2건이라 제외) + 급등 초입 10
-        self.assertAlmostEqual(s, 50 + 12 + 6 - 9 + 10)
-        self.assertTrue(any("규칙 3 매도" in w for w in why))
-        self.assertFalse(any("규칙 2" in w for w in why))
-        self.assertEqual(P.score(P.summarize(res(0, -20)), [dict(kind="pattern", label="CRASH_START", dir=-1)])[0], 0.0)
+        an = P.summarize(res(70, 2.0, active=[("S_RESIST", 0), ("B_BREAKOUT", 1)], regime="up"))
+        hit = dict(kind="pattern", label="SURGE_START", dir=1, t=NOW.timestamp() * 1000)
+        s, why, cs = P.score(an, [hit], NOW.timestamp() * 1000)
+        d = max(-20, min(20, (cs["buy"] - cs["sell"]) / 4))
+        self.assertAlmostEqual(s, 50 + 12 + 6 + d)                                  # 상승 확률 +12, 중앙값 +6, 신호 차이/4
+        self.assertGreater(cs["buy"], cs["sell"])
+        self.assertTrue(any("매수점수" in w for w in why))
+        self.assertTrue(any("거래량 동반 고점 돌파" in w for w in why))
+        low = P.summarize(res(0, -20, active=[("S_EMA150_DN", 0), ("S_BREAKDOWN", 0)], regime="down"))
+        self.assertEqual(P.score(low, [dict(kind="pattern", label="CRASH_START", dir=-1, t=0)], 0)[0], 0.0)
 
 
 class TestEquityThin(unittest.TestCase):
@@ -123,7 +126,7 @@ class TestTrading(unittest.TestCase):
         b3 = Bot()
         b3.step(NOW, {"KRW-A": 100.0})
         hit = dict(market="KRW-A", kind="pattern", label="SHORT_TOP", dir=-1, t=(NOW + timedelta(hours=1)).timestamp() * 1000)
-        self.assertIn("특이 코인 경고", b3.step(NOW + timedelta(hours=1), {"KRW-A": 101.0}, hits=[hit])[0]["reason"][0])
+        self.assertIn("매도 신호: 단기 과열 고점", b3.step(NOW + timedelta(hours=1), {"KRW-A": 101.0}, hits=[hit])[0]["reason"][0])
 
     def test_score_drop_and_expiry(self):
         an = {"KRW-A": res(70, 2)}

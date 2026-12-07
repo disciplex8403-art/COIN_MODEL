@@ -48,7 +48,9 @@ class TestRun(unittest.TestCase):
         keys = [(s["enough"], s["hit"] if s["hit"] is not None else -1) for s in st]
         self.assertEqual(keys, sorted(keys, reverse=True))           # 신뢰도 높은 순
         for s in st:
-            self.assertEqual(s["n"], len([e for e in r["events"] if e["rule_id"] == s["rule_id"] and e["side"] == s["side"]]))
+            self.assertEqual(s["n"], len([e for e in r["events"] if e["code"] == s["code"]]))
+            self.assertIn(s["side"], ("BUY", "SELL"))
+        self.assertIn(r["regime"], ("up", "down", "flat"))
 
     def test_end_capped_to_yesterday_and_errors(self):
         r = BT.run("KRW-XRP", "2026-11-20", "2026-12-31", today=TODAY, fetch_daily=self.fd, fetch_dv=lambda t: None)
@@ -58,12 +60,12 @@ class TestRun(unittest.TestCase):
         self.assertIn("60일", BT.run("KRW-NEW", "2026-11-20", "2026-12-01", today=TODAY, fetch_daily=short, fetch_dv=lambda t: None)["error"])
 
     def test_stats_direction(self):
-        ev = [dict(rule_id=2, side="BUY", fwd={"1": 1, "3": 2, "7": 5, "14": 1}),
-              dict(rule_id=2, side="BUY", fwd={"1": 1, "3": 2, "7": -1, "14": 1}),
-              dict(rule_id=2, side="BUY", fwd={"1": 1, "3": 2, "7": 3, "14": None}),
-              dict(rule_id=8, side="SELL", fwd={"1": -1, "3": -2, "7": -4, "14": -1})]
+        ev = [dict(code="B_MA50_UP", side="BUY", fwd={"1": 1, "3": 2, "7": 5, "14": 1}),
+              dict(code="B_MA50_UP", side="BUY", fwd={"1": 1, "3": 2, "7": -1, "14": 1}),
+              dict(code="B_MA50_UP", side="BUY", fwd={"1": 1, "3": 2, "7": 3, "14": None}),
+              dict(code="S_MA50_DN", side="SELL", fwd={"1": -1, "3": -2, "7": -4, "14": -1})]
         st = BT.stats(ev)
-        self.assertEqual((st[0]["rule_id"], st[0]["side"], st[0]["hit"], st[0]["n"]), (2, "BUY", 66.67, 3))
+        self.assertEqual((st[0]["code"], st[0]["side"], st[0]["hit"], st[0]["n"]), ("B_MA50_UP", "BUY", 66.67, 3))
         self.assertTrue(st[0]["enough"])
         sell = [s for s in st if s["side"] == "SELL"][0]
         self.assertEqual((sell["hit"], sell["avg"]["7"], sell["enough"]), (100.0, 4.0, False))   # 매도는 하락이 '적중'
@@ -92,9 +94,9 @@ class TestForecast(unittest.TestCase):
 
     def test_signal_shifts_probability(self):
         c = daily()[:-1]
-        ev = [dict(rule_id=8, side="BUY", fwd={"1": 2.0, "3": 3.0, "7": 5.0, "14": 6.0}) for _ in range(20)]
+        ev = [dict(code="B_MA50_UP", side="BUY", fwd={"1": 2.0, "3": 3.0, "7": 5.0, "14": 6.0}) for _ in range(20)]
         st = BT.stats(ev)
-        f = BT.forecast(c, ev, [dict(rule_id=8, rule="50일선", side="BUY", date="2026-12-03", text="")], st)
+        f = BT.forecast(c, ev, [dict(code="B_MA50_UP", name="50일선 회복", side="BUY", date="2026-12-03", text="", age_days=0)], st)
         h7 = [h for h in f["horizons"] if h["h"] == 7][0]
         self.assertEqual(h7["n_sig"], 20)
         self.assertAlmostEqual(h7["weight"], 0.8)
