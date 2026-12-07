@@ -1153,7 +1153,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1146.0,
+   "price": 1132.0,
    "held": false,
    "score": 69.4,
    "why": [
@@ -1169,7 +1169,7 @@
   {
    "market": "KRW-NEAR",
    "name": "니어프로토콜",
-   "price": 3892.0,
+   "price": 3903.0,
    "held": false,
    "score": 55.8,
    "why": [
@@ -1186,7 +1186,7 @@
   {
    "market": "KRW-USDT",
    "name": "테더",
-   "price": 1364.0,
+   "price": 1365.0,
    "held": false,
    "score": 50.5,
    "why": [
@@ -1200,7 +1200,7 @@
   {
    "market": "KRW-CKB",
    "name": "너보스",
-   "price": 2.17,
+   "price": 2.2,
    "held": false,
    "score": 44.2,
    "why": [
@@ -1217,7 +1217,7 @@
   {
    "market": "KRW-USDS",
    "name": "유에스디에스",
-   "price": 3410.0,
+   "price": 3301.0,
    "held": false,
    "score": 29.1,
    "why": [
@@ -1232,7 +1232,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 63968000.0,
+   "price": 64084000.0,
    "held": false,
    "score": 24.1,
    "why": [
@@ -1247,7 +1247,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1986000.0,
+   "price": 1985000.0,
    "held": false,
    "score": 24.1,
    "why": [
@@ -1263,7 +1263,7 @@
   {
    "market": "KRW-SOL",
    "name": "솔라나",
-   "price": 83950.0,
+   "price": 84000.0,
    "held": false,
    "score": 23.1,
    "why": [
@@ -1279,7 +1279,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1060.0,
+   "price": 1062.0,
    "held": false,
    "score": 18.9,
    "why": [
@@ -1295,7 +1295,7 @@
   {
    "market": "KRW-ELF",
    "name": "엘프",
-   "price": 56.1,
+   "price": 56.2,
    "held": false,
    "score": 17.6,
    "why": [
@@ -1312,7 +1312,7 @@
   {
    "market": "KRW-SUI",
    "name": "수이",
-   "price": 807.0,
+   "price": 808.0,
    "held": false,
    "score": 16.7,
    "why": [
@@ -1330,7 +1330,7 @@
   {
    "market": "KRW-HBAR",
    "name": "헤데라",
-   "price": 68.5,
+   "price": 68.4,
    "held": false,
    "score": 13.5,
    "why": [
@@ -1346,7 +1346,7 @@
   {
    "market": "KRW-ENA",
    "name": "에테나",
-   "price": 126.0,
+   "price": 125.0,
    "held": false,
    "score": 12.0,
    "why": [
@@ -1374,7 +1374,7 @@
   {
    "market": "KRW-RITUAL",
    "name": "리추얼",
-   "price": 90.4,
+   "price": 89.2,
    "held": false,
    "score": null,
    "why": [
@@ -1385,7 +1385,7 @@
  "last_sell": {
   "KRW-O": "2026-12-07T09:20+09:00"
  },
- "last_run": "2026-12-07T11:10+09:00",
+ "last_run": "2026-12-07T11:12+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
