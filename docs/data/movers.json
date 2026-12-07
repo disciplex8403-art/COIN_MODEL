@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T20:30+09:00",
+ "updated_at": "2026-12-07T20:31+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-PIEVERSE",
    "ticker": "PIEVERSE",
    "name": "파이버스",
-   "price": 6200.0,
-   "t": 1796643041625
+   "price": 6240.0,
+   "t": 1796643097994
   },
   {
    "kind": "pattern",
@@ -70,8 +70,8 @@
    "market": "KRW-PIEVERSE",
    "ticker": "PIEVERSE",
    "name": "파이버스",
-   "price": 6200.0,
-   "t": 1796643041625
+   "price": 6240.0,
+   "t": 1796643097994
   },
   {
    "kind": "score",
@@ -122,8 +122,8 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 4662.0,
-   "t": 1796643041625
+   "price": 4512.0,
+   "t": 1796643097994
   },
   {
    "kind": "pattern",
@@ -139,8 +139,8 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 4662.0,
-   "t": 1796643041625
+   "price": 4512.0,
+   "t": 1796643097994
   },
   {
    "kind": "score",
