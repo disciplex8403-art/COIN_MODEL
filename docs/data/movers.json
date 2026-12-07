@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T20:00+09:00",
+ "updated_at": "2026-12-07T20:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-USDS",
    "ticker": "USDS",
    "name": "유에스디에스",
-   "price": 3673.0,
-   "t": 1796641248009
+   "price": 3622.0,
+   "t": 1796641301327
   },
   {
    "kind": "pattern",
@@ -70,8 +70,8 @@
    "market": "KRW-USDS",
    "ticker": "USDS",
    "name": "유에스디에스",
-   "price": 3673.0,
-   "t": 1796641248009
+   "price": 3622.0,
+   "t": 1796641301327
   },
   {
    "kind": "pattern",
@@ -88,7 +88,7 @@
    "ticker": "PIEVERSE",
    "name": "파이버스",
    "price": 5700.0,
-   "t": 1796641248009
+   "t": 1796641301327
   },
   {
    "kind": "score",
@@ -139,8 +139,8 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 4540.0,
-   "t": 1796641248009
+   "price": 4565.0,
+   "t": 1796641301327
   },
   {
    "kind": "pattern",
@@ -156,8 +156,8 @@
    "market": "KRW-EGLD",
    "ticker": "EGLD",
    "name": "멀티버스엑스",
-   "price": 4540.0,
-   "t": 1796641248009
+   "price": 4565.0,
+   "t": 1796641301327
   },
   {
    "kind": "score",
