@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T22:50+09:00",
+ "updated_at": "2026-12-07T23:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -2192,28 +2192,8 @@
    "name": "아즈텍",
    "price": 14.7,
    "t": 1796630493900
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796629200000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +43.73% (≥8%)",
-    "거래량 4.8배 (≥3.5)",
-    "RSI 79.9 (≥78)"
-   ],
-   "market": "KRW-AZTEC",
-   "ticker": "AZTEC",
-   "name": "아즈텍",
-   "price": 13.7,
-   "t": 1796629832552
   }
  ],
- "new": [
-  "KRW-ZETA|score|1|1796650800000",
-  "KRW-ZETA|pattern|SHORT_TOP|1796650800000"
- ],
+ "new": [],
  "listings": []
 }
