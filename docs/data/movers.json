@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-07T21:50+09:00",
+ "updated_at": "2026-12-07T21:58+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796646600000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (1,353 → 1,352)",
+    "거래량 3.1배 (≥3.0)",
+    "음봉 몸통비율 0.67 (≥0.65)"
+   ],
+   "market": "KRW-RLUSD",
+   "ticker": "RLUSD",
+   "name": "리플유에스디",
+   "price": 1352.0,
+   "t": 1796648311524
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2126,8 +2143,7 @@
   }
  ],
  "new": [
-  "KRW-DOGE|pattern|CRASH_START|1796647200000",
-  "KRW-ZETA|score|-1|1796647200000"
+  "KRW-RLUSD|pattern|CRASH_START|1796646600000"
  ],
  "listings": []
 }
