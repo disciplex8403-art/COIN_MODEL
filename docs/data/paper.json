@@ -568,6 +568,10 @@
   [
    "2026-12-07T11:20+09:00",
    9920084
+  ],
+  [
+   "2026-12-07T11:50+09:00",
+   9920084
   ]
  ],
  "cache": {
@@ -1157,7 +1161,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1150.0,
+   "price": 1156.0,
    "held": false,
    "score": 84.4,
    "why": [
@@ -1172,7 +1176,7 @@
   {
    "market": "KRW-NEAR",
    "name": "니어프로토콜",
-   "price": 3882.0,
+   "price": 3884.0,
    "held": false,
    "score": 55.8,
    "why": [
@@ -1189,7 +1193,7 @@
   {
    "market": "KRW-USDT",
    "name": "테더",
-   "price": 1368.0,
+   "price": 1366.0,
    "held": false,
    "score": 50.5,
    "why": [
@@ -1203,7 +1207,7 @@
   {
    "market": "KRW-CKB",
    "name": "너보스",
-   "price": 2.22,
+   "price": 2.29,
    "held": false,
    "score": 44.2,
    "why": [
@@ -1220,7 +1224,7 @@
   {
    "market": "KRW-ELF",
    "name": "엘프",
-   "price": 55.9,
+   "price": 56.1,
    "held": false,
    "score": 32.6,
    "why": [
@@ -1232,24 +1236,9 @@
    "p_up3": 36.08
   },
   {
-   "market": "KRW-USDS",
-   "name": "유에스디에스",
-   "price": 3245.0,
-   "held": false,
-   "score": 29.1,
-   "why": [
-    "3일 상승 확률 39% (-6)",
-    "3일 예상 중앙값 -3.7% (-10)",
-    "1일 상승 확률 43%",
-    "규칙 5 매도 신호 (과거 적중 82%, 11건) (-10)",
-    "특이 코인 급등 90점 (+5)"
-   ],
-   "p_up3": 39.43
-  },
-  {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 64305000.0,
+   "price": 64430000.0,
    "held": false,
    "score": 24.1,
    "why": [
@@ -1264,7 +1253,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 1990000.0,
+   "price": 2000000.0,
    "held": false,
    "score": 24.1,
    "why": [
@@ -1278,9 +1267,23 @@
    "p_up3": 38.51
   },
   {
+   "market": "KRW-USDS",
+   "name": "유에스디에스",
+   "price": 3267.0,
+   "held": false,
+   "score": 24.1,
+   "why": [
+    "3일 상승 확률 39% (-6)",
+    "3일 예상 중앙값 -3.7% (-10)",
+    "1일 상승 확률 43%",
+    "규칙 5 매도 신호 (과거 적중 82%, 11건) (-10)"
+   ],
+   "p_up3": 39.43
+  },
+  {
    "market": "KRW-SOL",
    "name": "솔라나",
-   "price": 84000.0,
+   "price": 84300.0,
    "held": false,
    "score": 23.1,
    "why": [
@@ -1296,7 +1299,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1063.0,
+   "price": 1066.0,
    "held": false,
    "score": 18.9,
    "why": [
@@ -1312,7 +1315,7 @@
   {
    "market": "KRW-SUI",
    "name": "수이",
-   "price": 807.0,
+   "price": 810.0,
    "held": false,
    "score": 16.7,
    "why": [
@@ -1330,7 +1333,7 @@
   {
    "market": "KRW-HBAR",
    "name": "헤데라",
-   "price": 68.7,
+   "price": 68.4,
    "held": false,
    "score": 13.5,
    "why": [
@@ -1364,7 +1367,7 @@
   {
    "market": "KRW-STABLE",
    "name": "스테이블",
-   "price": 22.8,
+   "price": 23.2,
    "held": false,
    "score": null,
    "why": [
@@ -1374,7 +1377,7 @@
   {
    "market": "KRW-RITUAL",
    "name": "리추얼",
-   "price": 86.7,
+   "price": 85.0,
    "held": false,
    "score": null,
    "why": [
@@ -1385,7 +1388,7 @@
  "last_sell": {
   "KRW-O": "2026-12-07T09:20+09:00"
  },
- "last_run": "2026-12-07T11:40+09:00",
+ "last_run": "2026-12-07T11:50+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
