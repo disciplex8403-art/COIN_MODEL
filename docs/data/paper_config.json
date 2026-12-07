@@ -1,0 +1,36 @@
+{
+  "bots": [
+    {
+      "id": "bot1",
+      "name": "봇 1",
+      "mode": "long",
+      "enabled": true,
+      "initial_cash": 10000000,
+      "pos_pct": 20,
+      "max_pos": 5,
+      "stop_loss": 5,
+      "take_profit": 12,
+      "trail": 4,
+      "max_hold_days": 14,
+      "buy_score": 65,
+      "sell_score": 40,
+      "reset_id": "init"
+    },
+    {
+      "id": "botmxdszlph",
+      "name": "봇 2",
+      "mode": "short",
+      "enabled": true,
+      "initial_cash": 5000000,
+      "pos_pct": 10,
+      "max_pos": 5,
+      "stop_loss": 5,
+      "take_profit": 10,
+      "trail": 3,
+      "max_hold_days": 2,
+      "buy_score": 70,
+      "sell_score": 40,
+      "reset_id": "1796680177829"
+    }
+  ]
+}
