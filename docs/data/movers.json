@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T03:40+09:00",
+ "updated_at": "2026-12-08T03:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -728,92 +728,6 @@
    "name": "제타체인",
    "price": 58.3,
    "t": 1796647833317
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796646600000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +12.47% (≥8%)",
-    "거래량 5.2배 (≥3.5)",
-    "윗꼬리 비율 0.80 (≥0.55)"
-   ],
-   "market": "KRW-PIEVERSE",
-   "ticker": "PIEVERSE",
-   "name": "파이버스",
-   "price": 6205.0,
-   "t": 1796647234632
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796646600000,
-   "dir": 1,
-   "score": 100,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "6.5배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.4"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+5.40%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+4.87%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+2.27%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "13.8억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-ZETA",
-   "ticker": "ZETA",
-   "name": "제타체인",
-   "price": 61.8,
-   "t": 1796647234632
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796646600000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +17.48% (≥8%)",
-    "거래량 8.3배 (≥3.5)",
-    "RSI 85.4 (≥78)"
-   ],
-   "market": "KRW-ZETA",
-   "ticker": "ZETA",
-   "name": "제타체인",
-   "price": 61.8,
-   "t": 1796647234632
   }
  ],
  "new": [],
