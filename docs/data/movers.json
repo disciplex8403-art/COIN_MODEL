@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-07T22:20+09:00",
+ "updated_at": "2026-12-07T22:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796649600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +21.34% (≥8%)",
+    "거래량 4.4배 (≥3.5)",
+    "RSI 80.9 (≥78)"
+   ],
+   "market": "KRW-ZETA",
+   "ticker": "ZETA",
+   "name": "제타체인",
+   "price": 67.2,
+   "t": 1796650240952
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2109,9 +2126,7 @@
   }
  ],
  "new": [
-  "KRW-ZETA|score|1|1796649000000",
-  "KRW-ZETA|pattern|SHORT_TOP|1796649000000",
-  "KRW-ERA|score|1|1796649000000"
+  "KRW-ZETA|pattern|SHORT_TOP|1796649600000"
  ],
  "listings": []
 }
