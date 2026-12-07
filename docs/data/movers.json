@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T23:10+09:00",
+ "updated_at": "2026-12-07T23:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -2054,75 +2054,6 @@
    "name": "아즈텍",
    "price": 15.3,
    "t": 1796631636272
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796630400000,
-   "dir": 1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.0배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.2"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+3.38%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+4.08%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 0,
-     "max": 10,
-     "txt": "-1.59%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "26.3억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-AZTEC",
-   "ticker": "AZTEC",
-   "name": "아즈텍",
-   "price": 15.6,
-   "t": 1796631033317
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796630400000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +53.61% (≥8%)",
-    "거래량 6.6배 (≥3.5)",
-    "RSI 84.4 (≥78)"
-   ],
-   "market": "KRW-AZTEC",
-   "ticker": "AZTEC",
-   "name": "아즈텍",
-   "price": 15.6,
-   "t": 1796631033317
   }
  ],
  "new": [],
