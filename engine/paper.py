@@ -23,7 +23,8 @@ COOLDOWN_H = 6      # 판 코인은 6시간 동안 다시 사지 않음
 MAX_CAND = 15
 HIT_WINDOW_MIN = 60     # 특이 코인 조건은 최근 60분 것만 점수에 반영
 CAND_HIT_HOURS = 3
-WARN_CODES = ("S_EXHAUST_10M", "S_CRASH")     # 보유 중 이 10분봉 신호가 나면 바로 매도
+WARN_CODES = ("S_EXHAUST_10M", "S_CRASH")
+CACHE_V = 2     # 분석 캐시 형식 (매수·매도 신호표 기준)     # 보유 중 이 10분봉 신호가 나면 바로 매도
 
 
 def config(raw):
@@ -112,11 +113,11 @@ def step(cfg, st, now, watch, hits, prices, names, analyze):
     # 코인별 분석: 하루 한 번
     cache = st.setdefault("cache", {})
     for m in cands:
-        if cache.get(m, {}).get("date") != today:
+        if cache.get(m, {}).get("date") != today or cache.get(m, {}).get("v") != CACHE_V:   # 형식이 바뀌면 다시 분석
             try:
-                cache[m] = dict(summarize(analyze(m)), date=today)
+                cache[m] = dict(summarize(analyze(m)), date=today, v=CACHE_V)
             except Exception as ex:  # noqa: 한 코인 실패가 전체를 막지 않게
-                cache[m] = dict(error=f"{type(ex).__name__}: {ex}", date=today)
+                cache[m] = dict(error=f"{type(ex).__name__}: {ex}", date=today, v=CACHE_V)
     for m in list(cache):
         if m not in cands:
             del cache[m]

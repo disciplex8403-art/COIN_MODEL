@@ -200,8 +200,8 @@ def effective(code, stage, age_days=0.0, age_min=None, reg="flat"):
         dec = 1.0
     else:
         dec = DAY_DECAY.get(int(age_days), 0.0)
-    rw = REGIME_W.get((reg, i["side"], i["type"]), 1.0)
-    return b * tw * dec * rw, dict(base=b, tfw=tw, decay=round(dec, 2), regime_w=rw)
+    rw = 1.0 if i["tf"] == "pos" else REGIME_W.get((reg, i["side"], i["type"]), 1.0)   # 내 손절·익절은 국면과 무관
+    return min(100.0, b * tw * dec * rw), dict(base=b, tfw=tw, decay=round(dec, 2), regime_w=rw)
 
 
 def coin_score(items, reg="flat"):

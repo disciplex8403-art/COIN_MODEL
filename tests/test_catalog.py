@@ -57,6 +57,10 @@ class TestCatalog(unittest.TestCase):
         self.assertTrue(r["conflict"])                                         # 일봉 매수 vs 10분봉 매도 → 기간 충돌 표시
         self.assertEqual(r["lean"], {"일봉": "BUY", "단기(10분)": "SELL"})
 
+    def test_position_signal_capped_and_regime_free(self):
+        self.assertEqual(C.effective("P_STOP", "price", reg="down")[0], C.effective("P_STOP", "price", reg="up")[0])
+        self.assertLessEqual(max(C.effective(c, "close", reg=r)[0] for c in C.SIGNALS for r in ("up", "down", "flat")), 100)
+
     def test_regime(self):
         self.assertEqual(C.regime(dict(vs_ema150="위", cross_20_100="20일선>100일선")), "up")
         self.assertEqual(C.regime(dict(vs_ema150="아래", cross_20_100="20일선<100일선")), "down")
