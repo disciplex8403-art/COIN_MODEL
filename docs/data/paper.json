@@ -572,7 +572,7 @@
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1179.0,
+     "price": 1176.0,
      "held": false,
      "score": 76.1,
      "why": [
@@ -613,7 +613,7 @@
     {
      "market": "KRW-XRP",
      "name": "엑스알피(리플)",
-     "price": 1073.0,
+     "price": 1071.0,
      "held": false,
      "score": 38.1,
      "why": [
@@ -633,7 +633,7 @@
     {
      "market": "KRW-ETH",
      "name": "이더리움",
-     "price": 1966000.0,
+     "price": 1962000.0,
      "held": false,
      "score": 33.7,
      "why": [
@@ -652,7 +652,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 64454000.0,
+     "price": 64404000.0,
      "held": false,
      "score": 29.4,
      "why": [
@@ -671,7 +671,7 @@
     {
      "market": "KRW-STRK",
      "name": "KRW-STRK",
-     "price": 71.8,
+     "price": 72.1,
      "held": false,
      "score": null,
      "why": [
@@ -682,7 +682,7 @@
    "last_sell": {
     "KRW-O": "2026-12-07T09:20+09:00"
    },
-   "last_run": "2026-12-08T08:00+09:00",
+   "last_run": "2026-12-08T08:01+09:00",
    "enabled": true,
    "config": {
     "enabled": true,
@@ -725,13 +725,17 @@
     [
      "2026-12-08T07:31+09:00",
      5000000
+    ],
+    [
+     "2026-12-08T08:01+09:00",
+     5000000
     ]
    ],
    "candidates": [
     {
      "market": "KRW-STRK",
      "name": "KRW-STRK",
-     "price": 71.8,
+     "price": 72.1,
      "held": false,
      "score": 62.8,
      "why": [
@@ -748,7 +752,7 @@
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1179.0,
+     "price": 1176.0,
      "held": false,
      "score": 55.0,
      "why": [
@@ -764,7 +768,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 64454000.0,
+     "price": 64404000.0,
      "held": false,
      "score": 46.7,
      "why": [
@@ -781,7 +785,7 @@
     {
      "market": "KRW-XRP",
      "name": "엑스알피(리플)",
-     "price": 1073.0,
+     "price": 1071.0,
      "held": false,
      "score": 45.3,
      "why": [
@@ -798,7 +802,7 @@
     {
      "market": "KRW-ETH",
      "name": "이더리움",
-     "price": 1966000.0,
+     "price": 1962000.0,
      "held": false,
      "score": 43.3,
      "why": [
@@ -832,7 +836,7 @@
     }
    ],
    "last_sell": {},
-   "last_run": "2026-12-08T08:00+09:00",
+   "last_run": "2026-12-08T08:01+09:00",
    "enabled": true,
    "config": {
     "enabled": true,
@@ -1060,5 +1064,5 @@
    "v": 2
   }
  },
- "last_run": "2026-12-08T08:00+09:00"
+ "last_run": "2026-12-08T08:01+09:00"
 }
