@@ -807,7 +807,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1177.0,
+   "price": 1178.0,
    "held": false,
    "score": 76.1,
    "why": [
@@ -827,7 +827,7 @@
   {
    "market": "KRW-PIEVERSE",
    "name": "파이버스",
-   "price": 5475.0,
+   "price": 5460.0,
    "held": false,
    "score": 43.7,
    "why": [
@@ -848,7 +848,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1100.0,
+   "price": 1101.0,
    "held": false,
    "score": 38.1,
    "why": [
@@ -868,7 +868,7 @@
   {
    "market": "KRW-ERA",
    "name": "칼데라",
-   "price": 69.1,
+   "price": 69.6,
    "held": false,
    "score": 37.2,
    "why": [
@@ -889,7 +889,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 2027000.0,
+   "price": 2029000.0,
    "held": false,
    "score": 33.7,
    "why": [
@@ -908,7 +908,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 65036000.0,
+   "price": 65000000.0,
    "held": false,
    "score": 29.4,
    "why": [
@@ -927,7 +927,7 @@
   {
    "market": "KRW-AZTEC",
    "name": "아즈텍",
-   "price": 14.7,
+   "price": 14.6,
    "held": false,
    "score": 18.8,
    "why": [
@@ -949,7 +949,7 @@
  "last_sell": {
   "KRW-O": "2026-12-07T09:20+09:00"
  },
- "last_run": "2026-12-07T19:30+09:00",
+ "last_run": "2026-12-07T19:31+09:00",
  "enabled": true,
  "config": {
   "enabled": true,

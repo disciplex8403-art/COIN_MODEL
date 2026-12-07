@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T19:30+09:00",
+ "updated_at": "2026-12-07T19:31+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -18,8 +18,8 @@
    "market": "KRW-PIEVERSE",
    "ticker": "PIEVERSE",
    "name": "파이버스",
-   "price": 5475.0,
-   "t": 1796639438987
+   "price": 5460.0,
+   "t": 1796639489190
   },
   {
    "kind": "score",
@@ -70,8 +70,8 @@
    "market": "KRW-ERA",
    "ticker": "ERA",
    "name": "칼데라",
-   "price": 69.1,
-   "t": 1796639438987
+   "price": 69.6,
+   "t": 1796639489190
   },
   {
    "kind": "pattern",
