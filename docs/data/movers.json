@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T18:00+09:00",
+ "updated_at": "2026-12-07T18:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -18,8 +18,8 @@
    "market": "KRW-AZTEC",
    "ticker": "AZTEC",
    "name": "아즈텍",
-   "price": 16.0,
-   "t": 1796634051970
+   "price": 15.9,
+   "t": 1796634093678
   },
   {
    "kind": "pattern",
