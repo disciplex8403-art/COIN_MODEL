@@ -572,7 +572,7 @@
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1177.0,
+     "price": 1180.0,
      "held": false,
      "score": 76.1,
      "why": [
@@ -633,7 +633,7 @@
     {
      "market": "KRW-ETH",
      "name": "이더리움",
-     "price": 1978000.0,
+     "price": 1975000.0,
      "held": false,
      "score": 33.7,
      "why": [
@@ -652,7 +652,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 65000000.0,
+     "price": 64946000.0,
      "held": false,
      "score": 29.4,
      "why": [
@@ -671,7 +671,7 @@
     {
      "market": "KRW-STRK",
      "name": "KRW-STRK",
-     "price": 71.7,
+     "price": 71.4,
      "held": false,
      "score": null,
      "why": [
@@ -682,7 +682,7 @@
    "last_sell": {
     "KRW-O": "2026-12-07T09:20+09:00"
    },
-   "last_run": "2026-12-08T08:30+09:00",
+   "last_run": "2026-12-08T08:31+09:00",
    "enabled": true,
    "config": {
     "enabled": true,
@@ -729,13 +729,17 @@
     [
      "2026-12-08T08:01+09:00",
      5000000
+    ],
+    [
+     "2026-12-08T08:31+09:00",
+     5000000
     ]
    ],
    "candidates": [
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1177.0,
+     "price": 1180.0,
      "held": false,
      "score": 55.0,
      "why": [
@@ -751,7 +755,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 65000000.0,
+     "price": 64946000.0,
      "held": false,
      "score": 46.7,
      "why": [
@@ -785,7 +789,7 @@
     {
      "market": "KRW-ETH",
      "name": "이더리움",
-     "price": 1978000.0,
+     "price": 1975000.0,
      "held": false,
      "score": 43.3,
      "why": [
@@ -801,7 +805,7 @@
     }
    ],
    "last_sell": {},
-   "last_run": "2026-12-08T08:30+09:00",
+   "last_run": "2026-12-08T08:31+09:00",
    "enabled": true,
    "config": {
     "enabled": true,
@@ -1029,5 +1033,5 @@
    "v": 2
   }
  },
- "last_run": "2026-12-08T08:30+09:00"
+ "last_run": "2026-12-08T08:31+09:00"
 }
