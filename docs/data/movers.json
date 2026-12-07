@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-07T22:01+09:00",
+ "updated_at": "2026-12-07T22:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796648400000,
+   "dir": 1,
+   "score": 91,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "5.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "3.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.41%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.27%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 6,
+     "max": 10,
+     "txt": "+0.57%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "21.1억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-ZETA",
+   "ticker": "ZETA",
+   "name": "제타체인",
+   "price": 65.5,
+   "t": 1796649031118
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2054,27 +2106,10 @@
    "name": "그래비티",
    "price": 3.59,
    "t": 1796628030731
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796626800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +48.68% (≥8%)",
-    "거래량 6.1배 (≥3.5)",
-    "RSI 94.6 (≥78)"
-   ],
-   "market": "KRW-AZTEC",
-   "ticker": "AZTEC",
-   "name": "아즈텍",
-   "price": 14.4,
-   "t": 1796627429170
   }
  ],
  "new": [
-  "KRW-ZETA|score|1|1796647800000"
+  "KRW-ZETA|score|1|1796648400000"
  ],
  "listings": []
 }
