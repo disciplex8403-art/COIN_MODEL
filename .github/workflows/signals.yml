@@ -43,5 +43,6 @@ jobs:
           # 시각·현재가만 바뀐 실행은 커밋 생략 (10분마다 실행 → 커밋 수 줄이기). 1시간에 한 번은 커밋.
           if git diff --cached --quiet || ! python -m engine.commitcheck; then exit 0; fi
           git commit -m "data: update signals [skip ci]"
-          for i in 1 2 3 4; do git pull --rebase && git push && exit 0; sleep 5; done
+          # 다른 실행이 먼저 데이터를 올렸으면 이번 실행 결과(더 최신)를 우선해 합친다 (-X theirs = 이번 커밋 쪽)
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
           exit 1
