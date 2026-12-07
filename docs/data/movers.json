@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T04:40+09:00",
+ "updated_at": "2026-12-08T04:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -314,92 +314,6 @@
    "name": "알고랜드",
    "price": 149.0,
    "t": 1796654431879
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796650800000,
-   "dir": 1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.0배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.3"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+8.52%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+5.27%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+7.03%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "27.6억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-ZETA",
-   "ticker": "ZETA",
-   "name": "제타체인",
-   "price": 74.5,
-   "t": 1796651430217
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796650800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +32.91% (≥8%)",
-    "거래량 6.0배 (≥3.5)",
-    "RSI 86.9 (≥78)"
-   ],
-   "market": "KRW-ZETA",
-   "ticker": "ZETA",
-   "name": "제타체인",
-   "price": 74.5,
-   "t": 1796651430217
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796650200000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +21.61% (≥8%)",
-    "거래량 6.9배 (≥3.5)",
-    "윗꼬리 비율 0.68 (≥0.55)"
-   ],
-   "market": "KRW-ZETA",
-   "ticker": "ZETA",
-   "name": "제타체인",
-   "price": 68.8,
-   "t": 1796650837759
   }
  ],
  "new": [],
