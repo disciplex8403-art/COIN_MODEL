@@ -564,6 +564,10 @@
   [
    "2026-12-07T13:50+09:00",
    9920084
+  ],
+  [
+   "2026-12-07T14:20+09:00",
+   9920084
   ]
  ],
  "cache": {
@@ -703,11 +707,6 @@
    "date": "2026-12-07",
    "v": 2
   },
-  "KRW-STABLE": {
-   "error": "일봉 데이터가 부족합니다 (3개). 상장 후 60일이 지나야 분석할 수 있습니다.",
-   "date": "2026-12-07",
-   "v": 2
-  },
   "KRW-ERA": {
    "hz": {
     "1": {
@@ -761,7 +760,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1188.0,
+   "price": 1174.0,
    "held": false,
    "score": 76.1,
    "why": [
@@ -781,7 +780,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1066.0,
+   "price": 1068.0,
    "held": false,
    "score": 38.1,
    "why": [
@@ -801,7 +800,7 @@
   {
    "market": "KRW-ERA",
    "name": "칼데라",
-   "price": 71.5,
+   "price": 72.2,
    "held": false,
    "score": 35.9,
    "why": [
@@ -822,7 +821,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 2028000.0,
+   "price": 2031000.0,
    "held": false,
    "score": 33.7,
    "why": [
@@ -841,7 +840,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 64833000.0,
+   "price": 65157000.0,
    "held": false,
    "score": 29.4,
    "why": [
@@ -856,22 +855,12 @@
    "buy": 34,
    "sell": 37,
    "verdict": "혼조 (관망)"
-  },
-  {
-   "market": "KRW-STABLE",
-   "name": "스테이블",
-   "price": 23.2,
-   "held": false,
-   "score": null,
-   "why": [
-    "일봉 데이터가 부족합니다 (3개). 상장 후 60일이 지나야 분석할 수 있습니다."
-   ]
   }
  ],
  "last_sell": {
   "KRW-O": "2026-12-07T09:20+09:00"
  },
- "last_run": "2026-12-07T14:10+09:00",
+ "last_run": "2026-12-07T14:20+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
