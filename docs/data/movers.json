@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T18:01+09:00",
+ "updated_at": "2026-12-07T18:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1006,8 +1006,6 @@
    "t": 1796616051472
   }
  ],
- "new": [
-  "KRW-AZTEC|pattern|SHORT_TOP|1796633400000"
- ],
+ "new": [],
  "listings": []
 }
