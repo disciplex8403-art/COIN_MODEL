@@ -155,15 +155,27 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
 
 <!-- 5. 모의투자 -->
 <section class="tab" id="t5">
-  <h2>모의투자 봇 <span class="k" id="pp_st"></span></h2>
+  <div class="row"><h2 style="margin:12px 0 6px">모의투자 봇 <span class="k" id="pp_st"></span></h2></div>
+  <div id="pp_bots" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px"></div>
   <div id="paper"></div>
-  <details class="card"><summary>봇 설정 (사이버머니)</summary>
+  <details class="card" id="pp_cfgbox"><summary id="pp_cfgsum">봇 설정 (사이버머니)</summary>
+    <div class="set" style="grid-template-columns:1fr 150px">
+      <span>봇 이름</span><input id="pp_name" maxlength="20">
+      <span>매매 모드</span><select id="pp_mode"><option value="long">1. 매집·장기투자</option><option value="short">2. 단기매매 (급등·급락)</option></select>
+    </div>
+    <div class="k" id="pp_modehelp" style="margin:6px 0"></div>
     <label class="chk"><input type="checkbox" id="pp_on"> 봇 켜기 (끄면 새로 사고팔지 않음)</label>
     <div class="set" id="pp_form"></div>
-    <div class="row" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap"><button class="pri" id="pp_save">설정 저장</button><button id="pp_reset">새로 시작 (초기화)</button></div>
+    <div class="row" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap"><button class="pri" id="pp_save">설정 저장</button><button id="pp_reset">새로 시작 (초기화)</button><button id="pp_del">봇 삭제</button></div>
     <div class="sub" id="pp_msg"></div>
-    <p class="sub">봇은 GitHub 엔진에서 10분마다 판단하므로 앱을 꺼도 계속 운용됩니다. 후보는 즐겨찾기 + 최근 3시간 특이 코인. 점수 = 50 + 앞으로 예측(3일 상승 확률·중앙값) + (매수점수 − 매도점수)÷4. 수수료 0.05%와 체결 미끄러짐 0.1%를 반영합니다. 실제 돈은 쓰지 않습니다.</p>
   </details>
+  <details class="card"><summary>매매기록 내보내기</summary>
+    <div class="k" style="margin:6px 0">선택한 봇의 전체 매매기록을 파일로 저장하거나 카톡·드라이브 등으로 보냅니다. CSV는 엑셀에서 바로 열립니다.</div>
+    <div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button id="ex_csv">CSV (엑셀)</button><button id="ex_json">JSON</button><button id="ex_txt">TXT</button><button id="ex_all">모든 봇 CSV</button></div>
+    <div class="sub" id="ex_msg"></div>
+    <div class="k" id="ex_gh" style="margin-top:4px"></div>
+  </details>
+  <p class="sub">봇은 GitHub 엔진에서 10분마다 판단하므로 앱을 꺼도 계속 운용됩니다. 실제 돈은 쓰지 않습니다. 모드별 판단 방법은 '전략 설명 &gt; 모의투자 봇'에 있습니다.</p>
 </section>
 
 <!-- 4. 전략 설명 -->
@@ -744,18 +756,44 @@ function btEvents(){
       `${e.date} · ${fmt(e.price)}원 → 7일 뒤 ${pc(v)}`,el("small",{},e.text))})));
 }
 
-// ---------- 5. 모의투자 봇 (엔진이 10분마다 판단 → paper.json, 설정 → paper_config.json)
-let paperSt=null,ppReset=0;
+// ---------- 5. 모의투자 봇 여러 개 (엔진이 10분마다 판단 → paper.json, 설정 → paper_config.json)
+let paperDoc=null,paperCfg=null,ppSel=ls.get("ppsel")||"bot1",ppReset=0,ppDel=0;
 const won=v=>v==null?"-":Math.abs(v)>=1e8?`${(v/1e8).toFixed(2)}억`:Math.abs(v)>=1e4?`${Math.round(v/1e4).toLocaleString("ko-KR")}만`:`${Math.round(v).toLocaleString("ko-KR")}`;
-const PP_DEF={enabled:true,initial_cash:10000000,pos_pct:20,max_pos:5,stop_loss:5,take_profit:12,trail:4,max_hold_days:14,buy_score:65,sell_score:40};
-const PP_FIELDS=[["initial_cash","시작 금액(원, 사이버머니)"],["pos_pct","1회 매수 비중(총자산 %)"],["max_pos","최대 보유 코인 수"],["stop_loss","손절(%)"],["take_profit","익절(%)"],["trail","수익 보호: 최고가 대비 되밀림(%)"],["max_hold_days","최대 보유 기간(일)"],["buy_score","매수 점수 기준(50~100)"],["sell_score","매도 점수 기준(0~60)"]];
-async function loadPaper(){try{paperSt=await dget("paper.json")}catch(e){paperSt=null}renderPaper();notifyPaper()}
+const PP_MODES={long:"매집·장기투자",short:"단기매매(급등·급락)"};
+const PP_BASE={enabled:true,initial_cash:10000000,pos_pct:20,max_pos:5,stop_loss:5,take_profit:12,trail:4,max_hold_days:14,buy_score:65,sell_score:40};
+const PP_DEFS={long:{...PP_BASE},short:{...PP_BASE,pos_pct:10,stop_loss:5,take_profit:10,trail:3,max_hold_days:2,buy_score:70,sell_score:40}};
+const PP_HELP={long:"일봉 예측(3일 상승 확률)과 매수·매도 신호 점수로 판단. 즐겨찾기 중심으로 모아 가며 오래 보유 (기본 손절 −5%·익절 +12%·최대 14일).",
+  short:"10분봉 급등·급락 신호 위주. 최근 20분 안에 매수 신호(횡보 후 급등 돌파·급등 가속·투매 소진)가 뜬 코인을 사고, 손절 −5%·익절 +10%, 10분봉 매도 신호가 뜨거나 2일이 지나면 정리."};
+const PP_FIELDS=[["initial_cash","투자금(시작 금액, 원)"],["pos_pct","1회 매수 비중(총자산 %)"],["max_pos","최대 보유 코인 수"],["stop_loss","손절(%)"],["take_profit","익절(%)"],["trail","수익 보호: 최고가 대비 되밀림(%)"],["max_hold_days","최대 보유 기간(일, 소수 가능)"],["buy_score","매수 점수 기준(50~100)"],["sell_score","매도 점수 기준(0~60)"]];
+function ppMigrate(d){if(!d)return null;if(d.bots)return d;return{bots:{bot1:d},order:["bot1"],last_run:d.last_run}} // 예전(봇 하나) 형식
+function ppBots(){ // 설정 목록: paper_config.json → 없으면 상태에 저장된 설정 → 기본 봇 1
+  if(paperCfg&&Array.isArray(paperCfg.bots)&&paperCfg.bots.length)return paperCfg.bots;
+  if(paperCfg&&!paperCfg.bots&&Object.keys(paperCfg).length)return[{id:"bot1",name:"봇 1",mode:"long",...paperCfg}];
+  const d=paperDoc;if(d&&d.bots)return(d.order||Object.keys(d.bots)).filter(id=>d.bots[id]).map(id=>({id,name:"봇 1",mode:"long",...(d.bots[id].config||{})}));
+  return[{id:"bot1",name:"봇 1",mode:"long",...PP_BASE,reset_id:"init"}];
+}
+async function loadPaper(){
+  try{paperDoc=ppMigrate(await dget("paper.json"))}catch(e){paperDoc=null}
+  try{paperCfg=await dget("paper_config.json")}catch(e){paperCfg=paperCfg||null}
+  renderPaper();notifyPaper();
+}
 function livePx(m,fallback){const t=allTick[m];return t?t.trade_price:fallback}
+function botEq(P){if(!P)return null;return P.cash+Object.entries(P.positions||{}).reduce((s,[m,q])=>s+q.qty*livePx(m,q.entry),0)}
 function renderPaper(){
   const B=$("paper");if(!B)return;B.replaceChildren();
-  const P=paperSt,cfg=Object.assign({},PP_DEF,(P&&P.config)||{});
+  const bots=ppBots();if(!bots.some(b=>b.id===ppSel))ppSel=bots[0].id;
+  // 봇 선택 칩
+  const chips=$("pp_bots");chips.replaceChildren();
+  for(const b of bots){const S=paperDoc&&paperDoc.bots[b.id],eq=botEq(S),r=S&&eq!=null?(eq/S.initial_cash-1)*100:null;
+    chips.append(el("button",{class:"sm"+(b.id===ppSel?" pri":""),onclick:()=>{ppSel=b.id;ls.set("ppsel",b.id);$("pp_form").dataset.done="";renderPaper()}},
+      `${b.name} · ${b.mode==="short"?"단기":"장기"}${r==null?"":` ${r>=0?"+":""}${r.toFixed(1)}%`}`))}
+  if(bots.length<10)chips.append(el("button",{class:"sm",onclick:ppAdd},"＋ 봇 추가"));
+  const bc=bots.find(b=>b.id===ppSel),cfg=Object.assign({},PP_DEFS[bc.mode||"long"],bc);
   ppForm(cfg);
-  if(!P){$("pp_st").textContent="";B.append(el("div",{class:"card k"},"아직 봇 기록이 없습니다. 엔진의 다음 실행(최대 30분 안)부터 시작합니다."));return}
+  $("ex_gh").textContent=`GitHub에도 자동 저장: docs/data/paper_trades_${cfg.id}.csv`;
+  const P=paperDoc&&paperDoc.bots[ppSel];
+  if(!P){$("pp_st").textContent="";B.append(el("div",{class:"card k"},`'${cfg.name}' 기록이 아직 없습니다. 엔진의 다음 실행(10분 안)부터 시작합니다.`));return}
+  P.last_run=P.last_run||paperDoc.last_run;
   const pos=Object.entries(P.positions||{});
   const posVal=pos.reduce((s,[m,q])=>s+q.qty*livePx(m,q.entry),0),eq=P.cash+posVal,ret=(eq/P.initial_cash-1)*100,S=P.summary||{};
   $("pp_st").textContent=`${P.enabled===false?"⏸ 정지":"▶ 실행 중"} · 마지막 판단 ${(P.last_run||"").slice(5,16).replace("T"," ")}`;
@@ -816,9 +854,10 @@ function ppChart(P){
   return svg;
 }
 function ppForm(cfg){
-  const g=$("pp_form");if(g.dataset.done)return;g.dataset.done="1";
-  g.replaceChildren(...PP_FIELDS.flatMap(([k,l])=>[el("span",{},l),el("input",{id:"pp_"+k,class:"num",inputmode:"decimal",value:String(cfg[k])})]));
-  $("pp_on").checked=cfg.enabled!==false;
+  const g=$("pp_form");if(g.dataset.done===cfg.id)return;g.dataset.done=cfg.id;
+  g.replaceChildren(...PP_FIELDS.flatMap(([k,l])=>[el("span",{},l),el("input",{id:"pp_"+k,class:"num",inputmode:"decimal",value:String(cfg[k]??PP_BASE[k])})]));
+  $("pp_on").checked=cfg.enabled!==false;$("pp_name").value=cfg.name||"";$("pp_mode").value=cfg.mode||"long";
+  $("pp_modehelp").textContent=PP_HELP[cfg.mode||"long"];$("pp_cfgsum").textContent=`'${cfg.name}' 설정 (사이버머니)`;
 }
 async function ghPut(path,text,message){
   const tok=ls.get("token"),repo=ls.get("repo")||DEFAULT_REPO,br=ls.get("branch")||"main";
@@ -829,23 +868,72 @@ async function ghPut(path,text,message){
   const r=await fetch(url,{method:"PUT",headers:H,body:JSON.stringify({message,content:btoa(String.fromCharCode(...new TextEncoder().encode(text))),sha,branch:br})});
   if(!r.ok)throw new Error(r.status===401||r.status===403?`권한 없음(${r.status})`:`HTTP ${r.status}`);
 }
-async function ppSave(reset){
-  const P=paperSt,c={enabled:$("pp_on").checked,reset_id:reset?String(Date.now()):String((P&&P.config&&P.config.reset_id)||(P&&P.reset_id)||"init")};
-  for(const [k] of PP_FIELDS){const v=parseFloat($("pp_"+k).value.replace(/,/g,""));if(isFinite(v))c[k]=v}
-  if(P&&!reset&&c.initial_cash!==P.initial_cash){$("pp_msg").textContent="시작 금액을 바꾸려면 '새로 시작'을 눌러야 합니다 (기록이 초기화됨).";c.initial_cash=P.initial_cash}
+async function ppWrite(bots,msg,note){ // 전체 봇 설정 저장 → 엔진이 바로 다시 실행
   $("pp_msg").textContent="저장 중…";
-  try{await ghPut("docs/data/paper_config.json",JSON.stringify(c,null,2)+"\n",reset?"paper: reset":"paper: config");
-    $("pp_msg").textContent=reset?"새로 시작 요청됨 — 1~2분 뒤 사이버머니가 초기화되고 다시 시작합니다.":"저장됨 — 1~2분 뒤 봇에 반영됩니다.";
-    [70,120,180].forEach(s=>setTimeout(loadPaper,s*1000));
-  }catch(e){$("pp_msg").textContent="저장 실패: "+e.message}
+  try{await ghPut("docs/data/paper_config.json",JSON.stringify({bots},null,2)+"\n",msg);paperCfg={bots};$("pp_msg").textContent=note;
+    $("pp_form").dataset.done="";renderPaper();[70,120,180].forEach(s=>setTimeout(loadPaper,s*1000));return true}
+  catch(e){$("pp_msg").textContent="저장 실패: "+e.message;return false}
+}
+function ppCollect(reset){
+  const bots=ppBots().map(b=>({...b})),i=bots.findIndex(b=>b.id===ppSel),b=bots[i],P=paperDoc&&paperDoc.bots[ppSel];
+  b.name=($("pp_name").value.trim()||b.name).slice(0,20);b.mode=$("pp_mode").value;b.enabled=$("pp_on").checked;
+  for(const [k] of PP_FIELDS){const v=parseFloat($("pp_"+k).value.replace(/,/g,""));if(isFinite(v))b[k]=v}
+  if(reset)b.reset_id=String(Date.now());else b.reset_id=String(b.reset_id||(P&&P.reset_id)||"init");
+  return{bots,b,P};
+}
+function ppSave(reset){
+  const{bots,b,P}=ppCollect(reset);
+  if(P&&!reset&&b.initial_cash!==P.initial_cash){$("pp_msg").textContent="투자금을 바꾸려면 '새로 시작'을 눌러야 합니다 (이 봇 기록이 초기화됨).";b.initial_cash=P.initial_cash}
+  ppWrite(bots,reset?`paper: reset ${b.name}`:`paper: config ${b.name}`,reset?`'${b.name}' 새로 시작 요청됨 — 1~2분 뒤 투자금이 초기화되고 다시 시작합니다.`:"저장됨 — 1~2분 뒤 봇에 반영됩니다.");
+}
+function ppAdd(){
+  const bots=ppBots().map(b=>({...b}));if(bots.length>=10){$("pp_msg").textContent="봇은 최대 10개입니다.";return}
+  let n=bots.length+1;while(bots.some(b=>b.name===`봇 ${n}`))n++;
+  const id="bot"+Date.now().toString(36),nb={id,name:`봇 ${n}`,mode:"short",...PP_DEFS.short,initial_cash:5000000,reset_id:String(Date.now())};
+  bots.push(nb);ppSel=id;ls.set("ppsel",id);$("pp_cfgbox").open=true;
+  ppWrite(bots,`paper: add ${nb.name}`,`'${nb.name}'(단기매매, 500만 원)을 추가했습니다. 아래에서 이름·모드·투자금을 바꾸고 '새로 시작'을 누르면 그 금액으로 시작합니다.`);
+}
+function ppDelete(){
+  const bots=ppBots();if(bots.length<=1){$("pp_msg").textContent="마지막 봇은 지울 수 없습니다. 대신 '봇 켜기'를 끄세요.";return}
+  const b=bots.find(x=>x.id===ppSel);
+  if(Date.now()-ppDel>4000){ppDel=Date.now();$("pp_del").textContent="한 번 더 누르면 삭제";setTimeout(()=>{$("pp_del").textContent="봇 삭제"},4000);return}
+  ppDel=0;$("pp_del").textContent="봇 삭제";const rest=bots.filter(x=>x.id!==ppSel);ppSel=rest[0].id;ls.set("ppsel",ppSel);
+  ppWrite(rest,`paper: delete ${b.name}`,`'${b.name}'을 삭제했습니다. 기록은 내보내기 파일이 필요하면 삭제 전에 받아 두세요.`);
+}
+// ---- 매매기록 내보내기 (엔진의 paper.trades_csv 와 같은 열)
+const CSV_COLS=[["t","시각"],["bot","봇"],["mode","모드"],["side","구분"],["name","코인"],["market","마켓"],["price","체결가"],["qty","수량"],["amount","금액(원)"],["fee","수수료(원)"],["pnl","손익(원)"],["pnl_pct","손익률(%)"],["hold_days","보유일"],["score","점수"],["reason","사유"]];
+function tradesOf(id){const P=paperDoc&&paperDoc.bots[id],b=ppBots().find(x=>x.id===id)||{};return(P&&P.trades||[]).map(t=>({bot:b.name,mode:b.mode,...t}))}
+function toCSV(trs){const q=v=>{v=v==null?"":String(v);return/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
+  return"\ufeff"+[CSV_COLS.map(c=>c[1]).join(",")].concat(trs.map(t=>CSV_COLS.map(([k])=>q(k==="side"?(t.side==="BUY"?"매수":"매도"):k==="mode"?(PP_MODES[t.mode]||t.mode||""):k==="reason"?(t.reason||[]).join(" / "):t[k])).join(","))).join("\r\n")+"\r\n"}
+function toTXT(trs,P){const head=P?`총자산 ${won(botEq(P))}원 · 시작 ${won(P.initial_cash)}원 · 거래 ${trs.length}건\n\n`:"";
+  return head+trs.map(t=>`${t.t} [${t.bot}] ${t.side==="BUY"?`매수 ${t.name} ${won(t.amount)}원 @ ${fmt(t.price)}`:`매도 ${t.name} @ ${fmt(t.price)} 손익 ${t.pnl>=0?"+":""}${won(t.pnl)}원 (${t.pnl_pct}%)`} — ${(t.reason||[])[0]||""}`).join("\n")+"\n"}
+async function exportFile(name,mime,text){
+  const C=window.Capacitor,FS=C&&C.Plugins&&C.Plugins.Filesystem,SH=C&&C.Plugins&&C.Plugins.Share;
+  if(FS&&SH&&IN_APP){try{const r=await FS.writeFile({path:name,data:text,directory:"CACHE",encoding:"utf8"});
+      await SH.share({title:name,dialogTitle:"매매기록 저장·공유",files:[r.uri]});return"공유 창에서 '내 파일'·드라이브·카톡 등을 고르세요."}
+    catch(e){if(/cancel/i.test(e&&e.message||""))return"취소했습니다."}}
+  try{const u=URL.createObjectURL(new Blob([text],{type:mime})),a=el("a",{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+    if(!IN_APP)return`${name} 다운로드했습니다.`}catch(e){}
+  try{await navigator.clipboard.writeText(text);return"파일 저장이 안 돼 클립보드에 복사했습니다."}catch(e){return"내보내기에 실패했습니다."}
+}
+async function ppExport(kind){
+  const bots=ppBots(),b=bots.find(x=>x.id===ppSel),d=new Date(Date.now()+KST).toISOString().slice(0,10).replace(/-/g,"");
+  const safe=s=>String(s).replace(/[^\w가-힣]+/g,"_");let r;
+  if(kind==="all"){const all=bots.flatMap(x=>tradesOf(x.id)).sort((a,c)=>a.t<c.t?-1:1);r=await exportFile(`모의투자_전체봇_${d}.csv`,"text/csv",toCSV(all))}
+  else{const tr=tradesOf(ppSel),P=paperDoc&&paperDoc.bots[ppSel];
+    if(!tr.length){$("ex_msg").textContent="이 봇은 아직 거래가 없습니다.";return}
+    if(kind==="csv")r=await exportFile(`모의투자_${safe(b.name)}_${d}.csv`,"text/csv",toCSV(tr));
+    else if(kind==="json")r=await exportFile(`모의투자_${safe(b.name)}_${d}.json`,"application/json",JSON.stringify({bot:b,summary:P&&P.summary,trades:tr},null,2));
+    else r=await exportFile(`모의투자_${safe(b.name)}_${d}.txt`,"text/plain",toTXT(tr,P))}
+  $("ex_msg").textContent=r;
 }
 function notifyPaper(){ // 새 모의 거래 → 휴대폰 알림 (처음 열 때는 기록만)
-  if(!paperSt)return;const last=ls.get("paperseen"),tr=paperSt.trades||[],latest=tr.length?tr.at(-1).t:"";
+  if(!paperDoc)return;const tr=Object.entries(paperDoc.bots).flatMap(([id,P])=>(P.trades||[]).map(t=>({...t,bot:t.bot||(ppBots().find(b=>b.id===id)||{}).name})));
+  const last=ls.get("paperseen"),latest=tr.reduce((m,t)=>t.t>m?t.t:m,"");
   ls.set("paperseen",latest||last||"-");if(!last||!latest||latest<=last)return;
-  const fresh=tr.filter(t=>t.t>last);if(!fresh.length)return;
-  alarm(`모의투자 거래 ${fresh.length}건`,fresh.slice(-4).map(t=>t.side==="BUY"?`매수 ${t.name} ${won(t.amount)}원`:`매도 ${t.name} ${t.pnl>=0?"+":""}${t.pnl_pct}%`).join(" / "),"lst",1);
+  const fresh=tr.filter(t=>t.t>last).sort((a,b)=>a.t<b.t?-1:1);if(!fresh.length)return;
+  alarm(`모의투자 거래 ${fresh.length}건`,fresh.slice(-4).map(t=>`[${t.bot}] ${t.side==="BUY"?`매수 ${t.name} ${won(t.amount)}원`:`매도 ${t.name} ${t.pnl>=0?"+":""}${t.pnl_pct}%`}`).join(" / "),"lst",1);
 }
-
 // ---------- 저장 (즐겨찾기 → GitHub). 토큰이 있으면 추가·삭제 때 자동 저장
 const payload=()=>JSON.stringify({coins:watch.map(w=>({...w}))},null,2)+"\n";
 let saveT=null;
@@ -911,6 +999,10 @@ async function init(){
   $("bt_go").onclick=btStart;
   loadPaper();
   $("pp_save").onclick=()=>ppSave(false);
+  $("pp_del").onclick=ppDelete;
+  $("pp_mode").onchange=()=>{const m=$("pp_mode").value;$("pp_modehelp").textContent=PP_HELP[m]+" — 기준값을 이 모드 기본값으로 바꿨습니다. 저장하면 적용됩니다.";
+    for(const [k] of PP_FIELDS)if(k!=="initial_cash")$("pp_"+k).value=String(PP_DEFS[m][k])};
+  ["csv","json","txt","all"].forEach(k=>$("ex_"+k).onclick=()=>ppExport(k));
   $("pp_reset").onclick=()=>{const b=$("pp_reset");if(Date.now()-ppReset<4000){ppReset=0;b.textContent="새로 시작 (초기화)";ppSave(true)}
     else{ppReset=Date.now();b.textContent="한 번 더 누르면 초기화";setTimeout(()=>{b.textContent="새로 시작 (초기화)"},4000)}};
   $("bt_coin").onchange=()=>{BT.market=$("bt_coin").value};

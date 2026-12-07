@@ -387,10 +387,12 @@ class TestEndToEnd(unittest.TestCase):
                 self.assertEqual(mvj["listings"][0]["tickers"], ["TST"])
                 sj = json.load(open(os.path.join(d, "signals.json")))         # 코인별 매수·매도 점수
                 self.assertTrue(all("score" in c and "buy" in c["score"] for c in sj["coins"] if not c.get("error")))
-                pj = json.load(open(os.path.join(d, "paper.json")))           # 모의투자 봇도 실행·저장됨
-                self.assertEqual(pj["initial_cash"], 10_000_000)
-                self.assertEqual(len(pj["equity"]), 1)                       # 같은 시각 두 번 실행 -> 30분 간격이라 1개
-                self.assertIn("KRW-XRP", [c["market"] for c in pj["candidates"]])
+                pj = json.load(open(os.path.join(d, "paper.json")))           # 모의투자 봇도 실행·저장됨 (봇 여러 개 형식)
+                b1 = pj["bots"]["bot1"]
+                self.assertEqual((pj["order"], b1["initial_cash"]), (["bot1"], 10_000_000))
+                self.assertEqual(len(b1["equity"]), 1)                       # 같은 시각 두 번 실행 -> 30분 간격이라 1개
+                self.assertIn("KRW-XRP", [c["market"] for c in b1["candidates"]])
+                self.assertTrue(open(os.path.join(d, "paper_trades_bot1.csv"), encoding="utf-8").read().startswith("\ufeff시각,봇"))
                 for f in ("signals.json", "state.json", "markets.json", "target_history.json", "movers.json"):
                     self.assertTrue(os.path.exists(os.path.join(d, f)), f)
                 coin = out1["coins"][0]

@@ -34,9 +34,69 @@ class Bot:
         return P.step(self.cfg, self.st, now, list(watch), list(hits), prices, NAMES, self.analyze)
 
 
+class TestMultiBot(unittest.TestCase):
+    def test_configs_old_and_new(self):
+        old = P.configs(dict(initial_cash=5_000_000, pos_pct=30))                   # 예전 평평한 설정 -> 봇 1
+        self.assertEqual([(c["id"], c["name"], c["mode"], c["initial_cash"]) for c in old], [("bot1", "봇 1", "long", 5_000_000)])
+        new = P.configs(dict(bots=[dict(id="a", name="장기", mode="long"), dict(id="b", name="단타", mode="short", initial_cash=3_000_000),
+                                   dict(id="a", name="중복")] + [dict(id=f"x{i}") for i in range(20)]))
+        self.assertEqual(len(new), P.MAX_BOTS)
+        self.assertEqual([c["id"] for c in new[:2]], ["a", "b"])
+        sh = new[1]
+        self.assertEqual((sh["mode"], sh["stop_loss"], sh["take_profit"], sh["max_hold_days"], sh["initial_cash"]), ("short", 5.0, 10.0, 2, 3_000_000))
+        self.assertEqual(P.config(dict(mode="weird"))["mode"], "long")
+
+    def test_migrate_old_doc(self):
+        d = P.migrate(dict(cash=1, positions={}, trades=[], cache={"KRW-A": {"date": "x"}}))
+        self.assertEqual((list(d["bots"]), d["cache"], "cache" in d["bots"]["bot1"]), (["bot1"], {"KRW-A": {"date": "x"}}, False))
+        self.assertEqual(P.migrate(None), dict(bots={}, cache={}))
+
+    def test_csv_export(self):
+        t = [dict(t="2026-12-08T09:00+09:00", bot="봇 1", mode="short", market="KRW-A", name="에이", side="SELL", price=1.5, qty=2,
+                  amount=3, fee=0, pnl=-1, pnl_pct=-25.0, hold_days=0.5, score=40, reason=["손절: x", "근거, 쉼표"])]
+        c = P.trades_csv(t)
+        self.assertTrue(c.startswith("\ufeff시각,봇,모드,구분"))
+        self.assertIn("단기매매(급등·급락)", c)
+        self.assertIn('"손절: x / 근거, 쉼표"', c)                              # 쉼표가 있는 칸은 따옴표로 감쌈
+        self.assertIn("[봇 1] 매도 에이", P.trades_txt(t))
+
+
+class TestShortMode(unittest.TestCase):
+    def bot(self):
+        return Bot(dict(mode="short", initial_cash=1_000_000))
+
+    def hit(self, label=None, dir=1, mins=5, m="KRW-B"):
+        k = dict(kind="pattern", label=label, dir=dir) if label else dict(kind="score", dir=dir, score=88)
+        return dict(market=m, t=(NOW - timedelta(minutes=mins)).timestamp() * 1000, stage="close", **k)
+
+    def test_buys_on_fresh_10m_buy_signal(self):
+        b = self.bot()
+        t = b.step(NOW, {"KRW-A": 100.0, "KRW-B": 50.0}, hits=[self.hit("SURGE_START"), self.hit(dir=1)])
+        self.assertEqual([(x["market"], x["side"], x["mode"]) for x in t], [("KRW-B", "BUY", "short")])
+        self.assertIn("10분봉 매수 신호", t[0]["reason"][0])
+        self.assertAlmostEqual(b.st["positions"]["KRW-B"]["cost"], 100_000)          # 단기 기본 1회 10%
+        self.assertNotIn("KRW-B", b.calls)                                            # 즐겨찾기 아닌 특이 코인은 일봉 분석 생략
+
+    def test_no_buy_when_stale_or_sell_signal(self):
+        self.assertEqual(self.bot().step(NOW, {"KRW-B": 50.0}, hits=[self.hit("SURGE_START", mins=40), self.hit(dir=1, mins=40)]), [])
+        self.assertEqual(self.bot().step(NOW, {"KRW-B": 50.0}, hits=[self.hit("SURGE_START"), self.hit("CRASH_START", dir=-1)]), [])
+
+    def test_sells_on_10m_sell_signal_and_take_profit(self):
+        b = self.bot()
+        b.step(NOW, {"KRW-B": 50.0}, hits=[self.hit("SURGE_START"), self.hit(dir=1)])
+        later = NOW + timedelta(hours=1)
+        sell = dict(market="KRW-B", kind="score", dir=-1, score=85, stage="close", t=(later - timedelta(minutes=5)).timestamp() * 1000)
+        t = b.step(later, {"KRW-B": 50.5}, hits=[sell])
+        self.assertIn("매도 신호: 단기 급락 가속", t[0]["reason"][0])
+        b2 = self.bot()
+        b2.step(NOW, {"KRW-B": 50.0}, hits=[self.hit("SURGE_START"), self.hit(dir=1)])
+        self.assertIn("익절", b2.step(NOW + timedelta(hours=1), {"KRW-B": 55.6})[0]["reason"][0])   # +10%
+
+
 class TestConfig(unittest.TestCase):
     def test_clamp_and_types(self):
-        c = P.config(dict(initial_cash="5000000", pos_pct=500, max_pos=0, stop_loss="abc", enabled=0, junk=1, reset_id=123))
+        c = P.config(dict(initial_cash="5000000", pos_pct=500, max_pos=0, stop_loss="abc", enabled=0, junk=1, reset_id=123, max_hold_days=0.5))
+        self.assertEqual(c["max_hold_days"], 0.5)
         self.assertEqual((c["initial_cash"], c["pos_pct"], c["max_pos"], c["stop_loss"], c["enabled"], c["reset_id"]),
                          (5_000_000, 100, 1, P.DEFAULTS["stop_loss"], False, "123"))
         self.assertNotIn("junk", c)

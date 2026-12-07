@@ -121,23 +121,51 @@ def analyze_coin(entry, markets_by_id, candles, price, dv, macro_info, today_utc
 
 
 def run_paper(a, now, coins, hits, all_t, prices, by_id):
-    cfg = paper.config(load(os.path.join(a.data, "paper_config.json"), {}))
+    """모든 모의투자 봇 실행. paper.json = {bots: {id: 상태}, cache: 공유 분석, order: [...]}"""
+    cfgs = paper.configs(load(os.path.join(a.data, "paper_config.json"), {}))
     p_path = os.path.join(a.data, "paper.json")
-    st = load(p_path, None)
-    if not st or st.get("reset_id") != cfg["reset_id"]:
-        st = paper.fresh_state(cfg, now)
+    doc = paper.migrate(load(p_path, None))
     px = {t["market"]: t.get("trade_price") for t in (all_t or [])}
     for m, v in (prices or {}).items():
         if px.get(m) is None and isinstance(v, (int, float)):
             px[m] = v
     names = {m: (i.get("korean") or m) for m, i in by_id.items()}
     y = now.date() - timedelta(days=1)
-    trades = paper.step(cfg, st, now, [c["market"] for c in coins], hits, px, names,
-                        lambda m: backtest.run(m, str(y - timedelta(days=364)), str(y), names.get(m), today=now.date()))
-    save(p_path, st)
-    if trades and not a.no_notify:
-        notify.send(f"모의투자 거래 {len(trades)}건", "\n".join(paper.trade_text(t) for t in trades), 3)
-    return trades
+    analyze = lambda m: backtest.run(m, str(y - timedelta(days=364)), str(y), names.get(m), today=now.date())  # noqa: E731
+    cache = {m: v for m, v in doc.get("cache", {}).items() if v.get("date") == str(now.date())}   # 오늘 것만 유지
+    watch = [c["market"] for c in coins]
+    bots, all_trades = {}, []
+    for cfg in cfgs:
+        st = doc["bots"].get(cfg["id"])
+        if not st or st.get("reset_id") != cfg["reset_id"]:
+            st = paper.fresh_state(cfg, now)
+        st.pop("cache", None)
+        try:
+            all_trades += paper.step(cfg, st, now, watch, hits, px, names, analyze, cache)
+        except Exception as ex:  # noqa: 봇 하나가 실패해도 다른 봇은 계속
+            net.LOG.append(f"모의투자 봇({cfg['name']}) 오류: {type(ex).__name__}: {ex}")
+        bots[cfg["id"]] = st
+    doc = dict(bots=bots, order=[c["id"] for c in cfgs], cache=cache, last_run=now.astimezone(KST).isoformat(timespec="minutes"))
+    save(p_path, doc)
+    # 매매기록 파일 (GitHub 에서도 바로 열람·다운로드 가능): 봇별 CSV
+    for cfg in cfgs:
+        tr = bots[cfg["id"]].get("trades", [])
+        path = os.path.join(a.data, f"paper_trades_{cfg['id']}.csv")
+        text = paper.trades_csv(tr)
+        if load_text(path) != text:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(text)
+    if all_trades and not a.no_notify:
+        notify.send(f"모의투자 거래 {len(all_trades)}건", "\n".join(paper.trade_text(t) for t in all_trades), 3)
+    return all_trades
+
+
+def load_text(path):
+    try:
+        with open(path, encoding="utf-8", newline="") as f:
+            return f.read()
+    except OSError:
+        return None
 
 
 def main(argv=None):
