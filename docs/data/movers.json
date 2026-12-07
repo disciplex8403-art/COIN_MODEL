@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-07T20:50+09:00",
+ "updated_at": "2026-12-07T21:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796644200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +20.13% (≥8%)",
+    "거래량 7.0배 (≥3.5)",
+    "RSI 87.3 (≥78)"
+   ],
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 6140.0,
+   "t": 1796644848030
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2231,8 +2248,7 @@
   }
  ],
  "new": [
-  "KRW-PIEVERSE|score|-1|1796643600000",
-  "KRW-PIEVERSE|pattern|SHORT_TOP|1796643600000"
+  "KRW-PIEVERSE|pattern|SHORT_TOP|1796644200000"
  ],
  "listings": []
 }
