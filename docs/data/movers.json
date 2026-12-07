@@ -1,9 +1,130 @@
 {
- "updated_at": "2026-12-07T15:40+09:00",
+ "updated_at": "2026-12-07T15:46+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796625600000,
+   "dir": 1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "32.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "4.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+32.99%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+5.65%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+32.69%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "29.0억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-AZTEC",
+   "ticker": "AZTEC",
+   "name": "아즈텍",
+   "price": 13.1,
+   "t": 1796626010211
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796625000000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.2"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "-1.37%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.25%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-1.37%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3.4억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 79.8,
+   "t": 1796626010211
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796625000000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (79.80 → 79.30)",
+    "거래량 3.3배 (≥3.0)",
+    "음봉 몸통비율 0.85 (≥0.65)"
+   ],
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 79.8,
+   "t": 1796626010211
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1573,238 +1694,12 @@
    "name": "너보스",
    "price": 1.88,
    "t": 1796604459881
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796603400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (1,366 → 1,365)",
-    "거래량 9.4배 (≥3.0)",
-    "음봉 몸통비율 1.00 (≥0.65)"
-   ],
-   "market": "KRW-USDT",
-   "ticker": "USDT",
-   "name": "테더",
-   "price": 1366.0,
-   "t": 1796604032988
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796603400000,
-   "dir": 1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "5.1배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.8"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+3.24%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 5,
-     "max": 15,
-     "txt": "+0.41%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+2.53%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "8.2억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-XEC",
-   "ticker": "XEC",
-   "name": "이캐시",
-   "price": 0.00729,
-   "t": 1796604032988
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796603400000,
-   "dir": 1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.3배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.8"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+3.59%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+2.61%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+2.13%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "17.4억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 87.3,
-   "t": 1796604032988
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796603400000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +18.79% (≥8%)",
-    "거래량 7.2배 (≥3.5)",
-    "RSI 88.8 (≥78)"
-   ],
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 87.3,
-   "t": 1796604032988
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796603400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (3,935 → 3,912)",
-    "거래량 3.6배 (≥3.0)",
-    "음봉 몸통비율 0.88 (≥0.65)"
-   ],
-   "market": "KRW-NEAR",
-   "ticker": "NEAR",
-   "name": "니어프로토콜",
-   "price": 3909.0,
-   "t": 1796604032988
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796603400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (9.85 → 9.78)",
-    "거래량 3.7배 (≥3.0)",
-    "음봉 몸통비율 0.83 (≥0.65)"
-   ],
-   "market": "KRW-WLFI",
-   "ticker": "WLFI",
-   "name": "월드리버티파이낸셜",
-   "price": 9.78,
-   "t": 1796604032988
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796603400000,
-   "dir": -1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "4.7배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.6"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-2.45%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-1.00%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-4.80%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "5.2억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-BIGTIME",
-   "ticker": "BIGTIME",
-   "name": "빅타임",
-   "price": 5.96,
-   "t": 1796604032988
   }
  ],
  "new": [
-  "KRW-RITUAL|score|-1|1796625000000",
-  "KRW-XEC|score|-1|1796625000000",
-  "KRW-AZTEC|score|1|1796625000000",
-  "KRW-AZTEC|pattern|SHORT_TOP|1796625000000",
-  "KRW-NCT|score|1|1796625000000"
+  "KRW-AZTEC|score|1|1796625600000",
+  "KRW-FF|score|-1|1796625000000",
+  "KRW-FF|pattern|CRASH_START|1796625000000"
  ],
  "listings": []
 }
