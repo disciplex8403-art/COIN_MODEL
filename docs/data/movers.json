@@ -1,9 +1,130 @@
 {
- "updated_at": "2026-12-07T19:31+09:00",
+ "updated_at": "2026-12-07T19:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796639400000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "1.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.49%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+4.09%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+3.56%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3.1억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-USDS",
+   "ticker": "USDS",
+   "name": "유에스디에스",
+   "price": 3280.0,
+   "t": 1796640031757
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796639400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +11.05% (≥8%)",
+    "거래량 3.6배 (≥3.5)",
+    "RSI 88.1 (≥78)"
+   ],
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 5555.0,
+   "t": 1796640031757
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796639400000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.84%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+3.54%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+3.52%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.7억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 4257.0,
+   "t": 1796640031757
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1110,8 +1231,9 @@
   }
  ],
  "new": [
-  "KRW-PIEVERSE|pattern|SHORT_TOP|1796638800000",
-  "KRW-ERA|score|1|1796638800000"
+  "KRW-USDS|score|1|1796639400000",
+  "KRW-PIEVERSE|pattern|SHORT_TOP|1796639400000",
+  "KRW-EGLD|score|1|1796639400000"
  ],
  "listings": []
 }
