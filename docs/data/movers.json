@@ -1,9 +1,130 @@
 {
- "updated_at": "2026-12-07T16:10+09:00",
+ "updated_at": "2026-12-07T16:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796627400000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.3배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.4"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-4.11%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-2.10%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-5.50%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "17.4억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-AZTEC",
+   "ticker": "AZTEC",
+   "name": "아즈텍",
+   "price": 14.0,
+   "t": 1796628030731
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796627400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +41.99% (≥8%)",
+    "거래량 7.0배 (≥3.5)",
+    "RSI 83.1 (≥78)"
+   ],
+   "market": "KRW-AZTEC",
+   "ticker": "AZTEC",
+   "name": "아즈텍",
+   "price": 14.0,
+   "t": 1796628030731
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796627400000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.2"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.96%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-2.17%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-2.42%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "15.9억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-G",
+   "ticker": "G",
+   "name": "그래비티",
+   "price": 3.59,
+   "t": 1796628030731
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1178,267 +1299,12 @@
    "name": "스테이블",
    "price": 23.0,
    "t": 1796606432519
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (1,045 → 1,042)",
-    "거래량 6.1배 (≥3.0)",
-    "음봉 몸통비율 0.88 (≥0.65)"
-   ],
-   "market": "KRW-XRP",
-   "ticker": "XRP",
-   "name": "엑스알피(리플)",
-   "price": 1044.0,
-   "t": 1796605830007
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (1,948,000 → 1,931,000)",
-    "거래량 6.4배 (≥3.0)",
-    "음봉 몸통비율 0.92 (≥0.65)"
-   ],
-   "market": "KRW-ETH",
-   "ticker": "ETH",
-   "name": "이더리움",
-   "price": 1939000.0,
-   "t": 1796605830007
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (1,365 → 1,364)",
-    "거래량 5.7배 (≥3.0)",
-    "음봉 몸통비율 1.00 (≥0.65)"
-   ],
-   "market": "KRW-USDT",
-   "ticker": "USDT",
-   "name": "테더",
-   "price": 1364.0,
-   "t": 1796605830007
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (82,750 → 82,400)",
-    "거래량 5.4배 (≥3.0)",
-    "음봉 몸통비율 0.67 (≥0.65)"
-   ],
-   "market": "KRW-SOL",
-   "ticker": "SOL",
-   "name": "솔라나",
-   "price": 82600.0,
-   "t": 1796605830007
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": 1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.3배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.4"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 20,
-     "max": 25,
-     "txt": "+1.92%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+2.15%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+4.56%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "31.6억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 90.5,
-   "t": 1796605830007
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +21.56% (≥8%)",
-    "거래량 7.5배 (≥3.5)",
-    "RSI 81.5 (≥78)"
-   ],
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 90.5,
-   "t": 1796605830007
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (3,880 → 3,848)",
-    "거래량 5.3배 (≥3.0)",
-    "음봉 몸통비율 0.82 (≥0.65)"
-   ],
-   "market": "KRW-NEAR",
-   "ticker": "NEAR",
-   "name": "니어프로토콜",
-   "price": 3849.0,
-   "t": 1796605830007
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (67.70 → 67.50)",
-    "거래량 3.3배 (≥3.0)",
-    "음봉 몸통비율 1.00 (≥0.65)"
-   ],
-   "market": "KRW-HBAR",
-   "ticker": "HBAR",
-   "name": "헤데라",
-   "price": 67.7,
-   "t": 1796605830007
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": 1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.5배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.4"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 20,
-     "max": 25,
-     "txt": "+1.80%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+1.80%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+2.69%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "2.8억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-STABLE",
-   "ticker": "STABLE",
-   "name": "스테이블",
-   "price": 22.6,
-   "t": 1796605830007
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (796.0 → 795.0)",
-    "거래량 6.4배 (≥3.0)",
-    "음봉 몸통비율 0.67 (≥0.65)"
-   ],
-   "market": "KRW-SUI",
-   "ticker": "SUI",
-   "name": "수이",
-   "price": 795.0,
-   "t": 1796605830007
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796605200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (124.0 → 123.0)",
-    "거래량 4.2배 (≥3.0)",
-    "음봉 몸통비율 1.00 (≥0.65)"
-   ],
-   "market": "KRW-ENA",
-   "ticker": "ENA",
-   "name": "에테나",
-   "price": 124.0,
-   "t": 1796605830007
   }
  ],
  "new": [
-  "KRW-AZTEC|pattern|SHORT_TOP|1796626800000"
+  "KRW-AZTEC|score|-1|1796627400000",
+  "KRW-AZTEC|pattern|SHORT_TOP|1796627400000",
+  "KRW-G|score|-1|1796627400000"
  ],
  "listings": []
 }
