@@ -917,7 +917,7 @@
   {
    "market": "KRW-O",
    "name": "오원익스체인지",
-   "price": 1117.0,
+   "price": 1119.0,
    "held": false,
    "score": 76.1,
    "why": [
@@ -937,7 +937,7 @@
   {
    "market": "KRW-XRP",
    "name": "엑스알피(리플)",
-   "price": 1086.0,
+   "price": 1087.0,
    "held": false,
    "score": 38.1,
    "why": [
@@ -997,7 +997,7 @@
   {
    "market": "KRW-ETH",
    "name": "이더리움",
-   "price": 2049000.0,
+   "price": 2046000.0,
    "held": false,
    "score": 33.7,
    "why": [
@@ -1016,7 +1016,7 @@
   {
    "market": "KRW-XEC",
    "name": "이캐시",
-   "price": 0.00665,
+   "price": 0.00668,
    "held": false,
    "score": 32.7,
    "why": [
@@ -1037,7 +1037,7 @@
   {
    "market": "KRW-BTC",
    "name": "비트코인",
-   "price": 65865000.0,
+   "price": 65757000.0,
    "held": false,
    "score": 29.4,
    "why": [
@@ -1097,7 +1097,7 @@
   {
    "market": "KRW-AZTEC",
    "name": "아즈텍",
-   "price": 15.2,
+   "price": 14.8,
    "held": false,
    "score": 16.3,
    "why": [
@@ -1106,7 +1106,7 @@
     "1일 상승 확률 49%",
     "매수점수 30 · 매도점수 87 → 매도 우위 (하락 추세) (-14)",
     "매도 · 지지선·직전 저점 이탈 37점",
-    "매도 · 단기 과열 고점 (10분) 33점",
+    "매도 · 단기 과열 고점 (10분) 32점",
     "매도 · 단기 과열 고점 (10분) 30점",
     "매도 · 단기 과열 고점 (10분) 28점"
    ],
@@ -1118,7 +1118,7 @@
   {
    "market": "KRW-RITUAL",
    "name": "리추얼",
-   "price": 74.0,
+   "price": 74.2,
    "held": false,
    "score": null,
    "why": [
@@ -1129,7 +1129,7 @@
  "last_sell": {
   "KRW-O": "2026-12-07T09:20+09:00"
  },
- "last_run": "2026-12-07T17:30+09:00",
+ "last_run": "2026-12-07T17:31+09:00",
  "enabled": true,
  "config": {
   "enabled": true,
