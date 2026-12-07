@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T06:10+09:00",
+ "updated_at": "2026-12-08T06:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -107,110 +107,6 @@
    "name": "블록스트리트",
    "price": 76.3,
    "t": 1796658084070
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796656200000,
-   "dir": 1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "5.8배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 5,
-     "max": 15,
-     "txt": "1.9"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+4.40%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+2.36%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 0,
-     "max": 10,
-     "txt": "-0.20%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "29.6억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-STRK",
-   "ticker": "STRK",
-   "name": "KRW-STRK",
-   "price": 73.4,
-   "t": 1796656830247
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796655600000,
-   "dir": 1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "5.4배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.7"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+2.35%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 0,
-     "max": 15,
-     "txt": "-1.80%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+2.35%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "3.4억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-STABLE",
-   "ticker": "STABLE",
-   "name": "스테이블",
-   "price": 21.6,
-   "t": 1796656233245
   }
  ],
  "new": [],
