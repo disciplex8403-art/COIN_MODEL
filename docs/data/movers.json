@@ -1,9 +1,199 @@
 {
- "updated_at": "2026-12-07T19:40+09:00",
+ "updated_at": "2026-12-07T19:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796640000000,
+   "dir": 1,
+   "score": 84,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "15.3배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+4.39%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 0,
+     "max": 15,
+     "txt": "-2.30%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 9,
+     "max": 10,
+     "txt": "+0.89%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "14.3억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-USDS",
+   "ticker": "USDS",
+   "name": "유에스디에스",
+   "price": 3420.0,
+   "t": 1796640630507
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796640000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +11.48% (≥8%)",
+    "거래량 4.7배 (≥3.5)",
+    "RSI 89.6 (≥78)"
+   ],
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 5575.0,
+   "t": 1796640630507
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796640000000,
+   "dir": 1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.80%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.18%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.80%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "5.4억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 76.8,
+   "t": 1796640630507
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796640000000,
+   "dir": 1,
+   "score": 95,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "12.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+5.42%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 10,
+     "max": 15,
+     "txt": "+0.67%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.58%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "6.0억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 4447.0,
+   "t": 1796640630507
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796640000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +11.26% (≥8%)",
+    "거래량 11.8배 (≥3.5)",
+    "RSI 78.7 (≥78)"
+   ],
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 4447.0,
+   "t": 1796640630507
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1231,9 +1421,11 @@
   }
  ],
  "new": [
-  "KRW-USDS|score|1|1796639400000",
-  "KRW-PIEVERSE|pattern|SHORT_TOP|1796639400000",
-  "KRW-EGLD|score|1|1796639400000"
+  "KRW-USDS|score|1|1796640000000",
+  "KRW-PIEVERSE|pattern|SHORT_TOP|1796640000000",
+  "KRW-FF|score|1|1796640000000",
+  "KRW-EGLD|score|1|1796640000000",
+  "KRW-EGLD|pattern|SHORT_TOP|1796640000000"
  ],
  "listings": []
 }
