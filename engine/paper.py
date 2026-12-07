@@ -2,7 +2,7 @@
 
 후보 = 즐겨찾기 + 최근 3시간 특이 코인 + 보유 코인
 점수(0~100) = 50 + 앞으로 예측(3일 상승 확률·중앙값) + (매수점수 − 매도점수)/4  — 매수·매도 점수는 catalog.coin_score
-매수: 점수 ≥ buy_score 이고 3일 상승 확률 ≥ 55%  /  매도: 손절·익절·수익 보호·점수 하락·특이 코인 경고·보유 기간 만료
+매수: 점수 ≥ buy_score, 3일 상승 확률 ≥ 55%, 매도점수 ≤ 매수점수  /  매도: 손절·익절·수익 보호·점수 하락·특이 코인 경고·보유 기간 만료
 코인별 분석(1년 규칙 검증 + 예측)은 하루 한 번만 계산해 저장해 둔다.
 설정: docs/data/paper_config.json (앱에서 저장)  /  상태·기록: docs/data/paper.json
 """
@@ -180,6 +180,8 @@ def step(cfg, st, now, watch, hits, prices, names, analyze):
             if len(pos) >= cfg["max_pos"]:
                 break
             if r["held"] or m in pos or r["score"] is None or r["score"] < cfg["buy_score"] or (r.get("p_up3") or 0) < 55:
+                continue
+            if (r.get("sell") or 0) > (r.get("buy") or 0):     # 매도점수가 더 높으면 사지 않음
                 continue
             ls = st.get("last_sell", {}).get(m)
             if ls and now - datetime.fromisoformat(ls) < timedelta(hours=COOLDOWN_H):

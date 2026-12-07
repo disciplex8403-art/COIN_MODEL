@@ -100,6 +100,13 @@ class TestTrading(unittest.TestCase):
         self.assertEqual(b.calls, ["KRW-A", "KRW-A"])
         self.assertEqual(len(b.st["positions"]), 1)                            # 이미 보유 -> 추가 매수 없음
 
+    def test_no_buy_when_sell_score_higher(self):
+        an = {"KRW-A": res(80, 3, active=[("S_EMA150_DN", 0), ("S_BREAKDOWN", 0)])}
+        b = Bot(an=an)
+        self.assertEqual(b.step(NOW, {"KRW-A": 100.0}), [])
+        r = b.st["candidates"][0]
+        self.assertGreater(r["sell"], r["buy"])
+
     def test_no_buy_when_weak_or_disabled(self):
         self.assertEqual(Bot(an={"KRW-A": res(52, 0.1)}).step(NOW, {"KRW-A": 100.0}), [])
         self.assertEqual(Bot(dict(enabled=False)).step(NOW, {"KRW-A": 100.0}), [])
