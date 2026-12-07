@@ -1,9 +1,130 @@
 {
- "updated_at": "2026-12-07T15:50+09:00",
+ "updated_at": "2026-12-07T16:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796626200000,
+   "dir": 1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "8.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+5.88%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+6.67%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 0,
+     "max": 10,
+     "txt": "-13.42%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "28.2억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-AZTEC",
+   "ticker": "AZTEC",
+   "name": "아즈텍",
+   "price": 14.4,
+   "t": 1796626844322
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796626200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +47.54% (≥8%)",
+    "거래량 18.1배 (≥3.5)",
+    "RSI 94.4 (≥78)"
+   ],
+   "market": "KRW-AZTEC",
+   "ticker": "AZTEC",
+   "name": "아즈텍",
+   "price": 14.4,
+   "t": 1796626844322
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796626200000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.5"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+4.18%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.47%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+15.10%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "13.0억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-G",
+   "ticker": "G",
+   "name": "그래비티",
+   "price": 3.69,
+   "t": 1796626844322
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1297,323 +1418,12 @@
    "name": "에테나",
    "price": 124.0,
    "t": 1796605830007
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796604600000,
-   "dir": -1,
-   "score": 95,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "5.3배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.9"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-2.64%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-5.55%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-7.61%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "41.1억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 89.0,
-   "t": 1796605243319
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796604600000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +20.41% (≥8%)",
-    "거래량 11.8배 (≥3.5)",
-    "RSI 79.6 (≥78)"
-   ],
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 89.0,
-   "t": 1796605243319
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796604600000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (0.0068 → 0.0068)",
-    "거래량 3.5배 (≥3.0)",
-    "음봉 몸통비율 0.74 (≥0.65)"
-   ],
-   "market": "KRW-XEC",
-   "ticker": "XEC",
-   "name": "이캐시",
-   "price": 0.00676,
-   "t": 1796605243319
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796604600000,
-   "dir": -1,
-   "score": 90,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "5.0배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.2"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-7.19%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-4.80%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-7.98%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "7.1억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-EUL",
-   "ticker": "EUL",
-   "name": "오일러",
-   "price": 1072.0,
-   "t": 1796605243319
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796604600000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (1,075 → 1,071)",
-    "거래량 11.1배 (≥3.0)",
-    "음봉 몸통비율 0.96 (≥0.65)"
-   ],
-   "market": "KRW-EUL",
-   "ticker": "EUL",
-   "name": "오일러",
-   "price": 1072.0,
-   "t": 1796605243319
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796604600000,
-   "dir": -1,
-   "score": 100,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "8.1배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.0"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-2.68%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-3.17%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-3.70%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "6.5억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-MEME2",
-   "ticker": "MEME2",
-   "name": "밈코인",
-   "price": 0.579,
-   "t": 1796605243319
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796604600000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (18,100 → 18,010)",
-    "거래량 5.6배 (≥3.0)",
-    "음봉 몸통비율 0.65 (≥0.65)"
-   ],
-   "market": "KRW-BSV",
-   "ticker": "BSV",
-   "name": "비트코인에스브이",
-   "price": 18010.0,
-   "t": 1796605243319
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796604600000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (21.10 → 21.00)",
-    "거래량 4.2배 (≥3.0)",
-    "음봉 몸통비율 1.00 (≥0.65)"
-   ],
-   "market": "KRW-CPOOL",
-   "ticker": "CPOOL",
-   "name": "클리어풀",
-   "price": 21.0,
-   "t": 1796605243319
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796604600000,
-   "dir": -1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "4.5배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 5,
-     "max": 15,
-     "txt": "1.9"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 20,
-     "max": 25,
-     "txt": "-1.59%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-0.80%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-2.39%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "1.6억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-ENA",
-   "ticker": "ENA",
-   "name": "에테나",
-   "price": 124.0,
-   "t": 1796605243319
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796604600000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (125.0 → 124.0)",
-    "거래량 5.0배 (≥3.0)",
-    "음봉 몸통비율 1.00 (≥0.65)"
-   ],
-   "market": "KRW-ENA",
-   "ticker": "ENA",
-   "name": "에테나",
-   "price": 124.0,
-   "t": 1796605243319
   }
  ],
  "new": [
-  "KRW-AZTEC|pattern|SHORT_TOP|1796625600000",
-  "KRW-G|score|-1|1796625600000",
-  "KRW-G|score|1|1796624400000",
-  "KRW-G|pattern|SHORT_TOP|1796625000000"
+  "KRW-AZTEC|score|1|1796626200000",
+  "KRW-AZTEC|pattern|SHORT_TOP|1796626200000",
+  "KRW-G|score|1|1796626200000"
  ],
  "listings": []
 }
