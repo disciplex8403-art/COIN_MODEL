@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-08T00:10+09:00",
+ "updated_at": "2026-12-08T00:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796656200000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "5.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+4.40%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.36%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 0,
+     "max": 10,
+     "txt": "-0.20%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "29.6억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-STRK",
+   "ticker": "STRK",
+   "name": "KRW-STRK",
+   "price": 73.4,
+   "t": 1796656830247
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2178,7 +2230,7 @@
   }
  ],
  "new": [
-  "KRW-STABLE|score|1|1796655600000"
+  "KRW-STRK|score|1|1796656200000"
  ],
  "listings": []
 }
