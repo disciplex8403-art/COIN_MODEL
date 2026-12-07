@@ -1,9 +1,43 @@
 {
- "updated_at": "2026-12-07T21:10+09:00",
+ "updated_at": "2026-12-07T21:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796645400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +31.35% (≥8%)",
+    "거래량 4.8배 (≥3.5)",
+    "윗꼬리 비율 0.70 (≥0.55)"
+   ],
+   "market": "KRW-USDS",
+   "ticker": "USDS",
+   "name": "유에스디에스",
+   "price": 4167.0,
+   "t": 1796646032433
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796645400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +14.13% (≥8%)",
+    "거래량 4.1배 (≥3.5)",
+    "윗꼬리 비율 0.65 (≥0.55)"
+   ],
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 4672.0,
+   "t": 1796646032433
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2369,9 +2403,8 @@
   }
  ],
  "new": [
-  "KRW-XLM|score|-1|1796644800000",
-  "KRW-ONDO|score|-1|1796644800000",
-  "KRW-ONDO|pattern|CRASH_START|1796644800000"
+  "KRW-USDS|pattern|SHORT_TOP|1796645400000",
+  "KRW-EGLD|pattern|SHORT_TOP|1796645400000"
  ],
  "listings": []
 }
