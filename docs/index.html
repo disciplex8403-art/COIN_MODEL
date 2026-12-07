@@ -66,6 +66,10 @@ input[type=date]{padding:7px 8px}
 table.bt{width:100%;border-collapse:collapse;font-size:12.5px}table.bt th{color:var(--mut);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1px solid var(--bd)}
 table.bt td{padding:6px 3px;border-bottom:1px solid var(--bd);vertical-align:middle}table.bt tr[data-i]{cursor:pointer}
 table.bt tr.few{opacity:.5}table.bt tr.on{background:var(--bg);outline:2px solid var(--ac);opacity:1}
+.sbar{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:13px}.sbar .lb{width:46px;color:var(--mut)}.sbar .tr{flex:1;height:9px;background:var(--bg);border-radius:5px;overflow:hidden}
+.sbar .fl{height:100%;border-radius:5px}.sbar .v{width:34px;text-align:right;font-weight:700}
+.verdict{display:inline-block;font-weight:700;border-radius:8px;padding:1px 8px;font-size:13px;border:1.5px solid var(--mut);color:var(--mut)}
+.verdict.b{border-color:var(--buy);color:var(--buy)}.verdict.s{border-color:var(--sell);color:var(--sell)}
 iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)}
 </style>
 </head>
@@ -144,7 +148,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
 
 <!-- 3. 즐겨찾기 신호 -->
 <section class="tab" id="t3">
-  <h2>즐겨찾기 코인 신호 <span class="k">12개 전략 · 최근 3일 · 특이 코인</span></h2>
+  <h2>즐겨찾기 코인 신호 <span class="k">매수점수·매도점수 · 최근 3일 · 10분봉 포함</span></h2>
   <div id="signals"></div>
   <p class="sub">투자 판단과 책임은 본인에게 있습니다. 신호·목표가는 규칙 기반 참고 자료이며 수익을 보장하지 않습니다.</p>
 </section>
@@ -158,7 +162,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
     <div class="set" id="pp_form"></div>
     <div class="row" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap"><button class="pri" id="pp_save">설정 저장</button><button id="pp_reset">새로 시작 (초기화)</button></div>
     <div class="sub" id="pp_msg"></div>
-    <p class="sub">봇은 GitHub 엔진에서 10분마다 판단하므로 앱을 꺼도 계속 운용됩니다. 후보는 즐겨찾기 + 최근 3시간 특이 코인. 점수 = 50 + 앞으로 예측(3일 상승 확률·중앙값) + 최근 신호의 과거 적중률 + 특이 코인 조건. 수수료 0.05%와 체결 미끄러짐 0.1%를 반영합니다. 실제 돈은 쓰지 않습니다.</p>
+    <p class="sub">봇은 GitHub 엔진에서 10분마다 판단하므로 앱을 꺼도 계속 운용됩니다. 후보는 즐겨찾기 + 최근 3시간 특이 코인. 점수 = 50 + 앞으로 예측(3일 상승 확률·중앙값) + (매수점수 − 매도점수)÷4. 수수료 0.05%와 체결 미끄러짐 0.1%를 반영합니다. 실제 돈은 쓰지 않습니다.</p>
   </details>
 </section>
 
@@ -264,6 +268,8 @@ function renderFav(){
         el("span",{},el("button",{class:"sm",onclick:()=>{showTab(2);btOpen(w.market)}},"📊 분석")," ",
           el("button",{class:"sm",onclick:()=>{watch.splice(i,1);render();autoSave()}},"삭제"))),
       el("div",{class:"row",style:"margin-top:4px"},el("div",{class:"num","data-m":w.market}),inp),holdBtn(w));
+    if(s&&s.score)card.append(el("div",{class:"row",style:"margin-top:6px;justify-content:flex-start;gap:8px"},el("span",{class:"verdict "+vclass(s.score.verdict)},s.score.verdict),
+      el("span",{class:"k num"},`매수 ${s.score.buy} · 매도 ${s.score.sell}${s.score.conflict?" · ⚠ 기간 충돌":""}`)));
     if(t){
       card.append(el("div",{class:"grid num"},
         el("div",{},el("span",{class:"k"},"예상 중심 "),fmt(t.target_mid)),el("div",{},el("span",{class:"k"},"판단 "),`${t.stance} (${t.score})`),
@@ -298,21 +304,32 @@ function renderSig(){
     const mh=hits.filter(h=>h.market===w.market&&Date.now()-h.t<HIT_KEEP);
     if(mh.length)box.append(el("div",{style:"margin-top:6px"},el("span",{class:"k"},"특이 코인 "),...mh.map(chip),el("span",{class:"k"},ago(Math.max(...mh.map(h=>h.t))))));
     if(!c||c.error){box.append(el("div",{class:"k",style:"margin-top:6px"},analysisNote(w,c)));S.append(box);continue}
-    const list=c.signals||[];
-    if(!list.length)box.append(el("div",{class:"k",style:"margin-top:4px"},"현재 발생한 신호 없음 · "+stateLine(c.status)));
-    for(const s of list)box.append(el("div",{class:"sig"},el("span",{class:"tag "+(s.side==="BUY"?"buy":"sell")},s.side==="BUY"?"매수 신호":"매도 신호"),s.text,el("small",{},`규칙 ${s.rule_id} · ${s.rule} · ${STAGE[s.stage]||""}`)));
-    box.append(statesBlock(c));
+    if(c.score)box.append(scoreBlock(c.score));
+    box.append(recentBlock(c));
     S.append(box);
   }
 }
-function statesBlock(c){
-  const rs=c.rules||[],wrap=el("div",{style:"margin-top:10px;border-top:1px solid var(--bd);padding-top:8px"},el("div",{class:"k"},"전략별 상태 · 최근 3일 안에 실제 발생한 이벤트만"));
-  if(!rs.length){wrap.append(el("div",{class:"k"},"(다음 분석 후 표시됩니다)"));return wrap}
-  const hit=rs.filter(r=>r.events.length),none=rs.filter(r=>!r.events.length);
-  for(const r of hit)for(const e of r.events)wrap.append(el("div",{class:"sig"},el("span",{class:"tag "+(e.side==="BUY"?"buy":"sell")},e.side==="BUY"?"매수":"매도"),`규칙 ${r.rule_id} ${r.rule}`,el("small",{},`${e.date} · ${STAGE[e.stage]||""} — ${e.text}`)));
-  if(!hit.length)wrap.append(el("div",{class:"k",style:"margin-top:4px"},"최근 3일 안에 발생한 전략 이벤트가 없습니다."));
-  if(none.length)wrap.append(el("details",{},el("summary",{},`이벤트 없는 전략 ${none.length}개`),...none.map(r=>el("div",{class:"k"},`규칙 ${r.rule_id} ${r.rule}`))));
-  return wrap}
+const REG={up:"상승 추세",down:"하락 추세",flat:"횡보"};
+const TFL={"1d":"일봉","10m":"10분봉","pos":"내 매수가"};
+function vclass(v){return v==="매수 우위"?"b":v==="매도 우위"?"s":""}
+function scoreBlock(sc){ // 매수점수·매도점수 + 판정
+  const bar=(lb,v,col)=>el("div",{class:"sbar"},el("span",{class:"lb"},lb),el("span",{class:"tr"},el("span",{class:"fl",style:`display:block;width:${v}%;background:${col}`})),el("span",{class:"v num"},String(v)));
+  const w=el("div",{style:"margin-top:8px"},
+    el("div",{class:"row"},el("span",{class:"verdict "+vclass(sc.verdict)},sc.verdict),el("span",{class:"k"},`${REG[sc.regime]||""}${sc.conflict?" · ⚠ 기간 충돌":""}`)),
+    bar("매수",sc.buy,"var(--buy)"),bar("매도",sc.sell,"var(--sell)"));
+  if(sc.conflict)w.append(el("div",{class:"k"},`일봉은 ${sc.lean["일봉"]==="BUY"?"매수":"매도"}, 단기(10분)는 ${sc.lean["단기(10분)"]==="BUY"?"매수":"매도"} 쪽 — ${sc.lean["일봉"]==="BUY"?"상승 흐름 속 단기 조정 가능성":"하락 흐름 속 단기 반등 가능성"}`));
+  if(sc.signals.length)w.append(el("details",{},el("summary",{},`반영된 신호 ${sc.signals.length}개 (점수 높은 순)`),
+    ...sc.signals.map(x=>el("div",{class:"sig"},el("span",{class:"tag "+(x.side==="BUY"?"buy":"sell")},x.side==="BUY"?"매수":"매도"),`${x.name} `,el("b",{},`${x.score}점`),
+      el("small",{},`${TFL[x.tf]} · 기본 ${x.base}점 × 기간 ${x.tfw} × 최근성 ${x.decay} × 추세 ${x.regime_w}`)))));
+  else w.append(el("div",{class:"k"},"반영할 최근 신호가 없습니다."));
+  return w;
+}
+function recentBlock(c){ // 최근 3일 안에 실제 난 신호 (원문)
+  const rs=c.recent||[];if(!rs.length)return el("div",{class:"k",style:"margin-top:6px"},"최근 3일 신호 없음 · "+stateLine(c.status));
+  return el("details",{},el("summary",{},`최근 3일 신호 기록 ${rs.length}개`),
+    ...rs.map(e=>el("div",{class:"sig"},el("span",{class:"tag "+(e.side==="BUY"?"buy":"sell")},e.side==="BUY"?"매수":"매도"),`${e.name} `,el("span",{class:"k"},`기본 ${e.base}점`),
+      el("small",{},`${e.date} · ${STAGE[e.stage]||""} — ${e.text}`))),el("div",{class:"k",style:"margin-top:4px"},stateLine(c.status)));
+}
 function stateLine(st){if(!st)return"";return `RSI ${st.rsi??"-"} · 50일선 ${st.vs_sma50??"-"} · 150일EMA ${st.vs_ema150??"-"} · ${st.cross_20_100??""}`}
 
 // ---------- 2. 특이 코인: 실시간 스캐너 (점수표 80점↑ + 10분봉 4구간) / 상장 예정
@@ -360,9 +377,12 @@ const jls=(k,d)=>{try{return JSON.parse(ls.get(k)||"")}catch(e){return d}};
 let hits=jls("hits",[]);
 let scanning=false,lastScan=0,scanErr="";
 const hitKey=h=>`${h.market}|${h.kind}|${h.kind==="score"?h.dir:h.label}`;
-const labelName=h=>`${({SURGE_START:"급등 초입",SHORT_TOP:"단기 고점",CRASH_START:"급락 초입",PANIC_BOTTOM:"투매 마무리"})[h.label]||h.label}`;
-const shortLabel=h=>h.kind==="score"?`${h.dir>0?"급등":"급락"} ${h.score}점`:labelName(h);
-const chip=h=>el("span",{class:"badge "+(h.dir>0?"up":"dn")},shortLabel(h));
+// 10분봉 조건 → 매수·매도 신호 이름 (engine/catalog.py 와 같은 이름)
+const HIT_SIG={SURGE_START:["BUY","횡보 후 급등 돌파"],PANIC_BOTTOM:["BUY","투매 후 매도세 소진"],SHORT_TOP:["SELL","단기 과열 고점"],CRASH_START:["SELL","거래량 동반 저점 붕괴"]};
+const hitSide=h=>h.kind==="score"?(h.dir>0?"BUY":"SELL"):(HIT_SIG[h.label]||["BUY"])[0];
+const labelName=h=>h.kind==="score"?(h.dir>0?"단기 급등 가속":"단기 급락 가속"):(HIT_SIG[h.label]||[0,h.label])[1];
+const shortLabel=h=>h.kind==="score"?`${h.dir>0?"급등 가속":"급락 가속"} ${h.score}`:labelName(h);
+const chip=h=>el("span",{class:"tag "+(hitSide(h)==="BUY"?"buy":"sell"),style:"margin:2px 4px 2px 0"},`${hitSide(h)==="BUY"?"매수":"매도"}·${shortLabel(h)}`);
 function processHits(found){
   const meta=jls("alarms",{}),now=Date.now(),ring=[];
   for(const h of found){
@@ -468,7 +488,7 @@ function detail(g,fav){
   for(const h of g.list){
     const up=h.dir>0,why=h.kind==="score"?h.items.filter(i=>i.pts).map(i=>`${i.name} ${i.txt} → ${i.pts}/${i.max}점`):h.conds;
     d.append(el("div",{style:"margin-top:8px"},
-      el("span",{class:"badge "+(up?"up":"dn")},h.kind==="score"?`점수표 ${h.label} ${h.score}점`:`4구간 ${labelName(h)} (${h.label})`),
+      el("span",{class:"tag "+(hitSide(h)==="BUY"?"buy":"sell")},`${hitSide(h)==="BUY"?"매수":"매도"} 신호 · ${labelName(h)}${h.kind==="score"?` (점수표 ${h.score}점)`:""}`),
       el("span",{class:"badge"},h.stage==="live"?"장중·잠정":"10분봉 확정"),
       h.hot?el("span",{class:"badge hot"},`과열 주의 (40분 ${up?"+":"−"}4%↑)`):"",
       el("span",{class:"k"},`${hhmm(h.t)}${h.src==="engine"?" · 서버 감지":""}`),
@@ -588,7 +608,7 @@ function notifySignals(){
   ls.set("sigseen",JSON.stringify(S));
   if(first||!fresh.length)return;
   const by=new Map();for(const[c,s]of fresh){if(!by.has(c.market))by.set(c.market,{c,l:[]});by.get(c.market).l.push(s)}
-  const lines=[...by.values()].map(({c,l})=>`${c.name} ${l.map(s=>`${s.side==="BUY"?"매수":"매도"}(규칙${s.rule_id})`).join("·")}`);
+  const lines=[...by.values()].map(({c,l})=>`${c.name} ${l.map(s=>`${s.side==="BUY"?"매수":"매도"}·${s.name||("규칙"+s.rule_id)}`).join(", ")}${c.score?` → ${c.score.verdict} (매수 ${c.score.buy}·매도 ${c.score.sell})`:""}`);
   alarm(`즐겨찾기 신호 ${fresh.length}건`,lines.join(" / "),fresh[0][1].side==="BUY"?"lst":"",fresh[0][1].side==="BUY"?1:-1);
 }
 
@@ -650,24 +670,26 @@ function btRecent(){
   if(L.length)b.append(el("span",{class:"k"},"최근 분석 "),...L.map(x=>el("button",{class:"sm",style:"margin:2px",onclick:()=>btLoad(x.id)},`${tickOf(x.market)} ${x.start.slice(2)}~${x.end.slice(2)}`)));
 }
 const SIDE={BUY:"매수",SELL:"매도"};
+const sName=s=>s.name||`규칙 ${s.rule_id} ${s.rule||""}`;          // 예전(규칙 번호) 결과 호환
+const sKey=s=>s.code||`${s.rule_id}|${s.side}`, eKey=e=>e.code||`${e.rule_id}|${e.side}`;
 function btShow(r){
   BT.cur=r;BT.sel=null;const box=$("bt_res");box.replaceChildren();
   if(r.error){box.append(el("div",{class:"err"},r.error));return}
   const top=r.stats.find(s=>s.enough);
   box.append(el("div",{class:"row"},el("b",{},`${r.name} (${tickOf(r.market)})`),el("span",{class:"k"},`${r.start} ~ ${r.end}`)),
     el("div",{class:"k"},`기간 수익률 `,el("span",{class:r.baseline>=0?"pu":"pd"},`${r.baseline>=0?"+":""}${r.baseline}%`),` · 신호 ${r.events.length}건 · 분석 ${r.generated_at.slice(5,16).replace("T"," ")}`),
-    el("div",{style:"margin:8px 0;font-size:14px"},...(top?["가장 주효한 규칙: ",el("b",{},`규칙 ${top.rule_id} ${top.rule} (${SIDE[top.side]})`),` — 7일 뒤 적중 ${top.hit}% (${top.n_eval}건), 평균 ${top.avg["7"]>=0?"+":""}${top.avg["7"]}%`]:["표본(규칙당 3건 이상)이 부족해 어떤 규칙이 주효했는지 판단하기 어렵습니다. 기간을 늘려 보세요."])),
+    el("div",{style:"margin:8px 0;font-size:14px"},...(top?["가장 주효한 신호: ",el("b",{},`${sName(top)} (${SIDE[top.side]})`),` — 7일 뒤 적중 ${top.hit}% (${top.n_eval}건), 평균 ${top.avg["7"]>=0?"+":""}${top.avg["7"]}%`]:["표본(신호당 3건 이상)이 부족해 어떤 신호가 주효했는지 판단하기 어렵습니다. 기간을 늘려 보세요."])),
     el("div",{id:"bt_chart"}),el("div",{class:"k",id:"bt_leg"}),fcBlock(r));
   if(!r.deriv_source)box.append(el("div",{class:"k"},"선물 데이터 없음 — 규칙 6·12(펀딩비)는 평가되지 않았습니다."));
-  const tb=el("table",{class:"bt"},el("tr",{},...["순위","규칙","건수","7일 적중","평균 3일","평균 7일"].map(h=>el("th",{},h))));
+  const tb=el("table",{class:"bt"},el("tr",{},...["순위","신호","건수","7일 적중","평균 3일","평균 7일"].map(h=>el("th",{},h))));
   r.stats.forEach((s,i)=>{
     const tr=el("tr",{class:s.enough?"":"few",onclick:()=>{BT.sel=BT.sel===i?null:i;btDraw();btEvents()}},
-      el("td",{},String(i+1)),el("td",{},el("span",{class:"tag "+(s.side==="BUY"?"buy":"sell")},SIDE[s.side]),`${s.rule_id}. ${s.rule}`),
+      el("td",{},String(i+1)),el("td",{},el("span",{class:"tag "+(s.side==="BUY"?"buy":"sell")},SIDE[s.side]),sName(s),s.base!=null?el("div",{class:"k"},`기본 점수 ${s.base}`):""),
       el("td",{class:"num"},String(s.n)),el("td",{class:"num"},s.hit==null?"-":`${s.hit}%`),
       el("td",{class:"num"},pc(s.avg["3"])),el("td",{class:"num"},pc(s.avg["7"])));
     tr.dataset.i=i;tb.append(tr);
   });
-  box.append(el("h2",{},"규칙별 성과 ",el("span",{class:"k"},"신뢰도 높은 순 · 줄을 누르면 차트에 그 규칙만 표시")),r.stats.length?tb:el("div",{class:"k"},"이 기간에 발생한 신호가 없습니다."),
+  box.append(el("h2",{},"신호별 성과 ",el("span",{class:"k"},"신뢰도 높은 순 · 줄을 누르면 차트에 그 신호만 표시")),r.stats.length?tb:el("div",{class:"k"},"이 기간에 발생한 신호가 없습니다."),
     el("div",{id:"bt_ev"}),el("p",{class:"sub"},r.note+" 흐린 줄은 표본 3건 미만. 매도 신호의 수익률은 '하락 폭'(매도했다면 피한 손실)입니다."));
   btDraw();
 }
@@ -679,11 +701,11 @@ function fcBlock(r){ // 앞으로 1·3·7일 가격의 확률 범위
     tb.append(el("tr",{},el("td",{},`${h.h}일 뒤`),el("td",{class:"num"},el("b",{class:h.p_up>=50?"pu":"pd"},`${Math.round(h.p_up)}%`)),
       el("td",{class:"num"},fmt(P.p50),el("div",{class:"k"},pc(h.ret.p50))),
       el("td",{class:"num"},`${fmt(P.p25)}~`,el("br"),fmt(P.p75)),el("td",{class:"num"},`${fmt(P.p10)}~`,el("br"),fmt(P.p90))))}
-  const act=f.active.length?"현재 신호 반영: "+f.active.map(a=>`규칙 ${a.rule_id} ${SIDE[a.side]}(${a.date.slice(5)}, 과거 적중 ${a.hit??"-"}%·${a.n}건)`).join(", ")+` — 표본이 적을수록 반영 비중이 작습니다 (7일 반영 ${Math.round(100*(f.horizons.at(-1).weight||0))}%).`
+  const act=f.active.length?"현재 신호 반영: "+f.active.map(a=>`${SIDE[a.side]}·${sName(a)}(${a.date.slice(5)}, 과거 적중 ${a.hit??"-"}%·${a.n}건)`).join(", ")+` — 표본이 적을수록 반영 비중이 작습니다 (7일 반영 ${Math.round(100*(f.horizons.at(-1).weight||0))}%).`
     :"최근 3일 안에 난 신호가 없어 과거 가격 움직임만 반영했습니다.";
   return el("div",{style:"margin-top:10px"},el("h2",{style:"margin-top:6px"},"앞으로 예측 ",el("span",{class:"k"},`${f.base_date} 종가 ${fmt(f.price)}원 기준 · 확률 범위`)),tb,
     el("div",{class:"k",style:"margin-top:4px"},act),
-    f.active_unrated.length?el("div",{class:"k"},`분석 기간에 표본이 없어 반영하지 못한 신호: ${f.active_unrated.map(a=>`규칙 ${a.rule_id} ${SIDE[a.side]}`).join(", ")}`):"",
+    f.active_unrated.length?el("div",{class:"k"},`분석 기간에 표본이 없어 반영하지 못한 신호: ${f.active_unrated.map(a=>`${SIDE[a.side]}·${sName(a)}`).join(", ")}`):"",
     el("div",{class:"k"},`기본 분포: 최근 1년 일봉에서 같은 기간 동안의 움직임 ${f.horizons[0].n_base}개 표본. ${f.note}`));
 }
 function btDraw(){
@@ -693,7 +715,7 @@ function btDraw(){
   const lo=Math.min(...ps.map(p=>p[1]),...fcp),hi=Math.max(...ps.map(p=>p[1]),...fcp),pad=(hi-lo)*0.08||hi*0.02;
   const y0=lo-pad,y1=hi+pad,X=i=>L+(n+ext<2?0:i*(W-L-R)/(n-1+ext)),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B),idx=Object.fromEntries(ps.map((p,i)=>[p[0],i]));
   const sel=BT.sel==null?null:r.stats[BT.sel];
-  const evs=r.events.filter(e=>!sel||(e.rule_id===sel.rule_id&&e.side===sel.side));
+  const evs=r.events.filter(e=>!sel||eKey(e)===sKey(sel));
   const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg"),add=(tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.append(e);return e};
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("style","width:100%;height:auto;display:block");
   for(const v of [y0+pad,(y0+y1)/2,y1-pad]){add("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"var(--bd)","stroke-width":1});add("text",{x:L-4,y:Y(v)+3,"text-anchor":"end","font-size":9,fill:"var(--mut)"},fmt(v))}
@@ -711,13 +733,13 @@ function btDraw(){
     const tri=b?`${x},${y+o-5} ${x-4.5},${y+o+3} ${x+4.5},${y+o+3}`:`${x},${y+o+5} ${x-4.5},${y+o-3} ${x+4.5},${y+o-3}`;
     add("polygon",{points:tri,fill:b?"var(--buy)":"var(--sell)",opacity:sel?1:.8});}
   $("bt_chart").replaceChildren(svg);
-  $("bt_leg").textContent=sel?`표시 중: 규칙 ${sel.rule_id} ${sel.rule} (${SIDE[sel.side]}) ${evs.length}건 — 다시 누르면 전체`:`▲ 매수 신호 ▼ 매도 신호 (전체 ${evs.length}건)`;
+  $("bt_leg").textContent=sel?`표시 중: ${sName(sel)} (${SIDE[sel.side]}) ${evs.length}건 — 다시 누르면 전체`:`▲ 매수 신호 ▼ 매도 신호 (전체 ${evs.length}건)`;
   document.querySelectorAll("table.bt tr[data-i]").forEach(tr=>tr.classList.toggle("on",+tr.dataset.i===BT.sel));
 }
 function btEvents(){
   const r=BT.cur,b=$("bt_ev");b.replaceChildren();if(BT.sel==null)return;const s=r.stats[BT.sel];
-  const ev=r.events.filter(e=>e.rule_id===s.rule_id&&e.side===s.side),sg=s.side==="BUY"?1:-1;
-  b.append(el("div",{class:"card",style:"margin-top:6px"},el("div",{class:"k"},`규칙 ${s.rule_id} ${SIDE[s.side]} 신호 ${ev.length}건 (7일 뒤 결과)`),
+  const ev=r.events.filter(e=>eKey(e)===sKey(s)),sg=s.side==="BUY"?1:-1;
+  b.append(el("div",{class:"card",style:"margin-top:6px"},el("div",{class:"k"},`${sName(s)} (${SIDE[s.side]}) ${ev.length}건 (7일 뒤 결과)`),
     ...ev.map(e=>{const v=e.fwd["7"];return el("div",{class:"sig"},el("span",{class:v==null?"k":(sg*v>0?"pu":"pd")},v==null?"7일 미경과 ":(sg*v>0?"✔ 적중 ":"✘ 빗나감 ")),
       `${e.date} · ${fmt(e.price)}원 → 7일 뒤 ${pc(v)}`,el("small",{},e.text))})));
 }

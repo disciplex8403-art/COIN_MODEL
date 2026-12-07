@@ -1,13 +1,15 @@
 """모의투자 봇 (사이버머니). 엔진이 10분마다 실행될 때 한 번씩 판단한다.
 
 후보 = 즐겨찾기 + 최근 3시간 특이 코인 + 보유 코인
-점수(0~100) = 50 + 앞으로 예측(3일 상승 확률·중앙값) + 최근 신호의 과거 적중률 + 특이 코인 조건
+점수(0~100) = 50 + 앞으로 예측(3일 상승 확률·중앙값) + (매수점수 − 매도점수)/4  — 매수·매도 점수는 catalog.coin_score
 매수: 점수 ≥ buy_score 이고 3일 상승 확률 ≥ 55%  /  매도: 손절·익절·수익 보호·점수 하락·특이 코인 경고·보유 기간 만료
 코인별 분석(1년 규칙 검증 + 예측)은 하루 한 번만 계산해 저장해 둔다.
 설정: docs/data/paper_config.json (앱에서 저장)  /  상태·기록: docs/data/paper.json
 """
 from __future__ import annotations
 from datetime import datetime, timedelta, timezone
+
+from . import catalog
 
 KST = timezone(timedelta(hours=9))
 DEFAULTS = dict(enabled=True, initial_cash=10_000_000, pos_pct=20, max_pos=5, stop_loss=5.0, take_profit=12.0,
@@ -21,8 +23,7 @@ COOLDOWN_H = 6      # 판 코인은 6시간 동안 다시 사지 않음
 MAX_CAND = 15
 HIT_WINDOW_MIN = 60     # 특이 코인 조건은 최근 60분 것만 점수에 반영
 CAND_HIT_HOURS = 3
-LABELS = {"SURGE_START": "급등 초입", "SHORT_TOP": "단기 고점", "CRASH_START": "급락 초입", "PANIC_BOTTOM": "투매 마무리"}
-HIT_PTS = {"SURGE_START": 10, "PANIC_BOTTOM": 8, "SHORT_TOP": -15, "CRASH_START": -15}
+WARN_CODES = ("S_EXHAUST_10M", "S_CRASH")     # 보유 중 이 10분봉 신호가 나면 바로 매도
 
 
 def config(raw):
@@ -58,12 +59,12 @@ def summarize(res):
         return dict(error=(res or {}).get("error", "분석 실패"))
     f = res.get("forecast") or {}
     hz = {str(h["h"]): dict(p_up=h["p_up"], p50=h["ret"]["p50"], n_sig=h["n_sig"]) for h in f.get("horizons", [])}
-    act = [dict(rule_id=a["rule_id"], rule=a["rule"], side=a["side"], hit=a.get("hit"), n=a.get("n") or 0) for a in f.get("active", [])]
-    return dict(hz=hz, active=act)
+    act = [dict(code=a["code"], age_days=a.get("age_days", 0)) for a in f.get("active_all", f.get("active", []))]
+    return dict(hz=hz, active=act, regime=res.get("regime", "flat"))
 
 
-def score(an, mhits):
-    """(점수 0~100, 이유 목록)."""
+def score(an, mhits, now_ms=None):
+    """(점수 0~100, 이유 목록, 매수·매도 점수)."""
     s, why = 50.0, []
     h3, h1 = an["hz"].get("3"), an["hz"].get("1")
     if h3:
@@ -75,25 +76,19 @@ def score(an, mhits):
         why.append(f"3일 예상 중앙값 {h3['p50']:+.1f}% ({d:+.0f})")
     if h1:
         why.append(f"1일 상승 확률 {h1['p_up']:.0f}%")
-    sig = 0.0
-    for a in an.get("active", []):
-        if a.get("hit") is None or a["n"] < 3:
-            continue
-        sg = 1 if a["side"] == "BUY" else -1
-        d = sg * (a["hit"] - 50) * 0.3 * min(1.0, a["n"] / 10)
-        sig += d
-        why.append(f"규칙 {a['rule_id']} {'매수' if sg > 0 else '매도'} 신호 (과거 적중 {a['hit']:.0f}%, {a['n']}건) ({d:+.0f})")
-    s += max(-20.0, min(20.0, sig))
+    items = [dict(code=a["code"], stage="close", age_days=a.get("age_days", 0)) for a in an.get("active", []) if a.get("code")]
     for h in mhits:
-        if h.get("kind") == "pattern":
-            d = HIT_PTS.get(h["label"], 0)
-            name = LABELS.get(h["label"], h["label"])
-        else:
-            d = 5 if h["dir"] > 0 else -5
-            name = f"{'급등' if h['dir'] > 0 else '급락'} {h.get('score')}점"
-        s += d
-        why.append(f"특이 코인 {name} ({d:+.0f})")
-    return max(0.0, min(100.0, s)), why
+        c = catalog.code_of_hit(h)
+        if c:
+            age = ((now_ms or h.get("t", 0)) - h.get("t", 0)) / 60e3
+            items.append(dict(code=c, stage=h.get("stage", "close"), age_min=max(0.0, age)))
+    cs = catalog.coin_score(items, an.get("regime", "flat"))
+    d = max(-20.0, min(20.0, (cs["buy"] - cs["sell"]) / 4))
+    s += d
+    reg = {"up": "상승 추세", "down": "하락 추세", "flat": "횡보"}[cs["regime"]]
+    why.append(f"매수점수 {cs['buy']} · 매도점수 {cs['sell']} → {cs['verdict']} ({reg}) ({d:+.0f})")
+    why += [f"{'매수' if x['side'] == 'BUY' else '매도'} · {x['name']} {x['score']}점" for x in cs["signals"][:4]]
+    return max(0.0, min(100.0, s)), why, cs
 
 
 def _hits_for(hits, market, now_ms, minutes):
@@ -133,8 +128,8 @@ def step(cfg, st, now, watch, hits, prices, names, analyze):
         if an.get("error") or p is None:
             row.update(score=None, why=[an.get("error") or "현재가 없음"])
         else:
-            sc, why = score(an, _hits_for(hits, m, now_ms, HIT_WINDOW_MIN))
-            row.update(score=round(sc, 1), why=why, p_up3=(an["hz"].get("3") or {}).get("p_up"))
+            sc, why, cs = score(an, _hits_for(hits, m, now_ms, CAND_HIT_HOURS * 60), now_ms)
+            row.update(score=round(sc, 1), why=why, p_up3=(an["hz"].get("3") or {}).get("p_up"), buy=cs["buy"], sell=cs["sell"], verdict=cs["verdict"])
         rows.append(row)
     st["candidates"] = sorted(rows, key=lambda r: -(r["score"] if r["score"] is not None else -1))
     by = {r["market"]: r for r in rows}
@@ -153,7 +148,7 @@ def step(cfg, st, now, watch, hits, prices, names, analyze):
             g, pk = (p / q["entry"] - 1) * 100, (q["peak"] / q["entry"] - 1) * 100
             held_d = (now - datetime.fromisoformat(q["t"])).total_seconds() / 86400
             r, why = by.get(m, {}), None
-            warn = [h for h in _hits_for(hits, m, now_ms, HIT_WINDOW_MIN) if h.get("label") in ("SHORT_TOP", "CRASH_START")]
+            warn = [h for h in _hits_for(hits, m, now_ms, HIT_WINDOW_MIN) if catalog.code_of_hit(h) in WARN_CODES]
             if g <= -cfg["stop_loss"]:
                 why = f"손절: 매수가 대비 {g:+.1f}% (기준 −{cfg['stop_loss']:g}%)"
             elif g >= cfg["take_profit"]:
@@ -161,7 +156,7 @@ def step(cfg, st, now, watch, hits, prices, names, analyze):
             elif pk >= cfg["take_profit"] / 2 and p <= q["peak"] * (1 - cfg["trail"] / 100):
                 why = f"수익 보호: 최고 {pk:+.1f}%에서 {cfg['trail']:g}% 넘게 되밀림 (현재 {g:+.1f}%)"
             elif warn:
-                why = f"특이 코인 경고: {LABELS[warn[0]['label']]} 발생 (현재 {g:+.1f}%)"
+                why = f"매도 신호: {catalog.SIGNALS[catalog.code_of_hit(warn[0])][1]} 발생 (현재 {g:+.1f}%)"
             elif r.get("score") is not None and r["score"] <= cfg["sell_score"]:
                 why = f"점수 하락: {r['score']:.0f}점 ≤ {cfg['sell_score']}점 (현재 {g:+.1f}%)"
             elif held_d >= cfg["max_hold_days"]:

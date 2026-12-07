@@ -3,11 +3,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from . import upbit, derivs, macro, targets, notify, net, movers, paper, backtest
 from .rules import Ctx, evaluate, status, fmt
-from .config import RULE_NAMES
+from . import catalog
 from . import indicators as ind
 
 KST = timezone(timedelta(hours=9))
@@ -38,7 +38,7 @@ RECENT_DAYS = 3
 
 
 def recent_events(name, closed, live_sigs, price_sigs, entry, dv, stop_on, today_utc, days=RECENT_DAYS):
-    """최근 days 개 마감봉(+오늘 장중)에서 '실제로 발생한' 규칙 이벤트를 모아 규칙별로 정리."""
+    """최근 days 개 마감봉(+오늘 장중)에서 '실제로 발생한' 신호를 모아 신호(코드)별 가장 최근 것만 남긴다."""
     events = []
     n = len(closed)
     for k in range(days):
@@ -50,19 +50,32 @@ def recent_events(name, closed, live_sigs, price_sigs, entry, dv, stop_on, today
         xk = Ctx(prefix, ind.to_weekly(prefix, nxt), ind.to_monthly(prefix, nxt))
         for sg in evaluate(name, xk, None, entry.get("buy_price"), dv_upto(dv, str(d)), stop_on,
                            entry.get("stop_pct"), entry.get("tp_pct"), include_rule1=False):
-            events.append(dict(rule_id=sg.rule_id, side=sg.side, date=str(d), stage="close", text=sg.text))
+            events.append(dict(code=sg.code, side=sg.side, date=str(d), stage="close", text=sg.text))
     for sg in live_sigs:
-        events.append(dict(rule_id=sg.rule_id, side=sg.side, date=str(today_utc), stage="live", text=sg.text))
+        events.append(dict(code=sg.code, side=sg.side, date=str(today_utc), stage="live", text=sg.text))
     for sg in price_sigs:
-        events.append(dict(rule_id=1, side=sg.side, date=str(today_utc), stage="price", text=sg.text))
-    rules = []
-    for rid, rname in RULE_NAMES.items():
-        mine = [e for e in events if e["rule_id"] == rid]
-        latest = {}
-        for e in sorted(mine, key=lambda e: (e["date"], e["stage"] == "close"), reverse=True):
-            latest.setdefault(e["side"], e)        # 매수/매도 각각 가장 최근 것만
-        rules.append(dict(rule_id=rid, rule=rname, events=sorted(latest.values(), key=lambda e: e["date"], reverse=True)))
-    return rules
+        events.append(dict(code=sg.code, side=sg.side, date=str(today_utc), stage="price", text=sg.text))
+    latest = {}
+    for e in sorted(events, key=lambda e: (e["date"], e["stage"] == "close"), reverse=True):
+        if e["code"]:
+            latest.setdefault(e["code"], e)         # 신호마다 가장 최근 것만
+    out = []
+    for e in latest.values():
+        e = dict(e, name=catalog.SIGNALS[e["code"]][1], base=catalog.base_score(e["code"])[0],
+                 age_days=(today_utc - timedelta(days=1) - date.fromisoformat(e["date"])).days if e["stage"] == "close" else 0)
+        out.append(e)
+    return sorted(out, key=lambda e: (e["date"], e["base"]), reverse=True)
+
+
+def score_items(recent, hits, market, now_ms, hours=3):
+    """매수·매도 점수 계산 입력: 최근 일봉 신호 + 이 코인의 최근 10분봉 신호."""
+    items = [dict(code=e["code"], stage=e["stage"], age_days=e.get("age_days", 0)) for e in recent]
+    for h in hits or []:
+        if h.get("market") == market and now_ms - h.get("t", 0) <= hours * 3600e3:
+            c = catalog.code_of_hit(h)
+            if c:
+                items.append(dict(code=c, stage=h.get("stage", "close"), age_min=(now_ms - h["t"]) / 60e3))
+    return items
 
 
 def analyze_coin(entry, markets_by_id, candles, price, dv, macro_info, today_utc, cached_target=None):
@@ -104,7 +117,7 @@ def analyze_coin(entry, markets_by_id, candles, price, dv, macro_info, today_utc
     tgt = cached_target or targets.compute(x, x.close, dv, macro_info)
     return dict(market=mk, name=name, ticker=info.get("ticker"), buy_price=entry.get("buy_price"),
                 price=price, status=status(x), signals=[s.to_dict() for s in sigs],
-                target=tgt, rules=rules_state, deriv_source=(dv or {}).get("source"), _sigs=sigs)
+                target=tgt, recent=rules_state, deriv_source=(dv or {}).get("source"), _sigs=sigs)
 
 
 def run_paper(a, now, coins, hits, all_t, prices, by_id):
@@ -225,6 +238,10 @@ def main(argv=None):
     out = dict(updated_at=now.astimezone(KST).isoformat(timespec="minutes"), close_basis="매일 09:00 KST 마감 일봉",
                macro={k: {n: dict(score=round(v[0], 2), note=v[1]) for n, v in d.items()} for k, d in macro_info.items()},
                errors=net.LOG[-20:], coins=results)
+    # 코인별 매수점수·매도점수 (일봉 신호 + 이 코인의 최근 10분봉 신호, 추세 국면 반영)
+    for r in results:
+        if not r.get("error"):
+            r["score"] = catalog.coin_score(score_items(r.get("recent", []), mv["hits"], r["market"], ts * 1000), catalog.regime(r.get("status")))
     save(os.path.join(a.data, "signals.json"), out)
     save(os.path.join(a.data, "state.json"), state)
     # 일별 목표가 이력 (하루 한 번 덮어씀)

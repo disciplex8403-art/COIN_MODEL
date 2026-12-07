@@ -31,9 +31,26 @@ class Signal:
     def rule(self):
         return RULE_NAMES[self.rule_id]
 
+    @property
+    def code(self):
+        """매수·매도 신호표(catalog) 코드."""
+        from .catalog import code_of_signal
+        k = self.key[2:] if self.key.startswith("i|") else self.key
+        return code_of_signal(self.rule_id, k)
+
+    @property
+    def name(self):
+        from .catalog import SIGNALS
+        return SIGNALS[self.code][1] if self.code else self.rule
+
+    @property
+    def base(self):
+        from .catalog import base_score
+        return base_score(self.code)[0] if self.code else None
+
     def to_dict(self):
         d = asdict(self)
-        d["rule"] = self.rule
+        d.update(rule=self.rule, code=self.code, name=self.name, base=self.base)
         return d
 
 

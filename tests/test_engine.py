@@ -385,6 +385,8 @@ class TestEndToEnd(unittest.TestCase):
                 self.assertIn("CRASH_START", [h["label"] for h in mvj["hits"]])
                 self.assertEqual(mvj["new"], [])          # 두 번째 실행에서는 이미 알린 봉이라 신규 없음
                 self.assertEqual(mvj["listings"][0]["tickers"], ["TST"])
+                sj = json.load(open(os.path.join(d, "signals.json")))         # 코인별 매수·매도 점수
+                self.assertTrue(all("score" in c and "buy" in c["score"] for c in sj["coins"] if not c.get("error")))
                 pj = json.load(open(os.path.join(d, "paper.json")))           # 모의투자 봇도 실행·저장됨
                 self.assertEqual(pj["initial_cash"], 10_000_000)
                 self.assertEqual(len(pj["equity"]), 1)                       # 같은 시각 두 번 실행 -> 30분 간격이라 1개
@@ -408,7 +410,7 @@ class TestEndToEnd(unittest.TestCase):
         self.assertEqual(len([x for x in sent if "상장 예정" in x[0]]), 1)
         sig = [x for x in sent if "특이 코인" not in x[0] and "상장 예정" not in x[0]]
         self.assertEqual(len(sig), 1)
-        self.assertIn("규칙", sig[0][1])
+        self.assertIn("점", sig[0][1])                                  # 알림: 신호 이름 · 기본 점수
 
 
 class TestIntraday(unittest.TestCase):
@@ -449,28 +451,30 @@ class TestRecentEvents(unittest.TestCase):
         closes = [100] * 70 + [98, 98, 98, 98, 103] + [104] * tail_days
         closed = mk(closes, start=date(2026, 1, 1))
         today = closed[-1]["t"] + timedelta(days=1)
-        rules_ = run.recent_events("리플", closed, [], [], {}, None, True, today)
-        return {r["rule_id"]: r["events"] for r in rules_}, closed
+        recent = run.recent_events("리플", closed, [], [], {}, None, True, today)
+        return {e["code"]: e for e in recent}, closed
 
     def test_event_within_3_days_is_listed(self):
         ev, closed = self._events(2)             # 50일선 돌파가 2일 전 (최근 3개 마감봉 안)
-        self.assertEqual([e["side"] for e in ev[8]], ["BUY"])
-        self.assertEqual(ev[8][0]["date"], str(closed[-3]["t"]))
-        self.assertEqual(ev[8][0]["stage"], "close")
-        self.assertEqual(len(ev), 12)
+        e = ev["B_MA50_UP"]
+        self.assertEqual((e["side"], e["date"], e["stage"], e["name"], e["age_days"]), ("BUY", str(closed[-3]["t"]), "close", "50일선 회복", 2))
+        self.assertGreater(e["base"], 0)
 
     def test_older_event_is_not_listed(self):
         ev, _ = self._events(3)                  # 3일 전 돌파 -> 최근 3개 마감봉 밖
-        self.assertEqual(ev[8], [])
+        self.assertNotIn("B_MA50_UP", ev)
 
-    def test_analyze_coin_includes_rules(self):
+    def test_analyze_coin_recent_and_score(self):
         closes = [100] * 70 + [98, 98, 98, 98, 103]
         base = mk(closes, start=date(2026, 1, 1))
         today = base[-1]["t"] + timedelta(days=1)
         f = candle(0, 103, 104, 102, 103); f["t"] = today
         r = run.analyze_coin({"market": "KRW-XRP", "buy_price": 100}, {}, base + [f], 103, None, dict(macro={}, sentiment={}), today)
-        self.assertEqual([x["rule_id"] for x in r["rules"]], list(range(1, 13)))
-        json.dumps(r["rules"], default=str)
+        self.assertIn("B_MA50_UP", [x["code"] for x in r["recent"]])
+        json.dumps(r["recent"], default=str)
+        sc = run.catalog.coin_score(run.score_items(r["recent"], [], "KRW-XRP", 0), run.catalog.regime(r["status"]))
+        self.assertGreater(sc["buy"], sc["sell"])
+        self.assertIn(sc["verdict"], ("매수 우위", "혼조 (관망)", "신호 약함", "매도 우위"))
 
 
 if __name__ == "__main__":
