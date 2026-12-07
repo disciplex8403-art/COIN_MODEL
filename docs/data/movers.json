@@ -1,9 +1,234 @@
 {
- "updated_at": "2026-12-07T15:31+09:00",
+ "updated_at": "2026-12-07T15:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796625000000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "0.8"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-4.24%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.81%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.42%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "10.8억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 81.7,
+   "t": 1796625631078
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796625000000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.2배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "0.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.57%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.44%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.87%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.9억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-XEC",
+   "ticker": "XEC",
+   "name": "이캐시",
+   "price": 0.00683,
+   "t": 1796625631078
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796625000000,
+   "dir": 1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "28.3배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+15.97%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+15.62%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+16.98%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "13.2억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-AZTEC",
+   "ticker": "AZTEC",
+   "name": "아즈텍",
+   "price": 11.8,
+   "t": 1796625631078
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796625000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +17.53% (≥8%)",
+    "거래량 34.7배 (≥3.5)",
+    "RSI 86.2 (≥78)"
+   ],
+   "market": "KRW-AZTEC",
+   "ticker": "AZTEC",
+   "name": "아즈텍",
+   "price": 11.8,
+   "t": 1796625631078
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796625000000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "7.2배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "1.0"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "+1.82%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.41%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.73%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "7,943만원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-NCT",
+   "ticker": "NCT",
+   "name": "폴리스웜",
+   "price": 8.95,
+   "t": 1796625631078
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1575,7 +1800,11 @@
   }
  ],
  "new": [
-  "KRW-USDT|pattern|CRASH_START|1796624400000"
+  "KRW-RITUAL|score|-1|1796625000000",
+  "KRW-XEC|score|-1|1796625000000",
+  "KRW-AZTEC|score|1|1796625000000",
+  "KRW-AZTEC|pattern|SHORT_TOP|1796625000000",
+  "KRW-NCT|score|1|1796625000000"
  ],
  "listings": []
 }
