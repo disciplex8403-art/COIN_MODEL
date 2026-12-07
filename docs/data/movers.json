@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T10:30+09:00",
+ "updated_at": "2026-12-07T10:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -2457,10 +2457,6 @@
    "t": 1796586288293
   }
  ],
- "new": [
-  "KRW-ELF|score|-1|1796606400000",
-  "KRW-ELF|score|1|1796605200000",
-  "KRW-ELF|pattern|SHORT_TOP|1796605800000"
- ],
+ "new": [],
  "listings": []
 }
