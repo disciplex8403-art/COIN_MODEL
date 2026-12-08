@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T09:00+09:00",
+ "updated_at": "2026-12-08T09:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -20,8 +20,8 @@
    "market": "KRW-USDS",
    "ticker": "USDS",
    "name": "유에스디에스",
-   "price": 3500.0,
-   "t": 1796688054036
+   "price": 3518.0,
+   "t": 1796688114578
   },
   {
    "kind": "pattern",
