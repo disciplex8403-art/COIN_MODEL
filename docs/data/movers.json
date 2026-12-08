@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-09T08:10+09:00",
+ "updated_at": "2026-12-09T08:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796771400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (8.40 → 8.35)",
+    "거래량 8.8배 (≥3.0)",
+    "음봉 몸통비율 0.83 (≥0.65)"
+   ],
+   "market": "KRW-ZK",
+   "ticker": "ZK",
+   "name": "지케이싱크",
+   "price": 8.35,
+   "t": 1796772031653
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -282,6 +299,8 @@
    "t": 1796758281997
   }
  ],
- "new": [],
+ "new": [
+  "KRW-ZK|pattern|CRASH_START|1796771400000"
+ ],
  "listings": []
 }
