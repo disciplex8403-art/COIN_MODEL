@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T16:01+09:00",
+ "updated_at": "2026-12-08T16:02+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -973,13 +973,6 @@
    "t": 1796692230616
   }
  ],
- "new": [
-  "KRW-NMR|score|1|1796712600000",
-  "KRW-NMR|score|1|1796711400000",
-  "KRW-NMR|score|1|1796710800000",
-  "KRW-NMR|pattern|SHORT_TOP|1796712600000",
-  "KRW-NMR|pattern|SHORT_TOP|1796712000000",
-  "KRW-NMR|pattern|SHORT_TOP|1796711400000"
- ],
+ "new": [],
  "listings": []
 }
