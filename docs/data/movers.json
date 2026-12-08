@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-08T22:10+09:00",
+ "updated_at": "2026-12-08T22:13+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796735400000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.6배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.2"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.88%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 5,
+     "max": 15,
+     "txt": "+0.40%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.88%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "2.6억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-LINEA",
+   "ticker": "LINEA",
+   "name": "리네아",
+   "price": 2.5,
+   "t": 1796735604741
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1685,12 +1737,7 @@
   }
  ],
  "new": [
-  "KRW-TRUST|pattern|SHORT_TOP|1796734800000",
-  "KRW-LINEA|score|1|1796734800000",
-  "KRW-SOMI|score|-1|1796734800000",
-  "KRW-SOMI|score|-1|1796734200000",
-  "KRW-SOMI|score|1|1796733600000",
-  "KRW-SOMI|pattern|SHORT_TOP|1796733600000"
+  "KRW-LINEA|score|1|1796735400000"
  ],
  "listings": []
 }
