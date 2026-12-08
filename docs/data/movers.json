@@ -1,9 +1,130 @@
 {
- "updated_at": "2026-12-08T21:50+09:00",
+ "updated_at": "2026-12-08T22:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796734200000,
+   "dir": 1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.6배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.4"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+10.21%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 10,
+     "max": 15,
+     "txt": "+0.61%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+13.30%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "30.6억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-TRUST",
+   "ticker": "TRUST",
+   "name": "인튜이션",
+   "price": 81.3,
+   "t": 1796734846727
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796734200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +26.48% (≥8%)",
+    "거래량 15.3배 (≥3.5)",
+    "RSI 81.4 (≥78)"
+   ],
+   "market": "KRW-TRUST",
+   "ticker": "TRUST",
+   "name": "인튜이션",
+   "price": 81.3,
+   "t": 1796734846727
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796734200000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.6배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-3.54%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 0,
+     "max": 15,
+     "txt": "+0.00%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-7.64%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8.8억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-LINEA",
+   "ticker": "LINEA",
+   "name": "리네아",
+   "price": 2.43,
+   "t": 1796734846727
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1526,71 +1647,12 @@
    "name": "뉴메레르",
    "price": 10040.0,
    "t": 1796713297731
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796712000000,
-   "dir": 1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "3.5배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.1"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 20,
-     "max": 25,
-     "txt": "+1.61%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+2.52%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+4.47%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "5.4억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-PIEVERSE",
-   "ticker": "PIEVERSE",
-   "name": "파이버스",
-   "price": 5790.0,
-   "t": 1796712634329
   }
  ],
  "new": [
-  "KRW-RITUAL|score|-1|1796733600000",
-  "KRW-TRUST|score|-1|1796733600000",
-  "KRW-TRUST|score|1|1796733000000",
-  "KRW-TRUST|score|1|1796731800000",
-  "KRW-TRUST|pattern|SHORT_TOP|1796733600000",
-  "KRW-TRUST|pattern|SHORT_TOP|1796733000000",
-  "KRW-TRUST|pattern|SHORT_TOP|1796732400000",
-  "KRW-TRUST|pattern|SHORT_TOP|1796731800000",
-  "KRW-LINEA|score|1|1796733600000",
-  "KRW-LINEA|score|-1|1796733000000"
+  "KRW-TRUST|score|1|1796734200000",
+  "KRW-TRUST|pattern|SHORT_TOP|1796734200000",
+  "KRW-LINEA|score|-1|1796734200000"
  ],
  "listings": []
 }
