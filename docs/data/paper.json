@@ -628,7 +628,7 @@
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1182.0,
+     "price": 1184.0,
      "held": false,
      "score": 60.1,
      "why": [
@@ -668,7 +668,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 64111000.0,
+     "price": 64130000.0,
      "held": false,
      "score": 32.1,
      "why": [
@@ -706,7 +706,7 @@
     {
      "market": "KRW-RITUAL",
      "name": "리추얼",
-     "price": 65.0,
+     "price": 65.4,
      "held": false,
      "score": null,
      "why": [
@@ -1239,7 +1239,7 @@
     {
      "market": "KRW-USDS",
      "name": "유에스디에스",
-     "price": 3369.0,
+     "price": 3370.0,
      "held": true,
      "score": 55.8,
      "why": [
@@ -1256,7 +1256,7 @@
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1182.0,
+     "price": 1184.0,
      "held": false,
      "score": 48.1,
      "why": [
@@ -1272,7 +1272,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 64111000.0,
+     "price": 64130000.0,
      "held": false,
      "score": 46.3,
      "why": [
@@ -1347,9 +1347,9 @@
     "name": "봇 2"
    },
    "summary": {
-    "equity": 4573581,
+    "equity": 4574116,
     "cash": 2770049,
-    "ret_pct": -8.53,
+    "ret_pct": -8.52,
     "n_trades": 13,
     "n_sells": 6,
     "win_rate": 16.7,
