@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-08T16:50+09:00",
+ "updated_at": "2026-12-08T17:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796714400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +39.09% (≥8%)",
+    "거래량 9.5배 (≥3.5)",
+    "윗꼬리 비율 0.57 (≥0.55)"
+   ],
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 1.32,
+   "t": 1796716848460
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -852,6 +869,8 @@
    "t": 1796695304508
   }
  ],
- "new": [],
+ "new": [
+  "KRW-AHT|pattern|SHORT_TOP|1796714400000"
+ ],
  "listings": []
 }
