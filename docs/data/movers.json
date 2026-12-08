@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T04:31+09:00",
+ "updated_at": "2026-12-09T04:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -503,27 +503,8 @@
    "name": "인튜이션",
    "price": 90.2,
    "t": 1796737233653
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796736000000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +28.45% (≥8%)",
-    "거래량 5.3배 (≥3.5)",
-    "RSI 85.6 (≥78)"
-   ],
-   "market": "KRW-TRUST",
-   "ticker": "TRUST",
-   "name": "인튜이션",
-   "price": 90.0,
-   "t": 1796736690907
   }
  ],
- "new": [
-  "KRW-AZTEC|score|-1|1796757600000"
- ],
+ "new": [],
  "listings": []
 }
