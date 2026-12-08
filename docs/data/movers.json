@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-08T10:50+09:00",
+ "updated_at": "2026-12-08T11:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796694600000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (65.00 → 64.90)",
+    "거래량 4.0배 (≥3.0)",
+    "음봉 몸통비율 1.00 (≥0.65)"
+   ],
+   "market": "KRW-DOGE",
+   "ticker": "DOGE",
+   "name": "도지코인",
+   "price": 65.0,
+   "t": 1796695246478
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1222,6 +1239,8 @@
    "t": 1796681439057
   }
  ],
- "new": [],
+ "new": [
+  "KRW-DOGE|pattern|CRASH_START|1796694600000"
+ ],
  "listings": []
 }
