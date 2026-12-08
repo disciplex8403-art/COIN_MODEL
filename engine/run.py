@@ -147,17 +147,22 @@ def run_paper(a, now, coins, hits, all_t, prices, by_id):
         bots[cfg["id"]] = st
     doc = dict(bots=bots, order=[c["id"] for c in cfgs], cache=cache, last_run=now.astimezone(KST).isoformat(timespec="minutes"))
     save(p_path, doc)
-    # 매매기록 파일 (GitHub 에서도 바로 열람·다운로드 가능): 봇별 CSV
-    for cfg in cfgs:
-        tr = bots[cfg["id"]].get("trades", [])
-        path = os.path.join(a.data, f"paper_trades_{cfg['id']}.csv")
-        text = paper.trades_csv(tr)
-        if load_text(path) != text:
-            with open(path, "w", encoding="utf-8", newline="") as f:
-                f.write(text)
+    write_trade_csvs(a.data, cfgs, bots)
     if all_trades and not a.no_notify:
         notify.send(f"모의투자 거래 {len(all_trades)}건", "\n".join(paper.trade_text(t) for t in all_trades), 3)
     return all_trades
+
+
+def write_trade_csvs(data, cfgs, bots):
+    """매매기록 파일 (GitHub 에서도 바로 열람·다운로드 가능): 봇별 CSV"""
+    for cfg in cfgs:
+        if cfg["id"] not in bots:
+            continue
+        path = os.path.join(data, f"paper_trades_{cfg['id']}.csv")
+        text = paper.trades_csv(bots[cfg["id"]].get("trades", []))
+        if load_text(path) != text:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(text)
 
 
 def load_text(path):

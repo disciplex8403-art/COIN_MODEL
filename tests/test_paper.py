@@ -75,7 +75,45 @@ class TestShortMode(unittest.TestCase):
         self.assertEqual([(x["market"], x["side"], x["mode"]) for x in t], [("KRW-B", "BUY", "short")])
         self.assertIn("10분봉 매수 신호", t[0]["reason"][0])
         self.assertAlmostEqual(b.st["positions"]["KRW-B"]["cost"], 100_000)          # 단기 기본 1회 10%
-        self.assertNotIn("KRW-B", b.calls)                                            # 즐겨찾기 아닌 특이 코인은 일봉 분석 생략
+        self.assertIn("일봉 1일 상승 확률 70%", t[0]["reason"][0])                     # 매수 직전 단계에서만 일봉 분석
+        b2 = self.bot()
+        b2.step(NOW, {"KRW-B": 50.0}, hits=[self.hit(dir=1)])                          # 매수 조건 미달이면 분석도 안 함
+        self.assertNotIn("KRW-B", b2.calls)
+
+    def test_entry_filters(self):
+        # '단기 급등 가속' 하나만으로는 안 삼 / '횡보 후 급등 돌파'는 혼자서도 삼
+        self.assertEqual(self.bot().step(NOW, {"KRW-B": 50.0}, hits=[self.hit(dir=1), self.hit(dir=1, mins=12)]), [])
+        self.assertEqual(len(self.bot().step(NOW, {"KRW-B": 50.0}, hits=[self.hit("SURGE_START")])), 1)
+        # 08:50~09:20 진입 금지
+        k850 = datetime(2026, 12, 5, 23, 55, tzinfo=timezone.utc)                      # 08:55 KST
+        hs = [dict(h, t=(k850 - timedelta(minutes=5)).timestamp() * 1000) for h in (self.hit("SURGE_START"), self.hit(dir=1))]
+        self.assertEqual(self.bot().step(k850, {"KRW-B": 50.0}, hits=hs), [])
+        self.assertTrue(P.in_block(k850) and not P.in_block(k850 + timedelta(minutes=25)))
+        # 일봉 1일 상승 확률 45% 미만 / 분석 실패면 안 삼
+        hs = [self.hit("SURGE_START"), self.hit(dir=1)]
+        self.assertEqual(Bot(dict(mode="short"), an={"KRW-B": res(40)}).step(NOW, {"KRW-B": 50.0}, hits=hs), [])
+        self.assertEqual(Bot(dict(mode="short"), an={"KRW-B": RuntimeError("x")}).step(NOW, {"KRW-B": 50.0}, hits=hs), [])
+
+    def test_grace_after_entry(self):
+        b = self.bot()
+        b.step(NOW, {"KRW-B": 50.0}, hits=[self.hit("SURGE_START"), self.hit(dir=1)])
+        t1 = NOW + timedelta(minutes=10)
+        one = dict(market="KRW-B", kind="score", dir=-1, score=85, stage="close", t=(t1 - timedelta(minutes=2)).timestamp() * 1000)
+        self.assertEqual(b.step(t1, {"KRW-B": 49.5}, hits=[one]), [])                   # 30분 안 반대 신호 하나 → 유지
+        self.assertIn("손절", b.step(t1, {"KRW-B": 47.0}, hits=[one])[0]["reason"][0])   # 손절은 그대로
+        b2 = self.bot()
+        b2.step(NOW, {"KRW-B": 50.0}, hits=[self.hit("SURGE_START"), self.hit(dir=1)])
+        two = [one, dict(one, kind="pattern", label="CRASH_START")]
+        self.assertIn("매도 신호", b2.step(t1, {"KRW-B": 49.5}, hits=two)[0]["reason"][0])   # 반대 신호 2개면 청산
+
+    def test_guard_price_only(self):
+        b = self.bot()
+        b.step(NOW, {"KRW-B": 50.0}, hits=[self.hit("SURGE_START"), self.hit(dir=1)])
+        t5 = NOW + timedelta(minutes=5)
+        self.assertEqual(P.guard(b.cfg, b.st, t5, {"KRW-B": 49.0}), [])
+        t = P.guard(b.cfg, b.st, t5, {"KRW-B": 47.4})
+        self.assertEqual((t[0]["side"], "5분 점검" in t[0]["reason"][0]), ("SELL", True))
+        self.assertEqual((b.st["positions"], b.st["summary"]["n_sells"]), ({}, 1))
 
     def test_no_buy_when_stale_or_sell_signal(self):
         self.assertEqual(self.bot().step(NOW, {"KRW-B": 50.0}, hits=[self.hit("SURGE_START", mins=40), self.hit(dir=1, mins=40)]), [])
@@ -84,7 +122,7 @@ class TestShortMode(unittest.TestCase):
     def test_sells_on_10m_sell_signal_and_take_profit(self):
         b = self.bot()
         b.step(NOW, {"KRW-B": 50.0}, hits=[self.hit("SURGE_START"), self.hit(dir=1)])
-        later = NOW + timedelta(hours=1)
+        later = NOW + timedelta(hours=1)                                               # 유예 30분 지난 뒤
         sell = dict(market="KRW-B", kind="score", dir=-1, score=85, stage="close", t=(later - timedelta(minutes=5)).timestamp() * 1000)
         t = b.step(later, {"KRW-B": 50.5}, hits=[sell])
         self.assertIn("매도 신호: 단기 급락 가속", t[0]["reason"][0])
@@ -272,3 +310,30 @@ class TestTrading(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class TestGuardCli(unittest.TestCase):
+    def test_check_and_close(self):
+        import json
+        import tempfile
+        from engine import guard as G
+        d = tempfile.mkdtemp()
+        cfg = dict(bots=[dict(id="b2", name="봇 2", mode="short", initial_cash=1_000_000)])
+        b = Bot(cfg["bots"][0])
+        with open(os.path.join(d, "paper_config.json"), "w") as f:
+            json.dump(cfg, f)
+        doc = dict(bots={"b2": b.st}, cache={})
+        with open(os.path.join(d, "paper.json"), "w") as f:
+            json.dump(doc, f, default=str)
+        self.assertEqual(G.main(["--data", d, "--check"]), 1)                       # 보유 없음 → 점검 생략
+        b.step(NOW, {"KRW-B": 50.0}, hits=[TestShortMode().hit("SURGE_START"), TestShortMode().hit(dir=1)])
+        with open(os.path.join(d, "paper.json"), "w") as f:
+            json.dump(dict(bots={"b2": b.st}, cache={}), f, default=str)
+        self.assertEqual(G.main(["--data", d, "--check"]), 0)
+        G.main(["--data", d, "--no-notify"], fetch=lambda ms: {"KRW-B": 49.0}, now=NOW + timedelta(minutes=5))
+        self.assertFalse(os.path.exists(os.path.join(d, "paper_trades_b2.csv")))     # 청산 없음 → 파일 그대로
+        G.main(["--data", d, "--no-notify"], fetch=lambda ms: {"KRW-B": 47.0}, now=NOW + timedelta(minutes=5))
+        with open(os.path.join(d, "paper.json")) as f:
+            self.assertEqual(json.load(f)["bots"]["b2"]["positions"], {})
+        with open(os.path.join(d, "paper_trades_b2.csv"), encoding="utf-8") as f:
+            self.assertIn("5분 점검", f.read())

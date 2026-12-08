@@ -20,8 +20,10 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 13
     steps:
+      - name: Start time
+        run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -44,5 +46,20 @@ jobs:
           if git diff --cached --quiet || ! python -m engine.commitcheck; then exit 0; fi
           git commit -m "data: update signals [skip ci]"
           # 다른 실행이 먼저 데이터를 올렸으면 이번 실행 결과(더 최신)를 우선해 합친다 (-X theirs = 이번 커밋 쪽)
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          exit 1
+      - name: 5-minute price check (paper bots)
+        # 10분 판단 사이 5분 시점에 보유 포지션의 손절·익절·수익 보호만 다시 확인. 보유가 없으면 바로 끝냄.
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC || secrets.NFTY_TOPIC2 || secrets.NFTY_TOPIC }}
+        run: |
+          python -m engine.guard --data docs/data --check || exit 0
+          wait=$(( START + 300 - $(date +%s) ))
+          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+          out=$(python -m engine.guard --data docs/data); echo "$out"
+          case "$out" in *"청산 없음"*) exit 0;; esac     # 청산이 없으면 커밋하지 않음
+          git add -A docs/data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data: paper 5-min check [skip ci]"
           for i in 1 2 3 4; do git pull --rebase -X theirs && git push && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
           exit 1
