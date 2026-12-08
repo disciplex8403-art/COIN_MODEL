@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-08T13:40+09:00",
+ "updated_at": "2026-12-08T13:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796704800000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.19%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 10,
+     "max": 15,
+     "txt": "+0.72%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.19%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.5억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-ELSA",
+   "ticker": "ELSA",
+   "name": "헤이엘사",
+   "price": 139.0,
+   "t": 1796705430139
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1273,6 +1325,8 @@
    "t": 1796687431724
   }
  ],
- "new": [],
+ "new": [
+  "KRW-ELSA|score|1|1796704800000"
+ ],
  "listings": []
 }
