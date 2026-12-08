@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-08T13:20+09:00",
+ "updated_at": "2026-12-08T13:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796703600000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (67.60 → 67.40)",
+    "거래량 4.9배 (≥3.0)",
+    "음봉 몸통비율 0.73 (≥0.65)"
+   ],
+   "market": "KRW-ERA",
+   "ticker": "ERA",
+   "name": "칼데라",
+   "price": 67.4,
+   "t": 1796704238585
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1256,6 +1273,8 @@
    "t": 1796687431724
   }
  ],
- "new": [],
+ "new": [
+  "KRW-ERA|pattern|CRASH_START|1796703600000"
+ ],
  "listings": []
 }
