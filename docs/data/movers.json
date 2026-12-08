@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-08T13:50+09:00",
+ "updated_at": "2026-12-08T14:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796705400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +8.25% (≥8%)",
+    "거래량 6.4배 (≥3.5)",
+    "RSI 78.4 (≥78)"
+   ],
+   "market": "KRW-ZK",
+   "ticker": "ZK",
+   "name": "지케이싱크",
+   "price": 9.99,
+   "t": 1796706048307
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1326,7 +1343,7 @@
   }
  ],
  "new": [
-  "KRW-ELSA|score|1|1796704800000"
+  "KRW-ZK|pattern|SHORT_TOP|1796705400000"
  ],
  "listings": []
 }
