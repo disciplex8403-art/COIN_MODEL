@@ -750,6 +750,12 @@
   "english": "Axelar"
  },
  {
+  "market": "KRW-STRK",
+  "ticker": "STRK",
+  "korean": "스타크넷",
+  "english": "Starknet"
+ },
+ {
   "market": "KRW-HP",
   "ticker": "HP",
   "korean": "히포프로토콜",

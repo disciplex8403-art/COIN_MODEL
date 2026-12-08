@@ -1,9 +1,28 @@
 {
- "updated_at": "2026-12-08T08:50+09:00",
+ "updated_at": "2026-12-08T09:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796687400000,
+   "dir": 1,
+   "label": "SURGE_START",
+   "conds": [
+    "변동성 수축(BB폭 하위25%)",
+    "48봉(8시간) 최고가 돌파 (3,483 → 3,521)",
+    "12봉(2시간) 상승률 +1.65% (<15%)",
+    "거래량 6.2배 (≥3.0)",
+    "양봉 몸통비율 0.70 (≥0.65)"
+   ],
+   "market": "KRW-USDS",
+   "ticker": "USDS",
+   "name": "유에스디에스",
+   "price": 3500.0,
+   "t": 1796688054036
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -146,8 +165,7 @@
   }
  ],
  "new": [
-  "KRW-RITUAL|pattern|SURGE_START|1796686800000",
-  "KRW-ESP|pattern|CRASH_START|1796686800000"
+  "KRW-USDS|pattern|SURGE_START|1796687400000"
  ],
  "listings": []
 }
