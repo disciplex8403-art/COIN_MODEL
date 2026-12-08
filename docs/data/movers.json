@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T16:00+09:00",
+ "updated_at": "2026-12-08T16:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-NMR",
    "ticker": "NMR",
    "name": "뉴메레르",
-   "price": 10280.0,
-   "t": 1796713252127
+   "price": 10040.0,
+   "t": 1796713297731
   },
   {
    "kind": "score",
@@ -105,8 +105,8 @@
    "market": "KRW-NMR",
    "ticker": "NMR",
    "name": "뉴메레르",
-   "price": 10280.0,
-   "t": 1796713252127
+   "price": 10040.0,
+   "t": 1796713297731
   },
   {
    "kind": "score",
@@ -157,8 +157,8 @@
    "market": "KRW-NMR",
    "ticker": "NMR",
    "name": "뉴메레르",
-   "price": 10280.0,
-   "t": 1796713252127
+   "price": 10040.0,
+   "t": 1796713297731
   },
   {
    "kind": "pattern",
@@ -174,8 +174,8 @@
    "market": "KRW-NMR",
    "ticker": "NMR",
    "name": "뉴메레르",
-   "price": 10280.0,
-   "t": 1796713252127
+   "price": 10040.0,
+   "t": 1796713297731
   },
   {
    "kind": "pattern",
@@ -191,8 +191,8 @@
    "market": "KRW-NMR",
    "ticker": "NMR",
    "name": "뉴메레르",
-   "price": 10280.0,
-   "t": 1796713252127
+   "price": 10040.0,
+   "t": 1796713297731
   },
   {
    "kind": "pattern",
@@ -208,8 +208,8 @@
    "market": "KRW-NMR",
    "ticker": "NMR",
    "name": "뉴메레르",
-   "price": 10280.0,
-   "t": 1796713252127
+   "price": 10040.0,
+   "t": 1796713297731
   },
   {
    "kind": "score",
