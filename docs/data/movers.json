@@ -1,9 +1,95 @@
 {
- "updated_at": "2026-12-08T23:01+09:00",
+ "updated_at": "2026-12-08T23:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796738400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +33.33% (≥8%)",
+    "거래량 5.1배 (≥3.5)",
+    "윗꼬리 비율 0.62 (≥0.55)"
+   ],
+   "market": "KRW-TRUST",
+   "ticker": "TRUST",
+   "name": "인튜이션",
+   "price": 93.5,
+   "t": 1796739031669
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796738400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (200.0 → 195.0)",
+    "거래량 3.9배 (≥3.0)",
+    "음봉 몸통비율 0.92 (≥0.65)"
+   ],
+   "market": "KRW-SOMI",
+   "ticker": "SOMI",
+   "name": "솜니아",
+   "price": 194.0,
+   "t": 1796739031669
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796738400000,
+   "dir": 1,
+   "score": 95,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.2배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.8"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.40%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.12%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+2.13%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3.7억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-DOS",
+   "ticker": "DOS",
+   "name": "댑오에스",
+   "price": 76.8,
+   "t": 1796739031669
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1646,79 +1732,12 @@
    "name": "알고랜드",
    "price": 143.0,
    "t": 1796718031530
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796715000000,
-   "dir": -1,
-   "score": 95,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "5.1배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.1"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-2.70%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-1.66%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-6.10%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "7.8억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-AXIS",
-   "ticker": "AXIS",
-   "name": "액시스로보틱스",
-   "price": 79.4,
-   "t": 1796717429126
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796714400000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +39.09% (≥8%)",
-    "거래량 9.5배 (≥3.5)",
-    "윗꼬리 비율 0.57 (≥0.55)"
-   ],
-   "market": "KRW-AHT",
-   "ticker": "AHT",
-   "name": "아하토큰",
-   "price": 1.32,
-   "t": 1796716898478
   }
  ],
  "new": [
-  "KRW-TRUST|pattern|SHORT_TOP|1796737800000"
+  "KRW-TRUST|pattern|SHORT_TOP|1796738400000",
+  "KRW-SOMI|pattern|CRASH_START|1796738400000",
+  "KRW-DOS|score|1|1796738400000"
  ],
  "listings": []
 }
