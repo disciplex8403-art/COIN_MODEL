@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T23:10+09:00",
+ "updated_at": "2026-12-08T23:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1734,10 +1734,6 @@
    "t": 1796718031530
   }
  ],
- "new": [
-  "KRW-TRUST|pattern|SHORT_TOP|1796738400000",
-  "KRW-SOMI|pattern|CRASH_START|1796738400000",
-  "KRW-DOS|score|1|1796738400000"
- ],
+ "new": [],
  "listings": []
 }
