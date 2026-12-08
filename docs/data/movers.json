@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T23:00+09:00",
+ "updated_at": "2026-12-08T23:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -18,8 +18,8 @@
    "market": "KRW-TRUST",
    "ticker": "TRUST",
    "name": "인튜이션",
-   "price": 94.2,
-   "t": 1796738448645
+   "price": 95.6,
+   "t": 1796738496888
   },
   {
    "kind": "pattern",
