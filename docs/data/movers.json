@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-08T15:40+09:00",
+ "updated_at": "2026-12-08T15:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796712000000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.5배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "+1.61%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.52%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+4.47%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "5.4억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-PIEVERSE",
+   "ticker": "PIEVERSE",
+   "name": "파이버스",
+   "price": 5790.0,
+   "t": 1796712634329
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -764,113 +816,10 @@
    "name": "유에스디에스",
    "price": 3606.0,
    "t": 1796691242449
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796690400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (63,566,000 → 63,324,000)",
-    "거래량 3.2배 (≥3.0)",
-    "음봉 몸통비율 0.84 (≥0.65)"
-   ],
-   "market": "KRW-BTC",
-   "ticker": "BTC",
-   "name": "비트코인",
-   "price": 63347000.0,
-   "t": 1796691029216
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796690400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (1,941,000 → 1,933,000)",
-    "거래량 4.2배 (≥3.0)",
-    "음봉 몸통비율 0.69 (≥0.65)"
-   ],
-   "market": "KRW-ETH",
-   "ticker": "ETH",
-   "name": "이더리움",
-   "price": 1935000.0,
-   "t": 1796691029216
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796690400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (302.0 → 301.0)",
-    "거래량 7.1배 (≥3.0)",
-    "음봉 몸통비율 1.00 (≥0.65)"
-   ],
-   "market": "KRW-ONDO",
-   "ticker": "ONDO",
-   "name": "온도파이낸스",
-   "price": 301.0,
-   "t": 1796691029216
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796690400000,
-   "dir": 1,
-   "score": 84,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "16.7배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.2"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 15,
-     "max": 25,
-     "txt": "+1.42%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+0.85%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 4,
-     "max": 10,
-     "txt": "+0.42%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "2.4억원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-ERA",
-   "ticker": "ERA",
-   "name": "칼데라",
-   "price": 71.3,
-   "t": 1796691029216
   }
  ],
  "new": [
-  "KRW-PIEVERSE|score|-1|1796711400000"
+  "KRW-PIEVERSE|score|1|1796712000000"
  ],
  "listings": []
 }
