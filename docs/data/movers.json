@@ -1,9 +1,78 @@
 {
- "updated_at": "2026-12-09T06:10+09:00",
+ "updated_at": "2026-12-09T06:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796764200000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "11.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "-1.15%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.15%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-1.15%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "7,511만원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-ZK",
+   "ticker": "ZK",
+   "name": "지케이싱크",
+   "price": 8.57,
+   "t": 1796764829997
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796764200000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (8.61 → 8.57)",
+    "거래량 5.8배 (≥3.0)",
+    "음봉 몸통비율 0.69 (≥0.65)"
+   ],
+   "market": "KRW-ZK",
+   "ticker": "ZK",
+   "name": "지케이싱크",
+   "price": 8.57,
+   "t": 1796764829997
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -161,6 +230,9 @@
    "t": 1796745700400
   }
  ],
- "new": [],
+ "new": [
+  "KRW-ZK|score|-1|1796764200000",
+  "KRW-ZK|pattern|CRASH_START|1796764200000"
+ ],
  "listings": []
 }
