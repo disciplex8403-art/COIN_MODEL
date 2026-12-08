@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-08T22:50+09:00",
+ "updated_at": "2026-12-08T23:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796737800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +35.47% (≥8%)",
+    "거래량 5.8배 (≥3.5)",
+    "RSI 84.1 (≥78)"
+   ],
+   "market": "KRW-TRUST",
+   "ticker": "TRUST",
+   "name": "인튜이션",
+   "price": 94.2,
+   "t": 1796738448645
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1701,7 +1718,7 @@
   }
  ],
  "new": [
-  "KRW-TRUST|pattern|SHORT_TOP|1796737200000"
+  "KRW-TRUST|pattern|SHORT_TOP|1796737800000"
  ],
  "listings": []
 }
