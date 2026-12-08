@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T07:30+09:00",
+ "updated_at": "2026-12-09T07:31+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -53,8 +53,8 @@
    "market": "KRW-TRUST",
    "ticker": "TRUST",
    "name": "인튜이션",
-   "price": 97.8,
-   "t": 1796769037725
+   "price": 96.7,
+   "t": 1796769084625
   },
   {
    "kind": "score",
@@ -105,8 +105,8 @@
    "market": "KRW-UP2",
    "ticker": "UP2",
    "name": "슈퍼폼",
-   "price": 48.1,
-   "t": 1796769037725
+   "price": 48.5,
+   "t": 1796769084625
   },
   {
    "kind": "score",
