@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T11:01+09:00",
+ "updated_at": "2026-12-08T11:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1239,8 +1239,6 @@
    "t": 1796681439057
   }
  ],
- "new": [
-  "KRW-DOGE|pattern|CRASH_START|1796694600000"
- ],
+ "new": [],
  "listings": []
 }
