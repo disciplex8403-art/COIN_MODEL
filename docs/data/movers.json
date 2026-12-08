@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-08T10:20+09:00",
+ "updated_at": "2026-12-08T10:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796691000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +21.55% (≥8%)",
+    "거래량 5.4배 (≥3.5)",
+    "윗꼬리 비율 0.56 (≥0.55)"
+   ],
+   "market": "KRW-CP",
+   "ticker": "CP",
+   "name": "클러스터프로토콜",
+   "price": 6.22,
+   "t": 1796693438080
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1154,7 +1171,7 @@
   }
  ],
  "new": [
-  "KRW-RITUAL|score|-1|1796692200000"
+  "KRW-CP|pattern|SHORT_TOP|1796691000000"
  ],
  "listings": []
 }
