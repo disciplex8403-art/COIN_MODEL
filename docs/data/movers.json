@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T13:31+09:00",
+ "updated_at": "2026-12-08T13:38+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1273,8 +1273,6 @@
    "t": 1796687431724
   }
  ],
- "new": [
-  "KRW-ERA|pattern|CRASH_START|1796703600000"
- ],
+ "new": [],
  "listings": []
 }
