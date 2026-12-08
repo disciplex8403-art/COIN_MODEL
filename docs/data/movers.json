@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T09:30+09:00",
+ "updated_at": "2026-12-08T09:31+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -18,8 +18,8 @@
    "market": "KRW-BTC",
    "ticker": "BTC",
    "name": "비트코인",
-   "price": 63700000.0,
-   "t": 1796689838981
+   "price": 63751000.0,
+   "t": 1796689892773
   },
   {
    "kind": "score",
@@ -70,8 +70,8 @@
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
    "name": "리추얼",
-   "price": 78.9,
-   "t": 1796689838981
+   "price": 79.3,
+   "t": 1796689892773
   },
   {
    "kind": "pattern",
@@ -89,8 +89,8 @@
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
    "name": "리추얼",
-   "price": 78.9,
-   "t": 1796689838981
+   "price": 79.3,
+   "t": 1796689892773
   },
   {
    "kind": "score",
@@ -141,8 +141,8 @@
    "market": "KRW-FF",
    "ticker": "FF",
    "name": "팔콘파이낸스",
-   "price": 74.1,
-   "t": 1796689838981
+   "price": 74.8,
+   "t": 1796689892773
   },
   {
    "kind": "pattern",
@@ -160,8 +160,8 @@
    "market": "KRW-FF",
    "ticker": "FF",
    "name": "팔콘파이낸스",
-   "price": 74.1,
-   "t": 1796689838981
+   "price": 74.8,
+   "t": 1796689892773
   },
   {
    "kind": "pattern",
@@ -177,8 +177,8 @@
    "market": "KRW-FF",
    "ticker": "FF",
    "name": "팔콘파이낸스",
-   "price": 74.1,
-   "t": 1796689838981
+   "price": 74.8,
+   "t": 1796689892773
   },
   {
    "kind": "score",
