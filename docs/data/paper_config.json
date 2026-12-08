@@ -31,22 +31,6 @@
       "buy_score": 70,
       "sell_score": 40,
       "reset_id": "1796680177829"
-    },
-    {
-      "id": "botmxebqj38",
-      "name": "봇 3",
-      "mode": "short",
-      "enabled": true,
-      "initial_cash": 5000000,
-      "pos_pct": 10,
-      "max_pos": 5,
-      "stop_loss": 5,
-      "take_profit": 10,
-      "trail": 3,
-      "max_hold_days": 2,
-      "buy_score": 70,
-      "sell_score": 40,
-      "reset_id": "1796711667237"
     }
   ]
 }
