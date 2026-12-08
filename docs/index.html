@@ -156,6 +156,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
 <!-- 5. 모의투자 -->
 <section class="tab" id="t5">
   <div class="row"><h2 style="margin:12px 0 6px">모의투자 봇 <span class="k" id="pp_st"></span></h2></div>
+  <div id="pp_sum"></div>
   <div id="pp_bots" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px"></div>
   <div id="paper"></div>
   <details class="card" id="pp_cfgbox"><summary id="pp_cfgsum">봇 설정 (사이버머니)</summary>
@@ -165,6 +166,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
     </div>
     <div class="k" id="pp_modehelp" style="margin:6px 0"></div>
     <label class="chk"><input type="checkbox" id="pp_on"> 봇 켜기 (끄면 새로 사고팔지 않음)</label>
+    <label class="chk"><input type="checkbox" id="pp_short"> 숏(공매도) 허용 — 매도 신호가 강하면 빌려서 팔고, 내리면 이익 (모의 전용)</label>
     <div class="set" id="pp_form"></div>
     <div class="row" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap"><button class="pri" id="pp_save">설정 저장</button><button id="pp_reset">새로 시작 (초기화)</button><button id="pp_del">봇 삭제</button></div>
     <div class="sub" id="pp_msg"></div>
@@ -760,7 +762,7 @@ function btEvents(){
 let paperDoc=null,paperCfg=null,ppSel=ls.get("ppsel")||"bot1",ppReset=0,ppDel=0;
 const won=v=>v==null?"-":Math.abs(v)>=1e8?`${(v/1e8).toFixed(2)}억`:Math.abs(v)>=1e4?`${Math.round(v/1e4).toLocaleString("ko-KR")}만`:`${Math.round(v).toLocaleString("ko-KR")}`;
 const PP_MODES={long:"매집·장기투자",short:"단기매매(급등·급락)"};
-const PP_BASE={enabled:true,initial_cash:10000000,pos_pct:20,max_pos:5,stop_loss:5,take_profit:12,trail:4,max_hold_days:14,buy_score:65,sell_score:40};
+const PP_BASE={enabled:true,allow_short:false,initial_cash:10000000,pos_pct:20,max_pos:5,stop_loss:5,take_profit:12,trail:4,max_hold_days:14,buy_score:65,sell_score:40};
 const PP_DEFS={long:{...PP_BASE},short:{...PP_BASE,pos_pct:10,stop_loss:5,take_profit:10,trail:3,max_hold_days:2,buy_score:70,sell_score:40}};
 const PP_HELP={long:"일봉 예측(3일 상승 확률)과 매수·매도 신호 점수로 판단. 즐겨찾기 중심으로 모아 가며 오래 보유 (기본 손절 −5%·익절 +12%·최대 14일).",
   short:"10분봉 급등·급락 신호 위주. 최근 20분 안에 매수 신호(횡보 후 급등 돌파·급등 가속·투매 소진)가 뜬 코인을 사고, 손절 −5%·익절 +10%, 10분봉 매도 신호가 뜨거나 2일이 지나면 정리."};
@@ -778,7 +780,11 @@ async function loadPaper(){
   renderPaper();notifyPaper();
 }
 function livePx(m,fallback){const t=allTick[m];return t?t.trade_price:fallback}
-function botEq(P){if(!P)return null;return P.cash+Object.entries(P.positions||{}).reduce((s,[m,q])=>s+q.qty*livePx(m,q.entry),0)}
+const SIDE_KO={BUY:"매수",SELL:"매도",SHORT:"숏 진입",COVER:"숏 청산"};
+const isOpen=t=>t.side==="BUY"||t.side==="SHORT";              // 진입 거래 (금액 표시) / 청산 거래 (손익 표시)
+const sideCls=t=>t.side==="BUY"||t.side==="COVER"?"buy":"sell";
+function posVal(m,q){const p=livePx(m,q.entry);return q.side==="SHORT"?q.collateral+(q.entry-p)*q.qty:q.qty*p}   // 숏 = 증거금 + (진입가 − 현재가) × 수량
+function botEq(P){if(!P)return null;return P.cash+Object.entries(P.positions||{}).reduce((s,[m,q])=>s+posVal(m,q),0)}
 function renderPaper(){
   const B=$("paper");if(!B)return;B.replaceChildren();
   const bots=ppBots();if(!bots.some(b=>b.id===ppSel))ppSel=bots[0].id;
@@ -788,6 +794,7 @@ function renderPaper(){
     chips.append(el("button",{class:"sm"+(b.id===ppSel?" pri":""),onclick:()=>{ppSel=b.id;ls.set("ppsel",b.id);$("pp_form").dataset.done="";renderPaper()}},
       `${b.name} · ${b.mode==="short"?"단기":"장기"}${r==null?"":` ${r>=0?"+":""}${r.toFixed(1)}%`}`))}
   if(bots.length<10)chips.append(el("button",{class:"sm",onclick:ppAdd},"＋ 봇 추가"));
+  ppSummary(bots);
   const bc=bots.find(b=>b.id===ppSel),cfg=Object.assign({},PP_DEFS[bc.mode||"long"],bc);
   ppForm(cfg);
   $("ex_gh").textContent=`GitHub에도 자동 저장: docs/data/paper_trades_${cfg.id}.csv`;
@@ -795,31 +802,31 @@ function renderPaper(){
   if(!P){$("pp_st").textContent="";B.append(el("div",{class:"card k"},`'${cfg.name}' 기록이 아직 없습니다. 엔진의 다음 실행(10분 안)부터 시작합니다.`));return}
   P.last_run=P.last_run||paperDoc.last_run;
   const pos=Object.entries(P.positions||{});
-  const posVal=pos.reduce((s,[m,q])=>s+q.qty*livePx(m,q.entry),0),eq=P.cash+posVal,ret=(eq/P.initial_cash-1)*100,S=P.summary||{};
+  const pv=pos.reduce((s,[m,q])=>s+posVal(m,q),0),eq=P.cash+pv,ret=(eq/P.initial_cash-1)*100,S=P.summary||{};
   $("pp_st").textContent=`${P.enabled===false?"⏸ 정지":"▶ 실행 중"} · 마지막 판단 ${(P.last_run||"").slice(5,16).replace("T"," ")}`;
   B.append(el("div",{class:"card"},
     el("div",{class:"row"},el("span",{class:"k"},"총자산 (실시간 평가)"),el("span",{class:"k"},`시작 ${won(P.initial_cash)}원 · ${(P.started_at||"").slice(0,10)}`)),
     el("div",{style:"font-size:24px;font-weight:700",class:"num"},`${won(eq)}원 `,el("span",{class:ret>=0?"pu":"pd",style:"font-size:16px"},`${ret>=0?"+":""}${ret.toFixed(2)}%`)),
-    el("div",{class:"grid num"},el("div",{},el("span",{class:"k"},"현금 "),`${won(P.cash)}원`),el("div",{},el("span",{class:"k"},"보유 평가 "),`${won(posVal)}원`),
+    el("div",{class:"grid num"},el("div",{},el("span",{class:"k"},"현금 "),`${won(P.cash)}원`),el("div",{},el("span",{class:"k"},"보유 평가 "),`${won(pv)}원`),
       el("div",{},el("span",{class:"k"},"실현 손익 "),el("span",{class:(S.realized||0)>=0?"pu":"pd"},`${(S.realized||0)>=0?"+":""}${won(S.realized||0)}원`)),
-      el("div",{},el("span",{class:"k"},"매도 승률 "),S.win_rate==null?"-":`${S.win_rate}% (${S.n_sells}건)`)),
+      el("div",{},el("span",{class:"k"},"청산 승률 "),S.win_rate==null?"-":`${S.win_rate}% (${S.n_sells}건)`)),
     ppChart(P)));
   // 보유
   B.append(el("h2",{},`보유 ${pos.length}/${cfg.max_pos}`));
   const pc_=el("div",{class:"card"});
   if(!pos.length)pc_.append(el("div",{class:"k"},"보유 중인 코인이 없습니다."));
-  for(const [m,q] of pos){const p=livePx(m,q.entry),g=(p/q.entry-1)*100;
-    pc_.append(el("div",{class:"hit"},el("div",{class:"row"},el("b",{},q.name),el("span",{class:g>=0?"pu":"pd"},`${g>=0?"+":""}${g.toFixed(2)}% (${won(q.qty*p*(1-0.0015)-q.cost)}원)`)),
-      el("div",{class:"k num"},`매수 ${fmt(q.entry)} → 현재 ${fmt(p)} · 투입 ${won(q.cost)}원 · ${ago(Date.parse(q.t))} 매수`),
-      el("details",{},el("summary",{},`매수 이유 (점수 ${Math.round(q.score)})`),el("ul",{class:"why"},...(q.reason||[]).map(x=>el("li",{},x))))))}
+  for(const [m,q] of pos){const p=livePx(m,q.entry),sh=q.side==="SHORT",g=sh?(q.entry-p)/q.entry*100:(p/q.entry-1)*100,pl=posVal(m,q)*(1-0.0015)-q.cost;
+    pc_.append(el("div",{class:"hit"},el("div",{class:"row"},el("span",{},sh?el("span",{class:"tag sell"},"숏"):"",el("b",{},q.name)),el("span",{class:g>=0?"pu":"pd"},`${g>=0?"+":""}${g.toFixed(2)}% (${won(pl)}원)`)),
+      el("div",{class:"k num"},`${sh?"숏 진입":"매수"} ${fmt(q.entry)} → 현재 ${fmt(p)} · ${sh?"증거금":"투입"} ${won(q.cost)}원 · ${ago(Date.parse(q.t))}${sh?" (가격이 내리면 이익)":""}`),
+      el("details",{},el("summary",{},`${sh?"숏 진입":"매수"} 이유 (점수 ${Math.round(q.score)})`),el("ul",{class:"why"},...(q.reason||[]).map(x=>el("li",{},x))))))}
   B.append(pc_);
   // 매매 기록
   const tr=[...(P.trades||[])].reverse().slice(0,40);
   B.append(el("h2",{},"매매 기록 ",el("span",{class:"k"},`총 ${(P.trades||[]).length}건`)));
   const tc=el("div",{class:"card"});
   if(!tr.length)tc.append(el("div",{class:"k"},"아직 거래가 없습니다. 봇은 점수가 기준을 넘는 코인이 생길 때만 삽니다."));
-  for(const t of tr){const b=t.side==="BUY";
-    tc.append(el("div",{class:"hit"},el("div",{class:"row"},el("span",{},el("span",{class:"tag "+(b?"buy":"sell")},b?"매수":"매도"),el("b",{},t.name)),
+  for(const t of tr){const b=isOpen(t);
+    tc.append(el("div",{class:"hit"},el("div",{class:"row"},el("span",{},el("span",{class:"tag "+sideCls(t)},SIDE_KO[t.side]||t.side),el("b",{},t.name)),
         el("span",{class:"k"},t.t.slice(5,16).replace("T"," "))),
       el("div",{class:"num",style:"font-size:13.5px"},...(b?[`${won(t.amount)}원 @ ${fmt(t.price)}`]:[`@ ${fmt(t.price)} · 손익 `,el("span",{class:t.pnl>=0?"pu":"pd"},`${t.pnl>=0?"+":""}${won(t.pnl)}원 (${t.pnl_pct>=0?"+":""}${t.pnl_pct}%)`),` · ${t.hold_days}일 보유`])),
       el("div",{class:"k"},t.reason[0]),
@@ -848,15 +855,32 @@ function ppChart(P){
   const up=pts.at(-1)[1]>=P.initial_cash;
   add("path",{d:pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(""),fill:"none",stroke:up?"var(--sell)":"var(--ac)","stroke-width":1.6});
   for(const t of P.trades||[]){const tt=Date.parse(t.t);if(tt<t0)continue;const i=pts.findIndex(p=>p[0]>=tt);if(i<0)continue;
-    add("circle",{cx:X(pts[i][0]),cy:Y(pts[i][1]),r:2.6,fill:t.side==="BUY"?"var(--buy)":"var(--sell)"})}
+    add("circle",{cx:X(pts[i][0]),cy:Y(pts[i][1]),r:2.6,fill:sideCls(t)==="buy"?"var(--buy)":"var(--sell)"})}
   add("text",{x:L,y:H-4,"font-size":9,fill:"var(--mut)"},new Date(t0+KST).toISOString().slice(5,10));
   add("text",{x:W-R,y:H-4,"text-anchor":"end","font-size":9,fill:"var(--mut)"},new Date(t1+KST).toISOString().slice(5,16).replace("T"," "));
   return svg;
 }
+function ppSummary(bots){ // 봇별 수익률 요약 (누르면 그 봇 선택)
+  const box=$("pp_sum");box.replaceChildren();if(!paperDoc)return;
+  let tI=0,tE=0,tR=0;const pc=v=>el("span",{class:v>=0?"pu":"pd"},`${v>=0?"+":""}${v.toFixed(2)}%`);
+  const tb=el("table",{class:"bt"},el("tr",{},...["봇","투자금","총자산","수익률","실현 손익","승률","보유"].map(h=>el("th",{},h))));
+  for(const b of bots){const P=paperDoc.bots[b.id];if(!P)continue;const eq=botEq(P),S=P.summary||{},n=Object.values(P.positions||{});
+    tI+=P.initial_cash;tE+=eq;tR+=S.realized||0;
+    const tr=el("tr",{"data-i":"1",class:b.id===ppSel?"on":"",onclick:()=>{ppSel=b.id;ls.set("ppsel",b.id);$("pp_form").dataset.done="";renderPaper()}},
+      el("td",{},el("b",{},b.name),el("div",{class:"k"},`${b.mode==="short"?"단기":"장기"}${b.allow_short?" · 숏":""}${b.enabled===false?" · 정지":""}`)),
+      el("td",{class:"num"},won(P.initial_cash)),el("td",{class:"num"},won(eq)),el("td",{class:"num"},pc((eq/P.initial_cash-1)*100)),
+      el("td",{class:"num"},el("span",{class:(S.realized||0)>=0?"pu":"pd"},`${(S.realized||0)>=0?"+":""}${won(S.realized||0)}`)),
+      el("td",{class:"num"},S.win_rate==null?"-":`${S.win_rate}%`,el("div",{class:"k"},`${S.n_sells||0}건`)),
+      el("td",{class:"num"},`${n.length}`,n.some(q=>q.side==="SHORT")?el("div",{class:"k"},`숏 ${n.filter(q=>q.side==="SHORT").length}`):""));
+    tb.append(tr)}
+  if(tI)tb.append(el("tr",{},el("td",{},el("b",{},"합계")),el("td",{class:"num"},won(tI)),el("td",{class:"num"},won(tE)),el("td",{class:"num"},pc((tE/tI-1)*100)),
+    el("td",{class:"num"},el("span",{class:tR>=0?"pu":"pd"},`${tR>=0?"+":""}${won(tR)}`)),el("td",{},""),el("td",{},"")));
+  box.append(el("div",{class:"card",style:"overflow-x:auto"},el("div",{class:"k",style:"margin-bottom:4px"},"봇별 수익률 요약 · 실시간 평가 · 줄을 누르면 그 봇으로 이동"),tb));
+}
 function ppForm(cfg){
   const g=$("pp_form");if(g.dataset.done===cfg.id)return;g.dataset.done=cfg.id;
   g.replaceChildren(...PP_FIELDS.flatMap(([k,l])=>[el("span",{},l),el("input",{id:"pp_"+k,class:"num",inputmode:"decimal",value:String(cfg[k]??PP_BASE[k])})]));
-  $("pp_on").checked=cfg.enabled!==false;$("pp_name").value=cfg.name||"";$("pp_mode").value=cfg.mode||"long";
+  $("pp_on").checked=cfg.enabled!==false;$("pp_short").checked=!!cfg.allow_short;$("pp_name").value=cfg.name||"";$("pp_mode").value=cfg.mode||"long";
   $("pp_modehelp").textContent=PP_HELP[cfg.mode||"long"];$("pp_cfgsum").textContent=`'${cfg.name}' 설정 (사이버머니)`;
 }
 async function ghPut(path,text,message){
@@ -876,7 +900,7 @@ async function ppWrite(bots,msg,note){ // 전체 봇 설정 저장 → 엔진이
 }
 function ppCollect(reset){
   const bots=ppBots().map(b=>({...b})),i=bots.findIndex(b=>b.id===ppSel),b=bots[i],P=paperDoc&&paperDoc.bots[ppSel];
-  b.name=($("pp_name").value.trim()||b.name).slice(0,20);b.mode=$("pp_mode").value;b.enabled=$("pp_on").checked;
+  b.name=($("pp_name").value.trim()||b.name).slice(0,20);b.mode=$("pp_mode").value;b.enabled=$("pp_on").checked;b.allow_short=$("pp_short").checked;
   for(const [k] of PP_FIELDS){const v=parseFloat($("pp_"+k).value.replace(/,/g,""));if(isFinite(v))b[k]=v}
   if(reset)b.reset_id=String(Date.now());else b.reset_id=String(b.reset_id||(P&&P.reset_id)||"init");
   return{bots,b,P};
@@ -904,9 +928,9 @@ function ppDelete(){
 const CSV_COLS=[["t","시각"],["bot","봇"],["mode","모드"],["side","구분"],["name","코인"],["market","마켓"],["price","체결가"],["qty","수량"],["amount","금액(원)"],["fee","수수료(원)"],["pnl","손익(원)"],["pnl_pct","손익률(%)"],["hold_days","보유일"],["score","점수"],["reason","사유"]];
 function tradesOf(id){const P=paperDoc&&paperDoc.bots[id],b=ppBots().find(x=>x.id===id)||{};return(P&&P.trades||[]).map(t=>({bot:b.name,mode:b.mode,...t}))}
 function toCSV(trs){const q=v=>{v=v==null?"":String(v);return/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
-  return"\ufeff"+[CSV_COLS.map(c=>c[1]).join(",")].concat(trs.map(t=>CSV_COLS.map(([k])=>q(k==="side"?(t.side==="BUY"?"매수":"매도"):k==="mode"?(PP_MODES[t.mode]||t.mode||""):k==="reason"?(t.reason||[]).join(" / "):t[k])).join(","))).join("\r\n")+"\r\n"}
+  return"\ufeff"+[CSV_COLS.map(c=>c[1]).join(",")].concat(trs.map(t=>CSV_COLS.map(([k])=>q(k==="side"?(SIDE_KO[t.side]||t.side):k==="mode"?(PP_MODES[t.mode]||t.mode||""):k==="reason"?(t.reason||[]).join(" / "):t[k])).join(","))).join("\r\n")+"\r\n"}
 function toTXT(trs,P){const head=P?`총자산 ${won(botEq(P))}원 · 시작 ${won(P.initial_cash)}원 · 거래 ${trs.length}건\n\n`:"";
-  return head+trs.map(t=>`${t.t} [${t.bot}] ${t.side==="BUY"?`매수 ${t.name} ${won(t.amount)}원 @ ${fmt(t.price)}`:`매도 ${t.name} @ ${fmt(t.price)} 손익 ${t.pnl>=0?"+":""}${won(t.pnl)}원 (${t.pnl_pct}%)`} — ${(t.reason||[])[0]||""}`).join("\n")+"\n"}
+  return head+trs.map(t=>`${t.t} [${t.bot}] ${isOpen(t)?`${SIDE_KO[t.side]} ${t.name} ${won(t.amount)}원 @ ${fmt(t.price)}`:`${SIDE_KO[t.side]} ${t.name} @ ${fmt(t.price)} 손익 ${t.pnl>=0?"+":""}${won(t.pnl)}원 (${t.pnl_pct}%)`} — ${(t.reason||[])[0]||""}`).join("\n")+"\n"}
 async function exportFile(name,mime,text){
   const C=window.Capacitor,FS=C&&C.Plugins&&C.Plugins.Filesystem,SH=C&&C.Plugins&&C.Plugins.Share;
   if(FS&&SH&&IN_APP){try{const r=await FS.writeFile({path:name,data:text,directory:"CACHE",encoding:"utf8"});
@@ -932,7 +956,7 @@ function notifyPaper(){ // 새 모의 거래 → 휴대폰 알림 (처음 열 �
   const last=ls.get("paperseen"),latest=tr.reduce((m,t)=>t.t>m?t.t:m,"");
   ls.set("paperseen",latest||last||"-");if(!last||!latest||latest<=last)return;
   const fresh=tr.filter(t=>t.t>last).sort((a,b)=>a.t<b.t?-1:1);if(!fresh.length)return;
-  alarm(`모의투자 거래 ${fresh.length}건`,fresh.slice(-4).map(t=>`[${t.bot}] ${t.side==="BUY"?`매수 ${t.name} ${won(t.amount)}원`:`매도 ${t.name} ${t.pnl>=0?"+":""}${t.pnl_pct}%`}`).join(" / "),"lst",1);
+  alarm(`모의투자 거래 ${fresh.length}건`,fresh.slice(-4).map(t=>`[${t.bot}] ${isOpen(t)?`${SIDE_KO[t.side]} ${t.name} ${won(t.amount)}원`:`${SIDE_KO[t.side]} ${t.name} ${t.pnl>=0?"+":""}${t.pnl_pct}%`}`).join(" / "),"lst",1);
 }
 // ---------- 저장 (즐겨찾기 → GitHub). 토큰이 있으면 추가·삭제 때 자동 저장
 const payload=()=>JSON.stringify({coins:watch.map(w=>({...w}))},null,2)+"\n";

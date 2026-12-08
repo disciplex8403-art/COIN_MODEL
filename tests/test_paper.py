@@ -93,6 +93,55 @@ class TestShortMode(unittest.TestCase):
         self.assertIn("익절", b2.step(NOW + timedelta(hours=1), {"KRW-B": 55.6})[0]["reason"][0])   # +10%
 
 
+class TestShortSelling(unittest.TestCase):
+    def hit(self, label=None, dir=-1, mins=5, m="KRW-B", at=NOW):
+        k = dict(kind="pattern", label=label, dir=dir) if label else dict(kind="score", dir=dir, score=88)
+        return dict(market=m, t=(at - timedelta(minutes=mins)).timestamp() * 1000, stage="close", **k)
+
+    def test_off_by_default(self):
+        b = Bot(dict(mode="short"))
+        self.assertEqual(b.step(NOW, {"KRW-B": 50.0}, hits=[self.hit("CRASH_START"), self.hit()]), [])
+
+    def test_short_mode_open_and_take_profit(self):
+        b = Bot(dict(mode="short", allow_short=True, initial_cash=1_000_000))
+        t = b.step(NOW, {"KRW-B": 50.0}, hits=[self.hit("CRASH_START"), self.hit()])
+        self.assertEqual((t[0]["side"], t[0]["market"]), ("SHORT", "KRW-B"))
+        self.assertIn("10분봉 매도 신호", t[0]["reason"][0])
+        q = b.st["positions"]["KRW-B"]
+        self.assertAlmostEqual(b.st["summary"]["equity"], 1_000_000 - 100_000 * P.FEE - 100_000 * P.SLIP, delta=3)   # 진입 직후 = 수수료·미끄러짐만큼 감소
+        c = b.step(NOW + timedelta(hours=1), {"KRW-B": 44.5})                                     # 11% 하락 -> 익절
+        self.assertEqual(c[0]["side"], "COVER")
+        self.assertIn("익절", c[0]["reason"][0])
+        exp = q["collateral"] + (q["entry"] - 44.5 * (1 + P.SLIP)) * q["qty"] - q["qty"] * 44.5 * (1 + P.SLIP) * P.FEE - q["cost"]
+        self.assertAlmostEqual(c[0]["pnl"], exp, delta=1)
+        self.assertGreater(c[0]["pnl"], 0)
+        self.assertEqual(b.st["summary"]["win_rate"], 100.0)
+        self.assertIn("숏 청산", P.trades_csv(b.st["trades"]))
+
+    def test_short_stop_loss_when_price_rises(self):
+        b = Bot(dict(mode="short", allow_short=True))
+        b.step(NOW, {"KRW-B": 50.0}, hits=[self.hit("CRASH_START"), self.hit()])
+        c = b.step(NOW + timedelta(hours=1), {"KRW-B": 53.0})
+        self.assertEqual(c[0]["side"], "COVER")
+        self.assertIn("손절", c[0]["reason"][0])
+        self.assertLess(c[0]["pnl"], 0)
+
+    def test_short_closed_by_opposite_signal(self):
+        b = Bot(dict(mode="short", allow_short=True))
+        b.step(NOW, {"KRW-B": 50.0}, hits=[self.hit("CRASH_START"), self.hit()])
+        later = NOW + timedelta(hours=1)
+        c = b.step(later, {"KRW-B": 49.5}, hits=[self.hit("SURGE_START", dir=1, at=later)])
+        self.assertIn("매수 신호: 횡보 후 급등 돌파", c[0]["reason"][0])
+
+    def test_long_mode_short_on_bearish_analysis(self):
+        an = {"KRW-A": res(20, -3, active=[("S_EMA150_DN", 0), ("S_BREAKDOWN", 0)], regime="down")}
+        b = Bot(dict(allow_short=True), an=an)
+        t = b.step(NOW, {"KRW-A": 100.0})
+        self.assertEqual(t[0]["side"], "SHORT")
+        self.assertIn("하락 쪽", t[0]["reason"][0])
+        self.assertEqual(Bot(dict(allow_short=False), an=an).step(NOW, {"KRW-A": 100.0}), [])
+
+
 class TestConfig(unittest.TestCase):
     def test_clamp_and_types(self):
         c = P.config(dict(initial_cash="5000000", pos_pct=500, max_pos=0, stop_loss="abc", enabled=0, junk=1, reset_id=123, max_hold_days=0.5))

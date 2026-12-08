@@ -1,5 +1,8 @@
 """모의투자 봇 (사이버머니). 엔진이 10분마다 실행될 때 한 번씩 판단한다. 봇은 여러 개(각자 투자금·모드·기준).
 
+숏(공매도, allow_short): 업비트 현물에는 없지만 모의로만 지원. 매도 신호가 강할 때 '빌려서 팔고' 나중에 되사서 갚는다.
+  가격이 내리면 이익. 진입 금액(증거금)만큼 현금을 묶고 레버리지·대여 수수료(펀딩비)는 계산하지 않는다.
+  기록: SHORT(숏 진입) / COVER(숏 청산).
 모드
   long  (매집·장기투자): 일봉 예측·신호 중심. 아래 설명이 기본.
   short (단기매매): 10분봉 급등·급락 신호 중심. 후보 = 최근 60분 특이 코인 + 즐겨찾기 + 보유.
@@ -20,7 +23,7 @@ from . import catalog
 
 KST = timezone(timedelta(hours=9))
 MODES = {"long": "매집·장기투자", "short": "단기매매(급등·급락)"}
-DEFAULTS = dict(enabled=True, initial_cash=10_000_000, pos_pct=20, max_pos=5, stop_loss=5.0, take_profit=12.0,
+DEFAULTS = dict(enabled=True, allow_short=False, initial_cash=10_000_000, pos_pct=20, max_pos=5, stop_loss=5.0, take_profit=12.0,
                 trail=4.0, max_hold_days=14, buy_score=65, sell_score=40, reset_id="init")
 MODE_DEFAULTS = {
     "long": dict(DEFAULTS),
@@ -58,7 +61,7 @@ def config(raw, mode=None):
             v = min(max(v, lo), hi)
             if k in ("initial_cash", "max_pos"):
                 v = int(v)
-        elif k == "enabled":
+        elif k in ("enabled", "allow_short"):
             v = bool(v)
         else:
             v = str(v)
@@ -174,6 +177,18 @@ def short_score(an, mhits, now_ms):
     return max(0.0, min(100.0, s)), why, cs, fresh_b, fresh_s
 
 
+SHORT_WARN_CODES = ("B_SQUEEZE", "B_CAPITULATION_10M")   # 장기 모드 숏: 이 10분봉 매수 신호가 나면 바로 청산
+SIDE_KO = {"BUY": "매수", "SELL": "매도", "SHORT": "숏 진입", "COVER": "숏 청산"}
+
+
+def pos_value(q, p):
+    """포지션 평가액. 롱 = 수량 × 현재가, 숏 = 증거금 + (진입가 − 현재가) × 수량."""
+    p = p or q["entry"]
+    if q.get("side") == "SHORT":
+        return q["collateral"] + (q["entry"] - p) * q["qty"]
+    return q["qty"] * p
+
+
 def _hits_for(hits, market, now_ms, minutes):
     return [h for h in hits if h["market"] == market and now_ms - h.get("t", 0) <= minutes * 60e3]
 
@@ -228,41 +243,60 @@ def step(cfg, st, now, watch, hits, prices, names, analyze, cache=None):
     trades = []
 
     def equity():
-        return st["cash"] + sum(q["qty"] * (prices.get(m) or q["entry"]) for m, q in pos.items())
+        return st["cash"] + sum(pos_value(q, prices.get(m)) for m, q in pos.items())
 
     if cfg["enabled"]:
-        # 1) 매도 점검
+        # 1) 청산 점검 (롱: 매도 / 숏: 되사서 갚기)
         for m in list(pos):
             q, p = pos[m], prices.get(m)
             if p is None:
                 continue
-            q["peak"] = max(q.get("peak", q["entry"]), p)
-            g, pk = (p / q["entry"] - 1) * 100, (q["peak"] / q["entry"] - 1) * 100
+            is_short = q.get("side") == "SHORT"
+            if is_short:
+                q["trough"] = min(q.get("trough", q["entry"]), p)
+                g, pk = (q["entry"] - p) / q["entry"] * 100, (q["entry"] - q["trough"]) / q["entry"] * 100
+                back = p >= q["trough"] * (1 + cfg["trail"] / 100)
+            else:
+                q["peak"] = max(q.get("peak", q["entry"]), p)
+                g, pk = (p / q["entry"] - 1) * 100, (q["peak"] / q["entry"] - 1) * 100
+                back = p <= q["peak"] * (1 - cfg["trail"] / 100)
             held_d = (now - datetime.fromisoformat(q["t"])).total_seconds() / 86400
             r, why = by.get(m, {}), None
+            against = "BUY" if is_short else "SELL"          # 포지션과 반대 방향 신호
             if short:
-                warn = [h for h in _hits_for(hits, m, now_ms, SHORT_FRESH_MIN) if catalog.SIGNALS.get(catalog.code_of_hit(h), ("",))[0] == "SELL"]
+                warn = [h for h in _hits_for(hits, m, now_ms, SHORT_FRESH_MIN) if catalog.SIGNALS.get(catalog.code_of_hit(h), ("",))[0] == against]
             else:
-                warn = [h for h in _hits_for(hits, m, now_ms, HIT_WINDOW_MIN) if catalog.code_of_hit(h) in WARN_CODES]
+                codes = SHORT_WARN_CODES if is_short else WARN_CODES
+                warn = [h for h in _hits_for(hits, m, now_ms, HIT_WINDOW_MIN) if catalog.code_of_hit(h) in codes]
+            sc = r.get("score")
             if g <= -cfg["stop_loss"]:
-                why = f"손절: 매수가 대비 {g:+.1f}% (기준 −{cfg['stop_loss']:g}%)"
+                why = f"손절: 진입가 대비 {g:+.1f}% (기준 −{cfg['stop_loss']:g}%)"
             elif g >= cfg["take_profit"]:
-                why = f"익절: 매수가 대비 {g:+.1f}% (기준 +{cfg['take_profit']:g}%)"
-            elif pk >= cfg["take_profit"] / 2 and p <= q["peak"] * (1 - cfg["trail"] / 100):
-                why = f"수익 보호: 최고 {pk:+.1f}%에서 {cfg['trail']:g}% 넘게 되밀림 (현재 {g:+.1f}%)"
+                why = f"익절: 진입가 대비 {g:+.1f}% (기준 +{cfg['take_profit']:g}%)"
+            elif pk >= cfg["take_profit"] / 2 and back:
+                why = f"수익 보호: 최고 {pk:+.1f}%에서 {cfg['trail']:g}% 넘게 되돌림 (현재 {g:+.1f}%)"
             elif warn:
-                why = f"매도 신호: {catalog.SIGNALS[catalog.code_of_hit(warn[0])][1]} 발생 (현재 {g:+.1f}%)"
-            elif r.get("score") is not None and r["score"] <= cfg["sell_score"]:
-                why = f"점수 하락: {r['score']:.0f}점 ≤ {cfg['sell_score']}점 (현재 {g:+.1f}%)"
+                why = f"{'매수' if is_short else '매도'} 신호: {catalog.SIGNALS[catalog.code_of_hit(warn[0])][1]} 발생 (현재 {g:+.1f}%)"
+            elif sc is not None and not is_short and sc <= cfg["sell_score"]:
+                why = f"점수 하락: {sc:.0f}점 ≤ {cfg['sell_score']}점 (현재 {g:+.1f}%)"
+            elif sc is not None and is_short and sc >= 100 - cfg["sell_score"]:
+                why = f"점수 반등: {sc:.0f}점 ≥ {100 - cfg['sell_score']:g}점 (현재 {g:+.1f}%)"
             elif held_d >= cfg["max_hold_days"]:
                 why = f"보유 기간 만료: {held_d:.1f}일 (현재 {g:+.1f}%)"
             if why:
-                px = p * (1 - SLIP)
-                amt = q["qty"] * px
-                fee = amt * FEE
-                st["cash"] += amt - fee
-                pnl = amt - fee - q["cost"]
-                trades.append(dict(t=iso, bot=cfg.get("name"), mode=cfg.get("mode"), market=m, name=q["name"], side="SELL", price=px, qty=q["qty"], amount=round(amt), fee=round(fee),
+                if is_short:
+                    px = p * (1 + SLIP)
+                    fee = q["qty"] * px * FEE
+                    back_cash = q["collateral"] + (q["entry"] - px) * q["qty"] - fee
+                    amt, side = q["qty"] * px, "COVER"
+                else:
+                    px = p * (1 - SLIP)
+                    amt = q["qty"] * px
+                    fee = amt * FEE
+                    back_cash, side = amt - fee, "SELL"
+                st["cash"] += back_cash
+                pnl = back_cash - q["cost"]
+                trades.append(dict(t=iso, bot=cfg.get("name"), mode=cfg.get("mode"), market=m, name=q["name"], side=side, price=px, qty=q["qty"], amount=round(amt), fee=round(fee),
                                    pnl=round(pnl), pnl_pct=round(pnl / q["cost"] * 100, 2), hold_days=round(held_d, 1),
                                    reason=[why] + (r.get("why") or [])[:3], score=r.get("score")))
                 st.setdefault("last_sell", {})[m] = iso
@@ -297,13 +331,45 @@ def step(cfg, st, now, watch, hits, prices, names, analyze, cache=None):
             trades.append(dict(t=iso, bot=cfg.get("name"), mode=cfg.get("mode"), market=m, name=r["name"], side="BUY", price=px, qty=qty,
                                amount=round(budget - fee), fee=round(fee), reason=[first] + r["why"], score=r["score"]))
 
+        # 3) 숏 진입 (허용한 봇만): 점수 낮은 순
+        if cfg.get("allow_short"):
+            eq = equity()
+            for r in sorted(st["candidates"], key=lambda r: r["score"] if r["score"] is not None else 999):
+                m = r["market"]
+                if len(pos) >= cfg["max_pos"]:
+                    break
+                if m in pos or r["held"] or r["score"] is None or r["score"] > 100 - cfg["buy_score"]:
+                    continue
+                if short:
+                    if not r.get("fresh_sell") or r.get("fresh_buy") or (r.get("buy") or 0) >= (r.get("sell") or 0):
+                        continue                                    # 지금(20분 안) 매도 신호가 있고 매수 신호는 없어야
+                    first = f"점수 {r['score']:.0f}점 ≤ {100 - cfg['buy_score']:g}점, 10분봉 매도 신호: {', '.join(r['fresh_sell'])}"
+                else:
+                    if (r.get("p_up3") or 100) > 45 or (r.get("buy") or 0) >= (r.get("sell") or 0):
+                        continue
+                    first = f"점수 {r['score']:.0f}점 ≤ {100 - cfg['buy_score']:g}점, 3일 상승 확률 {r['p_up3']:.0f}% (하락 쪽)"
+                ls = st.get("last_sell", {}).get(m)
+                if ls and now - datetime.fromisoformat(ls) < timedelta(hours=SHORT_COOLDOWN_H if short else COOLDOWN_H):
+                    continue
+                budget = min(st["cash"], eq * cfg["pos_pct"] / 100)
+                if budget < MIN_ORDER:
+                    continue
+                px = r["price"] * (1 - SLIP)                       # 빌려서 파는 가격
+                fee = budget * FEE
+                qty = (budget - fee) / px
+                st["cash"] -= budget
+                pos[m] = dict(side="SHORT", name=r["name"], qty=qty, entry=px, cost=budget, collateral=budget - fee, t=iso, trough=px,
+                              score=r["score"], reason=r["why"])
+                trades.append(dict(t=iso, bot=cfg.get("name"), mode=cfg.get("mode"), market=m, name=r["name"], side="SHORT", price=px, qty=qty,
+                                   amount=round(budget - fee), fee=round(fee), reason=[first] + r["why"], score=r["score"]))
+
     st["trades"] = (st.get("trades", []) + trades)[-400:]
     eqv = equity()
     st["equity"] = thin_equity(st.get("equity", []), iso, round(eqv), now, bool(trades))
     st["last_run"] = iso
     st["enabled"] = cfg["enabled"]
     st["config"] = cfg
-    sells = [t for t in st["trades"] if t["side"] == "SELL"]
+    sells = [t for t in st["trades"] if t["side"] in ("SELL", "COVER")]
     st["summary"] = dict(equity=round(eqv), cash=round(st["cash"]), ret_pct=round((eqv / st["initial_cash"] - 1) * 100, 2),
                          n_trades=len(st["trades"]), n_sells=len(sells), win_rate=round(100 * sum(t["pnl"] > 0 for t in sells) / len(sells), 1) if sells else None,
                          realized=round(sum(t["pnl"] for t in sells)))
@@ -333,9 +399,9 @@ def thin_equity(eq, iso, value, now, traded):
 def trade_text(t):
     won = lambda v: f"{v / 1e4:,.0f}만원" if v >= 1e4 else f"{v:,.0f}원"  # noqa: E731
     b = f"[{t['bot']}] " if t.get("bot") else ""
-    if t["side"] == "BUY":
-        return f"{b}매수 {t['name']} {won(t['amount'])} @ {t['price']:,.4g} — {t['reason'][0]}"
-    return f"{b}매도 {t['name']} @ {t['price']:,.4g} 손익 {t['pnl']:+,}원 ({t['pnl_pct']:+.2f}%) — {t['reason'][0]}"
+    if t["side"] in ("BUY", "SHORT"):
+        return f"{b}{SIDE_KO[t['side']]} {t['name']} {won(t['amount'])} @ {t['price']:,.4g} — {t['reason'][0]}"
+    return f"{b}{SIDE_KO[t['side']]} {t['name']} @ {t['price']:,.4g} 손익 {t['pnl']:+,}원 ({t['pnl_pct']:+.2f}%) — {t['reason'][0]}"
 
 
 # ---------------- 매매기록 내보내기 (CSV·TXT). 앱과 같은 열 구성
@@ -355,7 +421,7 @@ def trades_csv(trades):
         for k, _ in CSV_COLS:
             v = t.get(k)
             if k == "side":
-                v = "매수" if v == "BUY" else "매도"
+                v = SIDE_KO.get(v, v)
             elif k == "mode":
                 v = MODES.get(v, v or "")
             elif k == "reason":
