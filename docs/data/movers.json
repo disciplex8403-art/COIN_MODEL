@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T20:10+09:00",
+ "updated_at": "2026-12-08T20:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1460,9 +1460,6 @@
    "t": 1796707882984
   }
  ],
- "new": [
-  "KRW-FF|score|-1|1796727600000",
-  "KRW-FF|pattern|CRASH_START|1796727600000"
- ],
+ "new": [],
  "listings": []
 }
