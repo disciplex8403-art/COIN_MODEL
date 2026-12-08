@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-08T12:01+09:00",
+ "updated_at": "2026-12-08T12:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796698800000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +13.79% (≥8%)",
+    "거래량 7.4배 (≥3.5)",
+    "RSI 79.9 (≥78)"
+   ],
+   "market": "KRW-STRK",
+   "ticker": "STRK",
+   "name": "스타크넷",
+   "price": 82.1,
+   "t": 1796699431432
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1291,6 +1308,8 @@
    "t": 1796681439057
   }
  ],
- "new": [],
+ "new": [
+  "KRW-STRK|pattern|SHORT_TOP|1796698800000"
+ ],
  "listings": []
 }
