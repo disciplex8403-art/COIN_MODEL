@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-09T01:40+09:00",
+ "updated_at": "2026-12-09T01:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796748000000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-3.73%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 10,
+     "max": 15,
+     "txt": "-0.62%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-2.84%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3.0억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 64.8,
+   "t": 1796748632520
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1401,267 +1453,10 @@
    "name": "슈퍼폼",
    "price": 53.1,
    "t": 1796727033490
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796725800000,
-   "dir": 1,
-   "score": 100,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "6.7배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.0"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+5.07%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+4.67%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+1.97%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "12.9억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-UP2",
-   "ticker": "UP2",
-   "name": "슈퍼폼",
-   "price": 56.3,
-   "t": 1796726431344
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796725200000,
-   "dir": 1,
-   "score": 95,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "7.3배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.2"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+3.09%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 10,
-     "max": 15,
-     "txt": "+0.57%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+4.81%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "10.4억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-UP2",
-   "ticker": "UP2",
-   "name": "슈퍼폼",
-   "price": 56.3,
-   "t": 1796726431344
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796724600000,
-   "dir": -1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "11.8배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "3.6"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 20,
-     "max": 25,
-     "txt": "-1.71%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 0,
-     "max": 15,
-     "txt": "+0.00%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-12.68%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "10.6억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-UP2",
-   "ticker": "UP2",
-   "name": "슈퍼폼",
-   "price": 56.3,
-   "t": 1796726431344
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796724000000,
-   "dir": 1,
-   "score": 100,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "43.3배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 15,
-     "max": 15,
-     "txt": "4.4"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+10.97%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+6.48%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+9.47%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "11.9억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-UP2",
-   "ticker": "UP2",
-   "name": "슈퍼폼",
-   "price": 56.3,
-   "t": 1796726431344
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796725800000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +21.74% (≥8%)",
-    "거래량 12.1배 (≥3.5)",
-    "RSI 84.2 (≥78)"
-   ],
-   "market": "KRW-UP2",
-   "ticker": "UP2",
-   "name": "슈퍼폼",
-   "price": 56.3,
-   "t": 1796726431344
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796725200000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +16.12% (≥8%)",
-    "거래량 12.5배 (≥3.5)",
-    "RSI 79.8 (≥78)"
-   ],
-   "market": "KRW-UP2",
-   "ticker": "UP2",
-   "name": "슈퍼폼",
-   "price": 56.3,
-   "t": 1796726431344
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796724000000,
-   "dir": -1,
-   "label": "SHORT_TOP",
-   "conds": [
-    "12봉(2시간) 상승률 +13.36% (≥8%)",
-    "거래량 32.1배 (≥3.5)",
-    "RSI 84.0 (≥78)"
-   ],
-   "market": "KRW-UP2",
-   "ticker": "UP2",
-   "name": "슈퍼폼",
-   "price": 56.3,
-   "t": 1796726431344
   }
  ],
- "new": [],
+ "new": [
+  "KRW-RITUAL|score|-1|1796748000000"
+ ],
  "listings": []
 }
