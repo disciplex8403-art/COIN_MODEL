@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T23:50+09:00",
+ "updated_at": "2026-12-10T00:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -561,8 +561,6 @@
    "t": 1796810458973
   }
  ],
- "new": [
-  "KRW-USDT|pattern|CRASH_START|1796827200000"
- ],
+ "new": [],
  "listings": []
 }
