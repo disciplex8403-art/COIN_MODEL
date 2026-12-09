@@ -1,9 +1,45 @@
 {
- "updated_at": "2026-12-10T08:40+09:00",
+ "updated_at": "2026-12-10T08:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796859600000,
+   "dir": 1,
+   "label": "SURGE_START",
+   "conds": [
+    "변동성 수축(BB폭 하위25%)",
+    "48봉(8시간) 최고가 돌파 (90.20 → 90.80)",
+    "12봉(2시간) 상승률 +3.18% (<15%)",
+    "거래량 7.2배 (≥3.0)",
+    "양봉 몸통비율 0.71 (≥0.65)"
+   ],
+   "market": "KRW-AXIS",
+   "ticker": "AXIS",
+   "name": "액시스로보틱스",
+   "price": 90.8,
+   "t": 1796860232972
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796859600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +8.94% (≥8%)",
+    "거래량 3.8배 (≥3.5)",
+    "RSI 81.2 (≥78)"
+   ],
+   "market": "KRW-PONS",
+   "ticker": "PONS",
+   "name": "폰즈",
+   "price": 195.0,
+   "t": 1796860232972
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -821,7 +857,8 @@
   }
  ],
  "new": [
-  "KRW-PONS|score|1|1796859000000"
+  "KRW-AXIS|pattern|SURGE_START|1796859600000",
+  "KRW-PONS|pattern|SHORT_TOP|1796859600000"
  ],
  "listings": []
 }
