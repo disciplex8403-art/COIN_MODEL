@@ -1,9 +1,28 @@
 {
- "updated_at": "2026-12-09T12:10+09:00",
+ "updated_at": "2026-12-09T12:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796785800000,
+   "dir": 1,
+   "label": "SURGE_START",
+   "conds": [
+    "변동성 수축(BB폭 하위25%)",
+    "48봉(8시간) 최고가 돌파 (12.00 → 12.20)",
+    "12봉(2시간) 상승률 +6.09% (<15%)",
+    "거래량 4.2배 (≥3.0)",
+    "양봉 몸통비율 0.67 (≥0.65)"
+   ],
+   "market": "KRW-AZTEC",
+   "ticker": "AZTEC",
+   "name": "아즈텍",
+   "price": 12.1,
+   "t": 1796786435976
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2980,79 +2999,10 @@
    "name": "슈퍼폼",
    "price": 49.6,
    "t": 1796768430761
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796764200000,
-   "dir": -1,
-   "score": 85,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "11.8배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.1"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 15,
-     "max": 25,
-     "txt": "-1.15%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-1.15%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-1.15%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "7,511만원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-ZK",
-   "ticker": "ZK",
-   "name": "지케이싱크",
-   "price": 8.57,
-   "t": 1796764829997
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796764200000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (8.61 → 8.57)",
-    "거래량 5.8배 (≥3.0)",
-    "음봉 몸통비율 0.69 (≥0.65)"
-   ],
-   "market": "KRW-ZK",
-   "ticker": "ZK",
-   "name": "지케이싱크",
-   "price": 8.57,
-   "t": 1796764829997
   }
  ],
  "new": [
-  "KRW-TRUST|score|1|1796785200000"
+  "KRW-AZTEC|pattern|SURGE_START|1796785800000"
  ],
  "listings": []
 }
