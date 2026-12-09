@@ -688,7 +688,7 @@
     {
      "market": "KRW-DOS",
      "name": "댑오에스",
-     "price": 77.7,
+     "price": 77.9,
      "held": true,
      "score": 77.6,
      "why": [
@@ -706,7 +706,7 @@
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1087.0,
+     "price": 1091.0,
      "held": false,
      "score": 51.0,
      "why": [
@@ -723,9 +723,28 @@
      "verdict": "매도 우위"
     },
     {
+     "market": "KRW-KAT",
+     "name": "카타나",
+     "price": 3.64,
+     "held": false,
+     "score": 49.6,
+     "why": [
+      "3일 상승 확률 41% (-6)",
+      "3일 예상 중앙값 -1.4% (-4)",
+      "1일 상승 확률 57%",
+      "매수점수 38 · 매도점수 0 → 매수 우위 (하락 추세) (+10)",
+      "매수 · 과매도 탈출 (RSI 30 회복) 26점",
+      "매수 · 단기 급등 가속 (10분) 16점"
+     ],
+     "p_up3": 40.62,
+     "buy": 38,
+     "sell": 0,
+     "verdict": "매수 우위"
+    },
+    {
      "market": "KRW-NEAR",
      "name": "니어프로토콜",
-     "price": 3751.0,
+     "price": 3759.0,
      "held": false,
      "score": 35.6,
      "why": [
@@ -746,7 +765,7 @@
     {
      "market": "KRW-ETH",
      "name": "이더리움",
-     "price": 2031000.0,
+     "price": 2033000.0,
      "held": false,
      "score": 35.5,
      "why": [
@@ -766,7 +785,7 @@
     {
      "market": "KRW-DOGE",
      "name": "도지코인",
-     "price": 66.1,
+     "price": 66.2,
      "held": false,
      "score": 32.9,
      "why": [
@@ -787,7 +806,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 67670000.0,
+     "price": 67599000.0,
      "held": false,
      "score": 29.8,
      "why": [
@@ -806,7 +825,7 @@
     {
      "market": "KRW-XRP",
      "name": "엑스알피(리플)",
-     "price": 1100.0,
+     "price": 1099.0,
      "held": false,
      "score": 16.1,
      "why": [
@@ -828,7 +847,7 @@
     "KRW-O": "2026-12-07T09:20+09:00",
     "KRW-DOS": "2026-12-09T01:31+09:00"
    },
-   "last_run": "2026-12-10T06:30+09:00",
+   "last_run": "2026-12-10T06:35+09:00",
    "enabled": true,
    "config": {
     "enabled": true,
@@ -848,9 +867,9 @@
     "name": "봇 1"
    },
    "summary": {
-    "equity": 9977367,
+    "equity": 9982836,
     "cash": 7853013,
-    "ret_pct": -0.23,
+    "ret_pct": -0.17,
     "n_trades": 11,
     "n_sells": 5,
     "win_rate": 20.0,
@@ -1566,9 +1585,32 @@
    ],
    "candidates": [
     {
+     "market": "KRW-KAT",
+     "name": "카타나",
+     "price": 3.64,
+     "held": false,
+     "score": 61.5,
+     "why": [
+      "10분봉 매수점수 16 · 매도점수 0 (+13)",
+      "매수 · 단기 급등 가속 (10분) 16점",
+      "일봉 1일 상승 확률 57% (+2)",
+      "일봉 하락 추세 (-3)"
+     ],
+     "buy": 16,
+     "sell": 0,
+     "verdict": "신호 약함",
+     "fresh_buy": [
+      "단기 급등 가속 (10분)"
+     ],
+     "fresh_sell": [],
+     "fresh_buy_codes": [
+      "B_SURGE"
+     ]
+    },
+    {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1087.0,
+     "price": 1091.0,
      "held": false,
      "score": 47.0,
      "why": [
@@ -1585,7 +1627,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 67670000.0,
+     "price": 67599000.0,
      "held": false,
      "score": 38.5,
      "why": [
@@ -1604,7 +1646,7 @@
     {
      "market": "KRW-ETH",
      "name": "이더리움",
-     "price": 2031000.0,
+     "price": 2033000.0,
      "held": false,
      "score": 37.4,
      "why": [
@@ -1623,7 +1665,7 @@
     {
      "market": "KRW-XRP",
      "name": "엑스알피(리플)",
-     "price": 1100.0,
+     "price": 1099.0,
      "held": false,
      "score": 34.8,
      "why": [
@@ -1647,7 +1689,7 @@
     "KRW-BSB": "2026-12-08T16:20+09:00",
     "KRW-DOS": "2026-12-09T01:31+09:00"
    },
-   "last_run": "2026-12-10T06:30+09:00",
+   "last_run": "2026-12-10T06:35+09:00",
    "enabled": true,
    "config": {
     "enabled": true,
@@ -2611,5 +2653,5 @@
    "v": 2
   }
  },
- "last_run": "2026-12-10T06:30+09:00"
+ "last_run": "2026-12-10T06:35+09:00"
 }
