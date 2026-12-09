@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T10:30+09:00",
+ "updated_at": "2026-12-09T10:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -2599,63 +2599,8 @@
    "name": "지케이싱크",
    "price": 8.57,
    "t": 1796764829997
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796757600000,
-   "dir": -1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 20,
-     "max": 25,
-     "txt": "4.8배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 0,
-     "max": 15,
-     "txt": "0.8"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "-4.17%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "-0.86%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-5.01%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "3,934만원"
-    }
-   ],
-   "hot": true,
-   "label": "급락 후보",
-   "market": "KRW-AZTEC",
-   "ticker": "AZTEC",
-   "name": "아즈텍",
-   "price": 11.5,
-   "t": 1796758281997
   }
  ],
- "new": [
-  "KRW-TRUST|score|-1|1796779200000",
-  "KRW-AXIS|pattern|SHORT_TOP|1796779200000"
- ],
+ "new": [],
  "listings": []
 }
