@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T16:13+09:00",
+ "updated_at": "2026-12-09T16:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1759,14 +1759,6 @@
    "t": 1796779231560
   }
  ],
- "new": [
-  "KRW-BTC|pattern|SURGE_START|1796799600000",
-  "KRW-XRP|score|1|1796800200000",
-  "KRW-XRP|pattern|SURGE_START|1796799600000",
-  "KRW-SOL|pattern|SURGE_START|1796799600000",
-  "KRW-NEAR|score|1|1796800200000",
-  "KRW-NEAR|score|1|1796799600000",
-  "KRW-DOGE|score|1|1796799600000"
- ],
+ "new": [],
  "listings": []
 }
