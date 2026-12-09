@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-09T11:10+09:00",
+ "updated_at": "2026-12-09T11:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796782200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +13.95% (≥8%)",
+    "거래량 3.7배 (≥3.5)",
+    "RSI 83.6 (≥78)"
+   ],
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 77.0,
+   "t": 1796782830418
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2864,10 +2881,7 @@
   }
  ],
  "new": [
-  "KRW-FF|pattern|SHORT_TOP|1796781600000",
-  "KRW-STABLE|score|-1|1796781600000",
-  "KRW-STABLE|pattern|CRASH_START|1796781600000",
-  "KRW-AHT|pattern|PANIC_BOTTOM|1796781600000"
+  "KRW-FF|pattern|SHORT_TOP|1796782200000"
  ],
  "listings": []
 }
