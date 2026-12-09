@@ -1,9 +1,182 @@
 {
- "updated_at": "2026-12-09T09:30+09:00",
+ "updated_at": "2026-12-09T09:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796776200000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 10,
+     "max": 25,
+     "txt": "2.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+2.00%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.36%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+7.34%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8.8억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-NMR",
+   "ticker": "NMR",
+   "name": "뉴메레르",
+   "price": 11170.0,
+   "t": 1796776830527
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796776200000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.2배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "-1.87%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-0.94%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-2.81%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "7,906만원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 1.05,
+   "t": 1796776830527
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796776200000,
+   "dir": 1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.9배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.4"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.64%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+5.12%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.72%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8.5억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-AXIS",
+   "ticker": "AXIS",
+   "name": "액시스로보틱스",
+   "price": 89.7,
+   "t": 1796776830527
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796776200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +13.94% (≥8%)",
+    "거래량 11.0배 (≥3.5)",
+    "RSI 92.3 (≥78)"
+   ],
+   "market": "KRW-AXIS",
+   "ticker": "AXIS",
+   "name": "액시스로보틱스",
+   "price": 89.7,
+   "t": 1796776830527
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1341,12 +1514,10 @@
   }
  ],
  "new": [
-  "KRW-ZETA|score|1|1796775600000",
-  "KRW-NMR|score|-1|1796775600000",
-  "KRW-AXIS|pattern|SHORT_TOP|1796775600000",
-  "KRW-USDS|score|-1|1796775600000",
-  "KRW-LINEA|score|1|1796775600000",
-  "KRW-SLX|score|-1|1796775600000"
+  "KRW-NMR|score|1|1796776200000",
+  "KRW-AHT|score|-1|1796776200000",
+  "KRW-AXIS|score|1|1796776200000",
+  "KRW-AXIS|pattern|SHORT_TOP|1796776200000"
  ],
  "listings": []
 }
