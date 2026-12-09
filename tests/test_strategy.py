@@ -1,0 +1,122 @@
+"""새 전략표: 조건 계산·배점·점수·엑셀 작성기 테스트."""
+import json
+import os
+import random
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import date, timedelta
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from engine import features as FT, strategy as SG  # noqa: E402
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+
+
+def walk(n, vol=0.03, seed=1, start=date(2024, 1, 1)):
+    random.seed(seed)
+    p, out = 100.0, []
+    for i in range(n):
+        o = p
+        p *= 1 + random.gauss(0.002, vol)
+        out.append(dict(t=start + timedelta(days=i), o=o, h=max(o, p) * 1.01, l=min(o, p) * 0.99, c=p, v=random.lognormvariate(10, 0.5)))
+    return out
+
+
+class TestFeatures(unittest.TestCase):
+    def test_breakout_and_support_break(self):
+        d = [dict(t=date(2024, 1, 1) + timedelta(days=i), o=100, h=101, l=99, c=100, v=1000) for i in range(60)]
+        d.append(dict(t=d[-1]["t"] + timedelta(days=1), o=100, h=112, l=100, c=110, v=3000))         # 거래량 3배 + 20일 고점 돌파
+        F = FT.daily_flags(d)
+        self.assertTrue(F["LB_BRK20"][-1])
+        d.append(dict(t=d[-1]["t"] + timedelta(days=1), o=100, h=100, l=90, c=91, v=2000))           # 20일 저점 이탈
+        self.assertTrue(FT.daily_flags(d)["LS_SUPPORT"][-1])
+
+    def test_short_series_safe(self):
+        for n in (1, 10, 40, 130):
+            FT.daily_flags(walk(n))
+            FT.m10_flags(walk(n))
+
+    def test_pullback_in_hot_market(self):
+        b = []
+        p = 100.0
+        for i in range(160):                                    # 24시간 꾸준히 상승 (+~20%)
+            o = p
+            p *= 1.0013
+            b.append(dict(t=i, o=o, h=p * 1.001, l=o * 0.999, c=p, v=100))
+        top = p
+        for k in range(4):                                       # EMA21 근처까지 눌림
+            o = p
+            p = top * (1 - 0.006 * (k + 1))
+            b.append(dict(t=160 + k, o=o, h=o, l=p * 0.995, c=p, v=100))
+        o = p
+        p = p * 1.02                                             # 다시 양봉
+        b.append(dict(t=165, o=o, h=p, l=o, c=p, v=150))
+        F = FT.m10_flags(b)
+        self.assertTrue(F["M_PULLBACK"][1][-1])
+        self.assertFalse(F["M_PULLBACK"][-1][-1])
+
+    def test_additive_vs_prob_or(self):
+        on = {"A": True, "B": True, "C": False}
+        self.assertEqual(FT.additive(on, {"A": 10, "B": 15, "C": 50}), 25)
+        g = {"A": "x", "B": "x", "C": "y"}
+        self.assertAlmostEqual(FT.prob_or(on, {"A": 10, "B": 15, "C": 50}, g), 17.5)        # 같은 그룹: 15 + 10×0.25
+
+
+class TestStrategy(unittest.TestCase):
+    def test_build_from_research_and_scores(self):
+        p = os.path.join(ROOT, "research", "result.json")
+        if not os.path.exists(p):
+            self.skipTest("연구 결과 없음")
+        with open(p, encoding="utf-8") as f:
+            S = SG.build(json.load(f))
+        tabs = {c["table"] for c in S["conds"]}
+        self.assertEqual(tabs, {"장기 매수", "장기 매도", "단기 상방", "단기 하방"})
+        self.assertTrue(all(c["verdict"] in ("핵심", "보조", "제외") for c in S["conds"]))
+        self.assertTrue(all((c["weight"] == 0) == (c["verdict"] == "제외") for c in S["conds"] if c["table"].startswith("장기")))
+        self.assertEqual(S["weights"]["M_PULLBACK|1"], SG.PULLBACK_W)
+        e = SG.long_eval(walk(300), None, None, S)
+        self.assertTrue(0 <= e["buy"] <= 100 and 0 <= e["sell"] <= 100)
+        self.assertAlmostEqual(e["buy"], min(100, sum(x["w"] for x in e["buy_on"])), places=1)
+        m = SG.m10_eval(walk(200, 0.005), S)
+        self.assertIn("up_on", m)
+
+    def test_shipped_strategy_json_matches_conditions(self):
+        S = SG.load(os.path.join(ROOT, "docs", "data", "strategy.json"))
+        codes = {c["code"].split("|")[0] for c in S["conds"]}
+        self.assertEqual(codes, set(FT.COND))                   # 조건을 바꾸면 python -m engine.strategy 로 다시 생성
+
+    def test_v2_judge(self):
+        from engine.run import v2_judge
+        th = dict(long=dict(buy_th=30, sell_th=20, short_daily_min=15), short=dict(up_th=55, down_th=17.6))
+        v = dict(long=dict(buy=35, sell=10, buy_on=[], sell_on=[]), short=dict(up=60, down=0, up_on=[], down_on=[]), daily_closed=10)
+        self.assertEqual([x[0] for x in v2_judge(v, th)], ["LBUY"])                  # 일봉 15 미만이라 단기 상방은 아님
+        v["daily_closed"] = 20
+        self.assertEqual([x[0] for x in v2_judge(v, th)], ["LBUY", "SUP"])
+
+
+class TestXlsxWriter(unittest.TestCase):
+    def test_js_writer_makes_valid_workbook(self):
+        try:
+            import openpyxl
+        except ImportError:
+            self.skipTest("openpyxl 없음")
+        js = os.path.join(ROOT, "docs", "xlsx.js")
+        out = os.path.join(tempfile.mkdtemp(), "t.xlsx")
+        code = f"""global.window=global;require({json.dumps(js)});const fs=require('fs');
+const b=XLSX.build([{{name:'장기 매수',widths:[5,20],rows:[['순위','조건'],[1,'20일 고점 돌파 <&>'],[2,null]]}},{{name:'안내',header:0,rows:[['a','b']]}}]);
+fs.writeFileSync({json.dumps(out)},Buffer.from(b));"""
+        try:
+            subprocess.run(["node", "-e", code], check=True, capture_output=True, timeout=30)
+        except (FileNotFoundError, subprocess.CalledProcessError) as e:
+            self.skipTest(f"node 실행 불가: {e}")
+        wb = openpyxl.load_workbook(out)
+        self.assertEqual(wb.sheetnames, ["장기 매수", "안내"])
+        ws = wb["장기 매수"]
+        self.assertEqual((ws["A1"].value, ws["B2"].value, ws["A2"].value), ("순위", "20일 고점 돌파 <&>", 1))
+        self.assertTrue(ws["A1"].font.b)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -162,7 +162,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
   <details class="card" id="pp_cfgbox"><summary id="pp_cfgsum">봇 설정 (사이버머니)</summary>
     <div class="set" style="grid-template-columns:1fr 150px">
       <span>봇 이름</span><input id="pp_name" maxlength="20">
-      <span>매매 모드</span><select id="pp_mode"><option value="long">1. 매집·장기투자</option><option value="short">2. 단기매매 (급등·급락)</option></select>
+      <span>매매 모드</span><select id="pp_mode"><option value="long">1. 매집·추세 올라타기 (일봉)</option><option value="short">2. 단기매매 (10분봉)</option></select>
     </div>
     <div class="k" id="pp_modehelp" style="margin:6px 0"></div>
     <label class="chk"><input type="checkbox" id="pp_on"> 봇 켜기 (끄면 새로 사고팔지 않음)</label>
@@ -282,7 +282,10 @@ function renderFav(){
         el("span",{},el("button",{class:"sm",onclick:()=>{showTab(2);btOpen(w.market)}},"📊 분석")," ",
           el("button",{class:"sm",onclick:()=>{watch.splice(i,1);render();autoSave()}},"삭제"))),
       el("div",{class:"row",style:"margin-top:4px"},el("div",{class:"num","data-m":w.market}),inp),holdBtn(w));
-    if(s&&s.score)card.append(el("div",{class:"row",style:"margin-top:6px;justify-content:flex-start;gap:8px"},el("span",{class:"verdict "+vclass(s.score.verdict)},s.score.verdict),
+    if(s&&s.v2){const j=v2Judge(s.v2);card.append(el("div",{class:"row",style:"margin-top:6px;justify-content:flex-start;gap:8px;flex-wrap:wrap"},
+      el("span",{class:"verdict "+j.lc},j.long),el("span",{class:"verdict "+j.sc},j.short),
+      el("span",{class:"k num"},`장기 매수 ${s.v2.long.buy} · 매도 ${s.v2.long.sell} · 10분 상방 ${s.v2.short.up} · 하방 ${s.v2.short.down}`)))}
+    else if(s&&s.score)card.append(el("div",{class:"row",style:"margin-top:6px;justify-content:flex-start;gap:8px"},el("span",{class:"verdict "+vclass(s.score.verdict)},s.score.verdict),
       el("span",{class:"k num"},`매수 ${s.score.buy} · 매도 ${s.score.sell}${s.score.conflict?" · ⚠ 기간 충돌":""}`)));
     if(t){
       card.append(el("div",{class:"grid num"},
@@ -318,7 +321,7 @@ function renderSig(){
     const mh=hits.filter(h=>h.market===w.market&&Date.now()-h.t<HIT_KEEP);
     if(mh.length)box.append(el("div",{style:"margin-top:6px"},el("span",{class:"k"},"특이 코인 "),...mh.map(chip),el("span",{class:"k"},ago(Math.max(...mh.map(h=>h.t))))));
     if(!c||c.error){box.append(el("div",{class:"k",style:"margin-top:6px"},analysisNote(w,c)));S.append(box);continue}
-    if(c.score)box.append(scoreBlock(c.score));
+    if(c.v2)box.append(v2Block(c.v2));else if(c.score)box.append(scoreBlock(c.score));
     box.append(recentBlock(c));
     S.append(box);
   }
@@ -326,6 +329,22 @@ function renderSig(){
 const REG={up:"상승 추세",down:"하락 추세",flat:"횡보"};
 const TFL={"1d":"일봉","10m":"10분봉","pos":"내 매수가"};
 function vclass(v){return v==="매수 우위"?"b":v==="매도 우위"?"s":""}
+function v2Judge(v){ // 새 전략표 점수 판정 (전략 설명 > 전략표)
+  const L=v.long,S=v.short,th=v.th||{long:{buy_th:30,sell_th:20,short_daily_min:15},short:{up_th:55,down_th:17.6}};
+  const long=L.buy>=th.long.buy_th&&L.buy>L.sell?"장기 매수 구간":L.sell>=th.long.sell_th&&L.sell>=L.buy?"장기 매도 구간":"장기 관망";
+  const short=S.up>=th.short.up_th&&S.up>S.down&&(v.daily_closed||0)>=th.long.short_daily_min?"단기 상방 진입":S.down>=th.short.down_th&&S.down>S.up?"단기 하방":"단기 중립";
+  return{long,short,lc:long.includes("매수")?"b":long.includes("매도")?"s":"",sc:short.includes("상방")?"b":short.includes("하방")?"s":"",th};
+}
+function v2Block(v){ // 장기 매수·매도 + 10분봉 상방·하방 점수 (조건 배점 합산)
+  const j=v2Judge(v),bar=(lb,x,col,th)=>el("div",{class:"sbar"},el("span",{class:"lb",style:"width:74px"},lb),el("span",{class:"tr"},el("span",{class:"fl",style:`display:block;width:${Math.min(100,x)}%;background:${col}`})),el("span",{class:"v num"},String(x)),el("span",{class:"k",style:"width:44px"},`기준 ${th}`));
+  const w=el("div",{style:"margin-top:8px"},el("div",{class:"row",style:"justify-content:flex-start;gap:6px;flex-wrap:wrap"},el("span",{class:"verdict "+j.lc},j.long),el("span",{class:"verdict "+j.sc},j.short)),
+    bar("장기 매수",v.long.buy,"var(--buy)",j.th.long.buy_th),bar("장기 매도",v.long.sell,"var(--sell)",j.th.long.sell_th),
+    bar("10분 상방",v.short.up,"var(--buy)",j.th.short.up_th),bar("10분 하방",v.short.down,"var(--sell)",j.th.short.down_th),
+    el("div",{class:"k"},`일봉 매수점수(전날까지) ${v.daily_closed??"-"} — 10분봉 상방 진입은 ${j.th.long.short_daily_min}점↑ 코인만${v.short.r24!=null?` · 24시간 ${v.short.r24>0?"+":""}${v.short.r24}%`:""}`));
+  const on=[...v.long.buy_on.map(x=>["장기 매수",x]),...v.long.sell_on.map(x=>["장기 매도",x]),...v.short.up_on.map(x=>["10분 상방",x]),...v.short.down_on.map(x=>["10분 하방",x])].filter(([,x])=>x.w>0);
+  w.append(on.length?el("details",{},el("summary",{},`켜진 조건 ${on.length}개 (배점 합산)`),...on.map(([t,x])=>el("div",{class:"sig"},el("span",{class:"tag "+(/매수|상방/.test(t)?"buy":"sell")},t),`${x.name} `,el("b",{},`${x.w}점`)))):el("div",{class:"k"},"켜진 조건이 없습니다."));
+  return w;
+}
 function scoreBlock(sc){ // 매수점수·매도점수 + 판정
   const bar=(lb,v,col)=>el("div",{class:"sbar"},el("span",{class:"lb"},lb),el("span",{class:"tr"},el("span",{class:"fl",style:`display:block;width:${v}%;background:${col}`})),el("span",{class:"v num"},String(v)));
   const w=el("div",{style:"margin-top:8px"},
@@ -340,7 +359,7 @@ function scoreBlock(sc){ // 매수점수·매도점수 + 판정
 }
 function recentBlock(c){ // 최근 3일 안에 실제 난 신호 (원문)
   const rs=c.recent||[];if(!rs.length)return el("div",{class:"k",style:"margin-top:6px"},"최근 3일 신호 없음 · "+stateLine(c.status));
-  return el("details",{},el("summary",{},`최근 3일 신호 기록 ${rs.length}개`),
+  return el("details",{},el("summary",{},`기존 규칙 신호 기록 ${rs.length}개 (참고)`),
     ...rs.map(e=>el("div",{class:"sig"},el("span",{class:"tag "+(e.side==="BUY"?"buy":"sell")},e.side==="BUY"?"매수":"매도"),`${e.name} `,el("span",{class:"k"},`기본 ${e.base}점`),
       el("small",{},`${e.date} · ${STAGE[e.stage]||""} — ${e.text}`))),el("div",{class:"k",style:"margin-top:4px"},stateLine(c.status)));
 }
@@ -761,14 +780,18 @@ function btEvents(){
 // ---------- 5. 모의투자 봇 여러 개 (엔진이 10분마다 판단 → paper.json, 설정 → paper_config.json)
 let paperDoc=null,paperCfg=null,ppSel=ls.get("ppsel")||"bot1",ppReset=0,ppDel=0;
 const won=v=>v==null?"-":Math.abs(v)>=1e8?`${(v/1e8).toFixed(2)}억`:Math.abs(v)>=1e4?`${Math.round(v/1e4).toLocaleString("ko-KR")}만`:`${Math.round(v).toLocaleString("ko-KR")}`;
-const PP_MODES={long:"매집·장기투자",short:"단기매매(급등·급락)"};
-const PP_BASE={enabled:true,allow_short:false,initial_cash:10000000,pos_pct:20,max_pos:5,stop_loss:5,take_profit:12,trail:4,max_hold_days:14,buy_score:65,sell_score:40};
-const PP_DEFS={long:{...PP_BASE},short:{...PP_BASE,pos_pct:10,stop_loss:5,take_profit:10,trail:3,max_hold_days:2,buy_score:70,sell_score:40}};
-const PP_HELP={long:"일봉 예측(3일 상승 확률)과 매수·매도 신호 점수로 판단. 즐겨찾기 중심으로 모아 가며 오래 보유 (기본 손절 −5%·익절 +12%·최대 14일).",
-  short:"10분봉 급등·급락 신호 위주. 최근 20분 안에 매수 신호(횡보 후 급등 돌파·급등 가속·투매 소진)가 뜬 코인을 사고, 손절 −5%·익절 +10%, 10분봉 매도 신호가 뜨거나 2일이 지나면 정리."};
-const PP_FIELDS=[["initial_cash","투자금(시작 금액, 원)"],["pos_pct","1회 매수 비중(총자산 %)"],["max_pos","최대 보유 코인 수"],["stop_loss","손절(%)"],["take_profit","익절(%)"],["trail","수익 보호: 최고가 대비 되밀림(%)"],["max_hold_days","최대 보유 기간(일, 소수 가능)"],["buy_score","매수 점수 기준(50~100)"],["sell_score","매도 점수 기준(0~60)"]];
+const PP_MODES={long:"매집·추세 올라타기",short:"단기매매(10분봉)"};
+const PP_BASE={enabled:true,allow_short:false,initial_cash:10000000,pos_pct:20,max_pos:5,stop_loss:20,take_profit:0,trail:15,max_hold_days:120,buy_score:30,sell_score:20,daily_min:15,v:2};
+const PP_DEFS={long:{...PP_BASE},short:{...PP_BASE,pos_pct:10,stop_loss:5,take_profit:0,trail:5,max_hold_days:0.5,buy_score:55,sell_score:17.6}};
+const PP_HELP={long:"일봉·4시간봉 조건 점수(전략표 '장기 매수·매도' 배점 합산). 매수점수가 기준 이상이고 매도점수보다 높으면 한 코인 몫을 3번에 나눠 매집(추가 매수는 하루 뒤, 5%↓ 또는 점수 +10). 매도점수가 기준 이상이면 정리. 손절은 평균가 −20%, 수익 중 최고가 대비 −15% 되밀리면 정리. 후보 = 즐겨찾기 + 거래대금 상위 20 + 특이 코인.",
+  short:"10분봉 상방 점수(전략표 '단기 상방')가 기준 이상이고, 전날까지 일봉 매수점수가 '일봉 최소' 이상인 코인(추세가 살아 있는 코인)만 삼. 연구 결과 10분봉 상승 신호만 보고 사면 평균 손해였고, 일봉 추세가 받쳐 줄 때만 이익이었습니다. 손절 −5%, +5% 넘은 뒤 최고점 대비 −5% 되밀리면 정리, 최대 12시간. 하방 점수가 기준 이상이면 정리(진입 30분 안엔 하방 조건 2개↑일 때만). 숏 허용 시 하방 점수로 숏."};
+const PP_FIELDS=[["initial_cash","투자금(시작 금액, 원)"],["pos_pct","한 코인 몫(총자산 %, 장기는 3번에 나눠 매수)"],["max_pos","최대 보유 코인 수"],["stop_loss","손절(평균가 대비 %)"],["take_profit","익절(%, 0 = 끔 · 추적 손절 사용)"],["trail","추적 손절: 최고가 대비 되밀림(%)"],["max_hold_days","최대 보유 기간(일, 소수 가능)"],["buy_score","매수(상방) 점수 기준"],["sell_score","매도(하방) 점수 기준"],["daily_min","단기: 일봉 매수점수 최소"]];
 function ppMigrate(d){if(!d)return null;if(d.bots)return d;return{bots:{bot1:d},order:["bot1"],last_run:d.last_run}} // 예전(봇 하나) 형식
-function ppBots(){ // 설정 목록: paper_config.json → 없으면 상태에 저장된 설정 → 기본 봇 1
+const PP_STRAT=["stop_loss","take_profit","trail","max_hold_days","buy_score","sell_score","daily_min"];
+function ppV2(b){ // 예전 설정(v<2): 점수 방식이 바뀌어 기준값은 새 기본값으로 (엔진도 같은 규칙)
+  if(b.v===2)return b;const d=PP_DEFS[b.mode||"long"],o={...b,v:2};for(const k of PP_STRAT)o[k]=d[k];return o}
+function ppBots(){return ppBots0().map(ppV2)}
+function ppBots0(){ // 설정 목록: paper_config.json → 없으면 상태에 저장된 설정 → 기본 봇 1
   if(paperCfg&&Array.isArray(paperCfg.bots)&&paperCfg.bots.length)return paperCfg.bots;
   if(paperCfg&&!paperCfg.bots&&Object.keys(paperCfg).length)return[{id:"bot1",name:"봇 1",mode:"long",...paperCfg}];
   const d=paperDoc;if(d&&d.bots)return(d.order||Object.keys(d.bots)).filter(id=>d.bots[id]).map(id=>({id,name:"봇 1",mode:"long",...(d.bots[id].config||{})}));
@@ -834,12 +857,13 @@ function renderPaper(){
   B.append(tc);
   // 후보
   const cs=(P.candidates||[]).slice(0,12);
-  B.append(el("h2",{},"봇이 보고 있는 코인 ",el("span",{class:"k"},`매수 ${cfg.buy_score}점↑ · 매도 ${cfg.sell_score}점↓`)));
+  const sh=cfg.mode==="short";
+  B.append(el("h2",{},"봇이 보고 있는 코인 ",el("span",{class:"k"},sh?`상방 ${cfg.buy_score}↑(일봉 ${cfg.daily_min}↑) · 하방 ${cfg.sell_score}↑`:`매수 ${cfg.buy_score}↑ · 매도 ${cfg.sell_score}↑`)));
   const cc=el("div",{class:"card"});
-  if(!cs.length)cc.append(el("div",{class:"k"},"후보 없음 (즐겨찾기·최근 특이 코인이 후보가 됩니다)"));
-  for(const c of cs){const sc=c.score;
+  if(!cs.length)cc.append(el("div",{class:"k"},"후보 없음 (즐겨찾기·거래대금 상위·최근 특이 코인이 후보가 됩니다)"));
+  for(const c of cs){const sc=c.score,ok=sc!=null&&c.buy>=cfg.buy_score&&c.buy>c.sell&&(!sh||(c.daily||0)>=cfg.daily_min),bad=sc!=null&&c.sell>=cfg.sell_score&&c.sell>=c.buy;
     cc.append(el("details",{class:"hit"},el("summary",{style:"display:flex;justify-content:space-between;color:var(--tx)"},
-      el("span",{},(c.held?"💼 ":"")+c.name),el("b",{class:sc==null?"k":sc>=cfg.buy_score?"pu":sc<=cfg.sell_score?"pd":""},sc==null?"분석 불가":`${Math.round(sc)}점`)),
+      el("span",{},(c.held?"💼 ":"")+c.name),sc==null?el("b",{class:"k"},"분석 불가"):el("span",{class:"num"},el("b",{class:ok?"pu":""},`${sh?"상":"매"} ${Math.round(c.buy)}`),el("span",{class:"k"}," · "),el("b",{class:bad?"pd":""},`${sh?"하":"도"} ${Math.round(c.sell)}`),sh?el("span",{class:"k"},` · 일 ${Math.round(c.daily||0)}`):"")),
       el("ul",{class:"why"},...(c.why||[]).map(x=>el("li",{},x)))))}
   B.append(cc);
 }
@@ -900,7 +924,7 @@ async function ppWrite(bots,msg,note){ // 전체 봇 설정 저장 → 엔진이
 }
 function ppCollect(reset){
   const bots=ppBots().map(b=>({...b})),i=bots.findIndex(b=>b.id===ppSel),b=bots[i],P=paperDoc&&paperDoc.bots[ppSel];
-  b.name=($("pp_name").value.trim()||b.name).slice(0,20);b.mode=$("pp_mode").value;b.enabled=$("pp_on").checked;b.allow_short=$("pp_short").checked;
+  b.name=($("pp_name").value.trim()||b.name).slice(0,20);b.mode=$("pp_mode").value;b.enabled=$("pp_on").checked;b.allow_short=$("pp_short").checked;b.v=2;
   for(const [k] of PP_FIELDS){const v=parseFloat($("pp_"+k).value.replace(/,/g,""));if(isFinite(v))b[k]=v}
   if(reset)b.reset_id=String(Date.now());else b.reset_id=String(b.reset_id||(P&&P.reset_id)||"init");
   return{bots,b,P};
@@ -940,6 +964,16 @@ async function exportFile(name,mime,text){
     if(!IN_APP)return`${name} 다운로드했습니다.`}catch(e){}
   try{await navigator.clipboard.writeText(text);return"파일 저장이 안 돼 클립보드에 복사했습니다."}catch(e){return"내보내기에 실패했습니다."}
 }
+async function exportBinary(name,mime,bytes){ // 엑셀 등 바이너리 파일 (전략 설명 화면에서 호출)
+  const C=window.Capacitor,FS=C&&C.Plugins&&C.Plugins.Filesystem,SH=C&&C.Plugins&&C.Plugins.Share;
+  if(FS&&SH&&IN_APP){try{let bin="";for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+      const r=await FS.writeFile({path:name,data:btoa(bin),directory:"CACHE"});
+      await SH.share({title:name,dialogTitle:"전략표 저장·공유",files:[r.uri]});return"공유 창에서 '내 파일'·드라이브·카톡 등을 고르세요."}
+    catch(e){if(/cancel/i.test(e&&e.message||""))return"취소했습니다."}}
+  try{const u=URL.createObjectURL(new Blob([bytes],{type:mime})),a=el("a",{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return`${name} 다운로드했습니다.`}
+  catch(e){return"내보내기에 실패했습니다."}
+}
+window.exportBinary=exportBinary;
 async function ppExport(kind){
   const bots=ppBots(),b=bots.find(x=>x.id===ppSel),d=new Date(Date.now()+KST).toISOString().slice(0,10).replace(/-/g,"");
   const safe=s=>String(s).replace(/[^\w가-힣]+/g,"_");let r;

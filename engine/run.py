@@ -3,11 +3,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import time
 from datetime import date, datetime, timedelta, timezone
 
 from . import upbit, derivs, macro, targets, notify, net, movers, paper, backtest
 from .rules import Ctx, evaluate, status, fmt
 from . import catalog
+from . import strategy
 from . import indicators as ind
 
 KST = timezone(timedelta(hours=9))
@@ -120,8 +122,87 @@ def analyze_coin(entry, markets_by_id, candles, price, dv, macro_info, today_utc
                 target=tgt, recent=rules_state, deriv_source=(dv or {}).get("source"), _sigs=sigs)
 
 
-def run_paper(a, now, coins, hits, all_t, prices, by_id):
-    """모든 모의투자 봇 실행. paper.json = {bots: {id: 상태}, cache: 공유 분석, order: [...]}"""
+class MarketData:
+    """봇·즐겨찾기 점수용 시세 (한 번 실행 안에서는 코인별로 한 번만 받음). cache: 날짜별 '전날까지 일봉 매수점수' 저장소."""
+
+    def __init__(self, now, cache=None, S=None, fetch_daily=None, fetch_minutes=None):
+        self.now, self.cache, self.S = now, cache if cache is not None else {}, S or strategy.load()
+        self._fd = fetch_daily or (lambda m: upbit.fetch_daily(m, 200))
+        self._fm = fetch_minutes or upbit.fetch_minutes
+        self._d, self._h4, self._m10 = {}, {}, {}
+
+    def daily(self, m):
+        if m not in self._d:
+            time.sleep(0.1)                     # 업비트 시세 요청 한도 여유
+            self._d[m] = self._fd(m) or []
+        return self._d[m]
+
+    def btc(self):
+        return self.daily("KRW-BTC")
+
+    def h4(self, m):
+        if m not in self._h4:
+            bars = movers.to_bars(self._fm(m, 240, 200))
+            for b in bars:
+                b["d"] = datetime.fromtimestamp(b["t"], timezone.utc).date()
+            self._h4[m] = bars
+        return self._h4[m]
+
+    def m10(self, m):
+        if m not in self._m10:
+            bars = movers.to_bars(self._fm(m, 10, 200))
+            ts = self.now.timestamp()
+            self._m10[m] = [b for b in bars if b["t"] + 600 <= ts]          # 마감된 봉만
+        return self._m10[m]
+
+    def daily_closed_score(self, m):
+        today = str(self.now.date())
+        c = self.cache.get(m)
+        if c and c.get("date") == today and c.get("v") == 3:
+            return c["buy"]
+        d = upbit.closed_only(self.daily(m), self.now.date())
+        h4 = [b for b in self.h4(m) if b["d"] < self.now.date()]
+        e = strategy.long_eval(d, h4, upbit.closed_only(self.btc(), self.now.date()), self.S)
+        self.cache[m] = dict(date=today, v=3, buy=e["buy"], sell=e["sell"])
+        return e["buy"]
+
+
+def v2_judge(v, th):
+    L, S = v["long"], v["short"]
+    out = []
+    if L["buy"] >= th["long"]["buy_th"] and L["buy"] > L["sell"]:
+        out.append(("LBUY", 24, f"장기 매수 구간: 매수점수 {L['buy']:g} (매도 {L['sell']:g})", L["buy_on"]))
+    if L["sell"] >= th["long"]["sell_th"] and L["sell"] >= L["buy"]:
+        out.append(("LSELL", 24, f"장기 매도 구간: 매도점수 {L['sell']:g} (매수 {L['buy']:g})", L["sell_on"]))
+    if S["up"] >= th["short"]["up_th"] and S["up"] > S["down"] and v.get("daily_closed", 0) >= th["long"]["short_daily_min"]:
+        out.append(("SUP", 2, f"단기 상방 진입 조건: 10분봉 상방 {S['up']:g} · 일봉 매수점수 {v['daily_closed']:g}", S["up_on"]))
+    if S["down"] >= th["short"]["down_th"] and S["down"] > S["up"]:
+        out.append(("SDN", 2, f"단기 하방: 10분봉 하방 {S['down']:g}", S["down_on"]))
+    return out
+
+
+def v2_alerts(results, sent, now, a):
+    """즐겨찾기 코인이 새 전략표 기준(장기 매수·매도 / 단기 상방·하방)에 들어오면 알림 (장기 하루 1번, 단기 2시간 1번)."""
+    msgs = []
+    for r in results:
+        v = r.get("v2")
+        if not v:
+            continue
+        for lv, ttl, text, on in v2_judge(v, v["th"]):
+            k = f"V2|{r['market']}|{lv}"
+            t = sent.get(k)
+            if t and now - datetime.fromisoformat(t) < timedelta(hours=ttl):
+                continue
+            sent[k] = now.isoformat()
+            names = ", ".join(f"{x['name']}({x['w']:g})" for x in on if x["w"] > 0)
+            msgs.append(f"{r['name']} — {text}\n  {names}")
+    if msgs and not a.no_notify:
+        notify.send(f"즐겨찾기 전략 신호 {len(msgs)}건", "\n\n".join(msgs), 3)
+    return msgs
+
+
+def run_paper(a, now, coins, hits, all_t, prices, by_id, md=None):
+    """모든 모의투자 봇 실행. paper.json = {bots: {id: 상태}, cache: 공유 일봉 점수, order: [...]}"""
     cfgs = paper.configs(load(os.path.join(a.data, "paper_config.json"), {}))
     p_path = os.path.join(a.data, "paper.json")
     doc = paper.migrate(load(p_path, None))
@@ -130,9 +211,9 @@ def run_paper(a, now, coins, hits, all_t, prices, by_id):
         if px.get(m) is None and isinstance(v, (int, float)):
             px[m] = v
     names = {m: (i.get("korean") or m) for m, i in by_id.items()}
-    y = now.date() - timedelta(days=1)
-    analyze = lambda m: backtest.run(m, str(y - timedelta(days=364)), str(y), names.get(m), today=now.date())  # noqa: E731
-    cache = {m: v for m, v in doc.get("cache", {}).items() if v.get("date") == str(now.date())}   # 오늘 것만 유지
+    cache = {m: v for m, v in doc.get("cache", {}).items() if v.get("date") == str(now.date()) and v.get("v") == 3}   # 오늘 것만 유지
+    md = md or MarketData(now, cache)
+    md.cache = cache if md.cache is None else md.cache
     watch = [c["market"] for c in coins]
     bots, all_trades = {}, []
     for cfg in cfgs:
@@ -141,11 +222,11 @@ def run_paper(a, now, coins, hits, all_t, prices, by_id):
             st = paper.fresh_state(cfg, now)
         st.pop("cache", None)
         try:
-            all_trades += paper.step(cfg, st, now, watch, hits, px, names, analyze, cache)
+            all_trades += paper.step(cfg, st, now, watch, hits, px, names, md, all_t, md.S)
         except Exception as ex:  # noqa: 봇 하나가 실패해도 다른 봇은 계속
             net.LOG.append(f"모의투자 봇({cfg['name']}) 오류: {type(ex).__name__}: {ex}")
         bots[cfg["id"]] = st
-    doc = dict(bots=bots, order=[c["id"] for c in cfgs], cache=cache, last_run=now.astimezone(KST).isoformat(timespec="minutes"))
+    doc = dict(bots=bots, order=[c["id"] for c in cfgs], cache=md.cache, last_run=now.astimezone(KST).isoformat(timespec="minutes"))
     save(p_path, doc)
     write_trade_csvs(a.data, cfgs, bots)
     if all_trades and not a.no_notify:
@@ -259,9 +340,22 @@ def main(argv=None):
               hits=sorted(keep.values(), key=lambda h: h["t"], reverse=True), new=[movers.hit_key(h) for h in new_hits],
               listings=listings)
     save(mv_path, mv)
+    # 즐겨찾기 코인: 새 전략표 점수 (장기 매수·매도 + 10분봉 상방·하방)
+    p_doc = paper.migrate(load(os.path.join(a.data, "paper.json"), None))
+    md = MarketData(now, {m: v for m, v in p_doc.get("cache", {}).items() if v.get("date") == str(now.date()) and v.get("v") == 3})
+    for r in results:
+        if r.get("error"):
+            continue
+        try:
+            m = r["market"]
+            r["v2"] = dict(long=strategy.long_eval(md.daily(m), md.h4(m), md.btc(), md.S), short=strategy.m10_eval(md.m10(m), md.S),
+                           daily_closed=md.daily_closed_score(m), th=dict(long=md.S["long"], short=md.S["short"]))
+        except Exception as ex:  # noqa
+            net.LOG.append(f"전략 점수 계산 실패({r['market']}): {type(ex).__name__}")
+    v2_alerts(results, sent, now, a)
     # 모의투자 봇 (실패해도 신호 저장은 계속)
     try:
-        run_paper(a, now, coins, mv["hits"], all_t, prices, by_id)
+        run_paper(a, now, coins, mv["hits"], all_t, prices, by_id, md)
     except Exception as ex:  # noqa
         net.LOG.append(f"모의투자 봇 오류: {type(ex).__name__}: {ex}")
     # 오래된 키 정리
