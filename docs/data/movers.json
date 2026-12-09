@@ -1,9 +1,149 @@
 {
- "updated_at": "2026-12-10T07:00+09:00",
+ "updated_at": "2026-12-10T07:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796853600000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "5.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+4.53%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+3.98%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+4.27%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "2.7억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-KAT",
+   "ticker": "KAT",
+   "name": "카타나",
+   "price": 3.92,
+   "t": 1796854231847
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796853600000,
+   "dir": 1,
+   "label": "SURGE_START",
+   "conds": [
+    "변동성 수축(BB폭 하위25%)",
+    "48봉(8시간) 최고가 돌파 (3.86 → 3.92)",
+    "12봉(2시간) 상승률 +13.62% (<15%)",
+    "거래량 4.2배 (≥3.0)",
+    "양봉 몸통비율 0.81 (≥0.65)"
+   ],
+   "market": "KRW-KAT",
+   "ticker": "KAT",
+   "name": "카타나",
+   "price": 3.92,
+   "t": 1796854231847
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796853600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +13.62% (≥8%)",
+    "거래량 4.2배 (≥3.5)",
+    "RSI 83.1 (≥78)"
+   ],
+   "market": "KRW-KAT",
+   "ticker": "KAT",
+   "name": "카타나",
+   "price": 3.92,
+   "t": 1796854231847
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796853600000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "8.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 20,
+     "max": 25,
+     "txt": "+1.79%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.63%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.95%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "6,177만원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-CP",
+   "ticker": "CP",
+   "name": "클러스터프로토콜",
+   "price": 6.25,
+   "t": 1796854231847
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -455,6 +595,11 @@
    "t": 1796833234894
   }
  ],
- "new": [],
+ "new": [
+  "KRW-KAT|score|1|1796853600000",
+  "KRW-KAT|pattern|SURGE_START|1796853600000",
+  "KRW-KAT|pattern|SHORT_TOP|1796853600000",
+  "KRW-CP|score|1|1796853600000"
+ ],
  "listings": []
 }
