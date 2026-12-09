@@ -1,9 +1,94 @@
 {
- "updated_at": "2026-12-09T11:30+09:00",
+ "updated_at": "2026-12-09T11:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796783400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (63,655,000 → 63,517,000)",
+    "거래량 3.3배 (≥3.0)",
+    "음봉 몸통비율 0.73 (≥0.65)"
+   ],
+   "market": "KRW-BTC",
+   "ticker": "BTC",
+   "name": "비트코인",
+   "price": 63555000.0,
+   "t": 1796784032859
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796783400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (1,063 → 1,060)",
+    "거래량 5.7배 (≥3.0)",
+    "음봉 몸통비율 0.80 (≥0.65)"
+   ],
+   "market": "KRW-XRP",
+   "ticker": "XRP",
+   "name": "엑스알피(리플)",
+   "price": 1060.0,
+   "t": 1796784032859
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796783400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (1,920,000 → 1,912,000)",
+    "거래량 3.5배 (≥3.0)",
+    "음봉 몸통비율 0.75 (≥0.65)"
+   ],
+   "market": "KRW-ETH",
+   "ticker": "ETH",
+   "name": "이더리움",
+   "price": 1912000.0,
+   "t": 1796784032859
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796783400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (80,300 → 80,000)",
+    "거래량 3.1배 (≥3.0)",
+    "음봉 몸통비율 0.78 (≥0.65)"
+   ],
+   "market": "KRW-SOL",
+   "ticker": "SOL",
+   "name": "솔라나",
+   "price": 80000.0,
+   "t": 1796784032859
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796783400000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (3,905 → 3,891)",
+    "거래량 3.6배 (≥3.0)",
+    "음봉 몸통비율 0.75 (≥0.65)"
+   ],
+   "market": "KRW-NEAR",
+   "ticker": "NEAR",
+   "name": "니어프로토콜",
+   "price": 3893.0,
+   "t": 1796784032859
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2880,6 +2965,12 @@
    "t": 1796764829997
   }
  ],
- "new": [],
+ "new": [
+  "KRW-BTC|pattern|CRASH_START|1796783400000",
+  "KRW-XRP|pattern|CRASH_START|1796783400000",
+  "KRW-ETH|pattern|CRASH_START|1796783400000",
+  "KRW-SOL|pattern|CRASH_START|1796783400000",
+  "KRW-NEAR|pattern|CRASH_START|1796783400000"
+ ],
  "listings": []
 }

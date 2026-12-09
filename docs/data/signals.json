@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-09T11:30+09:00",
+ "updated_at": "2026-12-09T11:40+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
    "달러지수(5일)": {
-    "score": 0.11,
-    "note": "-0.11%"
+    "score": 0.1,
+    "note": "-0.10%"
    },
    "미국10년물(5일)": {
     "score": 0.2,
@@ -27,7 +27,7 @@
    },
    "김치프리미엄": {
     "score": 0.0,
-    "note": "-0.21%"
+    "note": "+0.44%"
    }
   }
  },
@@ -38,7 +38,7 @@
    "name": "비트코인",
    "ticker": "BTC",
    "buy_price": 88180264,
-   "price": 63758000.0,
+   "price": 63589000.0,
    "status": {
     "close": 63791000.0,
     "date": "2026-12-08",
@@ -146,14 +146,27 @@
    "new_signals": [],
    "score": {
     "buy": 34,
-    "sell": 0,
-    "verdict": "매수 우위",
+    "sell": 39,
+    "verdict": "혼조 (관망)",
     "regime": "down",
-    "conflict": false,
+    "conflict": true,
     "lean": {
-     "일봉": "BUY"
+     "일봉": "BUY",
+     "단기(10분)": "SELL"
     },
     "signals": [
+     {
+      "code": "S_CRASH",
+      "name": "거래량 동반 저점 붕괴 (10분)",
+      "side": "SELL",
+      "group": "단기 급락",
+      "tf": "10m",
+      "score": 39,
+      "base": 56,
+      "tfw": 0.6,
+      "decay": 1.0,
+      "regime_w": 1.15
+     },
      {
       "code": "B_CAPITULATION",
       "name": "투매 후 매도세 소진",
@@ -174,7 +187,7 @@
    "name": "엑스알피(리플)",
    "ticker": "XRP",
    "buy_price": 1269,
-   "price": 1063.0,
+   "price": 1060.0,
    "status": {
     "close": 1064.0,
     "date": "2026-12-08",
@@ -228,7 +241,7 @@
     {
      "rule_id": 1,
      "side": "SELL",
-     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -16.2% — 손절 기준 -5% 도달 (현재가 1,063)",
+     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -16.5% — 손절 기준 -5% 도달 (현재가 1,060)",
      "key": "1|stop|1269",
      "ttl_hours": 8760,
      "stage": "price",
@@ -296,7 +309,7 @@
      "side": "SELL",
      "date": "2026-12-09",
      "stage": "price",
-     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -16.2% — 손절 기준 -5% 도달 (현재가 1,063)",
+     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -16.5% — 손절 기준 -5% 도달 (현재가 1,060)",
      "name": "내 손절선 도달",
      "base": 88,
      "age_days": 0
@@ -326,12 +339,13 @@
    "new_signals": [],
    "score": {
     "buy": 34,
-    "sell": 92,
+    "sell": 95,
     "verdict": "매도 우위",
     "regime": "down",
     "conflict": false,
     "lean": {
-     "일봉": "SELL"
+     "일봉": "SELL",
+     "단기(10분)": "SELL"
     },
     "signals": [
      {
@@ -345,6 +359,18 @@
       "tfw": 1.0,
       "decay": 1.0,
       "regime_w": 1.0
+     },
+     {
+      "code": "S_CRASH",
+      "name": "거래량 동반 저점 붕괴 (10분)",
+      "side": "SELL",
+      "group": "단기 급락",
+      "tf": "10m",
+      "score": 39,
+      "base": 56,
+      "tfw": 0.6,
+      "decay": 1.0,
+      "regime_w": 1.15
      },
      {
       "code": "S_EXHAUST",
@@ -378,7 +404,7 @@
    "name": "이더리움",
    "ticker": "ETH",
    "buy_price": 2200000,
-   "price": 1919000.0,
+   "price": 1911000.0,
    "status": {
     "close": 1928000.0,
     "date": "2026-12-08",
@@ -408,7 +434,7 @@
     {
      "rule_id": 1,
      "side": "SELL",
-     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -12.8% — 손절 기준 -5% 도달 (현재가 1,919,000)",
+     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -13.1% — 손절 기준 -5% 도달 (현재가 1,911,000)",
      "key": "1|stop|2200000",
      "ttl_hours": 8760,
      "stage": "price",
@@ -476,7 +502,7 @@
      "side": "SELL",
      "date": "2026-12-09",
      "stage": "price",
-     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -12.8% — 손절 기준 -5% 도달 (현재가 1,919,000)",
+     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -13.1% — 손절 기준 -5% 도달 (현재가 1,911,000)",
      "name": "내 손절선 도달",
      "base": 88,
      "age_days": 0
@@ -496,12 +522,13 @@
    "new_signals": [],
    "score": {
     "buy": 34,
-    "sell": 88,
+    "sell": 93,
     "verdict": "매도 우위",
     "regime": "down",
     "conflict": false,
     "lean": {
-     "일봉": "SELL"
+     "일봉": "SELL",
+     "단기(10분)": "SELL"
     },
     "signals": [
      {
@@ -515,6 +542,18 @@
       "tfw": 1.0,
       "decay": 1.0,
       "regime_w": 1.0
+     },
+     {
+      "code": "S_CRASH",
+      "name": "거래량 동반 저점 붕괴 (10분)",
+      "side": "SELL",
+      "group": "단기 급락",
+      "tf": "10m",
+      "score": 39,
+      "base": 56,
+      "tfw": 0.6,
+      "decay": 1.0,
+      "regime_w": 1.15
      },
      {
       "code": "B_CAPITULATION",
@@ -536,7 +575,7 @@
    "name": "오원익스체인지",
    "ticker": "O",
    "buy_price": null,
-   "price": 1152.0,
+   "price": 1153.0,
    "status": {
     "close": 1157.0,
     "date": "2026-12-08",
