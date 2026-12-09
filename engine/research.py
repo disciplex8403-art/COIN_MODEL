@@ -1,0 +1,484 @@
+"""전략 검증 연구 (GitHub Actions 에서 실행: python -m engine.research --out research).
+
+1) 조건별 적중률: 장기(일봉·4시간봉, 14일 뒤) / 단기(10분봉, 60분 뒤). 같은 날 전체 코인 평균을 뺀 '초과 수익'도 함께.
+2) 점수 방식 비교: (1) 조건 점수 합산  vs  (2) 현재 방식(그룹 안 최댓값+25%, 그룹끼리 확률 결합).
+   같은 조건·같은 강도로 앞 65% 기간에서 강도를 정하고, 뒤 35% 기간(본 적 없는 기간)에서 성적을 잰다 (워크포워드).
+3) 전략 모의 실행: 장기 분할 매집 / 단기 10분봉 진입(손절·익절·시간 청산).
+4) 사례: 2026-12-08~10 큰 장(카타나·인튜이션·제타체인 등)에서 새 점수가 어떻게 나왔는지.
+결과: <out>/result.json, <out>/REPORT.md
+"""
+from __future__ import annotations
+import argparse
+import json
+import os
+import statistics as stt
+import time
+from datetime import date, datetime, timedelta, timezone
+
+from . import upbit, net, features as FT
+
+STABLE = {"USDT", "USDC", "USDS", "USD1", "DAI", "TUSD", "PYUSD", "USDE"}
+KST = timezone(timedelta(hours=9))
+H_LONG = 14
+COST = 0.3            # 왕복 수수료+미끄러짐 (%)
+W_LONG = 3            # 장기 조건은 최근 3일 안에 났으면 '활성'
+W_SHORT = 1
+
+
+def fetch_minutes_range(market, unit, total):
+    out, to = {}, None
+    while len(out) < total:
+        p = {"market": market, "count": 200}
+        if to:
+            p["to"] = to
+        page = net.get_json(f"{upbit.BASE}/candles/minutes/{unit}", p)
+        if not page:
+            break
+        for c in page:
+            out[c["candle_date_time_utc"]] = c
+        to = page[-1]["candle_date_time_utc"]
+        if len(page) < 200:
+            break
+        time.sleep(0.11)
+    bars = []
+    for k in sorted(out):
+        c = out[k]
+        t = datetime.fromisoformat(k).replace(tzinfo=timezone.utc)
+        bars.append(dict(t=int(t.timestamp()), d=t.date(), o=c["opening_price"], h=c["high_price"], l=c["low_price"], c=c["trade_price"],
+                         v=c["candle_acc_trade_volume"], val=c.get("candle_acc_trade_price") or 0))
+    return bars
+
+
+def universe(n=40):
+    tk = upbit.fetch_all_tickers() or []
+    tk = [t for t in tk if t["market"].startswith("KRW-") and t["market"].split("-")[1] not in STABLE]
+    tk.sort(key=lambda t: -(t.get("acc_trade_price_24h") or 0))
+    return [t["market"] for t in tk[:n]]
+
+
+def cached(path, fn):
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f, object_hook=_dec)
+    v = fn()
+    with open(path, "w") as f:
+        json.dump(v, f, default=str)
+    return v
+
+
+def _dec(o):
+    for k in ("t", "d"):
+        if k in o and isinstance(o[k], str) and len(o[k]) == 10:
+            o[k] = date.fromisoformat(o[k])
+    return o
+
+
+def pct(a, b):
+    return (a / b - 1) * 100 if b else 0.0
+
+
+def rate(xs):
+    return round(100 * sum(xs) / len(xs), 1) if xs else None
+
+
+def avg(xs):
+    return round(sum(xs) / len(xs), 2) if xs else None
+
+
+def spearman(x, y):
+    n = len(x)
+    if n < 30:
+        return None
+
+    def rk(a):
+        o = sorted(range(n), key=lambda i: a[i])
+        r = [0.0] * n
+        i = 0
+        while i < n:
+            j = i
+            while j + 1 < n and a[o[j + 1]] == a[o[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                r[o[k]] = (i + j) / 2
+            i = j + 1
+        return r
+    rx, ry = rk(x), rk(y)
+    mx, my = sum(rx) / n, sum(ry) / n
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    den = (sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry)) ** 0.5
+    return round(num / den, 3) if den else None
+
+
+# ───────────────────────── 장기
+def long_rows(data, btc):
+    """코인-날짜별 행: 조건 플래그(발생일 기준), 활성(최근 3일) 플래그, 14일·30일 뒤 수익률."""
+    rows = []
+    for m, (d, h4) in data.items():
+        if len(d) < 200:
+            continue
+        F = FT.daily_flags(d, h4, btc)
+        codes = list(F)
+        for i in range(130, len(d)):
+            on = {k: F[k][i] and not F[k][i - 1] for k in codes}             # 발생(onset)
+            act = {k: any(F[k][max(0, i - W_LONG + 1):i + 1]) for k in codes}
+            f14 = pct(d[i + H_LONG]["c"], d[i]["c"]) if i + H_LONG < len(d) else None
+            f30 = pct(d[i + 30]["c"], d[i]["c"]) if i + 30 < len(d) else None
+            rows.append(dict(m=m, i=i, t=d[i]["t"], c=d[i]["c"], on=on, act=act, f14=f14, f30=f30))
+    # 같은 날 전체 평균 대비 초과 수익
+    by = {}
+    for r in rows:
+        if r["f14"] is not None:
+            by.setdefault(r["t"], []).append(r["f14"])
+    mk = {t: sum(v) / len(v) for t, v in by.items()}
+    for r in rows:
+        r["x14"] = None if r["f14"] is None else r["f14"] - mk[r["t"]]
+    return rows
+
+
+def cond_stats(rows, codes, side, key="on"):
+    base = [r for r in rows if r["f14"] is not None]
+    bh = rate([r["f14"] > 0 for r in base])
+    out = {}
+    for k in codes:
+        ev = [r for r in base if r[key][k]]
+        if side == "BUY":
+            hit = rate([r["f14"] > 0 for r in ev])
+            xh = rate([r["x14"] > 0 for r in ev])
+        else:
+            hit = rate([r["f14"] < 0 for r in ev])
+            xh = rate([r["x14"] < 0 for r in ev])
+        out[k] = dict(n=len(ev), hit=hit, hit_x=xh, avg=avg([r["f14"] for r in ev]), avg_x=avg([r["x14"] for r in ev]),
+                      f30=avg([r["f30"] for r in ev if r["f30"] is not None]))
+    return out, bh
+
+
+def edge(st, side):
+    """조건 강도(0~100): 초과수익 기준 적중률이 50%보다 얼마나 높은가 + 평균 초과수익. 표본이 적으면 0 쪽으로 줄임."""
+    s = {}
+    for k, x in st.items():
+        if not x["n"] or x["hit_x"] is None:
+            s[k] = 0.0
+            continue
+        e = (x["hit_x"] - 50) + 2 * (x["avg_x"] if side == "BUY" else -x["avg_x"])
+        s[k] = round(max(0.0, e) * min(1.0, x["n"] / 40), 1)
+    return s
+
+
+def score_eval(rows, train_rows, fn, label):
+    sc_tr = [fn(r) for r in train_rows]
+    pos = sorted(x for x in sc_tr if x > 0)
+    res = dict(method=label, spearman=spearman([fn(r) for r in rows if r["x14"] is not None], [r["x14"] for r in rows if r["x14"] is not None]))
+    for q in (0.8, 0.9, 0.95):
+        if not pos:
+            break
+        th = pos[int(q * (len(pos) - 1))]
+        sel = [r for r in rows if r["f14"] is not None and fn(r) >= th]
+        res[f"top{int(round((1 - q) * 100))}"] = dict(th=round(th, 1), n=len(sel), hit=rate([r["f14"] > 0 for r in sel]),
+                                                      hit_x=rate([r["x14"] > 0 for r in sel]), avg=avg([r["f14"] for r in sel]), avg_x=avg([r["x14"] for r in sel]))
+    return res
+
+
+def long_sim(rows_by_coin, bscore, sscore, tb, ts, stop=20.0, max_days=120, tranche_gap=3, dip=5.0):
+    """분할 매집: 매수점수 ≥ tb 이고 매수 ≥ 매도면 1/3씩(최대 3번, 3일 간격 + 직전 매수가보다 5%↓ 이거나 새 매수 신호).
+    청산: 매도점수 ≥ ts 이고 매도 ≥ 매수 / 평균가 대비 −stop% / max_days. 거래별 수익률(%, 비용 포함)."""
+    trades = []
+    for m, rs in rows_by_coin.items():
+        pos = None
+        for r in rs:
+            b, s, p = bscore(r), sscore(r), r["c"]
+            if pos:
+                avgp = pos["cost"] / pos["qty"]
+                g = pct(p, avgp)
+                held = (r["t"] - pos["t0"]).days
+                if (s >= ts and s >= b) or g <= -stop or held >= max_days:
+                    trades.append(dict(m=m, t0=str(pos["t0"]), t1=str(r["t"]), ret=round(g - COST, 2), n=pos["n"], why="sell" if s >= ts else "stop" if g <= -stop else "time"))
+                    pos = None
+                    continue
+                if pos["n"] < 3 and b >= tb and b >= s and (r["t"] - pos["tl"]).days >= tranche_gap and (p <= pos["pl"] * (1 - dip / 100) or b >= tb + 10):
+                    pos.update(qty=pos["qty"] + 1 / p, cost=pos["cost"] + 1, n=pos["n"] + 1, tl=r["t"], pl=p)
+            elif b >= tb and b >= s:
+                pos = dict(qty=1 / p, cost=1.0, n=1, t0=r["t"], tl=r["t"], pl=p)
+    rets = [t["ret"] for t in trades]
+    return dict(n=len(trades), win=rate([x > 0 for x in rets]), avg=avg(rets), med=round(stt.median(rets), 2) if rets else None,
+                total=round(sum(rets), 1), avg_win=avg([x for x in rets if x > 0]), avg_loss=avg([x for x in rets if x <= 0]))
+
+
+# ───────────────────────── 단기 (10분봉)
+def short_rows(data10):
+    rows = []
+    for m, b in data10.items():
+        if len(b) < 300:
+            continue
+        F = FT.m10_flags(b)
+        codes = list(F)
+        n = len(b)
+        for i in range(60, n - 6):
+            if b[i]["val"] < 5e6:          # 10분 거래대금 500만 원 미만은 제외 (체결 불가 수준)
+                continue
+            fl = {d: sum(1 << j for j, k in enumerate(codes) if F[k][d][i]) for d in (1, -1)}
+            on = {d: sum(1 << j for j, k in enumerate(codes) if F[k][d][i] and not F[k][d][i - 1]) for d in (1, -1)}
+            rows.append(dict(m=m, i=i, t=b[i]["t"], c=b[i]["c"], fl=fl, on=on, r3=pct(b[i + 3]["c"], b[i]["c"]), r6=pct(b[i + 6]["c"], b[i]["c"]),
+                             fut=tuple((x["h"], x["l"], x["c"]) for x in b[i + 1:i + 7]), split=i / n))
+    return rows
+
+
+MCODES = [k for k, x in FT.COND.items() if x[0] == "short"]
+
+
+def bits(mask):
+    return {k: bool(mask >> j & 1) for j, k in enumerate(MCODES)}
+
+
+def short_cond_stats(rows, codes):
+    out = {}
+    for d in (1, -1):
+        base = rate([d * r["r6"] > COST for r in rows])
+        for k in codes:
+            j = codes.index(k)
+            ev = [r for r in rows if r["on"][d] >> j & 1]
+            out[f"{k}|{d}"] = dict(n=len(ev), hit=rate([d * r["r6"] > COST for r in ev]), dir=rate([d * r["r6"] > 0 for r in ev]),
+                                   avg=avg([d * r["r6"] for r in ev]), r3=avg([d * r["r3"] for r in ev]), base=base)
+    return out
+
+
+def short_eval(rows, train, fn, label):
+    """fn(r) -> (up, down). 신호 방향 = 큰 쪽, 세기 = 큰 쪽 점수."""
+    def sig(r):
+        u, dn = fn(r)
+        return (u, 1) if u >= dn else (dn, -1)
+    pos = sorted(s for s, _ in map(sig, train) if s > 0)
+    res = dict(method=label)
+    for q in (0.9, 0.95, 0.98):
+        if not pos:
+            break
+        th = pos[int(q * (len(pos) - 1))]
+        sel = [(r, d) for r in rows for s, d in [sig(r)] if s >= th]
+        res[f"top{int(round((1 - q) * 100))}"] = dict(th=round(th, 1), n=len(sel), dir=rate([d * r["r6"] > 0 for r, d in sel]),
+                                                      hit=rate([d * r["r6"] > COST for r, d in sel]), avg=avg([d * r["r6"] for r, d in sel]))
+    return res
+
+
+def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, cooldown=6):
+    """다음 봉부터 고가·저가로 익절/손절 확인, 아니면 bars 봉 뒤 종가 청산. 같은 코인은 cooldown 봉 동안 재진입 안 함."""
+    trades, last = [], {}
+    for r in rows:
+        u, dn = fn(r)
+        d = 1 if u >= dn else -1
+        s, o = (u, dn) if d > 0 else (dn, u)
+        if s < th or s - o < gap or (d < 0 and not allow_short):
+            continue
+        if r["i"] - last.get(r["m"], -999) < cooldown:
+            continue
+        last[r["m"]] = r["i"]
+        e = r["c"]
+        ret = None
+        for k, (hh, ll, cc) in enumerate(r["fut"][:bars]):
+            fav, adv = (pct(hh, e), pct(ll, e)) if d > 0 else (-pct(ll, e), -pct(hh, e))
+            if adv <= -sl:
+                ret = -sl
+                break
+            if fav >= tp:
+                ret = tp
+                break
+            ret = d * pct(cc, e)
+        trades.append(ret - COST)
+    return dict(n=len(trades), win=rate([x > 0 for x in trades]), avg=avg(trades), total=round(sum(trades), 1) if trades else 0)
+
+
+# ───────────────────────── 실행
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="research")
+    ap.add_argument("--cache", default="/tmp/rcache")
+    ap.add_argument("--n", type=int, default=40)
+    ap.add_argument("--days", type=int, default=1100)
+    ap.add_argument("--n10", type=int, default=30)
+    ap.add_argument("--days10", type=int, default=30)
+    a = ap.parse_args(argv)
+    os.makedirs(a.out, exist_ok=True)
+    os.makedirs(a.cache, exist_ok=True)
+    t0 = time.time()
+    uni = cached(f"{a.cache}/uni.json", lambda: universe(a.n))
+    for m in ("KRW-KAT", "KRW-TRUST", "KRW-ZETA", "KRW-AXIS", "KRW-IOTX"):
+        if m not in uni:
+            uni.append(m)
+    today = datetime.now(timezone.utc).date()
+    data = {}
+    for m in uni:
+        d = cached(f"{a.cache}/d_{m}.json", lambda: upbit.closed_only(upbit.fetch_daily(m, a.days), today))
+        h4 = cached(f"{a.cache}/h4_{m}.json", lambda: fetch_minutes_range(m, 240, a.days * 6))
+        data[m] = (d, h4)
+    btc = data["KRW-BTC"][0] if "KRW-BTC" in data else upbit.closed_only(upbit.fetch_daily("KRW-BTC", a.days), today)
+    data10 = {}
+    for m in uni[:a.n10] + [x for x in ("KRW-KAT", "KRW-TRUST", "KRW-ZETA", "KRW-AXIS") if x not in uni[:a.n10]]:
+        data10[m] = cached(f"{a.cache}/m10_{m}.json", lambda: fetch_minutes_range(m, 10, a.days10 * 144))
+    fetch_s = round(time.time() - t0)
+
+    # ── 장기
+    rows = long_rows(data, btc)
+    dates = sorted({r["t"] for r in rows})
+    cut = dates[int(0.65 * len(dates))]
+    tr, te = [r for r in rows if r["t"] < cut], [r for r in rows if r["t"] >= cut]
+    bcodes = [k for k, x in FT.COND.items() if x[0] == "long" and x[1] == "BUY"]
+    scodes = [k for k, x in FT.COND.items() if x[0] == "long" and x[1] == "SELL"]
+    groups = {k: x[2] for k, x in FT.COND.items()}
+    xw = {k: x[5] for k, x in FT.COND.items()}
+    st_b_tr, base_tr = cond_stats(tr, bcodes, "BUY")
+    st_s_tr, _ = cond_stats(tr, scodes, "SELL")
+    st_b_all, base_all = cond_stats(rows, bcodes, "BUY")
+    st_s_all, _ = cond_stats(rows, scodes, "SELL")
+    st_b_te, base_te = cond_stats(te, bcodes, "BUY")
+    st_s_te, _ = cond_stats(te, scodes, "SELL")
+    eb, es = edge(st_b_tr, "BUY"), edge(st_s_tr, "SELL")
+    mx = max(list(eb.values()) + [1])
+    emp_b = {k: round(v / mx * 20, 1) for k, v in eb.items()}            # 합산용 배점 (최대 20점)
+    mxs = max(list(es.values()) + [1])
+    emp_s = {k: round(v / mxs * 20, 1) for k, v in es.items()}
+
+    def S(w, codes, how):
+        if how == "add":
+            return lambda r: FT.additive({k: r["act"][k] for k in codes}, w)
+        return lambda r: FT.prob_or({k: r["act"][k] for k in codes}, w, groups)
+    methods = {
+        "합산·경험배점": (S(emp_b, bcodes, "add"), S(emp_s, scodes, "add")),
+        "현재방식·경험배점": (S(emp_b, bcodes, "or"), S(emp_s, scodes, "or")),
+        "합산·엑셀배점": (S(xw, bcodes, "add"), S(xw, scodes, "add")),
+        "현재방식·엑셀배점": (S(xw, bcodes, "or"), S(xw, scodes, "or")),
+    }
+    cmp_long = {}
+    for k, (fb, fs) in methods.items():
+        cmp_long[k] = dict(buy=score_eval(te, tr, fb, k), sell=score_eval(te, tr, lambda r, fs=fs: fs(r), k),
+                           net=score_eval(te, tr, lambda r, fb=fb, fs=fs: fb(r) - fs(r), k))
+    by_coin = {}
+    for r in te:
+        by_coin.setdefault(r["m"], []).append(r)
+    sims = {}
+    for k, (fb, fs) in methods.items():
+        for tb in (15, 25, 35):
+            for ts in (20, 30):
+                sims[f"{k}|매수{tb}|매도{ts}"] = long_sim(by_coin, fb, fs, tb, ts)
+    bh = avg([pct(rs[-1]["c"], rs[0]["c"]) for rs in by_coin.values() if rs])
+
+    # ── 단기
+    srows = short_rows(data10)
+    scut = 0.6
+    s_tr, s_te = [r for r in srows if r["split"] < scut], [r for r in srows if r["split"] >= scut]
+    mcodes = MCODES
+    sst_tr = short_cond_stats(s_tr, mcodes)
+    sst_all = short_cond_stats(srows, mcodes)
+    sst_te = short_cond_stats(s_te, mcodes)
+    em = {}
+    for d in (1, -1):
+        for k in mcodes:
+            x = sst_tr[f"{k}|{d}"]
+            e = 0.0 if not x["n"] or x["hit"] is None else max(0.0, (x["hit"] - x["base"]) + 5 * (x["avg"] or 0))
+            em[(k, d)] = e * min(1.0, x["n"] / 60)
+    mxm = max(list(em.values()) + [1])
+    emp_m = {d: {k: round(em[(k, d)] / mxm * 20, 1) for k in mcodes} for d in (1, -1)}
+    xm = {k: FT.COND[k][5] for k in mcodes}
+    sgroups = {k: FT.COND[k][2] for k in mcodes}
+
+    def M(w, how):
+        ww = (lambda d: w[d]) if 1 in w else (lambda d: w)
+        if how == "add":
+            return lambda fl: tuple(FT.additive(bits(fl[d]), ww(d)) for d in (1, -1))
+        return lambda fl: tuple(FT.prob_or(bits(fl[d]), ww(d), sgroups) for d in (1, -1))
+    raw = {"합산·경험배점": M(emp_m, "add"), "현재방식·경험배점": M(emp_m, "or"), "합산·엑셀배점": M(xm, "add"), "현재방식·엑셀배점": M(xm, "or")}
+    for r in srows:
+        r["sc"] = {k: f(r["fl"]) for k, f in raw.items()}
+    smethods = {k: (lambda r, k=k: r["sc"][k]) for k in raw}
+    cmp_short = {k: short_eval(s_te, s_tr, fn, k) for k, fn in smethods.items()}
+    ssims = {}
+    for k, fn in smethods.items():
+        sc_tr = sorted(max(fn(r)) for r in s_tr)
+        for q in (0.95, 0.98, 0.99):
+            th = sc_tr[int(q * (len(sc_tr) - 1))] if sc_tr else 999
+            for gap in (0, 15):
+                for tp, sl in ((3, 2), (2, 1.5), (5, 3)):
+                    ssims[f"{k}|상위{round((1 - q) * 100)}%({th:.0f}점)|차이{gap}|익절{tp}/손절{sl}"] = short_sim(s_te, fn, th, gap, tp, sl)
+
+    # ── 사례: 12-08~12-10
+    case = {}
+    best_long = methods["합산·경험배점"]
+    for m in ("KRW-KAT", "KRW-TRUST", "KRW-ZETA", "KRW-AXIS", "KRW-BTC", "KRW-IOTX"):
+        if m in data:
+            d, h4 = data[m]
+            F = FT.daily_flags(d, h4, btc)
+            out = []
+            for i in range(max(130, len(d) - 8), len(d)):
+                act = {k: any(F[k][max(0, i - W_LONG + 1):i + 1]) for k in F}
+                r = dict(act=act)
+                out.append(dict(t=str(d[i]["t"]), c=d[i]["c"], buy=best_long[0](r), sell=best_long[1](r),
+                                on=[FT.COND[k][3] for k in F if F[k][i]]))
+            case[m] = dict(daily=out)
+        if m in data10:
+            b = data10[m]
+            F = FT.m10_flags(b)
+            fn = raw["합산·경험배점"]
+            tl = []
+            for i in range(max(60, len(b) - 144 * 3), len(b)):
+                fl = {d: sum(1 << j for j, k in enumerate(MCODES) if F[k][d][i]) for d in (1, -1)}
+                u, dn = fn(fl)
+                if max(u, dn) >= 30:
+                    tl.append(dict(t=datetime.fromtimestamp(b[i]["t"], KST).strftime("%m-%d %H:%M"), c=b[i]["c"], up=u, down=dn,
+                                   r6=round(pct(b[i + 6]["c"], b[i]["c"]), 2) if i + 6 < len(b) else None))
+            case.setdefault(m, {})["m10"] = tl[-60:]
+
+    res = dict(generated=datetime.now(KST).isoformat(timespec="minutes"), fetch_sec=fetch_s, universe=uni,
+               long=dict(cut=str(cut), n_rows=len(rows), n_train=len(tr), n_test=len(te), base_hit_train=base_tr, base_hit_all=base_all, base_hit_test=base_te,
+                         buy=dict(train=st_b_tr, test=st_b_te, all=st_b_all), sell=dict(train=st_s_tr, test=st_s_te, all=st_s_all),
+                         emp_buy=emp_b, emp_sell=emp_s, compare=cmp_long, sims=sims, buy_hold_test=bh),
+               short=dict(n_rows=len(srows), n_train=len(s_tr), n_test=len(s_te), cond_train=sst_tr, cond_test=sst_te, cond_all=sst_all,
+                          emp=emp_m, compare=cmp_short, sims=ssims),
+               case=case, not_testable=FT.NOT_TESTABLE, log=net.LOG[-20:])
+    with open(f"{a.out}/result.json", "w") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1, default=str)
+    with open(f"{a.out}/REPORT.md", "w") as f:
+        f.write(report(res))
+    print(f"done in {round(time.time() - t0)}s, rows long={len(rows)} short={len(srows)}")
+
+
+def report(R):
+    L, S = R["long"], R["short"]
+    nm = {k: x[3] for k, x in FT.COND.items()}
+    out = [f"# 전략 검증 결과 ({R['generated']})", "", f"코인 {len(R['universe'])}개 · 장기 행 {L['n_rows']} (학습 {L['n_train']} / 검증 {L['n_test']}, 검증 시작 {L['cut']}) · 단기 10분봉 행 {S['n_rows']}", ""]
+    out += ["## 장기 매수 조건 (발생일 기준, 14일 뒤)", f"기준 상승 비율: 전체 {L['base_hit_all']}% / 검증기간 {L['base_hit_test']}%", "",
+            "| 조건 | n(전체) | 상승% | 초과수익>0 % | 평균% | 평균 초과% | 검증 n | 검증 초과>0 % | 검증 평균 초과% | 배점 |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for k in sorted(L["buy"]["all"], key=lambda k: -(L["emp_buy"].get(k) or 0)):
+        a, t = L["buy"]["all"][k], L["buy"]["test"][k]
+        out.append(f"| {nm[k]} | {a['n']} | {a['hit']} | {a['hit_x']} | {a['avg']} | {a['avg_x']} | {t['n']} | {t['hit_x']} | {t['avg_x']} | {L['emp_buy'][k]} |")
+    out += ["", "## 장기 매도 조건 (14일 뒤 하락 = 적중)", "| 조건 | n | 하락% | 초과<0 % | 평균% | 평균 초과% | 검증 n | 검증 초과<0 % | 검증 평균 초과% | 배점 |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for k in sorted(L["sell"]["all"], key=lambda k: -(L["emp_sell"].get(k) or 0)):
+        a, t = L["sell"]["all"][k], L["sell"]["test"][k]
+        out.append(f"| {nm[k]} | {a['n']} | {a['hit']} | {a['hit_x']} | {a['avg']} | {a['avg_x']} | {t['n']} | {t['hit_x']} | {t['avg_x']} | {L['emp_sell'][k]} |")
+    out += ["", "## 장기 점수 방식 비교 (검증기간)", "| 방식 | 매수 순위상관 | 매수 상위10% n | 상승% | 평균% | 평균 초과% | 순점수 상위10% 상승% | 평균 초과% |", "|---|---|---|---|---|---|---|---|"]
+    for k, c in L["compare"].items():
+        b, nt = c["buy"].get("top10", {}), c["net"].get("top10", {})
+        out.append(f"| {k} | {c['buy']['spearman']} | {b.get('n')} | {b.get('hit')} | {b.get('avg')} | {b.get('avg_x')} | {nt.get('hit')} | {nt.get('avg_x')} |")
+    out += ["", f"## 장기 분할 매집 모의 (검증기간, 같은 기간 단순 보유 평균 {L['buy_hold_test']}%)", "| 설정 | 거래 | 승률 | 평균% | 중앙% | 평균 이익 | 평균 손실 |", "|---|---|---|---|---|---|---|"]
+    for k, s in sorted(L["sims"].items(), key=lambda kv: -(kv[1]["avg"] or -99)):
+        out.append(f"| {k} | {s['n']} | {s['win']} | {s['avg']} | {s['med']} | {s['avg_win']} | {s['avg_loss']} |")
+    out += ["", "## 단기 조건 (10분봉, 발생 봉 기준 60분 뒤, 비용 0.3% 넘으면 적중)", "| 조건 | 방향 | n | 적중% | 기준% | 방향 맞음% | 평균% | 30분 평균% | 검증 n | 검증 적중% | 배점 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for key, a in sorted(S["cond_all"].items(), key=lambda kv: -(S["emp"][int(kv[0].split('|')[1])][kv[0].split('|')[0]])):
+        k, d = key.split("|")
+        t = S["cond_test"][key]
+        out.append(f"| {nm[k]} | {'상방' if d == '1' else '하방'} | {a['n']} | {a['hit']} | {a['base']} | {a['dir']} | {a['avg']} | {a['r3']} | {t['n']} | {t['hit']} | {S['emp'][int(d)][k]} |")
+    out += ["", "## 단기 점수 방식 비교 (검증기간)", "| 방식 | 상위5% n | 방향 맞음% | 비용 넘는 적중% | 평균% | 상위2% n | 방향% | 적중% | 평균% |", "|---|---|---|---|---|---|---|---|---|"]
+    for k, c in S["compare"].items():
+        a, b = c.get("top5", {}), c.get("top2", {})
+        out.append(f"| {k} | {a.get('n')} | {a.get('dir')} | {a.get('hit')} | {a.get('avg')} | {b.get('n')} | {b.get('dir')} | {b.get('hit')} | {b.get('avg')} |")
+    out += ["", "## 단기 진입 모의 (검증기간, 비용 포함)", "| 설정 | 거래 | 승률 | 평균% | 합계% |", "|---|---|---|---|---|"]
+    for k, s in sorted(S["sims"].items(), key=lambda kv: -(kv[1]["avg"] or -99))[:30]:
+        out.append(f"| {k} | {s['n']} | {s['win']} | {s['avg']} | {s['total']} |")
+    out += ["", "## 사례 (최근 일봉 매수·매도 점수, 합산·경험배점)"]
+    for m, c in R["case"].items():
+        out.append(f"### {m}")
+        for x in c.get("daily", []):
+            out.append(f"- {x['t']} 종가 {x['c']} · 매수 {x['buy']} · 매도 {x['sell']} · {', '.join(x['on'])}")
+        for x in c.get("m10", [])[-25:]:
+            out.append(f"  - {x['t']} {x['c']} 상방 {x['up']} / 하방 {x['down']} → 60분 뒤 {x['r6']}%")
+    return "\n".join(out) + "\n"
+
+
+if __name__ == "__main__":
+    main()

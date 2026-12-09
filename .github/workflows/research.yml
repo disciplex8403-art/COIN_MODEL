@@ -1,0 +1,39 @@
+name: strategy-research
+
+# 전략 검증 연구 (수동 실행). 결과를 research/ 에 커밋한다.
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "추가 인자 (예: --n 40 --days 1100)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/rcache
+          key: rcache-${{ github.run_id }}
+          restore-keys: rcache-
+      - name: Research
+        run: python -m engine.research --out research --cache /tmp/rcache ${{ github.event.inputs.args }}
+      - name: Commit results
+        run: |
+          git config user.name "coin-signal-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A research
+          git diff --cached --quiet && exit 0
+          git commit -m "research: strategy verification [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          exit 1
