@@ -1,9 +1,114 @@
 {
- "updated_at": "2026-12-09T11:00+09:00",
+ "updated_at": "2026-12-09T11:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796781600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +12.50% (≥8%)",
+    "거래량 5.0배 (≥3.5)",
+    "RSI 83.1 (≥78)"
+   ],
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 77.0,
+   "t": 1796782228711
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796781600000,
+   "dir": -1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "94.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "5.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-5.13%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.33%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.04%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "111.2억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "스테이블",
+   "price": 22.2,
+   "t": 1796782228711
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796781600000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (22.90 → 22.20)",
+    "거래량 158.8배 (≥3.0)",
+    "음봉 몸통비율 0.93 (≥0.65)"
+   ],
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "스테이블",
+   "price": 22.2,
+   "t": 1796782228711
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796781600000,
+   "dir": 1,
+   "label": "PANIC_BOTTOM",
+   "conds": [
+    "직전 봉 기준 12봉(2시간) 하락률 -8.61% (≤-8%)",
+    "신저가 방어 (저가 0.9810 ≥ 직전 0.9810)",
+    "직전 봉 거래량 4.2배 (≥3.5)",
+    "현재 거래량 직전의 32% (≤45%)",
+    "양봉"
+   ],
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 0.998,
+   "t": 1796782228711
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2759,11 +2864,10 @@
   }
  ],
  "new": [
-  "KRW-ZETA|pattern|SHORT_TOP|1796781000000",
-  "KRW-FF|score|1|1796781000000",
-  "KRW-FF|pattern|SHORT_TOP|1796781000000",
-  "KRW-RITUAL|pattern|PANIC_BOTTOM|1796781000000",
-  "KRW-STABLE|score|-1|1796781000000"
+  "KRW-FF|pattern|SHORT_TOP|1796781600000",
+  "KRW-STABLE|score|-1|1796781600000",
+  "KRW-STABLE|pattern|CRASH_START|1796781600000",
+  "KRW-AHT|pattern|PANIC_BOTTOM|1796781600000"
  ],
  "listings": []
 }
