@@ -182,7 +182,7 @@ def score_eval(rows, train_rows, fn, label):
     return res
 
 
-def long_sim(rows_by_coin, bscore, sscore, tb, ts, stop=20.0, max_days=120, tranche_gap=3, dip=5.0, trail=None):
+def long_sim(rows_by_coin, bscore, sscore, tb, ts, stop=20.0, max_days=120, tranche_gap=3, dip=5.0, trail=None, mkt=None):
     """분할 매집: 매수점수 ≥ tb 이고 매수 ≥ 매도면 1/3씩(최대 3번, 3일 간격 + 직전 매수가보다 5%↓ 이거나 새 매수 신호).
     청산: 매도점수 ≥ ts 이고 매도 ≥ 매수 / 평균가 대비 −stop% / max_days. 거래별 수익률(%, 비용 포함)."""
     trades = []
@@ -202,7 +202,7 @@ def long_sim(rows_by_coin, bscore, sscore, tb, ts, stop=20.0, max_days=120, tran
                     continue
                 if pos["n"] < 3 and b >= tb and b >= s and (r["t"] - pos["tl"]).days >= tranche_gap and (p <= pos["pl"] * (1 - dip / 100) or b >= tb + 10):
                     pos.update(qty=pos["qty"] + 1 / p, cost=pos["cost"] + 1, n=pos["n"] + 1, tl=r["t"], pl=p)
-            elif b >= tb and b >= s:
+            elif b >= tb and b >= s and (mkt is None or mkt.get(r["t"], False)):
                 pos = dict(qty=1 / p, cost=1.0, n=1, t0=r["t"], tl=r["t"], pl=p, pk=p)
     rets = [t["ret"] for t in trades]
     return dict(n=len(trades), win=rate([x > 0 for x in rets]), avg=avg(rets), med=round(stt.median(rets), 2) if rets else None,
@@ -272,7 +272,7 @@ def short_eval(rows, train, fn, label):
     return res
 
 
-def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, cooldown=6, hot_only=False, trail=None, bars_data=None, dl_min=None, long_only=False):
+def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, cooldown=6, hot_only=False, trail=None, bars_data=None, dl_min=None, long_only=False, short_only=False):
     """다음 봉부터 고가·저가로 익절/손절(·추적) 확인, 아니면 bars 봉 뒤 종가 청산. 같은 코인은 cooldown 봉 동안 재진입 안 함.
     hot_only: 24시간 같은 방향 ±8% 장에서만 진입."""
     trades, last = [], {}
@@ -282,7 +282,7 @@ def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, coold
         s, o = (u, dn) if d > 0 else (dn, u)
         if s < th or s - o < gap or (d < 0 and not allow_short) or (hot_only and r["hot"] != d):
             continue
-        if (long_only and d < 0) or (dl_min is not None and d > 0 and r["dl"] < dl_min):
+        if (short_only and d > 0) or (long_only and d < 0) or (dl_min is not None and d > 0 and r["dl"] < dl_min):
             continue
         if r["i"] - last.get(r["m"], -999) < cooldown:
             continue
@@ -382,6 +382,15 @@ def main(argv=None):
                         continue
                     sims[f"{k}|매수{tb}|매도{ts or '-'}|추적{trail or '-'}"] = long_sim(by_coin, fb, fs, tb, ts, trail=trail)
     bh = avg([pct(rs[-1]["c"], rs[0]["c"]) for rs in by_coin.values() if rs])
+    from . import indicators as ind
+    bcl = [x["c"] for x in btc]
+    be = ind.ema(bcl, 50)
+    mkt = {x["t"]: (be[j] is not None and x["c"] > be[j]) for j, x in enumerate(btc)}     # BTC 가 50일 EMA 위
+    for k in ("합산·경험배점", "현재방식·경험배점"):
+        fb, fs = methods[k]
+        for tb in (20, 30):
+            for trail in (None, 15):
+                sims[f"{k}|매수{tb}|매도20|추적{trail or '-'}|BTC 50일선 위에서만"] = long_sim(by_coin, fb, fs, tb, 20, trail=trail, mkt=mkt)
 
     # ── 단기
     dscore = {}
@@ -434,6 +443,16 @@ def main(argv=None):
             for th in (40, 55, 65):
                 for tp, sl, bars, trail in ((None, 3, 24, 3), (None, 4, 36, 4), (None, 5, 72, 5)):
                     lsims[f"일봉점수≥{T}|{k} {th}점↑|손절{sl}/추적{trail}/{bars * 10}분"] = short_sim(s_te, fn, th, 0, tp, sl, bars, trail=trail, bars_data=data10, dl_min=T, long_only=True)
+    jp = MCODES.index("M_PULLBACK")
+    xm_fn = raw["합산·엑셀배점"]
+    for T in (10, 15, 20):
+        for nm_, f in (("눌림목", lambda r: (100 if r["fl"][1] >> jp & 1 else 0, 0)),
+                       ("눌림목 또는 엑셀≥55", lambda r: (100 if (r["fl"][1] >> jp & 1) or r["sc"]["합산·엑셀배점"][0] >= 55 else 0, 0))):
+            for sl, trail, bars in ((4, 4, 36), (5, 5, 72), (5, 5, 144)):
+                lsims[f"[채택후보] 일봉점수≥{T} & {nm_}|손절{sl}/추적{trail}/{bars * 10}분"] = short_sim(s_te, f, 50, 0, None, sl, bars, trail=trail, bars_data=data10, dl_min=T, long_only=True)
+    for th in (9, 17.6):
+        for sl, trail, bars in ((3, 3, 24), (4, 4, 36), (5, 5, 72)):
+            lsims[f"[숏] 경험배점 하방 ≥{th}|손절{sl}/추적{trail}/{bars * 10}분"] = short_sim(s_te, smethods["합산·경험배점"], th, 0, None, sl, bars, trail=trail, bars_data=data10, short_only=True)
     for T in (8, 15, 25):
         lsims[f"일봉점수≥{T}|10분 조건 없이 매 6시간 진입 비교|손절5/추적5/720분"] = short_sim(s_te, lambda r: (100, 0), 0, 0, None, 5, 72, trail=5, bars_data=data10, dl_min=T, long_only=True, cooldown=36)
     ssims = {}
@@ -523,7 +542,7 @@ def report(R):
     for k in [k for k in S["dfilter"]["0"] if k != "_n"]:
         out.append(f"| {nm[k.split('|')[0]]} | " + " | ".join(f"{S['dfilter'][T][k]['n']} · {S['dfilter'][T][k]['avg']} · {S['dfilter'][T][k]['r24']}" for T in S["dfilter"]) + " |")
     out.append("| (전체 행) | " + " | ".join(f"{S['dfilter'][T]['_n']} · 기준 {S['dfilter'][T][next(iter(S['dfilter'][T]))]['base_avg']}" for T in S["dfilter"]) + " |")
-    out += ["", "## 10분봉 매수(롱만) × 일봉 필터 모의 (검증기간)", "| 설정 | 거래 | 승률 | 평균% | 합계% |", "|---|---|---|---|---|"]
+    out += ["", "## 10분봉 진입 모의: 롱(일봉 필터) / 숏 (검증기간)", "| 설정 | 거래 | 승률 | 평균% | 합계% |", "|---|---|---|---|---|"]
     for k, x in sorted(S["lsims"].items(), key=lambda kv: -(kv[1]["avg"] or -99)):
         out.append(f"| {k} | {x['n']} | {x['win']} | {x['avg']} | {x['total']} |")
     out += ["", "## 단기 점수 방식 비교 (검증기간)", "| 방식 | 상위5% n | 방향 맞음% | 비용 넘는 적중% | 평균% | 상위2% n | 방향% | 적중% | 평균% |", "|---|---|---|---|---|---|---|---|---|"]
