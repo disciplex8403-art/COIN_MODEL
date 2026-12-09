@@ -55,6 +55,7 @@ COND = {
     "M_BRK": ("short", "BOTH", "돌파", "20봉 고점(저점) 종가 돌파", "종가가 직전 20개 10분봉 최고가(최저가)를 넘음", 10, "엑셀"),
     "M_ATRBRK": ("short", "BOTH", "돌파", "돌파 폭 ATR 0.3배↑", "돌파 폭이 ATR(14)의 0.3배 이상", 5, "엑셀"),
     "M_FLOW": ("short", "BOTH", "수급", "체결 우위 (봉 위치 근사)", "종가가 봉 범위의 상위(하위) 25% + 몸통 50%↑ (체결강도 대신 봉 모양으로 근사)", 8, "엑셀(근사)"),
+    "M_PULLBACK": ("short", "BOTH", "추세 눌림", "큰 장 눌림목 재출발", "24시간 ±8%↑ 같은 방향 장에서 최근 3봉 안에 EMA21까지 되돌렸다가 EMA9 위(아래)로 다시 마감", 0, "신규"),
     "M_EXHAUST": ("short", "BOTH", "과열 소진", "단기 과열 반전", "12봉 ±8%↑ 이동 + 거래량 3.5배 + 반대쪽 긴 꼬리(55%↑)", 0, "기존(RSI 78 조건 제외)"),
     "M_PANIC": ("short", "BOTH", "과열 소진", "투매(급등) 후 소진", "직전 봉 12봉 ±8% + 거래량 3.5배, 이번 봉 거래량 45%↓ + 극점 방어", 0, "기존"),
 }
@@ -299,6 +300,11 @@ def m10_flags(b):
                     F["M_MACD"][d][i] = True
             if body >= 0.5 and ((d > 0 and clv >= 0.75 and c[i] > o[i]) or (d < 0 and clv <= 0.25 and c[i] < o[i])):
                 F["M_FLOW"][d][i] = True
+            if i >= 144 and e21[i] is not None and e9[i] is not None:
+                r24 = (c[i] / c[i - 144] - 1) * 100
+                if d * r24 >= 8 and d * (c[i] - e9[i]) > 0 and d * (c[i] - o[i]) > 0:
+                    if any(e21[k] is not None and ((d > 0 and l[k] <= e21[k]) or (d < 0 and h[k] >= e21[k])) for k in range(i - 3, i)):
+                        F["M_PULLBACK"][d][i] = True
             # 기존: 단기 과열 반전 (d 방향 = 반전 후 예상 방향). 상승 과열 → 하방(-1)
             if i >= 12:
                 r12 = (c[i] / c[i - 12] - 1) * 100
