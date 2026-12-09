@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-10T00:10+09:00",
+ "updated_at": "2026-12-10T00:15+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "live",
+   "barT": 1796829000000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "1.4"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+4.54%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+4.54%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.28%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "2.0억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-UP2",
+   "ticker": "UP2",
+   "name": "슈퍼폼",
+   "price": 53.0,
+   "t": 1796829340814
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -561,6 +613,8 @@
    "t": 1796810458973
   }
  ],
- "new": [],
+ "new": [
+  "KRW-UP2|score|1|1796829000000"
+ ],
  "listings": []
 }
