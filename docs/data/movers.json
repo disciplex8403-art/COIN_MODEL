@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-09T11:40+09:00",
+ "updated_at": "2026-12-09T11:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796784000000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (3,886 → 3,843)",
+    "거래량 6.0배 (≥3.0)",
+    "음봉 몸통비율 0.74 (≥0.65)"
+   ],
+   "market": "KRW-NEAR",
+   "ticker": "NEAR",
+   "name": "니어프로토콜",
+   "price": 3831.0,
+   "t": 1796784633715
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2966,11 +2983,7 @@
   }
  ],
  "new": [
-  "KRW-BTC|pattern|CRASH_START|1796783400000",
-  "KRW-XRP|pattern|CRASH_START|1796783400000",
-  "KRW-ETH|pattern|CRASH_START|1796783400000",
-  "KRW-SOL|pattern|CRASH_START|1796783400000",
-  "KRW-NEAR|pattern|CRASH_START|1796783400000"
+  "KRW-NEAR|pattern|CRASH_START|1796784000000"
  ],
  "listings": []
 }
