@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-09T17:40+09:00",
+ "updated_at": "2026-12-09T17:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796805600000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "0.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-4.68%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-3.22%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.32%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8.1억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-ZETA",
+   "ticker": "ZETA",
+   "name": "제타체인",
+   "price": 69.2,
+   "t": 1796806230414
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1394,95 +1446,10 @@
    "name": "니어프로토콜",
    "price": 3831.0,
    "t": 1796784633715
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796783400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (63,655,000 → 63,517,000)",
-    "거래량 3.3배 (≥3.0)",
-    "음봉 몸통비율 0.73 (≥0.65)"
-   ],
-   "market": "KRW-BTC",
-   "ticker": "BTC",
-   "name": "비트코인",
-   "price": 63555000.0,
-   "t": 1796784032859
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796783400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (1,063 → 1,060)",
-    "거래량 5.7배 (≥3.0)",
-    "음봉 몸통비율 0.80 (≥0.65)"
-   ],
-   "market": "KRW-XRP",
-   "ticker": "XRP",
-   "name": "엑스알피(리플)",
-   "price": 1060.0,
-   "t": 1796784032859
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796783400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (1,920,000 → 1,912,000)",
-    "거래량 3.5배 (≥3.0)",
-    "음봉 몸통비율 0.75 (≥0.65)"
-   ],
-   "market": "KRW-ETH",
-   "ticker": "ETH",
-   "name": "이더리움",
-   "price": 1912000.0,
-   "t": 1796784032859
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796783400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (80,300 → 80,000)",
-    "거래량 3.1배 (≥3.0)",
-    "음봉 몸통비율 0.78 (≥0.65)"
-   ],
-   "market": "KRW-SOL",
-   "ticker": "SOL",
-   "name": "솔라나",
-   "price": 80000.0,
-   "t": 1796784032859
-  },
-  {
-   "kind": "pattern",
-   "stage": "close",
-   "barT": 1796783400000,
-   "dir": -1,
-   "label": "CRASH_START",
-   "conds": [
-    "48봉(8시간) 최저가 이탈 (3,905 → 3,891)",
-    "거래량 3.6배 (≥3.0)",
-    "음봉 몸통비율 0.75 (≥0.65)"
-   ],
-   "market": "KRW-NEAR",
-   "ticker": "NEAR",
-   "name": "니어프로토콜",
-   "price": 3893.0,
-   "t": 1796784032859
   }
  ],
  "new": [
-  "KRW-AHT|score|-1|1796805000000"
+  "KRW-ZETA|score|-1|1796805600000"
  ],
  "listings": []
 }
