@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-09T14:50+09:00",
+ "updated_at": "2026-12-09T15:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796795400000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-8.45%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-4.58%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-12.86%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "12.0억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-UP2",
+   "ticker": "UP2",
+   "name": "슈퍼폼",
+   "price": 53.5,
+   "t": 1796796043764
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -3258,62 +3310,10 @@
    "name": "액시스로보틱스",
    "price": 82.6,
    "t": 1796774756218
-  },
-  {
-   "kind": "score",
-   "stage": "live",
-   "barT": 1796773800000,
-   "dir": -1,
-   "score": 80,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "17.8배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.5"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 15,
-     "max": 25,
-     "txt": "-1.21%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 10,
-     "max": 15,
-     "txt": "-0.61%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "-1.21%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "1.9억원"
-    }
-   ],
-   "hot": false,
-   "label": "급락 후보",
-   "market": "KRW-XLM",
-   "ticker": "XLM",
-   "name": "스텔라루멘",
-   "price": 163.0,
-   "t": 1796774138615
   }
  ],
  "new": [
-  "KRW-UP2|score|1|1796794800000"
+  "KRW-UP2|score|-1|1796795400000"
  ],
  "listings": []
 }
