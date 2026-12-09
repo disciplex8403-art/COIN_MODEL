@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-09T19:20+09:00",
+ "updated_at": "2026-12-09T19:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796811600000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.6배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-4.70%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-0.98%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-5.02%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "10.8억원"
+    }
+   ],
+   "hot": true,
+   "label": "급락 후보",
+   "market": "KRW-ZETA",
+   "ticker": "ZETA",
+   "name": "제타체인",
+   "price": 60.8,
+   "t": 1796812237942
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1220,60 +1272,10 @@
    "name": "슈퍼폼",
    "price": 56.5,
    "t": 1796790640409
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796789400000,
-   "dir": 1,
-   "score": 95,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "11.2배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.6"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+9.18%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+2.76%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+9.95%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "8.7억원"
-    }
-   ],
-   "hot": true,
-   "label": "급등 후보",
-   "market": "KRW-UP2",
-   "ticker": "UP2",
-   "name": "슈퍼폼",
-   "price": 56.3,
-   "t": 1796790032895
   }
  ],
- "new": [],
+ "new": [
+  "KRW-ZETA|score|-1|1796811600000"
+ ],
  "listings": []
 }
