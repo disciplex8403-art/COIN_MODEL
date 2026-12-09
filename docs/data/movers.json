@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T20:00+09:00",
+ "updated_at": "2026-12-09T20:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -1188,9 +1188,6 @@
    "t": 1796793935489
   }
  ],
- "new": [
-  "KRW-RITUAL|score|-1|1796813400000",
-  "KRW-RITUAL|pattern|CRASH_START|1796813400000"
- ],
+ "new": [],
  "listings": []
 }
