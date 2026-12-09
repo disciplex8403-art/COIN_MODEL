@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-10T07:50+09:00",
+ "updated_at": "2026-12-10T08:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796856600000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 0,
+     "max": 15,
+     "txt": "1.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-4.72%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-5.61%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.78%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.1억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-TRUST",
+   "ticker": "TRUST",
+   "name": "인튜이션",
+   "price": 100.0,
+   "t": 1796857200291
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -664,6 +716,8 @@
    "t": 1796843431234
   }
  ],
- "new": [],
+ "new": [
+  "KRW-TRUST|score|-1|1796856600000"
+ ],
  "listings": []
 }
