@@ -1,9 +1,43 @@
 {
- "updated_at": "2026-12-09T10:04+09:00",
+ "updated_at": "2026-12-09T10:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796778000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +17.35% (≥8%)",
+    "거래량 11.0배 (≥3.5)",
+    "RSI 81.7 (≥78)"
+   ],
+   "market": "KRW-AXIS",
+   "ticker": "AXIS",
+   "name": "액시스로보틱스",
+   "price": 90.9,
+   "t": 1796778637594
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796778000000,
+   "dir": -1,
+   "label": "CRASH_START",
+   "conds": [
+    "48봉(8시간) 최저가 이탈 (1.03 → 1.01)",
+    "거래량 9.1배 (≥3.0)",
+    "음봉 몸통비율 0.67 (≥0.65)"
+   ],
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 1.02,
+   "t": 1796778637594
+  },
   {
    "kind": "score",
    "stage": "live",
@@ -127,16 +161,16 @@
   },
   {
    "kind": "score",
-   "stage": "live",
+   "stage": "close",
    "barT": 1796778000000,
    "dir": 1,
-   "score": 95,
+   "score": 90,
    "items": [
     {
      "name": "거래량 배율",
-     "pts": 25,
+     "pts": 20,
      "max": 25,
-     "txt": "5.5배"
+     "txt": "4.8배"
     },
     {
      "name": "거래량 Z-score",
@@ -148,33 +182,33 @@
      "name": "10분 변동률",
      "pts": 25,
      "max": 25,
-     "txt": "+2.73%"
+     "txt": "+5.99%"
     },
     {
      "name": "5분 변동률",
      "pts": 15,
      "max": 15,
-     "txt": "+1.05%"
+     "txt": "+5.63%"
     },
     {
      "name": "가격 가속도",
      "pts": 10,
      "max": 10,
-     "txt": "+5.16%p"
+     "txt": "+4.11%p"
     },
     {
      "name": "10분 거래대금",
      "pts": 10,
      "max": 10,
-     "txt": "8.5억원"
+     "txt": "15.7억원"
     }
    ],
-   "hot": false,
+   "hot": true,
    "label": "급등 후보",
    "market": "KRW-AXIS",
    "ticker": "AXIS",
    "name": "액시스로보틱스",
-   "price": 86.6,
+   "price": 90.9,
    "t": 1796778283625
   },
   {
@@ -2344,12 +2378,8 @@
   }
  ],
  "new": [
-  "KRW-ZETA|score|1|1796778000000",
-  "KRW-STRK|score|-1|1796778000000",
-  "KRW-STRK|pattern|CRASH_START|1796777400000",
-  "KRW-AXIS|score|1|1796778000000",
-  "KRW-AHT|score|-1|1796778000000",
-  "KRW-USDS|score|-1|1796778000000"
+  "KRW-AXIS|pattern|SHORT_TOP|1796778000000",
+  "KRW-AHT|pattern|CRASH_START|1796778000000"
  ],
  "listings": []
 }
