@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-10T07:10+09:00",
+ "updated_at": "2026-12-10T07:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796854200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +16.52% (≥8%)",
+    "거래량 4.2배 (≥3.5)",
+    "RSI 85.7 (≥78)"
+   ],
+   "market": "KRW-KAT",
+   "ticker": "KAT",
+   "name": "카타나",
+   "price": 4.06,
+   "t": 1796854832852
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -596,10 +613,7 @@
   }
  ],
  "new": [
-  "KRW-KAT|score|1|1796853600000",
-  "KRW-KAT|pattern|SURGE_START|1796853600000",
-  "KRW-KAT|pattern|SHORT_TOP|1796853600000",
-  "KRW-CP|score|1|1796853600000"
+  "KRW-KAT|pattern|SHORT_TOP|1796854200000"
  ],
  "listings": []
 }
