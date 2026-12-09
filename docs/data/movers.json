@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-09T09:05+09:00",
+ "updated_at": "2026-12-09T09:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796774400000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "9.0배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "-1.24%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.10%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-1.24%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "1.1억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-DOS",
+   "ticker": "DOS",
+   "name": "댑오에스",
+   "price": 71.7,
+   "t": 1796775029677
+  },
   {
    "kind": "score",
    "stage": "live",
@@ -58,7 +110,7 @@
   },
   {
    "kind": "score",
-   "stage": "live",
+   "stage": "close",
    "barT": 1796774400000,
    "dir": 1,
    "score": 100,
@@ -67,37 +119,37 @@
      "name": "거래량 배율",
      "pts": 25,
      "max": 25,
-     "txt": "48.1배"
+     "txt": "37.3배"
     },
     {
      "name": "거래량 Z-score",
      "pts": 15,
      "max": 15,
-     "txt": "4.5"
+     "txt": "4.2"
     },
     {
      "name": "10분 변동률",
      "pts": 25,
      "max": 25,
-     "txt": "+4.97%"
+     "txt": "+7.73%"
     },
     {
      "name": "5분 변동률",
      "pts": 15,
      "max": 15,
-     "txt": "+6.02%"
+     "txt": "+3.17%"
     },
     {
      "name": "가격 가속도",
      "pts": 10,
      "max": 10,
-     "txt": "+4.07%p"
+     "txt": "+9.41%p"
     },
     {
      "name": "10분 거래대금",
      "pts": 10,
      "max": 10,
-     "txt": "16.3억원"
+     "txt": "21.2억원"
     }
    ],
    "hot": true,
@@ -105,51 +157,51 @@
    "market": "KRW-NMR",
    "ticker": "NMR",
    "name": "뉴메레르",
-   "price": 10560.0,
+   "price": 10820.0,
    "t": 1796774756218
   },
   {
    "kind": "score",
-   "stage": "live",
+   "stage": "close",
    "barT": 1796774400000,
    "dir": 1,
-   "score": 90,
+   "score": 80,
    "items": [
     {
      "name": "거래량 배율",
      "pts": 25,
      "max": 25,
-     "txt": "41.8배"
+     "txt": "30.9배"
     },
     {
      "name": "거래량 Z-score",
-     "pts": 15,
+     "pts": 10,
      "max": 15,
-     "txt": "3.1"
+     "txt": "2.9"
     },
     {
      "name": "10분 변동률",
-     "pts": 20,
+     "pts": 25,
      "max": 25,
-     "txt": "+1.81%"
+     "txt": "+2.50%"
     },
     {
      "name": "5분 변동률",
-     "pts": 15,
+     "pts": 0,
      "max": 15,
-     "txt": "+3.00%"
+     "txt": "-0.49%"
     },
     {
      "name": "가격 가속도",
-     "pts": 5,
+     "pts": 10,
      "max": 10,
-     "txt": "+0.48%p"
+     "txt": "+2.83%p"
     },
     {
      "name": "10분 거래대금",
      "pts": 10,
      "max": 10,
-     "txt": "3.8억원"
+     "txt": "4.8억원"
     }
    ],
    "hot": false,
@@ -157,7 +209,7 @@
    "market": "KRW-CP",
    "ticker": "CP",
    "name": "클러스터프로토콜",
-   "price": 6.18,
+   "price": 6.24,
    "t": 1796774756218
   },
   {
@@ -266,46 +318,46 @@
   },
   {
    "kind": "score",
-   "stage": "live",
+   "stage": "close",
    "barT": 1796774400000,
    "dir": 1,
-   "score": 100,
+   "score": 95,
    "items": [
     {
      "name": "거래량 배율",
      "pts": 25,
      "max": 25,
-     "txt": "12.9배"
+     "txt": "10.0배"
     },
     {
      "name": "거래량 Z-score",
-     "pts": 15,
+     "pts": 10,
      "max": 15,
-     "txt": "3.0"
+     "txt": "2.8"
     },
     {
      "name": "10분 변동률",
      "pts": 25,
      "max": 25,
-     "txt": "+2.30%"
+     "txt": "+3.77%"
     },
     {
      "name": "5분 변동률",
      "pts": 15,
      "max": 15,
-     "txt": "+2.30%"
+     "txt": "+1.22%"
     },
     {
      "name": "가격 가속도",
      "pts": 10,
      "max": 10,
-     "txt": "+2.51%p"
+     "txt": "+4.39%p"
     },
     {
      "name": "10분 거래대금",
      "pts": 10,
      "max": 10,
-     "txt": "1.8억원"
+     "txt": "2.4억원"
     }
    ],
    "hot": false,
@@ -313,51 +365,51 @@
    "market": "KRW-UP2",
    "ticker": "UP2",
    "name": "슈퍼폼",
-   "price": 48.9,
+   "price": 49.7,
    "t": 1796774756218
   },
   {
    "kind": "score",
-   "stage": "live",
+   "stage": "close",
    "barT": 1796774400000,
    "dir": 1,
-   "score": 100,
+   "score": 85,
    "items": [
     {
      "name": "거래량 배율",
      "pts": 25,
      "max": 25,
-     "txt": "63.3배"
+     "txt": "56.8배"
     },
     {
      "name": "거래량 Z-score",
      "pts": 15,
      "max": 15,
-     "txt": "3.9"
+     "txt": "3.8"
     },
     {
      "name": "10분 변동률",
      "pts": 25,
      "max": 25,
-     "txt": "+5.35%"
+     "txt": "+4.67%"
     },
     {
      "name": "5분 변동률",
-     "pts": 15,
+     "pts": 0,
      "max": 15,
-     "txt": "+4.42%"
+     "txt": "+0.24%"
     },
     {
      "name": "가격 가속도",
      "pts": 10,
      "max": 10,
-     "txt": "+5.48%p"
+     "txt": "+3.91%p"
     },
     {
      "name": "10분 거래대금",
      "pts": 10,
      "max": 10,
-     "txt": "10.0억원"
+     "txt": "15.2억원"
     }
    ],
    "hot": true,
@@ -365,7 +417,7 @@
    "market": "KRW-AXIS",
    "ticker": "AXIS",
    "name": "액시스로보틱스",
-   "price": 82.7,
+   "price": 82.6,
    "t": 1796774756218
   },
   {
@@ -716,13 +768,7 @@
   }
  ],
  "new": [
-  "KRW-ZETA|score|1|1796774400000",
-  "KRW-NMR|score|1|1796774400000",
-  "KRW-CP|score|1|1796774400000",
-  "KRW-RITUAL|score|-1|1796774400000",
-  "KRW-USDS|score|-1|1796774400000",
-  "KRW-UP2|score|1|1796774400000",
-  "KRW-AXIS|score|1|1796774400000"
+  "KRW-DOS|score|-1|1796774400000"
  ],
  "listings": []
 }
