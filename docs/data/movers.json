@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-10T08:30+09:00",
+ "updated_at": "2026-12-10T08:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796859000000,
+   "dir": 1,
+   "score": 95,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "10.6배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.21%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.58%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.58%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "2.8억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-PONS",
+   "ticker": "PONS",
+   "name": "폰즈",
+   "price": 192.0,
+   "t": 1796859631470
+  },
   {
    "kind": "score",
    "stage": "live",
@@ -768,6 +820,8 @@
    "t": 1796843431234
   }
  ],
- "new": [],
+ "new": [
+  "KRW-PONS|score|1|1796859000000"
+ ],
  "listings": []
 }
