@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-09T13:20+09:00",
+ "updated_at": "2026-12-09T13:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796790000000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +11.07% (≥8%)",
+    "거래량 19.4배 (≥3.5)",
+    "윗꼬리 비율 0.63 (≥0.55)"
+   ],
+   "market": "KRW-UP2",
+   "ticker": "UP2",
+   "name": "슈퍼폼",
+   "price": 56.5,
+   "t": 1796790640409
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -3123,7 +3140,7 @@
   }
  ],
  "new": [
-  "KRW-UP2|score|1|1796789400000"
+  "KRW-UP2|pattern|SHORT_TOP|1796790000000"
  ],
  "listings": []
 }
