@@ -1,9 +1,61 @@
 {
- "updated_at": "2026-12-09T13:10+09:00",
+ "updated_at": "2026-12-09T13:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796789400000,
+   "dir": 1,
+   "score": 95,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "11.2배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+9.18%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+2.76%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+9.95%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8.7억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-UP2",
+   "ticker": "UP2",
+   "name": "슈퍼폼",
+   "price": 56.3,
+   "t": 1796790032895
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -3068,60 +3120,10 @@
    "name": "슈퍼폼",
    "price": 48.5,
    "t": 1796769084625
-  },
-  {
-   "kind": "score",
-   "stage": "close",
-   "barT": 1796767800000,
-   "dir": 1,
-   "score": 95,
-   "items": [
-    {
-     "name": "거래량 배율",
-     "pts": 25,
-     "max": 25,
-     "txt": "9.3배"
-    },
-    {
-     "name": "거래량 Z-score",
-     "pts": 10,
-     "max": 15,
-     "txt": "2.2"
-    },
-    {
-     "name": "10분 변동률",
-     "pts": 25,
-     "max": 25,
-     "txt": "+2.89%"
-    },
-    {
-     "name": "5분 변동률",
-     "pts": 15,
-     "max": 15,
-     "txt": "+2.68%"
-    },
-    {
-     "name": "가격 가속도",
-     "pts": 10,
-     "max": 10,
-     "txt": "+2.27%p"
-    },
-    {
-     "name": "10분 거래대금",
-     "pts": 10,
-     "max": 10,
-     "txt": "8,046만원"
-    }
-   ],
-   "hot": false,
-   "label": "급등 후보",
-   "market": "KRW-UP2",
-   "ticker": "UP2",
-   "name": "슈퍼폼",
-   "price": 49.6,
-   "t": 1796768430761
   }
  ],
- "new": [],
+ "new": [
+  "KRW-UP2|score|1|1796789400000"
+ ],
  "listings": []
 }
