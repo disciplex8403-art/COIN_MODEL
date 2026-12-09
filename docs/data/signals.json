@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-09T16:40+09:00",
+ "updated_at": "2026-12-09T16:50+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
    "달러지수(5일)": {
-    "score": 0.01,
-    "note": "-0.01%"
+    "score": 0.02,
+    "note": "-0.02%"
    },
    "미국10년물(5일)": {
     "score": 0.2,
@@ -13,7 +13,7 @@
    },
    "나스닥선물(5일)": {
     "score": -1.0,
-    "note": "-3.25%"
+    "note": "-3.36%"
    },
    "VIX(5일)": {
     "score": -0.67,
@@ -27,7 +27,7 @@
    },
    "김치프리미엄": {
     "score": 0.0,
-    "note": "-0.06%"
+    "note": "+0.29%"
    }
   }
  },
@@ -38,7 +38,7 @@
    "name": "비트코인",
    "ticker": "BTC",
    "buy_price": 88180264,
-   "price": 64933000.0,
+   "price": 65000000.0,
    "status": {
     "close": 63791000.0,
     "date": "2026-12-08",
@@ -145,7 +145,7 @@
    "deriv_source": "OKX",
    "new_signals": [],
    "score": {
-    "buy": 58,
+    "buy": 57,
     "sell": 0,
     "verdict": "매수 우위",
     "regime": "down",
@@ -173,10 +173,10 @@
       "side": "BUY",
       "group": "돌파",
       "tf": "10m",
-      "score": 25,
+      "score": 23,
       "base": 56,
       "tfw": 0.6,
-      "decay": 0.81,
+      "decay": 0.75,
       "regime_w": 0.9
      },
      {
@@ -185,10 +185,10 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 17,
+      "score": 16,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.78,
+      "decay": 0.72,
       "regime_w": 0.9
      }
     ]
@@ -199,7 +199,7 @@
    "name": "엑스알피(리플)",
    "ticker": "XRP",
    "buy_price": 1269,
-   "price": 1073.0,
+   "price": 1075.0,
    "status": {
     "close": 1064.0,
     "date": "2026-12-08",
@@ -253,7 +253,7 @@
     {
      "rule_id": 1,
      "side": "SELL",
-     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -15.4% — 손절 기준 -5% 도달 (현재가 1,073)",
+     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -15.3% — 손절 기준 -5% 도달 (현재가 1,075)",
      "key": "1|stop|1269",
      "ttl_hours": 8760,
      "stage": "price",
@@ -321,7 +321,7 @@
      "side": "SELL",
      "date": "2026-12-09",
      "stage": "price",
-     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -15.4% — 손절 기준 -5% 도달 (현재가 1,073)",
+     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -15.3% — 손절 기준 -5% 도달 (현재가 1,075)",
      "name": "내 손절선 도달",
      "base": 88,
      "age_days": 0
@@ -350,7 +350,7 @@
    "deriv_source": "OKX",
    "new_signals": [],
    "score": {
-    "buy": 54,
+    "buy": 52,
     "sell": 94,
     "verdict": "매도 우위",
     "regime": "down",
@@ -385,18 +385,6 @@
       "regime_w": 1.05
      },
      {
-      "code": "B_SQUEEZE",
-      "name": "횡보 후 급등 돌파 (10분)",
-      "side": "BUY",
-      "group": "돌파",
-      "tf": "10m",
-      "score": 25,
-      "base": 56,
-      "tfw": 0.6,
-      "decay": 0.81,
-      "regime_w": 0.9
-     },
-     {
       "code": "B_CAPITULATION",
       "name": "투매 후 매도세 소진",
       "side": "BUY",
@@ -409,15 +397,15 @@
       "regime_w": 0.75
      },
      {
-      "code": "B_SURGE",
-      "name": "단기 급등 가속 (10분)",
+      "code": "B_SQUEEZE",
+      "name": "횡보 후 급등 돌파 (10분)",
       "side": "BUY",
-      "group": "단기 급등",
+      "group": "돌파",
       "tf": "10m",
-      "score": 17,
-      "base": 40,
+      "score": 23,
+      "base": 56,
       "tfw": 0.6,
-      "decay": 0.78,
+      "decay": 0.75,
       "regime_w": 0.9
      },
      {
@@ -426,10 +414,22 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 13,
+      "score": 16,
+      "base": 40,
+      "tfw": 0.6,
+      "decay": 0.72,
+      "regime_w": 0.9
+     },
+     {
+      "code": "B_SURGE",
+      "name": "단기 급등 가속 (10분)",
+      "side": "BUY",
+      "group": "단기 급등",
+      "tf": "10m",
+      "score": 12,
       "base": 40,
       "tfw": 0.45,
-      "decay": 0.81,
+      "decay": 0.75,
       "regime_w": 0.9
      }
     ]
@@ -440,7 +440,7 @@
    "name": "이더리움",
    "ticker": "ETH",
    "buy_price": 2200000,
-   "price": 1934000.0,
+   "price": 1939000.0,
    "status": {
     "close": 1928000.0,
     "date": "2026-12-08",
@@ -482,7 +482,7 @@
     {
      "rule_id": 1,
      "side": "SELL",
-     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -12.1% — 손절 기준 -5% 도달 (현재가 1,934,000)",
+     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -11.9% — 손절 기준 -5% 도달 (현재가 1,939,000)",
      "key": "1|stop|2200000",
      "ttl_hours": 8760,
      "stage": "price",
@@ -550,7 +550,7 @@
      "side": "SELL",
      "date": "2026-12-09",
      "stage": "price",
-     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -12.1% — 손절 기준 -5% 도달 (현재가 1,934,000)",
+     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -11.9% — 손절 기준 -5% 도달 (현재가 1,939,000)",
      "name": "내 손절선 도달",
      "base": 88,
      "age_days": 0
@@ -569,7 +569,7 @@
    "deriv_source": "OKX",
    "new_signals": [],
    "score": {
-    "buy": 37,
+    "buy": 36,
     "sell": 88,
     "verdict": "매도 우위",
     "regime": "down",
@@ -609,10 +609,10 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 17,
+      "score": 16,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.78,
+      "decay": 0.72,
       "regime_w": 0.9
      }
     ]
@@ -623,7 +623,7 @@
    "name": "오원익스체인지",
    "ticker": "O",
    "buy_price": null,
-   "price": 1163.0,
+   "price": 1162.0,
    "status": {
     "close": 1157.0,
     "date": "2026-12-08",
