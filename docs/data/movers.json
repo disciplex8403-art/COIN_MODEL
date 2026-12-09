@@ -1,9 +1,28 @@
 {
- "updated_at": "2026-12-09T21:10+09:00",
+ "updated_at": "2026-12-09T21:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796818200000,
+   "dir": 1,
+   "label": "PANIC_BOTTOM",
+   "conds": [
+    "직전 봉 기준 12봉(2시간) 하락률 -10.97% (≤-8%)",
+    "신저가 방어 (저가 54.80 ≥ 직전 52.60)",
+    "직전 봉 거래량 16.7배 (≥3.5)",
+    "현재 거래량 직전의 34% (≤45%)",
+    "양봉"
+   ],
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 56.2,
+   "t": 1796818837048
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1102,7 +1121,7 @@
   }
  ],
  "new": [
-  "KRW-RITUAL|score|-1|1796817600000"
+  "KRW-RITUAL|pattern|PANIC_BOTTOM|1796818200000"
  ],
  "listings": []
 }
