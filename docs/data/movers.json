@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T12:30+09:00",
+ "updated_at": "2026-12-09T12:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -3122,10 +3122,6 @@
    "t": 1796768430761
   }
  ],
- "new": [
-  "KRW-TRUST|score|-1|1796786400000",
-  "KRW-ETH|pattern|CRASH_START|1796786400000",
-  "KRW-AZTEC|score|-1|1796786400000"
- ],
+ "new": [],
  "listings": []
 }
