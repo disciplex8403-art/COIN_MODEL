@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-09T17:20+09:00",
+ "updated_at": "2026-12-09T17:30+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
    "달러지수(5일)": {
-    "score": 0.03,
-    "note": "-0.03%"
+    "score": 0.05,
+    "note": "-0.05%"
    },
    "미국10년물(5일)": {
     "score": 0.2,
@@ -13,11 +13,11 @@
    },
    "나스닥선물(5일)": {
     "score": -1.0,
-    "note": "-3.45%"
+    "note": "-3.46%"
    },
    "VIX(5일)": {
-    "score": -0.67,
-    "note": "+13.3%"
+    "score": -1.0,
+    "note": "+23.6%"
    }
   },
   "sentiment": {
@@ -27,7 +27,7 @@
    },
    "김치프리미엄": {
     "score": 0.0,
-    "note": "-0.09%"
+    "note": "+0.12%"
    }
   }
  },
@@ -38,7 +38,7 @@
    "name": "비트코인",
    "ticker": "BTC",
    "buy_price": 88180264,
-   "price": 64737000.0,
+   "price": 64688000.0,
    "status": {
     "close": 63791000.0,
     "date": "2026-12-08",
@@ -145,7 +145,7 @@
    "deriv_source": "OKX",
    "new_signals": [],
    "score": {
-    "buy": 52,
+    "buy": 51,
     "sell": 0,
     "verdict": "매수 우위",
     "regime": "down",
@@ -173,10 +173,10 @@
       "side": "BUY",
       "group": "돌파",
       "tf": "10m",
-      "score": 18,
+      "score": 17,
       "base": 56,
       "tfw": 0.6,
-      "decay": 0.6,
+      "decay": 0.55,
       "regime_w": 0.9
      },
      {
@@ -185,10 +185,10 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 12,
+      "score": 11,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.57,
+      "decay": 0.53,
       "regime_w": 0.9
      }
     ]
@@ -350,7 +350,7 @@
    "deriv_source": "OKX",
    "new_signals": [],
    "score": {
-    "buy": 47,
+    "buy": 45,
     "sell": 94,
     "verdict": "매도 우위",
     "regime": "down",
@@ -402,10 +402,10 @@
       "side": "BUY",
       "group": "돌파",
       "tf": "10m",
-      "score": 18,
+      "score": 17,
       "base": 56,
       "tfw": 0.6,
-      "decay": 0.6,
+      "decay": 0.55,
       "regime_w": 0.9
      },
      {
@@ -414,10 +414,10 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 12,
+      "score": 11,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.57,
+      "decay": 0.53,
       "regime_w": 0.9
      },
      {
@@ -426,10 +426,10 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 10,
+      "score": 9,
       "base": 40,
       "tfw": 0.45,
-      "decay": 0.6,
+      "decay": 0.55,
       "regime_w": 0.9
      }
     ]
@@ -569,7 +569,7 @@
    "deriv_source": "OKX",
    "new_signals": [],
    "score": {
-    "buy": 33,
+    "buy": 32,
     "sell": 88,
     "verdict": "매도 우위",
     "regime": "down",
@@ -609,10 +609,10 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 12,
+      "score": 11,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.57,
+      "decay": 0.53,
       "regime_w": 0.9
      }
     ]
@@ -623,7 +623,7 @@
    "name": "오원익스체인지",
    "ticker": "O",
    "buy_price": null,
-   "price": 1172.0,
+   "price": 1176.0,
    "status": {
     "close": 1157.0,
     "date": "2026-12-08",
