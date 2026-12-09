@@ -1,9 +1,45 @@
 {
- "updated_at": "2026-12-09T21:50+09:00",
+ "updated_at": "2026-12-09T22:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796820600000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +22.74% (≥8%)",
+    "거래량 4.5배 (≥3.5)",
+    "RSI 80.8 (≥78)"
+   ],
+   "market": "KRW-WET",
+   "ticker": "WET",
+   "name": "휴미디파이",
+   "price": 58.8,
+   "t": 1796821247874
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796820600000,
+   "dir": 1,
+   "label": "PANIC_BOTTOM",
+   "conds": [
+    "직전 봉 기준 12봉(2시간) 하락률 -12.74% (≤-8%)",
+    "신저가 방어 (저가 53.90 ≥ 직전 53.00)",
+    "직전 봉 거래량 5.9배 (≥3.5)",
+    "현재 거래량 직전의 30% (≤45%)",
+    "양봉"
+   ],
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 54.2,
+   "t": 1796821247874
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -1259,7 +1295,8 @@
   }
  ],
  "new": [
-  "KRW-WET|pattern|SHORT_TOP|1796820000000"
+  "KRW-WET|pattern|SHORT_TOP|1796820600000",
+  "KRW-RITUAL|pattern|PANIC_BOTTOM|1796820600000"
  ],
  "listings": []
 }
