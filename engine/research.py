@@ -327,7 +327,7 @@ def main(argv=None):
     btc = data["KRW-BTC"][0] if "KRW-BTC" in data else upbit.closed_only(upbit.fetch_daily("KRW-BTC", a.days), today)
     data10 = {}
     for m in uni[:a.n10] + [x for x in ("KRW-KAT", "KRW-TRUST", "KRW-ZETA", "KRW-AXIS") if x not in uni[:a.n10]]:
-        data10[m] = cached(f"{a.cache}/m10_{m}.json", lambda: fetch_minutes_range(m, 10, a.days10 * 144))
+        data10[m] = cached(f"{a.cache}/m10_{a.days10}_{m}.json", lambda: fetch_minutes_range(m, 10, a.days10 * 144))
     fetch_s = round(time.time() - t0)
 
     # ── 장기
