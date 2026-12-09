@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T13:40+09:00",
+ "updated_at": "2026-12-09T13:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
@@ -3173,11 +3173,6 @@
    "t": 1796772031653
   }
  ],
- "new": [
-  "KRW-KAT|score|-1|1796790000000",
-  "KRW-KAT|score|1|1796789400000",
-  "KRW-KAT|pattern|SHORT_TOP|1796790000000",
-  "KRW-KAT|pattern|SHORT_TOP|1796789400000"
- ],
+ "new": [],
  "listings": []
 }
