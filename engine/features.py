@@ -59,6 +59,13 @@ COND = {
     "M_EXHAUST": ("short", "BOTH", "과열 소진", "단기 과열 반전", "12봉 ±8%↑ 이동 + 거래량 3.5배 + 반대쪽 긴 꼬리(55%↑)", 0, "기존(RSI 78 조건 제외)"),
     "M_SCORE80": ("short", "BOTH", "가격 모멘텀", "급등락 점수표 80점↑", "예전 특이 코인 점수표(거래량 배율·Z점수·10분·5분 변동·가속·거래대금)가 80점 이상 — 5분 변동은 봉 안 절반으로 근사", 0, "특이 코인"),
     "M_SQZ_BRK": ("short", "BOTH", "돌파", "횡보 후 급등(급락) 돌파", "상방: 볼린저 폭이 하위 25%로 눌린 뒤 48봉 최고가를 장대양봉·거래량 3배로 돌파(2시간 +15% 미만) / 하방: 48봉 최저가를 장대음봉·거래량 3배로 이탈", 0, "특이 코인"),
+    # ── 급등주 단기매매 판별 로직표 v2 (엑셀): 매수 6개 조건 (하방은 같은 조건을 반대로)
+    "X_VOLSPIKE": ("short", "BOTH", "로직표 v2", "거래량 스파이크 2.5배", "같은 방향 봉의 거래량이 직전 20봉 평균의 2.5배 이상", 30, "엑셀 v2"),
+    "X_BOXBRK": ("short", "BOTH", "로직표 v2", "박스권 + 볼린저 상단 돌파", "종가가 직전 12봉 최고가(최저가)와 볼린저(20,2) 상단(하단)을 함께 넘음", 25, "엑셀 v2"),
+    "X_WICK": ("short", "BOTH", "로직표 v2", "윗꼬리 35% 이하", "같은 방향 봉이고 반대쪽 꼬리가 봉 길이의 35% 이하 (몸통 65%↑)", 20, "엑셀 v2"),
+    "X_TREND": ("short", "BOTH", "로직표 v2", "10분봉 정배열 + 유동성", "10분봉 EMA20 > EMA60(하방은 반대) + 24시간 거래대금 100억↑", 10, "엑셀 v2"),
+    "X_SQZ": ("short", "BOTH", "로직표 v2", "볼린저 수축 후 확대", "직전 10봉 안에 볼린저 폭이 하위 25%였고 이번 봉에서 폭이 커짐(같은 방향 봉)", 10, "엑셀 v2"),
+    "X_NOTFAR": ("short", "BOTH", "로직표 v2", "EMA20 이격 4.5% 이내", "가격이 EMA20 위(아래)에 있되 4.5% 이내 (끝물 추격 방지)", 5, "엑셀 v2"),
     "M_HOT_RSI": ("short", "BOTH", "과열 소진", "과열 지표 반전 후보", "12봉 ±8%↑ 이동 + 거래량 3.5배 + RSI 78↑(22↓) — 꼬리 없이도 (예전 '단기 과열 고점' 조건 그대로)", 0, "기존(검증용)"),
     "M_PANIC": ("short", "BOTH", "과열 소진", "투매(급등) 후 소진", "직전 봉 12봉 ±8% + 거래량 3.5배, 이번 봉 거래량 45%↓ + 극점 방어", 0, "기존"),
 }
@@ -270,6 +277,15 @@ def m10_flags(b, day_bars=144, bar_min=10):
     va20 = ind.sma(v, 20)
     ret = [0.0] + [(c[i] / c[i - 1] - 1) * 100 if c[i - 1] else 0.0 for i in range(1, n)]
     val = [x.get("val") or x["c"] * x["v"] for x in b]
+    e20, e60 = ind.ema(c, 20), ind.ema(c, 60)
+    bu, _bm, bl, bw20 = bbands(c, 20, 2.0)
+    val144 = [0.0] * n
+    acc = 0.0
+    for k in range(n):
+        acc += val[k]
+        if k >= day_bars:
+            acc -= val[k - day_bars]
+        val144[k] = acc
     minval = 3e7 * bar_min / 10
     bbw = [None] * n
     for k in range(47, n):
@@ -316,6 +332,21 @@ def m10_flags(b, day_bars=144, bar_min=10):
                 if d * r24 >= 8 and d * (c[i] - e9[i]) > 0 and d * (c[i] - o[i]) > 0:
                     if any(e21[k] is not None and ((d > 0 and l[k] <= e21[k]) or (d < 0 and h[k] >= e21[k])) for k in range(i - 3, i)):
                         F["M_PULLBACK"][d][i] = True
+            # 로직표 v2 (엑셀)
+            if d * (c[i] - o[i]) > 0 and v[i] >= 2.5 * av:
+                F["X_VOLSPIKE"][d][i] = True
+            if bu[i] is not None and i >= 12 and ((d > 0 and c[i] > max(h[i - 12:i]) and c[i] > bu[i]) or (d < 0 and c[i] < min(l[i - 12:i]) and c[i] < bl[i])):
+                F["X_BOXBRK"][d][i] = True
+            if d * (c[i] - o[i]) > 0 and ((h[i] - c[i]) / rng if d > 0 else (c[i] - l[i]) / rng) <= 0.35:
+                F["X_WICK"][d][i] = True
+            if e60[i] is not None and d * (e20[i] - e60[i]) > 0 and val144[i] >= 1e10:          # 24시간 거래대금 100억↑
+                F["X_TREND"][d][i] = True
+            if i >= 140 and bw20[i] is not None and bw20[i - 1] is not None and d * (c[i] - o[i]) > 0 and bw20[i] > bw20[i - 1]:
+                ws_ = sorted(x for x in bw20[i - 130:i - 10] if x is not None)
+                if ws_ and min(x for x in bw20[i - 10:i] if x is not None) <= ws_[int(0.25 * (len(ws_) - 1))]:
+                    F["X_SQZ"][d][i] = True
+            if e20[i] is not None and 0 < d * (c[i] / e20[i] - 1) * 100 <= 4.5:
+                F["X_NOTFAR"][d][i] = True
             # 특이 코인 점수표 (80점↑)
             if i >= 50:
                 z = (v[i] - sum(v[i - 48:i]) / 48) / ((sum((x - sum(v[i - 48:i]) / 48) ** 2 for x in v[i - 48:i]) / 48) ** 0.5 or 1e-12)

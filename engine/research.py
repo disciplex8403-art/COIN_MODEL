@@ -318,6 +318,45 @@ def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, coold
     return dict(n=len(trades), win=rate([x > 0 for x in trades]), avg=avg(trades), total=round(sum(trades), 1) if trades else 0)
 
 
+def short_sim_x(rows, fn, bars_data, ema20, sl=2.0, tp1=3.0, trail=1.5, max_bars=72, dl_min=None, long_only=False, short_only=False, cooldown=4):
+    """엑셀 v2 청산: 손절 −2% · +3% 에서 절반 익절 · 그 뒤 최고점 대비 −1.5% 잔량 청산 · 10분봉 종가가 EMA20 이탈 시 청산 · 청산 후 40분 재진입 금지."""
+    trades, last = [], {}
+    for r in rows:
+        u, dn = fn(r)
+        d = 1 if u >= dn else -1
+        s_ = u if d > 0 else dn
+        if s_ <= 0 or (long_only and d < 0) or (short_only and d > 0):
+            continue
+        if dl_min is not None and d > 0 and r["dl"] < dl_min:
+            continue
+        if r["i"] < last.get(r["m"], -999):
+            continue
+        e, bars, em = r["c"], bars_data[r["m"]], ema20[r["m"]]
+        half, best, ret, j = 0.0, 0.0, None, r["i"]
+        for j in range(r["i"] + 1, min(len(bars), r["i"] + 1 + max_bars)):
+            x = bars[j]
+            fav, adv = (pct(x["h"], e), pct(x["l"], e)) if d > 0 else (-pct(x["l"], e), -pct(x["h"], e))
+            if adv <= -sl:
+                ret = (half + (1 - (0.5 if half else 0)) * -sl) if not half else 0.5 * tp1 + 0.5 * -sl
+                break
+            if not half and fav >= tp1:
+                half = 0.5 * tp1
+            best = max(best, fav)
+            cl = d * pct(x["c"], e)
+            if half and cl <= best - trail:
+                ret = 0.5 * tp1 + 0.5 * max(cl, best - trail)
+                break
+            if em[j] is not None and d * (x["c"] - em[j]) < 0:
+                ret = (0.5 * tp1 + 0.5 * cl) if half else cl
+                break
+        if ret is None:
+            cl = d * pct(bars[j]["c"], e)
+            ret = (0.5 * tp1 + 0.5 * cl) if half else cl
+        trades.append(ret - COST)
+        last[r["m"]] = j + cooldown
+    return dict(n=len(trades), win=rate([x > 0 for x in trades]), avg=avg(trades), total=round(sum(trades), 1) if trades else 0)
+
+
 # ───────────────────────── 실행
 def main(argv=None):
     ap = argparse.ArgumentParser()
@@ -510,6 +549,37 @@ def main(argv=None):
             win_short[f"롱|{w}|{T}"] = short_sim(s_te, fu, 50, 0, None, 5, 72, trail=5, bars_data=data10, dl_min=T, long_only=True)
         win_short[f"숏|{w}"] = short_sim(s_te, fd, 9, 0, None, 5, 72, trail=5, bars_data=data10, short_only=True)
 
+    # ── 엑셀 로직표 v2 융합 실험: 6개 조건 패키지(80점↑) / 현재 전략 / 둘 중 하나, 청산 방식 2가지
+    from . import indicators as ind
+    ema20 = {m: ind.ema([x["c"] for x in b], 20) for m, b in data10.items()}
+    XC = [k for k in MCODES if k.startswith("X_")]
+    xw_ = {k: FT.COND[k][5] for k in XC}
+    pkg = lambda r, d: FT.additive({k: v for k, v in bits(r["fl"][d]).items() if k in XC}, xw_)  # noqa: E731
+    pb = lambda r: bool(r["fw"][3][1] >> jp & 1)  # noqa: E731
+    dn_cur = lambda r: FT.additive(bits(r["fw"][6][-1]), emp_m[-1])  # noqa: E731
+    entries_up = {"엑셀 패키지 80↑": lambda r: (100 if pkg(r, 1) >= 80 else 0, 0),
+                  "현재(눌림 뒤 재출발)": lambda r: (100 if pb(r) else 0, 0),
+                  "둘 중 하나": lambda r: (100 if pkg(r, 1) >= 80 or pb(r) else 0, 0),
+                  "엑셀 패키지 80↑ + 눌림목 아님(돌파형만)": lambda r: (100 if pkg(r, 1) >= 80 and not pb(r) else 0, 0)}
+    entries_dn = {"엑셀 패키지 80↑(하방)": lambda r: (0, 100 if pkg(r, -1) >= 80 else 0),
+                  "현재(과열 반전 등)": lambda r: (0, 100 if dn_cur(r) >= 9 else 0),
+                  "둘 중 하나": lambda r: (0, 100 if pkg(r, -1) >= 80 or dn_cur(r) >= 9 else 0)}
+    xlsx_cmp = {}
+    for nm_, f in entries_up.items():
+        for T in (None, 15, 25):
+            tag = f"롱|{nm_}|일봉≥{T if T is not None else '없음'}"
+            xlsx_cmp[tag + "|현재 청산"] = short_sim(s_te, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, dl_min=T, long_only=True)
+            xlsx_cmp[tag + "|엑셀 청산"] = short_sim_x(s_te, f, data10, ema20, dl_min=T, long_only=True)
+    for nm_, f in entries_dn.items():
+        xlsx_cmp[f"숏|{nm_}|-|현재 청산"] = short_sim(s_te, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, short_only=True)
+        xlsx_cmp[f"숏|{nm_}|-|엑셀 청산"] = short_sim_x(s_te, f, data10, ema20, short_only=True)
+    pk_stats = {}
+    for d in (1, -1):
+        for lo_, hi_ in ((80, 101), (60, 80), (40, 60)):
+            ev = [r for r in srows if lo_ <= pkg(r, d) < hi_]
+            pk_stats[f"{d}|{lo_}"] = dict(n=len(ev), hit=rate([d * r["r6"] > COST for r in ev]), avg=avg([d * r["r6"] for r in ev]), r24=avg([d * r["r24"] for r in ev]),
+                                          n_f=len([r for r in ev if r["dl"] >= 15]), avg_f=avg([d * r["r6"] for r in ev if r["dl"] >= 15]), r24_f=avg([d * r["r24"] for r in ev if r["dl"] >= 15]))
+
     # ── 단기 상방 배점 다시 매기기: '일봉 매수점수 15↑(연구 배점)' 코인 안에서 학습 기간 기준 대비 성과로
     sub_tr = [r for r in s_tr if r["dl"] >= 15]
     st_f = short_cond_stats(sub_tr, mcodes)
@@ -581,7 +651,7 @@ def main(argv=None):
                long=dict(cut=str(cut), n_rows=len(rows), n_train=len(tr), n_test=len(te), base_hit_train=base_tr, base_hit_all=base_all, base_hit_test=base_te,
                          buy=dict(train=st_b_tr, test=st_b_te, all=st_b_all), sell=dict(train=st_s_tr, test=st_s_te, all=st_s_all),
                          emp_buy=emp_b, emp_sell=emp_s, compare=cmp_long, sims=sims, buy_hold_test=bh, win_long=win_long),
-               short=dict(n_rows=len(srows), n_train=len(s_tr), n_test=len(s_te), cond_train=sst_tr, cond_test=sst_te, cond_all=sst_all, cond_hot=sst_hot, cond_calm=sst_calm, dfilter=dfilter, dfilter_sell=dfs, lsims=lsims, emp_up_f=emp_uf, upf_sims=upf_sims, tf_cmp=tf_cmp, win_short=win_short,
+               short=dict(n_rows=len(srows), n_train=len(s_tr), n_test=len(s_te), cond_train=sst_tr, cond_test=sst_te, cond_all=sst_all, cond_hot=sst_hot, cond_calm=sst_calm, dfilter=dfilter, dfilter_sell=dfs, lsims=lsims, emp_up_f=emp_uf, upf_sims=upf_sims, tf_cmp=tf_cmp, win_short=win_short, xlsx_cmp=xlsx_cmp, pk_stats=pk_stats,
                           emp=emp_m, compare=cmp_short, sims=ssims),
                case=case, not_testable=FT.NOT_TESTABLE, log=net.LOG[-20:])
     with open(f"{a.out}/result.json", "w") as f:
@@ -643,6 +713,14 @@ def report(R):
     for k, x in S["win_short"].items():
         p_ = k.split("|")
         out.append(f"| {p_[0]} | {p_[1]} | {p_[2] if len(p_) > 2 else '-'} | {x['n']} | {x['win']} | {x['avg']} |")
+    out += ["", "## 엑셀 로직표 v2 패키지 점수 구간별 (60분·4시간 평균, 같은 방향 기준)", "| 방향 | 점수 | n | 60분 적중 | 60분% | 4시간% | 일봉15↑ n | 일봉15↑ 60분% | 일봉15↑ 4시간% |", "|---|---|---|---|---|---|---|---|---|"]
+    for k, x in S["pk_stats"].items():
+        d, lo_ = k.split("|")
+        out.append(f"| {'상방' if d == '1' else '하방'} | {lo_}~ | {x['n']} | {x['hit']} | {x['avg']} | {x['r24']} | {x['n_f']} | {x['avg_f']} | {x['r24_f']} |")
+    out += ["", "## 엑셀 로직표 v2 융합 모의 (검증기간, 비용 포함)", "| 전략 | 진입 | 일봉 필터 | 청산 | 거래 | 승률 | 평균% |", "|---|---|---|---|---|---|---|"]
+    for k, x in S["xlsx_cmp"].items():
+        a_, b_, c_, d_ = k.split("|")
+        out.append(f"| {a_} | {b_} | {c_} | {d_} | {x['n']} | {x['win']} | {x['avg']} |")
     out += ["", "## 단기 상방 재산정 배점 (일봉 매수점수 15↑ 코인 안에서, 합계 100)", ", ".join(f"{nm[k]} {v}" for k, v in sorted(S["emp_up_f"].items(), key=lambda kv: -kv[1]) if v > 0)]
     out += ["", "| 일봉≥ | 상방≥ | 거래 | 승률 | 평균% |", "|---|---|---|---|---|"]
     for k, x in S["upf_sims"].items():

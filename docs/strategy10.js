@@ -29,7 +29,12 @@
   const cd = (a, b, i) => { const p = a[i - 1], q = b[i - 1], r = a[i], s = b[i]; return !(p == null || q == null || r == null || s == null) && p >= q && r < s };
   const bround = x => { const f = Math.floor(x), d = x - f; return d > 0.5 ? f + 1 : d < 0.5 ? f : (f % 2 === 0 ? f : f + 1) }; // 파이썬 round 와 같게
   const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
-  const CODES = ["M_RET", "M_EMA", "M_RVOL", "M_BRKVOL", "M_RSI", "M_MACD", "M_BRK", "M_ATRBRK", "M_FLOW", "M_PULLBACK", "M_SCORE80", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC"];
+  function bb(c, n = 20, k = 2) { // 볼린저 상단·하단·폭(4σ/중앙)
+    const up = Array(c.length).fill(null), lo = Array(c.length).fill(null), w = Array(c.length).fill(null);
+    for (let i = n - 1; i < c.length; i++) { const seg = c.slice(i - n + 1, i + 1), m = mean(seg), sd = Math.sqrt(seg.reduce((s, x) => s + (x - m) ** 2, 0) / n); up[i] = m + k * sd; lo[i] = m - k * sd; w[i] = m ? 4 * sd / m : 0 }
+    return [up, lo, w];
+  }
+  const CODES = ["X_VOLSPIKE", "X_BOXBRK", "X_WICK", "X_TREND", "X_SQZ", "X_NOTFAR", "M_RET", "M_EMA", "M_RVOL", "M_BRKVOL", "M_RSI", "M_MACD", "M_BRK", "M_ATRBRK", "M_FLOW", "M_PULLBACK", "M_SCORE80", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC"];
 
   function flagsAt(b, i, dayBars = 144, barMin = 10) {
     const out = { 1: [], "-1": [] }, n = b.length;
@@ -38,6 +43,8 @@
     const e9 = ema(c, 9), e21 = ema(c, 21), r = rsi(c), [m, sg, hist] = macd(c), at = atr(h, l, c), va20 = sma(v, 20);
     const ret = [0]; for (let k = 1; k < n; k++) ret.push(c[k - 1] ? (c[k] / c[k - 1] - 1) * 100 : 0);
     const val = b.map(x => x.val || x.c * x.v), minval = 3e7 * barMin / 10;
+    const e20 = ema(c, 20), e60 = ema(c, 60), [bu, bl, bw20] = bb(c);
+    let val144 = 0; for (let k = Math.max(0, i - dayBars + 1); k <= i; k++) val144 += val[k];
     const bbw = Array(n).fill(null);
     for (let k = Math.max(47, i - 150); k <= i; k++) { const seg = c.slice(k - 47, k + 1), mu = mean(seg); bbw[k] = mu ? 4 * Math.sqrt(seg.reduce((s, x) => s + (x - mu) ** 2, 0) / 48) / mu : 0 }
     const seg = ret.slice(i - 48, i), mu = mean(seg), sd = Math.sqrt(seg.reduce((s, x) => s + (x - mu) ** 2, 0) / 48);
@@ -64,6 +71,16 @@
         if (d * r24 >= 8 && d * (c[i] - e9[i]) > 0 && d * (c[i] - o[i]) > 0)
           for (let k = i - 3; k < i; k++) if (e21[k] != null && ((d > 0 && l[k] <= e21[k]) || (d < 0 && h[k] >= e21[k]))) { on("M_PULLBACK"); break }
       }
+      // 로직표 v2 (엑셀)
+      if (d * (c[i] - o[i]) > 0 && v[i] >= 2.5 * av) on("X_VOLSPIKE");
+      if (bu[i] != null && i >= 12 && ((d > 0 && c[i] > Math.max(...h.slice(i - 12, i)) && c[i] > bu[i]) || (d < 0 && c[i] < Math.min(...l.slice(i - 12, i)) && c[i] < bl[i]))) on("X_BOXBRK");
+      if (d * (c[i] - o[i]) > 0 && (d > 0 ? (h[i] - c[i]) / rng : (c[i] - l[i]) / rng) <= 0.35) on("X_WICK");
+      if (e60[i] != null && d * (e20[i] - e60[i]) > 0 && val144 >= 1e10) on("X_TREND");
+      if (i >= 140 && bw20[i] != null && bw20[i - 1] != null && d * (c[i] - o[i]) > 0 && bw20[i] > bw20[i - 1]) {
+        const ws = bw20.slice(i - 130, i - 10).filter(x => x != null).sort((a, b) => a - b), rec = bw20.slice(i - 10, i).filter(x => x != null);
+        if (ws.length && Math.min(...rec) <= ws[Math.floor(0.25 * (ws.length - 1))]) on("X_SQZ");
+      }
+      if (e20[i] != null) { const gap = d * (c[i] / e20[i] - 1) * 100; if (gap > 0 && gap <= 4.5) on("X_NOTFAR") }
       { const w = v.slice(i - 48, i), wm = mean(w), z = (v[i] - wm) / (Math.sqrt(w.reduce((s, x) => s + (x - wm) ** 2, 0) / 48) || 1e-12);
         const a10 = d * ret[i], a5 = d * ret[i] / 2, ap = d * (ret[i] - ret[i - 1]);
         const pts = (vr >= 5 ? 25 : vr >= 3 ? 20 : vr >= 2 ? 10 : 0) + (z >= 3 ? 15 : z >= 2 ? 10 : z >= 1.5 ? 5 : 0) + (a10 >= 2 ? 25 : a10 >= 1.5 ? 20 : a10 >= 1 ? 15 : a10 >= 0.5 ? 5 : 0)
