@@ -1,9 +1,184 @@
 {
- "updated_at": "2026-12-10T10:20+09:00",
+ "updated_at": "2026-12-10T10:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796865600000,
+   "dir": 1,
+   "label": "SURGE_START",
+   "conds": [
+    "변동성 수축(BB폭 하위25%)",
+    "48봉(8시간) 최고가 돌파 (22.10 → 22.40)",
+    "12봉(2시간) 상승률 +3.23% (<15%)",
+    "거래량 6.8배 (≥3.0)",
+    "양봉 몸통비율 0.80 (≥0.65)"
+   ],
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "스테이블",
+   "price": 22.4,
+   "t": 1796866239890
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796863800000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "6.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "+1.15%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.73%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.15%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8,966만원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-CKB",
+   "ticker": "CKB",
+   "name": "너보스",
+   "price": 1.89,
+   "t": 1796866239890
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796863800000,
+   "dir": -1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "3.7배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-3.34%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-1.65%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-9.23%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3.3억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 0.97,
+   "t": 1796866239890
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796865000000,
+   "dir": -1,
+   "score": 90,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "5.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 5,
+     "max": 15,
+     "txt": "1.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.16%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-0.87%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.02%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "3,005만원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-IN",
+   "ticker": "IN",
+   "name": "인피닛",
+   "price": 22.8,
+   "t": 1796866239890
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -2330,12 +2505,10 @@
   }
  ],
  "new": [
-  "KRW-AXIS|score|-1|1796865000000",
-  "KRW-RITUAL|score|1|1796865000000",
-  "KRW-MPLX|score|1|1796864400000",
-  "KRW-MPLX|pattern|SHORT_TOP|1796865000000",
-  "KRW-MPLX|pattern|SHORT_TOP|1796864400000",
-  "KRW-MPLX|pattern|SHORT_TOP|1796863200000"
+  "KRW-STABLE|pattern|SURGE_START|1796865600000",
+  "KRW-CKB|score|1|1796863800000",
+  "KRW-AHT|score|-1|1796863800000",
+  "KRW-IN|score|-1|1796865000000"
  ],
  "listings": []
 }
