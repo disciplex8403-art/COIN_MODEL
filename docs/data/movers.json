@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-10T11:10+09:00",
+ "updated_at": "2026-12-10T11:19+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
  "th": {
   "up": 55,
-  "down": 22,
+  "down": 17,
   "live_extra": 10
  },
  "hits": [

@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-10T11:10+09:00",
+ "updated_at": "2026-12-10T11:19+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
    "달러지수(5일)": {
-    "score": 0.2,
-    "note": "-0.20%"
+    "score": 0.18,
+    "note": "-0.18%"
    },
    "미국10년물(5일)": {
     "score": 0.55,
@@ -27,7 +27,7 @@
    },
    "김치프리미엄": {
     "score": 0.0,
-    "note": "+0.27%"
+    "note": "+0.50%"
    }
   }
  },
@@ -38,7 +38,7 @@
    "name": "비트코인",
    "ticker": "BTC",
    "buy_price": 88180264,
-   "price": 65978000.0,
+   "price": 66290000.0,
    "status": {
     "close": 68073000.0,
     "date": "2026-12-09",
@@ -144,17 +144,17 @@
    "new_signals": [],
    "v2": {
     "long": {
-     "buy": 17,
+     "buy": 18,
      "sell": 7,
      "buy_on": [
       {
-       "code": "LB_RSI_TURN",
-       "name": "일봉 과매도 후 반전",
-       "w": 9
-      },
-      {
        "code": "LB_CAPIT",
        "name": "투매 후 매도세 소진",
+       "w": 10
+      },
+      {
+       "code": "LB_RSI_TURN",
+       "name": "일봉 과매도 후 반전",
        "w": 8
       },
       {
@@ -196,16 +196,16 @@
      "r24": 2.81,
      "r2h": -2.46
     },
-    "daily_closed": 17,
+    "daily_closed": 18,
     "th": {
      "long": {
-      "buy_th": 47,
-      "sell_th": 32,
-      "short_daily_min": 24
+      "buy_th": 46,
+      "sell_th": 42,
+      "short_daily_min": 23
      },
      "short": {
       "up_th": 55,
-      "down_th": 22
+      "down_th": 17
      }
     }
    },
@@ -251,7 +251,7 @@
    "name": "엑스알피(리플)",
    "ticker": "XRP",
    "buy_price": 1269,
-   "price": 1084.0,
+   "price": 1089.0,
    "status": {
     "close": 1100.0,
     "date": "2026-12-09",
@@ -281,7 +281,7 @@
     {
      "rule_id": 1,
      "side": "SELL",
-     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -14.6% — 손절 기준 -5% 도달 (현재가 1,084)",
+     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -14.2% — 손절 기준 -5% 도달 (현재가 1,089)",
      "key": "1|stop|1269",
      "ttl_hours": 8760,
      "stage": "price",
@@ -349,7 +349,7 @@
      "side": "SELL",
      "date": "2026-12-10",
      "stage": "price",
-     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -14.6% — 손절 기준 -5% 도달 (현재가 1,084)",
+     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -14.2% — 손절 기준 -5% 도달 (현재가 1,089)",
      "name": "내 손절선 도달",
      "base": 88,
      "age_days": 0
@@ -389,17 +389,17 @@
    "new_signals": [],
    "v2": {
     "long": {
-     "buy": 17,
+     "buy": 18,
      "sell": 0,
      "buy_on": [
       {
-       "code": "LB_RSI_TURN",
-       "name": "일봉 과매도 후 반전",
-       "w": 9
-      },
-      {
        "code": "LB_CAPIT",
        "name": "투매 후 매도세 소진",
+       "w": 10
+      },
+      {
+       "code": "LB_RSI_TURN",
+       "name": "일봉 과매도 후 반전",
        "w": 8
       },
       {
@@ -434,16 +434,16 @@
      "r24": 1.69,
      "r2h": -0.82
     },
-    "daily_closed": 17,
+    "daily_closed": 18,
     "th": {
      "long": {
-      "buy_th": 47,
-      "sell_th": 32,
-      "short_daily_min": 24
+      "buy_th": 46,
+      "sell_th": 42,
+      "short_daily_min": 23
      },
      "short": {
       "up_th": 55,
-      "down_th": 22
+      "down_th": 17
      }
     }
    },
@@ -513,7 +513,7 @@
    "name": "이더리움",
    "ticker": "ETH",
    "buy_price": 2200000,
-   "price": 1990000.0,
+   "price": 2001000.0,
    "status": {
     "close": 2037000.0,
     "date": "2026-12-09",
@@ -543,7 +543,7 @@
     {
      "rule_id": 1,
      "side": "SELL",
-     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -9.5% — 손절 기준 -5% 도달 (현재가 1,990,000)",
+     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -9.0% — 손절 기준 -5% 도달 (현재가 2,001,000)",
      "key": "1|stop|2200000",
      "ttl_hours": 8760,
      "stage": "price",
@@ -611,7 +611,7 @@
      "side": "SELL",
      "date": "2026-12-10",
      "stage": "price",
-     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -9.5% — 손절 기준 -5% 도달 (현재가 1,990,000)",
+     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -9.0% — 손절 기준 -5% 도달 (현재가 2,001,000)",
      "name": "내 손절선 도달",
      "base": 88,
      "age_days": 0
@@ -641,13 +641,13 @@
    "new_signals": [],
    "v2": {
     "long": {
-     "buy": 9,
+     "buy": 8,
      "sell": 7,
      "buy_on": [
       {
        "code": "LB_RSI_TURN",
        "name": "일봉 과매도 후 반전",
-       "w": 9
+       "w": 8
       },
       {
        "code": "LB_BB_BACK",
@@ -688,16 +688,16 @@
      "r24": 3.32,
      "r2h": -1.92
     },
-    "daily_closed": 9,
+    "daily_closed": 8,
     "th": {
      "long": {
-      "buy_th": 47,
-      "sell_th": 32,
-      "short_daily_min": 24
+      "buy_th": 46,
+      "sell_th": 42,
+      "short_daily_min": 23
      },
      "short": {
       "up_th": 55,
-      "down_th": 22
+      "down_th": 17
      }
     }
    },
@@ -755,7 +755,7 @@
    "name": "오원익스체인지",
    "ticker": "O",
    "buy_price": null,
-   "price": 1088.0,
+   "price": 1091.0,
    "status": {
     "close": 1085.0,
     "date": "2026-12-09",
@@ -838,13 +838,13 @@
    "new_signals": [],
    "v2": {
     "long": {
-     "buy": 0,
+     "buy": 2,
      "sell": 0,
      "buy_on": [
       {
        "code": "LB_HIGHER_LOW",
        "name": "더 높은 저점",
-       "w": 0
+       "w": 2
       }
      ],
      "sell_on": [
@@ -874,16 +874,16 @@
      "r24": -5.89,
      "r2h": -0.91
     },
-    "daily_closed": 0,
+    "daily_closed": 2,
     "th": {
      "long": {
-      "buy_th": 47,
-      "sell_th": 32,
-      "short_daily_min": 24
+      "buy_th": 46,
+      "sell_th": 42,
+      "short_daily_min": 23
      },
      "short": {
       "up_th": 55,
-      "down_th": 22
+      "down_th": 17
      }
     }
    },
