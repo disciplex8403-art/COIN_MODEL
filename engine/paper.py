@@ -3,11 +3,11 @@
 점수는 docs/data/strategy.json 의 조건별 배점을 '합산'한다 (켜진 조건 배점의 합, 0~100). 배점은 연구(engine/research.py) 결과.
 모드
   long  (매집·추세 올라타기): 일봉+4시간봉 조건. 후보 = 보유 + 즐겨찾기 + 거래대금 상위 20 + 최근 3시간 특이 코인.
-        매수: 장기 매수점수 ≥ 기준(기본 30) 이고 매수점수 > 매도점수 → 한 코인 몫(총자산 × 비중)의 1/3 씩, 최대 3번 나눠 삼
+        매수: 장기 매수점수 ≥ 기준(전략표 기준, 100점 배점) 이고 매수점수 > 매도점수 → 한 코인 몫(총자산 × 비중)의 1/3 씩, 최대 3번 나눠 삼
               (추가 매수: 하루 이상 지나고, 직전 매수가보다 5%↓ 이거나 매수점수가 기준+10 이상).
-        매도: 매도점수 ≥ 기준(기본 20) 이고 매도점수 ≥ 매수점수 / 손절(평균가 대비 −20%) / 추적 손절(수익 중 최고가 대비 −15%) / 최대 120일.
+        매도: 매도점수 ≥ 기준(전략표 기준) 이고 매도점수 ≥ 매수점수 / 손절(평균가 대비 −20%) / 추적 손절(수익 중 최고가 대비 −15%) / 최대 120일.
   short (단기매매 10분봉): 후보 = 보유 + 거래대금 상위 30 + 즐겨찾기 + 최근 60분 특이 코인.
-        매수(롱): 전날까지 일봉 매수점수 ≥ 15 (추세가 살아 있는 코인) + 10분봉 상방점수 ≥ 55 + 상방 > 하방.
+        매수(롱): 전날까지 일봉 매수점수 ≥ 기준(daily_min) (추세가 살아 있는 코인) + 10분봉 상방점수 ≥ 55 + 상방 > 하방.
                   (연구: 10분봉 상승 신호만 보고 사면 평균 손해, 일봉 추세가 받쳐 줄 때만 이익)
         숏(허용 시): 10분봉 하방점수 ≥ 기준 + 하방 > 상방.
         청산: 손절 −5% · 추적 손절(+5% 넘은 뒤 최고점 대비 −5%) · 반대 점수 ≥ 기준(진입 30분 안에는 반대 조건 2개 이상일 때만) · 최대 12시간.
@@ -21,13 +21,13 @@ from datetime import datetime, timedelta, timezone
 from . import strategy as SG
 
 KST = timezone(timedelta(hours=9))
-CFG_V = 2           # 설정 형식 (점수 방식이 바뀌어 예전 기준값은 새 기본값으로 바꿈)
+CFG_V = 3           # 설정 형식 (점수 방식·배점 단위가 바뀌면 올림 → 예전 기준값은 새 기본값으로 바꿈)
 MODES = {"long": "매집·추세 올라타기", "short": "단기매매(10분봉)"}
 DEFAULTS = dict(enabled=True, allow_short=False, initial_cash=10_000_000, pos_pct=20, max_pos=5, stop_loss=20.0, take_profit=0.0,
-                trail=15.0, max_hold_days=120, buy_score=30, sell_score=20, daily_min=15, reset_id="init", v=CFG_V)
+                trail=15.0, max_hold_days=120, buy_score=48, sell_score=25, daily_min=24, reset_id="init", v=CFG_V)
 MODE_DEFAULTS = {
     "long": dict(DEFAULTS),
-    "short": dict(DEFAULTS, pos_pct=10, stop_loss=5.0, take_profit=0.0, trail=5.0, max_hold_days=0.5, buy_score=55, sell_score=17.6, daily_min=15),
+    "short": dict(DEFAULTS, pos_pct=10, stop_loss=5.0, take_profit=0.0, trail=5.0, max_hold_days=0.5, buy_score=55, sell_score=20, daily_min=24),
 }
 STRAT_KEYS = ("stop_loss", "take_profit", "trail", "max_hold_days", "buy_score", "sell_score", "daily_min")
 LIMITS = dict(initial_cash=(100_000, 10_000_000_000), pos_pct=(1, 100), max_pos=(1, 20), stop_loss=(0.5, 50), take_profit=(0, 200),
@@ -53,13 +53,21 @@ def in_block(now):
     return SHORT_BLOCK_KST[0] <= (k.hour, k.minute) < SHORT_BLOCK_KST[1]
 
 
+def strat_defaults(mode, S=None):
+    """기준 점수 기본값 = 전략표(strategy.json)의 기준. 배점이 100점 단위라 연구 결과가 바뀌면 기준도 같이 바뀐다."""
+    S = S or SG.load()
+    if mode == "short":
+        return dict(buy_score=S["short"]["up_th"], sell_score=S["short"]["down_th"], daily_min=S["long"]["short_daily_min"])
+    return dict(buy_score=S["long"]["buy_th"], sell_score=S["long"]["sell_th"], daily_min=S["long"]["short_daily_min"])
+
+
 def config(raw, mode=None):
     """봇 하나의 설정 (모드별 기본값 + 범위 제한). 예전 형식(v<2)의 점수·청산 기준은 새 기본값으로 바꾼다."""
     raw = raw or {}
     mode = mode or raw.get("mode") or "long"
     mode = mode if mode in MODES else "long"
     old = int(raw.get("v") or 1) < CFG_V
-    c = dict(MODE_DEFAULTS[mode], mode=mode, id=str(raw.get("id") or "bot1"), name=str(raw.get("name") or "봇 1")[:20])
+    c = dict(MODE_DEFAULTS[mode], **strat_defaults(mode), mode=mode, id=str(raw.get("id") or "bot1"), name=str(raw.get("name") or "봇 1")[:20])
     for k, v in raw.items():
         if k not in DEFAULTS or k == "v" or (old and k in STRAT_KEYS):
             continue

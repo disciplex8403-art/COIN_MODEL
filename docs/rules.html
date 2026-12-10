@@ -27,75 +27,82 @@ ul{margin:6px 0;padding-left:20px}li{margin:3px 0;font-size:14px}
 <main>
 <a class="back" href="index.html">← 돌아가기</a>
 <script>if(window.self!==window.top)document.querySelector("a.back").style.display="none"</script>
-<h1>매수·매도 신호 설명</h1>
-<div class="k">12개 전략과 10분봉 특이 코인 조건을 하나의 매수·매도 신호표로 합치고, 근거·실측 적중률·중요도로 점수를 매겼습니다.</div>
+<h1>전략 설명</h1>
+<div class="k">코인 점수를 매기는 조건표와 모의투자 봇이 사고파는 규칙입니다.</div>
 
-<div class="jump"><a href="#strat">전략표(새)</a><a href="#sig">이전 신호표</a><a href="#judge">판정 방법</a><a href="#refs">근거 자료</a><a href="#orig">원래 12개 전략</a><a href="#score">10분봉 ① 점수표</a><a href="#zone">10분봉 ② 4구간</a><a href="#list">상장 예정</a><a href="#bt">규칙 검증 분석</a><a href="#paper">모의투자 봇</a></div>
+<div class="jump"><a href="#strat">전략표</a><a href="#paper">모의투자 봇</a><a href="#sig">이전 신호표</a><a href="#judge">판정 방법</a><a href="#refs">근거 자료</a><a href="#orig">원래 12개 전략</a><a href="#score">10분봉 ① 점수표</a><a href="#zone">10분봉 ② 4구간</a><a href="#list">상장 예정</a><a href="#bt">규칙 검증 분석</a><a href="#paper">모의투자 봇</a></div>
 
-<h2 id="strat">전략표 <span class="k">(조건별 배점 · 검증 결과 · 판정)</span></h2>
+<h2 id="strat">전략표</h2>
 <div class="card">
-<p class="k" style="margin:0 0 6px">엑셀 '매수매도 점수표'와 기존 12개 전략, 10분봉 특이 코인 조건에서 <b>겹치는 것을 하나로 합친 뒤</b>, 업비트 거래대금 상위 40개 코인의 약 3년 일봉·4시간봉과 34개 코인의 60일 10분봉으로 하나씩 검증했습니다.
-배점은 <b>앞 65% 기간</b>의 '기준 대비 적중률 + 평균 초과수익'으로 정하고(0~20점, 표본이 적으면 깎음), <b>뒤 35% 기간</b>(본 적 없는 기간)으로 다시 확인했습니다. <b>0점 = 제외</b>.</p>
-<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<button id="xlsx_btn" style="font:inherit;font-weight:700;border:1px solid var(--ac);color:var(--ac);background:var(--card);border-radius:8px;padding:6px 12px">⬇ 전략표 엑셀로 받기</button>
+<p style="margin:0 0 6px">조건마다 <b>점수</b>가 있고, 지금 켜진 조건의 점수를 <b>더한 값</b>이 그 코인의 점수입니다. 표마다 점수 합계는 100점입니다.</p>
+<ul style="margin:4px 0 8px">
+<li>점수는 <b>실제로 맞았던 정도</b>로 정했습니다 (업비트 코인 40개 약 3년치, 10분봉은 60일치).</li>
+<li>같은 조건이 며칠 동안 여러 번 켜져도 <b>한 번만</b> 셉니다.</li>
+<li>검증에서 <b>오히려 손해였던 조건은 뺐습니다</b> (아래 '뺀 조건').</li>
+</ul>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<button id="xlsx_btn" style="font:inherit;font-weight:700;border:1px solid var(--ac);color:var(--ac);background:var(--card);border-radius:8px;padding:6px 12px">⬇ 엑셀로 받기</button>
 <span id="xlsx_msg" class="k"></span></div>
-<div id="strat_meta" class="k" style="margin-top:6px">전략표를 불러오는 중…</div>
+<div id="strat_meta" class="k" style="margin-top:6px">불러오는 중…</div>
 </div>
 <div id="strat_box"></div>
-<h2>점수 방식: 조건 점수 합산 (방식 1)</h2>
-<div class="card"><p class="k" style="margin:0">예전 신호표는 신호마다 점수를 매긴 뒤 <b>같은 그룹은 최댓값+나머지 25%, 그룹끼리는 확률처럼 결합</b>(1−Π(1−p))했습니다(방식 2). 엑셀처럼 <b>켜진 조건 배점을 그대로 더하는 방식</b>(방식 1)과 같은 조건·같은 배점으로 비교했더니 아래처럼 <b>비슷하거나 합산이 조금 나았고</b>, 설명하기도 쉬워 <b>합산으로 바꿨습니다</b>. 결과를 가른 건 방식보다 <b>어떤 조건에 몇 점을 주느냐</b>(배점)였습니다.</p>
+<h2>뺀 조건</h2>
+<div class="card k" id="drop_box">불러오는 중…</div>
+<h2>점수 계산 방식</h2>
+<div class="card"><p style="margin:0">예전에는 비슷한 신호끼리 묶어 가장 센 것만 크게 치는 방식이었고, 지금은 <b>켜진 조건 점수를 그냥 더합니다</b>(엑셀 점수표와 같은 방식). 같은 조건으로 비교해 보니 검증으로 정한 점수에서는 거의 같았고(+3.6% vs +3.7%), 엑셀 점수 그대로일 때는 더하는 쪽이 나았습니다(+0.9% vs +0.6%). 차이가 거의 없어 이해하기 쉬운 더하기로 바꿨습니다.</p>
 <div id="method_box"></div></div>
-<h2>정리된 기존 신호</h2>
+<h2>예전 신호는 어디로 갔나</h2>
 <div class="card" id="oldmap_box"><span class="k">불러오는 중…</span></div>
 <script src="xlsx.js"></script>
 <script>
 (function(){
 const REPO="disciplex8403-art/COIN_MODEL",esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sg=v=>v==null?"-":(v>0?"+":"")+v+"%";
 let SJ=null;
 async function load(){
-  const tries=[`https://raw.githubusercontent.com/${REPO}/main/docs/data/strategy.json?t=${Date.now()}`,"data/strategy.json"];
-  for(const u of tries){try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(e){}}
+  for(const u of[`https://raw.githubusercontent.com/${REPO}/main/docs/data/strategy.json?t=${Date.now()}`,"data/strategy.json"]){try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(e){}}
   return null;
 }
-const TABS=["장기 매수","장기 매도","단기 상방","단기 하방"];
-const HELP={"장기 매수":"일봉·4시간봉. 14일 뒤 수익률 기준. 매수점수 = 최근 3일 안에 켜진 조건 배점의 합.",
-  "장기 매도":"일봉. 14일 뒤 하락하면 적중. 매도점수 = 최근 3일 안에 켜진 조건 배점의 합.",
-  "단기 상방":"10분봉. 60분 뒤 수익률 기준. 상방 조건은 혼자서는 평균 손해였고 '일봉 매수점수 15↑ 코인'에서만 이익이라, 엑셀 배점을 그대로 쓰되 일봉 필터와 함께만 씁니다. '큰 장 눌림목 재출발'은 혼자서도 진입 기준(55점)을 넘게 55점.",
-  "단기 하방":"10분봉. 60분 뒤 하락하면 적중. 숏(모의)·보유 정리에 씁니다."};
-const vc=v=>v==="핵심"?"buy":v==="보조"?"up":"dn";
+// 표마다: 제목, 한 줄 설명, 열 [머리글, 값 함수]
+function TABS(S){const L=S.long,T=S.short;return[
+  {t:"장기 매수",color:"buy",title:"장기 매수 ▲ (일봉)",help:`최근 3일 안에 켜진 조건 점수를 더함. <b>${L.buy_th}점↑</b>이고 매도점수보다 높으면 매수.`,
+   cols:[["14일 뒤 오른 비율",c=>`${c.hit}% <span class='k'>(평소 ${c.base}%)</span>`],["14일 뒤 평균",c=>sg(c.avg)],["다른 코인보다",c=>sg(c.vs)]]},
+  {t:"장기 매도",color:"sell",title:"장기 매도 ▼ (일봉)",help:`최근 3일 안에 켜진 조건 점수를 더함. <b>${L.sell_th}점↑</b>이고 매수점수 이상이면 정리.`,
+   cols:[["14일 뒤 내린 비율",c=>`${c.hit}% <span class='k'>(평소 ${c.base}%)</span>`],["14일 뒤 평균",c=>sg(c.avg)],["다른 코인보다",c=>sg(c.vs)]]},
+  {t:"단기 상방",color:"buy",title:"단기 상방 ▲ (10분봉)",help:`마지막 10분봉에 켜진 조건 점수를 더함. <b>${T.up_th}점↑</b> + 일봉 매수점수 <b>${L.short_daily_min}점↑</b> 코인이면 매수. 10분봉만 보고 사면 평균 손해라, 일봉이 오르는 코인에서만 씁니다(아래 숫자도 그런 코인 기준).`,
+   cols:[["60분 뒤 평균",c=>sg(c.avg)],["4시간 뒤 평균",c=>sg(c.r4h)],["횟수",c=>c.n]]},
+  {t:"단기 하방",color:"sell",title:"단기 하방 ▼ (10분봉)",help:`마지막 10분봉에 켜진 조건 점수를 더함. <b>${T.down_th}점↑</b>이면 보유 정리 · 숏(허용 시). 세 조건 모두 '크게 움직인 뒤'에만 켜지는 조건이라 평소엔 0점입니다.`,
+   cols:[["60분 안에 내린 비율",c=>`${c.hit}% <span class='k'>(평소 ${c.base}%)</span>`],["60분 뒤 평균",c=>c.avg==null?"-":(c.avg>0?"−":"+")+Math.abs(c.avg)+"%"],["4시간 뒤 평균",c=>c.r4h==null?"-":(c.r4h>0?"−":"+")+Math.abs(c.r4h)+"%"]]}]}
 function render(S){
-  const th=S.long||{},ts=S.short||{};
-  document.getElementById("strat_meta").innerHTML=`검증 ${esc((S.research||"").slice(0,10))} · 코인 ${S.universe}개 · 기준: 장기 매수 ${th.buy_th}점↑(매도점수보다 높을 때) / 장기 매도 ${th.sell_th}점↑ / 단기 상방 ${ts.up_th}점↑ + 일봉 ${th.short_daily_min}점↑ / 단기 하방 ${ts.down_th}점↑`;
+  document.getElementById("strat_meta").textContent=`검증 ${(S.research||"").slice(0,10)} · 숫자는 그 조건이 켜졌던 때의 결과입니다 (과거 기록, 수익 보장 아님).`;
   const box=document.getElementById("strat_box");box.innerHTML="";
-  for(const t of TABS){
-    const rs=S.conds.filter(c=>c.table===t),sh=t.startsWith("단기");
-    let h=`<h2>${t} <span class="k">${esc(HELP[t])}</span></h2><div class="card" style="overflow-x:auto"><table><tr><th>#</th><th>조건</th><th>배점</th><th>${sh?"60분 적중 / 기준":"14일 상승(하락) / 기준"}</th><th>${sh?"60분 평균":"평균 초과수익"}</th><th>n</th></tr>`;
-    for(const c of rs){
-      const hit=sh?`${c.hit??"-"}% / ${c.base??"-"}%`:`${c.hit??"-"}% / ${c.base??"-"}%`;
-      h+=`<tr><td>${c.rank}</td><td><span class="tag ${vc(c.verdict)}">${c.verdict}</span><b>${esc(c.name)}</b><div class="k">${esc(c.cond)}</div><div class="k">출처: ${esc(c.source)}${c.xlsx?` · 엑셀 배점 ${c.xlsx}`:""}${c.note?` · ${esc(c.note)}`:""}${!sh&&c.test_n!=null?` · 검증기간 n ${c.test_n}, 초과 ${c.test_avg_x??"-"}%`:""}</div></td>
-        <td class="num"><b>${c.weight}</b></td><td>${hit}</td><td>${sh?(c.avg??"-")+"%":(c.avg_x??"-")+"%"}</td><td>${c.n??"-"}</td></tr>`;
-    }
+  for(const tb of TABS(S)){
+    const rs=S.conds.filter(c=>c.table===tb.t);
+    let h=`<h2>${tb.title}</h2><div class="card" style="overflow-x:auto"><div class="k" style="margin-bottom:4px">${tb.help}</div><table><tr><th>조건</th><th>점수</th>${tb.cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr>`;
+    for(const c of rs)h+=`<tr><td><b>${esc(c.name)}</b><div class="k">${esc(c.desc)}</div></td><td class="num"><span class="tag ${tb.color}">${c.weight}</span></td>${tb.cols.map(x=>`<td class="num">${x[1](c)}</td>`).join("")}</tr>`;
     box.insertAdjacentHTML("beforeend",h+"</table></div>");
   }
+  const by={};for(const d of S.dropped||[])(by[d.table]=by[d.table]||[]).push(d.name);
+  document.getElementById("drop_box").innerHTML=Object.entries(by).map(([t,ns])=>`<div><b>${esc(t)}</b>: ${ns.map(esc).join(", ")}</div>`).join("")+
+    `<div style="margin-top:6px">대부분 '많이 빠졌을 때 그냥 사기' 류(고점 대비 40%↓, 저점 재시험, 아랫꼬리 등)와 10분봉 추격 신호입니다. 검증에서 오히려 손해였습니다.</div>`+
+    Object.entries(S.not_testable||{}).map(([k,v])=>`<div style="margin-top:4px">검증 못 함: ${esc(k)} (과거 호가 기록 없음)</div>`).join("");
   const M=S.method&&S.method.compare;
-  if(M){let h=`<table><tr><th>방식</th><th>장기 상위10% 평균 초과수익</th><th>14일 상승</th><th>단기 상위5% 방향 맞음</th><th>60분 평균</th></tr>`;
-    for(const k of Object.keys(M.long))h+=`<tr><td>${esc(k)}</td><td>${M.long[k].avg_x}%</td><td>${M.long[k].hit}%</td><td>${(M.short[k]||{}).dir}%</td><td>${(M.short[k]||{}).avg}%</td></tr>`;
-    document.getElementById("method_box").innerHTML=h+`</table><div class="k">'경험배점' = 검증으로 정한 배점, '엑셀배점' = 엑셀 원래 배점. 검증기간(본 적 없는 기간) 결과.</div>`}
-  document.getElementById("oldmap_box").innerHTML="<table>"+(S.old_map||[]).map(x=>`<tr><td>${esc(x.old)}</td><td class="k">${esc(x.new)}</td></tr>`).join("")+"</table>"+
-    Object.entries(S.not_testable||{}).map(([k,v])=>`<div class="k" style="margin-top:6px">검증 불가: <b>${esc(k)}</b> — ${esc(v)}</div>`).join("");
+  if(M){const nm={"합산·경험배점":"더하기 (지금)","현재방식·경험배점":"묶어서 센 것만 (예전)","합산·엑셀배점":"더하기 · 엑셀 점수 그대로","현재방식·엑셀배점":"예전 방식 · 엑셀 점수 그대로"};
+    let h=`<table><tr><th>방식</th><th>장기: 점수 상위 10% 코인의 14일 뒤 (다른 코인보다)</th></tr>`;
+    for(const k of Object.keys(M.long))h+=`<tr><td>${esc(nm[k]||k)}</td><td class="num">${sg(M.long[k].avg_x)}</td></tr>`;
+    document.getElementById("method_box").innerHTML=h+"</table>"}
+  document.getElementById("oldmap_box").innerHTML="<table>"+(S.old_map||[]).map(x=>`<tr><td>${esc(x.old)}</td><td class="k">${esc(x.new)}</td></tr>`).join("")+"</table>";
 }
 function sheets(S){
-  const cols=["순위","판정","구분","조건","조건 설명","배점(합산)","엑셀 원래 배점","출처","표본 n","적중률(%)","기준(%)","평균 수익(%)","평균 초과수익(%) / 4시간(%)","검증기간 n","검증기간 결과","비고"];
-  const out=TABS.map(t=>({name:t,widths:[5,7,10,26,46,9,9,24,8,9,8,10,12,9,10,40],rows:[cols].concat(S.conds.filter(c=>c.table===t).map(c=>{const sh=t.startsWith("단기");
-    return[c.rank,c.verdict,c.group,c.name,c.cond,c.weight,c.xlsx||"",c.source,c.n,c.hit,c.base,c.avg,sh?c.r24:c.avg_x,c.test_n,sh?c.test_hit:c.test_avg_x,c.note||(sh?"60분 뒤 기준":"14일 뒤 기준")]}))}));
-  const th=S.long||{},ts=S.short||{},M=(S.method||{}).compare||{long:{},short:{}};
-  out.push({name:"점수 방식 비교",widths:[22,22,14,22,14],rows:[["방식","장기 상위10% 평균 초과수익(%)","14일 상승(%)","단기 상위5% 방향 맞음(%)","60분 평균(%)"]].concat(Object.keys(M.long).map(k=>[k,M.long[k].avg_x,M.long[k].hit,(M.short[k]||{}).dir,(M.short[k]||{}).avg]))});
-  out.push({name:"정리된 기존 신호",widths:[36,70],rows:[["기존 신호","새 전략표에서"]].concat((S.old_map||[]).map(x=>[x.old,x.new]))});
-  out.push({name:"안내",widths:[22,90],header:0,rows:[["코인신호 전략표",`검증 ${(S.research||"").slice(0,16)} · 코인 ${S.universe}개`],
-    ["점수","켜진 조건의 배점을 더함 (0~100). 장기는 최근 3일 안에 켜진 조건, 단기는 마지막 마감 10분봉"],
-    ["기준",`장기 매수 ${th.buy_th}↑(매도점수보다 높을 때) · 장기 매도 ${th.sell_th}↑ · 단기 상방 ${ts.up_th}↑ + 일봉 매수점수 ${th.short_daily_min}↑ · 단기 하방 ${ts.down_th}↑`],
-    ["배점 정하는 법","앞 65% 기간의 (기준 대비 적중률 차이 + 2×평균 초과수익)을 0~20점으로 환산, 표본 40건(10분봉 60건) 미만이면 비율만큼 깎음. 0점=제외"],
-    ["주의","과거 검증 결과이며 수익을 보장하지 않습니다. 검증 기간 대부분이 하락장이었습니다."]]});
+  const out=TABS(S).map(tb=>({name:tb.t,widths:[26,52,7,22,14,14],rows:[["조건","무슨 뜻","점수",...tb.cols.map(c=>c[0])]].concat(S.conds.filter(c=>c.table===tb.t).map(c=>
+    [c.name,c.desc,c.weight,...tb.cols.map(x=>String(x[1](c)).replace(/<[^>]+>/g,""))]))}));
+  const by=(S.dropped||[]).map(d=>[d.table,d.name]);
+  out.push({name:"뺀 조건",widths:[14,30],rows:[["표","조건"]].concat(by)});
+  out.push({name:"예전 신호",widths:[36,70],rows:[["예전 신호","지금"]].concat((S.old_map||[]).map(x=>[x.old,x.new]))});
+  out.push({name:"안내",widths:[18,90],header:0,rows:[["코인신호 전략표",`검증 ${(S.research||"").slice(0,10)}`],
+    ["점수","켜진 조건 점수의 합. 표마다 합계 100점(단기 상방은 엑셀 점수표 점수 사용). 같은 조건이 여러 번 켜져도 한 번만 셈"],
+    ["기준",`장기 매수 ${S.long.buy_th}↑ · 장기 매도 ${S.long.sell_th}↑ · 단기 상방 ${S.short.up_th}↑ + 일봉 매수점수 ${S.long.short_daily_min}↑ · 단기 하방 ${S.short.down_th}↑`],
+    ["주의","과거 기록이며 수익을 보장하지 않습니다. 검증 기간 대부분이 하락장이었습니다."]]});
   return out;
 }
 async function download(){
@@ -108,7 +115,6 @@ async function download(){
 }
 document.getElementById("xlsx_btn").onclick=download;
 load().then(S=>{if(!S){document.getElementById("strat_meta").textContent="전략표를 불러오지 못했습니다 (인터넷 연결 확인).";return}SJ=S;render(S)});
-window.__strategySheets=sheets;
 })();
 </script>
 <details style="margin-top:14px"><summary style="font-weight:700;color:var(--mut)">이전 신호표 (2026-12-10 개편 전, 참고)</summary>
@@ -322,16 +328,16 @@ window.__strategySheets=sheets;
 <div class="card"><b class="n">모드 1. 매집·추세 올라타기 (일봉)</b>
 <ul>
 <li><b>후보</b>: 보유 + 즐겨찾기 + <b>거래대금 상위 20</b> + 최근 3시간 특이 코인. (예전엔 즐겨찾기·특이 코인만 봐서 큰 장에 움직인 코인을 아예 못 봤습니다.)</li>
-<li><b>매수</b>: 장기 매수점수 ≥ 30 이고 매도점수보다 높을 때, 한 코인 몫(총자산 × 비중)을 <b>3번에 나눠</b> 삽니다. 추가 매수는 하루 이상 지나고 <b>직전 매수가보다 5%↓</b>(빠질 때 매집) 이거나 매수점수가 40↑일 때.</li>
-<li><b>매도</b>: 장기 매도점수 ≥ 20 이고 매수점수 이상 · 손절(평균가 대비 −20%) · <b>추적 손절</b>(수익 중 최고가 대비 −15%) · 최대 120일.</li>
+<li><b>매수</b>: 장기 매수점수가 기준(지금 48점) 이상이고 매도점수보다 높을 때, 한 코인 몫(총자산 × 비중)을 <b>3번에 나눠</b> 삽니다. 추가 매수는 하루 이상 지나고 <b>직전 매수가보다 5%↓</b>(빠질 때 매집) 이거나 매수점수가 기준+10 이상일 때.</li>
+<li><b>매도</b>: 장기 매도점수가 기준(지금 25점) 이상이고 매수점수 이상 · 손절(평균가 대비 −20%) · <b>추적 손절</b>(수익 중 최고가 대비 −15%) · 최대 120일.</li>
 <li>검증(2026년 하락장, 같은 기간 단순 보유 평균 −37%): 이 설정은 거래당 평균 −1.2%로 손실을 크게 줄였지만 수익은 아니었습니다. '빠질 때 그냥 사기'(고점 대비 40%↓, 저점 재시험 등)는 검증에서 오히려 손해라 <b>단독 매수 조건에서 뺐고</b>, 반등이 확인된 뒤(돌파·EMA 회복·과매도 반전) 올라타는 쪽을 핵심으로 삼았습니다.</li>
 </ul></div>
 <div class="card"><b class="n">모드 2. 단기매매 (10분봉)</b>
 <ul>
 <li><b>후보</b>: 보유 + <b>거래대금 상위 30</b> + 즐겨찾기 + 최근 60분 특이 코인.</li>
-<li><b>매수</b>: 전날까지 <b>일봉 매수점수 ≥ 15</b>(추세가 살아 있는 코인) + 10분봉 상방점수 ≥ 55 + 상방 &gt; 하방. 핵심은 <b>'큰 장 눌림목 재출발'</b>(24시간 +8%↑ 코인이 EMA21까지 눌렸다가 다시 오를 때).</li>
+<li><b>매수</b>: 어제까지 <b>일봉 매수점수 ≥ 24</b>(오르는 흐름인 코인) + 10분봉 상방점수 ≥ 55 + 상방 &gt; 하방. 핵심은 <b>'큰 장 눌림목 재출발'</b>(24시간 +8%↑ 코인이 EMA21까지 눌렸다가 다시 오를 때).</li>
 <li>왜: 10분봉 상승·돌파 신호만 보고 사면 60분·4시간 뒤 <b>평균 손해</b>였습니다(알트코인은 10분 단위로 되돌림이 강함). 일봉 추세가 받쳐 주는 코인에서만 이익이었습니다 — 검증기간 63건, 승률 56%, 거래당 +1.9%(표본이 작아 참고용).</li>
-<li><b>청산</b>: 손절 −5% · 추적 손절(+5% 넘은 뒤 최고점 대비 −5%) · 하방점수 ≥ 기준(진입 30분 안엔 하방 조건 2개↑일 때만) · 최대 12시간. 08:50~09:20에는 새로 진입하지 않습니다.</li>
+<li><b>청산</b>: 손절 −5% · 추적 손절(+5% 넘은 뒤 최고점 대비 −5%) · 하방점수 ≥ 20(진입 30분 안엔 하방 조건 2개↑일 때만) · 최대 12시간. 08:50~09:20에는 새로 진입하지 않습니다.</li>
 </ul></div>
 <h2>특이 코인 스캔 방식</h2>
 <div class="card"><ul>

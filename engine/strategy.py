@@ -17,7 +17,48 @@ KST = timezone(timedelta(hours=9))
 PATH = os.path.join("docs", "data", "strategy.json")
 W_LONG = 3
 PULLBACK_W = 55       # 단기 상방: '큰 장 눌림목 재출발'은 혼자서도 진입 기준(55점)을 넘게
-DEFAULT = dict(long=dict(buy_th=30, sell_th=20, short_daily_min=15), short=dict(up_th=55, down_th=17.6), weights={})
+DEFAULT = dict(long=dict(buy_th=47, sell_th=23, short_daily_min=24), short=dict(up_th=55, down_th=20), weights={})
+
+
+# 쉬운 이름 · 한 줄 설명 (앱·엑셀 표시용). 단기는 상방(UP)/하방(DOWN) 설명을 따로.
+PLAIN = {
+    "LB_RSI_TURN": ("많이 빠진 뒤 반등 시작", "과하게 떨어졌던 코인이 양봉으로 돌아섬"),
+    "LB_BB_BACK": ("평소 범위 아래로 빠졌다 복귀", "급락으로 가격 범위 밖에 있다가 다시 안으로 들어옴"),
+    "LB_EMA60_120": ("장기 평균선 회복", "석 달 평균선이 오르기 시작하고, 가격이 넉 달 평균선 위로 올라섬"),
+    "LB_BRK20": ("거래량 실린 20일 신고가", "평소의 1.5배 넘는 거래량으로 최근 20일 최고가를 넘김"),
+    "LB_GOLDEN": ("골든크로스", "20일 평균선이 100일 평균선을 위로 뚫음"),
+    "LB_OBV": ("조용히 사 모으는 흔적", "가격은 박스권인데 매수 쪽 누적 거래량이 최고치"),
+    "LB_CMF": ("돈이 들어오기 시작", "20일 자금 흐름 지표가 마이너스에서 플러스로 바뀜"),
+    "LB_SQZ_UP": ("잠잠하다 위로 터짐", "가격 폭이 좁게 눌려 있다가 거래량 실린 상승"),
+    "LB_RSI4H": ("4시간봉 바닥에서 반등", ""), "LB_VOL_DRY": ("저점 다시 와도 매도 약함", ""), "LB_HIGHER_LOW": ("저점이 높아짐", ""),
+    "LB_DEEP": ("고점 대비 40%↓ 구간", ""), "LB_CAPIT": ("투매 뒤 매도 소진", ""), "LB_SUPPORT": ("지지선 아랫꼬리 반등", ""),
+    "LB_EMA4H_X": ("4시간봉 골든크로스", ""), "LB_MACD4H": ("4시간봉 MACD 전환", ""), "LB_RSI50": ("일봉 RSI 50 돌파", ""),
+    "LB_MA50": ("50일선 회복", ""), "LB_VOL_BOX": ("박스권에서 거래량 증가", ""),
+    "LS_EMA20_60": ("단기 평균선이 꺾임", "20일 평균선이 60일 평균선 아래로 내려감"),
+    "LS_SUPPORT": ("20일 신저가", "최근 20일 최저가 아래로 마감"),
+    "LS_EMA60_120": ("장기 평균선 아래로 안착", "석 달 평균선이 내려가고 가격이 넉 달 평균선 아래 3일째"),
+    "LS_RSI50": ("힘이 꺾인 뒤 회복 못 함", "상승 힘(RSI)이 중간선 50 아래로 내려가 며칠째"),
+    "LS_MACD": ("하락 전환 신호", "MACD가 아래로 꺾이고 하락 폭이 커짐"),
+    "LS_OBV_DIV": ("가격만 오르고 매수세는 약함", "신고가인데 매수 쪽 누적 거래량은 못 따라옴"),
+    "LS_CMF": ("돈이 빠져나감", "20일 자금 흐름 지표가 3일 연속 마이너스"),
+    "LS_DOWNVOL": ("내리는 날 거래가 더 많음", "최근 10일 하락일 거래량이 상승일의 1.5배 이상"),
+    "LS_ATR": ("요동치며 신저가", "변동폭이 평소 1.5배로 커지면서 20일 최저가 이탈"),
+    "LS_BTC": ("비트코인 약세 + 더 약함", "비트코인이 50일 평균선 아래로 꺾였고 이 코인은 비트코인보다 더 약함"),
+    "LS_ATR_TRAIL": ("고점에서 크게 밀림", "20일 최고 종가에서 평소 변동폭의 3배 넘게 떨어짐"),
+    "LS_EXHAUST": ("급등 뒤 매수세 소진", ""), "LS_RESIST": ("저항선 윗꼬리", ""),
+    "M_PULLBACK": ("큰 장 눌림 뒤 재출발", "하루 새 8%↑(↓) 움직인 코인이 잠깐 되돌렸다가 다시 같은 방향으로 출발"),
+    "M_RET": ("10분 만에 크게 움직임", "이번 10분 변동이 평소 변동의 1.5배 이상"),
+    "M_EMA": ("짧은 평균선 정렬", "9봉 평균선이 21봉 평균선 위(아래)이고 둘 다 같은 방향"),
+    "M_RVOL": ("거래량 1.5배", "같은 방향 봉의 거래량이 평소 1.5배 이상"),
+    "M_BRKVOL": ("거래량 2배 돌파", "최근 20봉 최고가(최저가)를 거래량 2배로 넘김"),
+    "M_RSI": ("힘이 같은 쪽으로", "RSI가 50을 넘어서(밑돌아) 같은 방향으로 움직임"),
+    "M_MACD": ("추세 힘 커짐", "MACD 막대가 같은 방향으로 커짐"),
+    "M_BRK": ("20봉 신고가(신저가)", "최근 20개 10분봉 최고가(최저가)를 종가로 넘김"),
+    "M_ATRBRK": ("크게 뚫음", "돌파한 폭이 평소 변동폭의 0.3배 이상"),
+    "M_FLOW": ("사는(파는) 쪽이 셈", "10분봉이 고가(저가) 근처에서 마감한 큰 몸통 봉"),
+    "M_EXHAUST": ("급등(급락) 뒤 꺾임", "2시간 ±8% 움직인 뒤 거래량 3.5배 + 반대쪽 긴 꼬리"),
+    "M_PANIC": ("몰아친 뒤 힘 빠짐", "2시간 ±8% 몰아친 다음 봉에서 거래량이 반 이하로 줄고 더 못 감"),
+}
 
 
 # 예전 신호표(catalog.py, 12개 전략 + 10분봉 조건) → 새 전략표에서 어떻게 됐는지
@@ -38,45 +79,56 @@ OLD_MAP = [
 ]
 
 
-def build(R):
-    L, S = R["long"], R["short"]
-    conds, W = [], {}
-    df15 = S.get("dfilter", {}).get("15", {})
+def _norm(ws):
+    """표 하나의 배점을 합계 100점으로 (엑셀 점수표처럼). 돌려주는 값: (정수 배점, 배율)"""
+    tot = sum(w for w in ws.values() if w > 0)
+    f = 100.0 / tot if tot else 1.0
+    return {k: (max(1, round(w * f)) if w > 0 else 0) for k, w in ws.items()}, f
 
-    def verdict(w):
-        return "핵심" if w >= 5 else "보조" if w > 0 else "제외"
-    for k, x in FT.COND.items():
-        mode, side, group, name, cond, xw, src = x
-        if mode == "long":
-            tab = "장기 매수" if side == "BUY" else "장기 매도"
-            st = (L["buy"] if side == "BUY" else L["sell"])
-            w = (L["emp_buy"] if side == "BUY" else L["emp_sell"]).get(k, 0.0)
-            a, t = st["all"].get(k, {}), st["test"].get(k, {})
-            base = st["all"]["_base"]
-            row = dict(code=k, table=tab, group=group, name=name, cond=cond, xlsx=xw, source=src, weight=w, verdict=verdict(w),
-                       horizon="14일", n=a.get("n"), hit=a.get("hit"), base=base["hit"], hit_x=a.get("hit_x"), base_x=base["hit_x"],
-                       avg=a.get("avg"), avg_x=a.get("avg_x"), test_n=t.get("n"), test_avg_x=t.get("avg_x"))
-            W[k] = w
-            conds.append(row)
-        else:
-            for d, tab in ((1, "단기 상방"), (-1, "단기 하방")):
-                a, t = S["cond_all"].get(f"{k}|{d}", {}), S["cond_test"].get(f"{k}|{d}", {})
-                if d > 0:
-                    w = PULLBACK_W if k == "M_PULLBACK" else float(xw)          # 상방은 일봉 추세 필터와 함께 엑셀 배점 사용
-                    f = df15.get(f"{k}|1", {})
-                    v = "핵심" if k == "M_PULLBACK" else ("보조" if xw else "제외")
-                    note = f"일봉 매수점수 15↑ 코인만: n {f.get('n')} · 60분 {f.get('avg')}% · 4시간 {f.get('r24')}%"
-                else:
-                    w = S["emp"]["-1"].get(k, 0.0) if "-1" in S["emp"] else S["emp"][-1].get(k, 0.0)
-                    v = verdict(w)
-                    note = ""
-                W[f"{k}|{d}"] = w
-                conds.append(dict(code=f"{k}|{d}", table=tab, group=x[2], name=name, cond=cond, xlsx=xw, source=src, weight=w, verdict=v,
-                                  horizon="60분", n=a.get("n"), hit=a.get("hit"), base=a.get("base"), avg=a.get("avg"), r24=a.get("r24"),
-                                  base_avg=a.get("base_avg"), test_n=t.get("n"), test_hit=t.get("hit"), note=note))
+
+def build(R):
+    """연구 결과 → 전략표. 0점(검증에서 손해) 조건은 표와 점수에서 뺀다. 장기 매수·장기 매도·단기 하방은 합계 100점으로 맞춤."""
+    L, S = R["long"], R["short"]
+    df = S.get("dfilter", {}).get("15", {})
+    bcodes = [k for k, x in FT.COND.items() if x[0] == "long" and x[1] == "BUY"]
+    scodes = [k for k, x in FT.COND.items() if x[0] == "long" and x[1] == "SELL"]
+    mcodes = [k for k, x in FT.COND.items() if x[0] == "short"]
+    emp_dn = S["emp"].get("-1") or S["emp"].get(-1) or {}
+    ba, sa = L["buy"]["all"], L["sell"]["all"]
+    # 표본 20건 미만이거나 전체 기간 결과 방향이 반대(매수 신호 뒤 다른 코인보다 약함 / 매도 신호 뒤 더 강함)면 0점
+    okb = lambda k: (ba.get(k, {}).get("n") or 0) >= 20 and (ba[k].get("avg_x") or 0) > 0  # noqa: E731
+    oks = lambda k: (sa.get(k, {}).get("n") or 0) >= 20 and (sa[k].get("avg_x") or 0) <= 0  # noqa: E731
+    wb, fb = _norm({k: L["emp_buy"].get(k, 0.0) if okb(k) else 0.0 for k in bcodes})
+    ws, fs = _norm({k: L["emp_sell"].get(k, 0.0) if oks(k) else 0.0 for k in scodes})
+    wd, fd = _norm({k: emp_dn.get(k, 0.0) for k in mcodes})
+    # 단기 상방: 엑셀 배점을 쓰되, 일봉 추세 코인에서도 60분 뒤 평균이 마이너스인 조건은 뺌
+    wu = {k: (PULLBACK_W if k == "M_PULLBACK" else int(FT.COND[k][5]) if (df.get(f"{k}|1", {}).get("avg") or 0) > 0 else 0) for k in mcodes}
+    W = {**wb, **ws, **{f"{k}|1": v for k, v in wu.items()}, **{f"{k}|-1": v for k, v in wd.items()}}
+    conds, dropped = [], []
+
+    def add(code, tab, k, w, **stat):
+        name, desc = PLAIN.get(k, (FT.COND[k][3], ""))
+        if w <= 0:
+            dropped.append(dict(table=tab, name=name))
+            return
+        conds.append(dict(code=code, table=tab, name=name, desc=desc or FT.COND[k][4], tech=FT.COND[k][3], weight=w, source=FT.COND[k][6],
+                          xlsx=FT.COND[k][5], **stat))
+    for k in bcodes:
+        a, base = L["buy"]["all"].get(k, {}), L["buy"]["all"]["_base"]
+        add(k, "장기 매수", k, wb[k], n=a.get("n"), hit=a.get("hit"), base=base["hit"], avg=a.get("avg"), vs=a.get("avg_x"))
+    for k in scodes:
+        a, base = L["sell"]["all"].get(k, {}), L["sell"]["all"]["_base"]
+        add(k, "장기 매도", k, ws[k], n=a.get("n"), hit=a.get("hit"), base=base["hit"], avg=a.get("avg"), vs=a.get("avg_x"))
+    for k in mcodes:
+        f, a = df.get(f"{k}|1", {}), S["cond_all"].get(f"{k}|1", {})
+        if k in ("M_EXHAUST", "M_PANIC"):
+            wu[k] = 0
+        add(f"{k}|1", "단기 상방", k, wu[k], n=f.get("n"), avg=f.get("avg"), r4h=f.get("r24"), solo=a.get("avg"))
+    for k in mcodes:
+        a = S["cond_all"].get(f"{k}|-1", {})
+        add(f"{k}|-1", "단기 하방", k, wd[k], n=a.get("n"), hit=a.get("hit"), base=a.get("base"), avg=a.get("avg"), r4h=a.get("r24"))
     order = {"장기 매수": 0, "장기 매도": 1, "단기 상방": 2, "단기 하방": 3}
-    vo = {"핵심": 0, "보조": 1, "제외": 2}
-    conds.sort(key=lambda r: (order[r["table"]], vo[r["verdict"]], -(r["weight"] or 0), -(r.get("avg_x") or r.get("avg") or 0)))
+    conds.sort(key=lambda r: (order[r["table"]], -r["weight"]))
     rank = {}
     for r in conds:
         rank[r["table"]] = rank.get(r["table"], 0) + 1
@@ -84,12 +136,11 @@ def build(R):
     cl = L["compare"]
     cmp = dict(long={k: dict(avg_x=v["buy"].get("top10", {}).get("avg_x"), hit=v["buy"].get("top10", {}).get("hit"), n=v["buy"].get("top10", {}).get("n")) for k, v in cl.items()},
                short={k: dict(dir=v.get("top5", {}).get("dir"), avg=v.get("top5", {}).get("avg"), n=v.get("top5", {}).get("n")) for k, v in S["compare"].items()})
-    th_b = cl["합산·경험배점"]["buy"].get("top5", {}).get("th") or 30
+    # 기준값: 모의 실행에서 가장 나았던 조합(연구 배점 기준 매수 30 · 매도 20 · 단기 일봉 15 · 하방 9)을 100점 배점으로 환산
     return dict(generated=datetime.now(KST).isoformat(timespec="minutes"), research=R["generated"], universe=len(R["universe"]),
-                long_period=f"{L['cut']} 이전 학습 / 이후 검증 (14일 뒤 수익률)", short_rows=S["n_rows"],
-                long=dict(buy_th=30, sell_th=20, short_daily_min=15, top5_th=th_b),     # 모의 결과 가장 나은 조합: 매수 30 · 매도 20 · 추적 15%
-                short=dict(up_th=55, down_th=round(S["compare"]["합산·경험배점"].get("top2", {}).get("th") or 17.6, 1)),
-                method=dict(choice="합산", compare=cmp), weights=W, conds=conds, not_testable=FT.NOT_TESTABLE,
+                long=dict(buy_th=round(30 * fb), sell_th=round(20 * fs), short_daily_min=round(15 * fb)),
+                short=dict(up_th=55, down_th=round(9 * fd)),
+                method=dict(choice="합산", compare=cmp), weights=W, conds=conds, dropped=dropped, not_testable=FT.NOT_TESTABLE,
                 old_map=[dict(old=a, new=b) for a, b in OLD_MAP])
 
 

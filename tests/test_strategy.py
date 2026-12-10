@@ -73,8 +73,10 @@ class TestStrategy(unittest.TestCase):
             S = SG.build(json.load(f))
         tabs = {c["table"] for c in S["conds"]}
         self.assertEqual(tabs, {"장기 매수", "장기 매도", "단기 상방", "단기 하방"})
-        self.assertTrue(all(c["verdict"] in ("핵심", "보조", "제외") for c in S["conds"]))
-        self.assertTrue(all((c["weight"] == 0) == (c["verdict"] == "제외") for c in S["conds"] if c["table"].startswith("장기")))
+        self.assertTrue(all(c["weight"] > 0 for c in S["conds"]))                       # 0점(제외) 조건은 표에서 뺌
+        for t in ("장기 매수", "장기 매도", "단기 하방"):                                   # 합계 100점 배점
+            self.assertAlmostEqual(sum(c["weight"] for c in S["conds"] if c["table"] == t), 100, delta=3)
+        self.assertTrue(S["dropped"])
         self.assertEqual(S["weights"]["M_PULLBACK|1"], SG.PULLBACK_W)
         e = SG.long_eval(walk(300), None, None, S)
         self.assertTrue(0 <= e["buy"] <= 100 and 0 <= e["sell"] <= 100)
@@ -85,7 +87,8 @@ class TestStrategy(unittest.TestCase):
     def test_shipped_strategy_json_matches_conditions(self):
         S = SG.load(os.path.join(ROOT, "docs", "data", "strategy.json"))
         codes = {c["code"].split("|")[0] for c in S["conds"]}
-        self.assertEqual(codes, set(FT.COND))                   # 조건을 바꾸면 python -m engine.strategy 로 다시 생성
+        self.assertTrue(codes <= set(FT.COND))                  # 조건을 바꾸면 python -m engine.strategy 로 다시 생성
+        self.assertEqual(set(S["weights"]), set(k for k, x in FT.COND.items() if x[0] == "long") | {f"{k}|{d}" for k, x in FT.COND.items() if x[0] == "short" for d in (1, -1)})
 
     def test_v2_judge(self):
         from engine.run import v2_judge

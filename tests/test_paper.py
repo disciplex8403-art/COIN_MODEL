@@ -44,7 +44,9 @@ MDX = MD()
 
 class Bot:
     def __init__(self, cfg=None):
-        self.cfg = P.config(dict(cfg or {}, v=2))
+        cfg = cfg or {}
+        th = dict(buy_score=55, sell_score=17.6, daily_min=15) if cfg.get("mode") == "short" else dict(buy_score=30, sell_score=20, daily_min=15)
+        self.cfg = P.config({**th, **cfg, "v": 3})          # 테스트는 기준값을 고정 (전략표 기준이 바뀌어도 같은 결과)
         self.st = P.fresh_state(self.cfg, NOW)
 
     def step(self, now, prices, L=None, M=None, D=None, watch=("KRW-A",), hits=()):
@@ -55,13 +57,16 @@ class Bot:
 
 class TestConfig(unittest.TestCase):
     def test_clamp_types_and_migration(self):
-        c = P.config(dict(initial_cash="5000000", pos_pct=500, max_pos=0, stop_loss="abc", enabled=0, junk=1, reset_id=123, max_hold_days=0.5, v=2))
+        c = P.config(dict(initial_cash="5000000", pos_pct=500, max_pos=0, stop_loss="abc", enabled=0, junk=1, reset_id=123, max_hold_days=0.5, v=3))
         self.assertEqual((c["initial_cash"], c["pos_pct"], c["max_pos"], c["stop_loss"], c["enabled"], c["reset_id"], c["max_hold_days"]),
                          (5_000_000, 100, 1, P.DEFAULTS["stop_loss"], False, "123", 0.5))
         self.assertNotIn("junk", c)
-        old = P.config(dict(mode="short", buy_score=70, sell_score=40, stop_loss=5, pos_pct=40, allow_short=True))   # 예전 형식
-        self.assertEqual((old["buy_score"], old["sell_score"], old["pos_pct"], old["allow_short"], old["v"]), (55, 17.6, 40, True, 2))
-        self.assertEqual(P.config(dict(buy_score=45, v=2))["buy_score"], 45)
+        old = P.config(dict(mode="short", buy_score=70, sell_score=40, stop_loss=5, pos_pct=40, allow_short=True, v=2))   # 예전 형식
+        d = P.strat_defaults("short")
+        self.assertEqual((old["buy_score"], old["sell_score"], old["daily_min"], old["pos_pct"], old["allow_short"], old["v"]),
+                         (d["buy_score"], d["sell_score"], d["daily_min"], 40, True, 3))
+        self.assertEqual(P.config(dict(buy_score=45, v=3))["buy_score"], 45)
+        self.assertEqual(P.config({})["buy_score"], P.strat_defaults("long")["buy_score"])
 
 
 class TestMultiBot(unittest.TestCase):
@@ -218,7 +223,7 @@ class TestGuardCli(unittest.TestCase):
         import tempfile
         from engine import guard as G
         d = tempfile.mkdtemp()
-        cfg = dict(bots=[dict(id="b2", name="봇 2", mode="short", initial_cash=1_000_000, v=2)])
+        cfg = dict(bots=[dict(id="b2", name="봇 2", mode="short", initial_cash=1_000_000, buy_score=55, sell_score=17.6, daily_min=15, v=3)])
         b = Bot(cfg["bots"][0])
         with open(os.path.join(d, "paper_config.json"), "w") as f:
             json.dump(cfg, f)
