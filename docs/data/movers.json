@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T08:30+09:00",
+ "updated_at": "2026-12-11T08:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,138 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 65.1,
+   "t": 1796946044775,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796945400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 1.26,
+   "t": 1796946044775,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796945400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-MPLX",
+   "ticker": "MPLX",
+   "name": "메타플렉스",
+   "price": 60.2,
+   "t": 1796946044775,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796945400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-API3",
+   "ticker": "API3",
+   "name": "에이피아이쓰리",
+   "price": 216.0,
+   "t": 1796946044775,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796945400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-CASHCAT",
+   "ticker": "CASHCAT",
+   "name": "캐시캣",
+   "price": 65.4,
+   "t": 1796946044775,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796945400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 9
+  },
+  {
+   "market": "KRW-WET",
+   "ticker": "WET",
+   "name": "휴미디파이",
+   "price": 43.6,
+   "t": 1796946044775,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796945400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 9
+  },
   {
    "market": "KRW-IOTX",
    "ticker": "IOTX",
@@ -2692,145 +2824,15 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-AHT",
-   "ticker": "AHT",
-   "name": "아하토큰",
-   "price": 1.24,
-   "t": 1796924441365,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796923800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-AHT",
-   "ticker": "AHT",
-   "name": "아하토큰",
-   "price": 1.23,
-   "t": 1796923861834,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796923200000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-MPLX",
-   "ticker": "MPLX",
-   "name": "메타플렉스",
-   "price": 59.1,
-   "t": 1796923861834,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796923200000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-CKB",
-   "ticker": "CKB",
-   "name": "너보스",
-   "price": 2.08,
-   "t": 1796923861834,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796923200000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "급등 뒤 힘 빠짐(되밀림)",
-   "conds": [
-    {
-     "name": "급등 뒤 힘 빠짐(되밀림) · 검증 승률 49.0% · 평균 +0.51%",
-     "w": 100
-    }
-   ],
-   "daily": 44
-  },
-  {
-   "market": "KRW-SOMI",
-   "ticker": "SOMI",
-   "name": "솜니아",
-   "price": 189.0,
-   "t": 1796923861834,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796923200000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 9
-  },
-  {
-   "market": "KRW-CVC",
-   "ticker": "CVC",
-   "name": "시빅",
-   "price": 18.1,
-   "t": 1796923861834,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796923200000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [
-  "KRW-IOTX|strat|-1|1796944800000",
-  "KRW-AHT|strat|1|1796944800000",
-  "KRW-WAVES|strat|1|1796944800000",
-  "KRW-0G|strat|1|1796944800000"
+  "KRW-RITUAL|strat|1|1796945400000",
+  "KRW-AHT|strat|1|1796945400000",
+  "KRW-MPLX|strat|1|1796945400000",
+  "KRW-API3|strat|1|1796945400000",
+  "KRW-CASHCAT|strat|-1|1796945400000",
+  "KRW-WET|strat|-1|1796945400000"
  ],
  "listings": []
 }
