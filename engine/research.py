@@ -573,6 +573,18 @@ def main(argv=None):
     for nm_, f in entries_dn.items():
         xlsx_cmp[f"숏|{nm_}|-|현재 청산"] = short_sim(s_te, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, short_only=True)
         xlsx_cmp[f"숏|{nm_}|-|엑셀 청산"] = short_sim_x(s_te, f, data10, ema20, short_only=True)
+    # 눌림 뒤 재출발 + 로직표 v2 필터 조합 (필터는 진입 봉 기준)
+    xb = lambda r, d, k: bool(r["fl"][d] >> MCODES.index(k) & 1)  # noqa: E731
+    combos_up = {"눌림목": [], "눌림목+꼬리 짧음": ["X_WICK"], "눌림목+이격 4.5%↓": ["X_NOTFAR"], "눌림목+정배열·유동성": ["X_TREND"],
+                 "눌림목+거래량 2.5배": ["X_VOLSPIKE"], "눌림목+꼬리+이격": ["X_WICK", "X_NOTFAR"], "눌림목+꼬리+정배열": ["X_WICK", "X_TREND"]}
+    combo_cmp = {}
+    for nm_, fl_ in combos_up.items():
+        f = (lambda fl_: lambda r: (100 if pb(r) and all(xb(r, 1, k) for k in fl_) else 0, 0))(fl_)
+        for T in (15, 25):
+            combo_cmp[f"롱|{nm_}|{T}"] = short_sim(s_te, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, dl_min=T, long_only=True)
+    for nm_, fl_ in {"현재": [], "현재+꼬리 짧음": ["X_WICK"], "현재+역배열·유동성": ["X_TREND"], "현재+이격 4.5%↓": ["X_NOTFAR"]}.items():
+        f = (lambda fl_: lambda r: (0, 100 if dn_cur(r) >= 9 and all(xb(r, -1, k) for k in fl_) else 0))(fl_)
+        combo_cmp[f"숏|{nm_}|-"] = short_sim(s_te, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, short_only=True)
     pk_stats = {}
     for d in (1, -1):
         for lo_, hi_ in ((80, 101), (60, 80), (40, 60)):
@@ -651,7 +663,7 @@ def main(argv=None):
                long=dict(cut=str(cut), n_rows=len(rows), n_train=len(tr), n_test=len(te), base_hit_train=base_tr, base_hit_all=base_all, base_hit_test=base_te,
                          buy=dict(train=st_b_tr, test=st_b_te, all=st_b_all), sell=dict(train=st_s_tr, test=st_s_te, all=st_s_all),
                          emp_buy=emp_b, emp_sell=emp_s, compare=cmp_long, sims=sims, buy_hold_test=bh, win_long=win_long),
-               short=dict(n_rows=len(srows), n_train=len(s_tr), n_test=len(s_te), cond_train=sst_tr, cond_test=sst_te, cond_all=sst_all, cond_hot=sst_hot, cond_calm=sst_calm, dfilter=dfilter, dfilter_sell=dfs, lsims=lsims, emp_up_f=emp_uf, upf_sims=upf_sims, tf_cmp=tf_cmp, win_short=win_short, xlsx_cmp=xlsx_cmp, pk_stats=pk_stats,
+               short=dict(n_rows=len(srows), n_train=len(s_tr), n_test=len(s_te), cond_train=sst_tr, cond_test=sst_te, cond_all=sst_all, cond_hot=sst_hot, cond_calm=sst_calm, dfilter=dfilter, dfilter_sell=dfs, lsims=lsims, emp_up_f=emp_uf, upf_sims=upf_sims, tf_cmp=tf_cmp, win_short=win_short, xlsx_cmp=xlsx_cmp, pk_stats=pk_stats, combo_cmp=combo_cmp,
                           emp=emp_m, compare=cmp_short, sims=ssims),
                case=case, not_testable=FT.NOT_TESTABLE, log=net.LOG[-20:])
     with open(f"{a.out}/result.json", "w") as f:
@@ -721,6 +733,10 @@ def report(R):
     for k, x in S["xlsx_cmp"].items():
         a_, b_, c_, d_ = k.split("|")
         out.append(f"| {a_} | {b_} | {c_} | {d_} | {x['n']} | {x['win']} | {x['avg']} |")
+    out += ["", "## 눌림 뒤 재출발 + 로직표 v2 필터 조합 (현재 청산, 검증기간)", "| 전략 | 조합 | 일봉≥ | 거래 | 승률 | 평균% |", "|---|---|---|---|---|---|"]
+    for k, x in S["combo_cmp"].items():
+        a_, b_, c_ = k.split("|")
+        out.append(f"| {a_} | {b_} | {c_} | {x['n']} | {x['win']} | {x['avg']} |")
     out += ["", "## 단기 상방 재산정 배점 (일봉 매수점수 15↑ 코인 안에서, 합계 100)", ", ".join(f"{nm[k]} {v}" for k, v in sorted(S["emp_up_f"].items(), key=lambda kv: -kv[1]) if v > 0)]
     out += ["", "| 일봉≥ | 상방≥ | 거래 | 승률 | 평균% |", "|---|---|---|---|---|"]
     for k, x in S["upf_sims"].items():
