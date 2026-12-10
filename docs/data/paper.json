@@ -735,7 +735,7 @@
     {
      "market": "KRW-ZETA",
      "name": "제타체인",
-     "price": 49.3,
+     "price": 48.6,
      "held": false,
      "score": 55,
      "buy": 55,
@@ -748,7 +748,7 @@
     {
      "market": "KRW-TRUST",
      "name": "인튜이션",
-     "price": 106.0,
+     "price": 104.0,
      "held": false,
      "score": 35,
      "buy": 35,
@@ -761,7 +761,7 @@
     {
      "market": "KRW-AHT",
      "name": "아하토큰",
-     "price": 1.27,
+     "price": 1.24,
      "held": false,
      "score": 23,
      "buy": 23,
@@ -774,7 +774,7 @@
     {
      "market": "KRW-XRP",
      "name": "엑스알피(리플)",
-     "price": 1095.0,
+     "price": 1097.0,
      "held": false,
      "score": 9,
      "buy": 9,
@@ -800,7 +800,7 @@
     {
      "market": "KRW-CASHCAT",
      "name": "캐시캣",
-     "price": 69.9,
+     "price": 70.1,
      "held": false,
      "score": 4,
      "buy": 4,
@@ -813,7 +813,7 @@
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1064.0,
+     "price": 1078.0,
      "held": false,
      "score": 3,
      "buy": 3,
@@ -826,7 +826,7 @@
     {
      "market": "KRW-NEAR",
      "name": "니어프로토콜",
-     "price": 3748.0,
+     "price": 3759.0,
      "held": false,
      "score": 3,
      "buy": 3,
@@ -839,7 +839,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 65485000.0,
+     "price": 65659000.0,
      "held": false,
      "score": 9,
      "buy": 9,
@@ -852,7 +852,7 @@
     {
      "market": "KRW-ETH",
      "name": "이더리움",
-     "price": 1996000.0,
+     "price": 2001000.0,
      "held": false,
      "score": 8,
      "buy": 8,
@@ -865,7 +865,7 @@
     {
      "market": "KRW-PONS",
      "name": "폰즈",
-     "price": 186.0,
+     "price": 187.0,
      "held": false,
      "score": 1,
      "buy": 1,
@@ -891,7 +891,7 @@
     {
      "market": "KRW-RITUAL",
      "name": "리추얼",
-     "price": 60.3,
+     "price": 59.7,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -904,7 +904,7 @@
     {
      "market": "KRW-STABLE",
      "name": "스테이블",
-     "price": 22.1,
+     "price": 22.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -930,7 +930,7 @@
     {
      "market": "KRW-KAT",
      "name": "카타나",
-     "price": 3.58,
+     "price": 3.51,
      "held": false,
      "score": 8,
      "buy": 8,
@@ -941,9 +941,22 @@
      ]
     },
     {
+     "market": "KRW-T",
+     "name": "쓰레스홀드",
+     "price": 4.64,
+     "held": false,
+     "score": 9,
+     "buy": 9,
+     "sell": 18,
+     "why": [
+      "매수점수 9: 많이 빠진 뒤 반등 시작(8), 돈이 들어오기 시작(1) (장중 잠정)",
+      "매도점수 18: 고점에서 크게 밀림(11), 내리는 날 거래가 더 많음(7) (마감된 일봉 기준)"
+     ]
+    },
+    {
      "market": "KRW-HOME",
      "name": "디파이앱",
-     "price": 4.82,
+     "price": 4.8,
      "held": false,
      "score": 9,
      "buy": 9,
@@ -954,9 +967,22 @@
      ]
     },
     {
+     "market": "KRW-LA",
+     "name": "라그랑주",
+     "price": 47.7,
+     "held": false,
+     "score": 9,
+     "buy": 9,
+     "sell": 23,
+     "why": [
+      "매수점수 9: 많이 빠진 뒤 반등 시작(8), 돈이 들어오기 시작(1) (장중 잠정)",
+      "매도점수 23: 비트코인 약세 + 더 약함(16), 내리는 날 거래가 더 많음(7) (마감된 일봉 기준)"
+     ]
+    },
+    {
      "market": "KRW-AGLD",
      "name": "어드벤처골드",
-     "price": 148.0,
+     "price": 149.0,
      "held": false,
      "score": 9,
      "buy": 9,
@@ -981,22 +1007,9 @@
      "m10_up": 0
     },
     {
-     "market": "KRW-LA",
-     "name": "라그랑주",
-     "price": 47.8,
-     "held": false,
-     "score": 8,
-     "buy": 8,
-     "sell": 23,
-     "why": [
-      "매수점수 8: 많이 빠진 뒤 반등 시작(8)",
-      "매도점수 23: 비트코인 약세 + 더 약함(16), 내리는 날 거래가 더 많음(7) (마감된 일봉 기준)"
-     ]
-    },
-    {
      "market": "KRW-WET",
      "name": "휴미디파이",
-     "price": 44.8,
+     "price": 44.9,
      "held": false,
      "score": 8,
      "buy": 8,
@@ -1009,7 +1022,7 @@
     {
      "market": "KRW-CAP",
      "name": "캡",
-     "price": 124.0,
+     "price": 125.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -1035,7 +1048,7 @@
     {
      "market": "KRW-MPLX",
      "name": "메타플렉스",
-     "price": 62.9,
+     "price": 63.1,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -1048,7 +1061,7 @@
     {
      "market": "KRW-AXIS",
      "name": "액시스로보틱스",
-     "price": 87.8,
+     "price": 88.0,
      "held": false,
      "score": 9,
      "buy": 9,
@@ -1061,7 +1074,7 @@
     {
      "market": "KRW-DOGE",
      "name": "도지코인",
-     "price": 65.7,
+     "price": 65.8,
      "held": false,
      "score": 1,
      "buy": 1,
@@ -1074,7 +1087,7 @@
     {
      "market": "KRW-SOL",
      "name": "솔라나",
-     "price": 81800.0,
+     "price": 81950.0,
      "held": false,
      "score": 10,
      "buy": 10,
@@ -1087,7 +1100,7 @@
     {
      "market": "KRW-ONDO",
      "name": "온도파이낸스",
-     "price": 310.0,
+     "price": 311.0,
      "held": false,
      "score": 8,
      "buy": 8,
@@ -1116,7 +1129,7 @@
     "KRW-DOS": "2026-12-09T01:31+09:00",
     "KRW-ZETA": "2026-12-10T09:00+09:00"
    },
-   "last_run": "2026-12-10T15:40+09:00",
+   "last_run": "2026-12-10T15:50+09:00",
    "enabled": true,
    "config": {
     "enabled": true,
@@ -1139,9 +1152,9 @@
     "name": "봇 1"
    },
    "summary": {
-    "equity": 9973106,
+    "equity": 9970372,
     "cash": 7862423,
-    "ret_pct": -0.27,
+    "ret_pct": -0.3,
     "n_trades": 13,
     "n_sells": 6,
     "win_rate": 33.3,
@@ -1944,6 +1957,32 @@
    ],
    "candidates": [
     {
+     "market": "KRW-PONS",
+     "name": "폰즈",
+     "price": 187.0,
+     "held": false,
+     "score": 100.0,
+     "buy": 100.0,
+     "sell": 0,
+     "daily": 1,
+     "why": [
+      "10분봉 상방 100점: 큰 장 눌림 뒤 재출발(100)",
+      "10분봉 하방 0점: 없음",
+      "일봉 매수점수(어제까지) 1점 (롱 진입은 37점↑ 코인만)",
+      "24시간 등락 +19.9%",
+      "2시간 등락 +1.1%"
+     ],
+     "n_up": 5,
+     "n_down": 6,
+     "r2h": 1.08,
+     "pb_up": true,
+     "pb_dn": false,
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
+    },
+    {
      "market": "KRW-CAP",
      "name": "캡",
      "price": 125.0,
@@ -1955,25 +1994,24 @@
      "why": [
       "10분봉 상방 100점: 큰 장 눌림 뒤 재출발(100)",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 100 · 하방 0",
       "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +9.7%",
+      "24시간 등락 +10.6%",
       "2시간 등락 -0.8%"
      ],
-     "n_up": 3,
-     "n_down": 4,
+     "n_up": 5,
+     "n_down": 6,
      "r2h": -0.79,
      "pb_up": true,
      "pb_dn": false,
-     "live_up": 100.0,
-     "live_down": 0,
-     "n_up_live": 4,
-     "n_down_live": 4
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-AGLD",
      "name": "어드벤처골드",
-     "price": 148.0,
+     "price": 149.0,
      "held": false,
      "score": 100.0,
      "buy": 100.0,
@@ -1982,20 +2020,71 @@
      "why": [
       "10분봉 상방 100점: 큰 장 눌림 뒤 재출발(100)",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 100 · 하방 0",
       "일봉 매수점수(어제까지) 9점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +10.5%",
-      "2시간 등락 -1.3%"
+      "24시간 등락 +12.0%",
+      "2시간 등락 -0.7%"
      ],
-     "n_up": 5,
-     "n_down": 3,
-     "r2h": -1.33,
+     "n_up": 7,
+     "n_down": 5,
+     "r2h": -0.67,
      "pb_up": true,
      "pb_dn": false,
-     "live_up": 100.0,
-     "live_down": 0,
-     "n_up_live": 5,
-     "n_down_live": 3
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
+    },
+    {
+     "market": "KRW-T",
+     "name": "쓰레스홀드",
+     "price": 4.64,
+     "held": false,
+     "score": 100.0,
+     "buy": 100.0,
+     "sell": 0,
+     "daily": 8,
+     "why": [
+      "10분봉 상방 100점: 큰 장 눌림 뒤 재출발(100)",
+      "10분봉 하방 0점: 없음",
+      "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
+      "24시간 등락 +8.7%",
+      "2시간 등락 +1.3%"
+     ],
+     "n_up": 13,
+     "n_down": 3,
+     "r2h": 1.31,
+     "pb_up": true,
+     "pb_dn": false,
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
+    },
+    {
+     "market": "KRW-CASHCAT",
+     "name": "캐시캣",
+     "price": 70.1,
+     "held": false,
+     "score": 100.0,
+     "buy": 100.0,
+     "sell": 0,
+     "daily": 4,
+     "why": [
+      "10분봉 상방 100점: 큰 장 눌림 뒤 재출발(100)",
+      "10분봉 하방 0점: 없음",
+      "일봉 매수점수(어제까지) 4점 (롱 진입은 37점↑ 코인만)",
+      "24시간 등락 +15.8%",
+      "2시간 등락 -1.0%"
+     ],
+     "n_up": 3,
+     "n_down": 8,
+     "r2h": -0.99,
+     "pb_up": true,
+     "pb_dn": false,
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-0G",
@@ -2009,52 +2098,24 @@
      "why": [
       "10분봉 상방 100점: 큰 장 눌림 뒤 재출발(100)",
       "10분봉 하방 7점: 급등락 점수 80점(7)",
-      "진행 중인 10분봉(잠정) 상방 100 · 하방 7",
       "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +10.8%",
-      "2시간 등락 +5.9%"
+      "24시간 등락 +12.6%",
+      "2시간 등락 +5.0%"
      ],
-     "n_up": 11,
-     "n_down": 3,
-     "r2h": 5.88,
-     "pb_up": true,
-     "pb_dn": false,
-     "live_up": 100.0,
-     "live_down": 7,
-     "n_up_live": 8,
-     "n_down_live": 3
-    },
-    {
-     "market": "KRW-AHT",
-     "name": "아하토큰",
-     "price": 1.26,
-     "held": false,
-     "score": 100.0,
-     "buy": 100.0,
-     "sell": 34,
-     "daily": 8,
-     "why": [
-      "10분봉 상방 100점: 큰 장 눌림 뒤 재출발(100)",
-      "10분봉 하방 34점: 급등(급락) 뒤 꺾임(27), 급등락 점수 80점(7)",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 34",
-      "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +26.0%",
-      "2시간 등락 +23.8% — 추격 금지 구간"
-     ],
-     "n_up": 11,
+     "n_up": 7,
      "n_down": 5,
-     "r2h": 23.76,
+     "r2h": 5.04,
      "pb_up": true,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 34,
-     "n_up_live": 10,
-     "n_down_live": 4
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 65676000.0,
+     "price": 65659000.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2063,25 +2124,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 9점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +2.4%",
-      "2시간 등락 -0.3%"
+      "24시간 등락 +2.8%",
+      "2시간 등락 -0.2%"
      ],
-     "n_up": 1,
-     "n_down": 3,
-     "r2h": -0.32,
+     "n_up": 3,
+     "n_down": 7,
+     "r2h": -0.22,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 2,
-     "n_down_live": 3
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-XRP",
      "name": "엑스알피(리플)",
-     "price": 1096.0,
+     "price": 1097.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2090,19 +2150,18 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 9점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +3.5%",
-      "2시간 등락 -0.1%"
+      "24시간 등락 +4.0%",
+      "2시간 등락 +0.0%"
      ],
-     "n_up": 3,
-     "n_down": 0,
-     "r2h": -0.09,
+     "n_up": 8,
+     "n_down": 1,
+     "r2h": 0.0,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 3,
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
      "n_down_live": 0
     },
     {
@@ -2117,79 +2176,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +4.5%",
-      "2시간 등락 +0.2%"
+      "24시간 등락 +5.2%",
+      "2시간 등락 +0.3%"
      ],
-     "n_up": 3,
-     "n_down": 1,
-     "r2h": 0.25,
+     "n_up": 7,
+     "n_down": 5,
+     "r2h": 0.3,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 3,
-     "n_down_live": 1
-    },
-    {
-     "market": "KRW-TRUST",
-     "name": "인튜이션",
-     "price": 105.0,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 0,
-     "daily": 35,
-     "why": [
-      "10분봉 상방 0점: 없음",
-      "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
-      "일봉 매수점수(어제까지) 35점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -1.8%",
-      "2시간 등락 -4.5%"
-     ],
-     "n_up": 1,
-     "n_down": 3,
-     "r2h": -4.55,
-     "pb_up": false,
-     "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 1,
-     "n_down_live": 6
-    },
-    {
-     "market": "KRW-PONS",
-     "name": "폰즈",
-     "price": 188.0,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 0,
-     "daily": 1,
-     "why": [
-      "10분봉 상방 0점: 없음",
-      "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 100 · 하방 0",
-      "일봉 매수점수(어제까지) 1점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +19.4%",
-      "2시간 등락 +1.6%"
-     ],
-     "n_up": 1,
-     "n_down": 4,
-     "r2h": 1.62,
-     "pb_up": true,
-     "pb_dn": false,
-     "live_up": 100.0,
-     "live_down": 0,
-     "n_up_live": 7,
-     "n_down_live": 4
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-IOTX",
      "name": "아이오텍스",
-     "price": 5.86,
+     "price": 5.9,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2198,19 +2202,18 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
-      "2시간 등락 -0.3%"
+      "2시간 등락 +0.0%"
      ],
-     "n_up": 1,
-     "n_down": 3,
-     "r2h": -0.34,
+     "n_up": 3,
+     "n_down": 6,
+     "r2h": 0.0,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 1,
-     "n_down_live": 3
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-SOL",
@@ -2224,25 +2227,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 10점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +2.1%",
-      "2시간 등락 -0.4%"
+      "24시간 등락 +2.4%",
+      "2시간 등락 -0.2%"
      ],
-     "n_up": 1,
-     "n_down": 3,
-     "r2h": -0.36,
+     "n_up": 4,
+     "n_down": 7,
+     "r2h": -0.18,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 1,
-     "n_down_live": 3
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-NEAR",
      "name": "니어프로토콜",
-     "price": 3752.0,
+     "price": 3759.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2251,25 +2253,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 3점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -1.6%",
-      "2시간 등락 -0.2%"
+      "24시간 등락 -1.3%",
+      "2시간 등락 -0.0%"
      ],
-     "n_up": 2,
-     "n_down": 3,
-     "r2h": -0.16,
+     "n_up": 5,
+     "n_down": 5,
+     "r2h": -0.03,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 2,
-     "n_down_live": 2
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-WET",
      "name": "휴미디파이",
-     "price": 44.8,
+     "price": 44.9,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2278,25 +2279,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +4.4%",
-      "2시간 등락 -0.9%"
+      "24시간 등락 +3.9%",
+      "2시간 등락 -0.7%"
      ],
-     "n_up": 0,
-     "n_down": 4,
-     "r2h": -0.88,
+     "n_up": 3,
+     "n_down": 8,
+     "r2h": -0.66,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
+     "live_up": null,
+     "live_down": null,
      "n_up_live": 0,
-     "n_down_live": 4
+     "n_down_live": 0
     },
     {
      "market": "KRW-AXIS",
      "name": "액시스로보틱스",
-     "price": 87.2,
+     "price": 88.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2305,25 +2305,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 9점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +0.6%",
-      "2시간 등락 -0.6%"
+      "24시간 등락 +0.5%",
+      "2시간 등락 +0.3%"
      ],
-     "n_up": 3,
-     "n_down": 3,
-     "r2h": -0.57,
+     "n_up": 7,
+     "n_down": 6,
+     "r2h": 0.34,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 4,
-     "n_down_live": 3
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-MPLX",
      "name": "메타플렉스",
-     "price": 63.0,
+     "price": 63.1,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2332,25 +2331,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +16.1%",
-      "2시간 등락 -1.1%"
+      "24시간 등락 +17.3%",
+      "2시간 등락 -0.9%"
      ],
-     "n_up": 1,
-     "n_down": 4,
-     "r2h": -1.1,
+     "n_up": 5,
+     "n_down": 6,
+     "r2h": -0.94,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 1,
-     "n_down_live": 4
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-ONDO",
      "name": "온도파이낸스",
-     "price": 310.0,
+     "price": 311.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2359,20 +2357,19 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +2.6%",
-      "2시간 등락 +0.0%"
+      "24시간 등락 +3.0%",
+      "2시간 등락 +0.3%"
      ],
-     "n_up": 3,
-     "n_down": 3,
-     "r2h": 0.0,
+     "n_up": 8,
+     "n_down": 5,
+     "r2h": 0.32,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 3,
-     "n_down_live": 3
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-ENA",
@@ -2386,25 +2383,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 9점 (롱 진입은 37점↑ 코인만)",
       "24시간 등락 -4.9%",
       "2시간 등락 -0.7%"
      ],
-     "n_up": 0,
-     "n_down": 4,
+     "n_up": 1,
+     "n_down": 7,
      "r2h": -0.74,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
+     "live_up": null,
+     "live_down": null,
      "n_up_live": 0,
-     "n_down_live": 4
+     "n_down_live": 0
     },
     {
      "market": "KRW-DOGE",
      "name": "도지코인",
-     "price": 65.7,
+     "price": 65.8,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2413,25 +2409,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +1.4%",
-      "2시간 등락 +0.0%"
+      "24시간 등락 +1.7%",
+      "2시간 등락 +0.1%"
      ],
-     "n_up": 4,
+     "n_up": 6,
      "n_down": 3,
-     "r2h": 0.0,
+     "r2h": 0.15,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 2,
-     "n_down_live": 1
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-STABLE",
      "name": "스테이블",
-     "price": 22.1,
+     "price": 22.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2440,20 +2435,19 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
       "24시간 등락 +1.4%",
       "2시간 등락 -0.9%"
      ],
-     "n_up": 0,
-     "n_down": 4,
+     "n_up": 2,
+     "n_down": 5,
      "r2h": -0.9,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
+     "live_up": null,
+     "live_down": null,
      "n_up_live": 0,
-     "n_down_live": 3
+     "n_down_live": 0
     },
     {
      "market": "KRW-HOME",
@@ -2467,20 +2461,19 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 9점 (롱 진입은 37점↑ 코인만)",
       "24시간 등락 +5.7%",
-      "2시간 등락 -1.8%"
+      "2시간 등락 -1.4%"
      ],
-     "n_up": 2,
-     "n_down": 3,
-     "r2h": -1.84,
+     "n_up": 3,
+     "n_down": 7,
+     "r2h": -1.43,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 2,
-     "n_down_live": 4
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-UP2",
@@ -2494,20 +2487,19 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -8.2%",
+      "24시간 등락 -10.1%",
       "2시간 등락 -2.0%"
      ],
-     "n_up": 2,
-     "n_down": 8,
+     "n_up": 4,
+     "n_down": 14,
      "r2h": -2.0,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 2,
-     "n_down_live": 8
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-XLM",
@@ -2521,20 +2513,19 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 9점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +1.2%",
-      "2시간 등락 +0.0%"
+      "24시간 등락 +1.8%",
+      "2시간 등락 +0.6%"
      ],
-     "n_up": 0,
-     "n_down": 4,
-     "r2h": 0.0,
+     "n_up": 4,
+     "n_down": 7,
+     "r2h": 0.61,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
+     "live_up": null,
+     "live_down": null,
      "n_up_live": 0,
-     "n_down_live": 4
+     "n_down_live": 0
     },
     {
      "market": "KRW-CKB",
@@ -2548,25 +2539,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 18점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +5.4%",
+      "24시간 등락 +4.4%",
       "2시간 등락 -1.0%"
      ],
      "n_up": 2,
-     "n_down": 4,
+     "n_down": 5,
      "r2h": -1.04,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 1,
-     "n_down_live": 4
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-TREE",
      "name": "트리하우스",
-     "price": 29.5,
+     "price": 29.4,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2575,20 +2565,19 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
       "24시간 등락 -1.3%",
       "2시간 등락 -1.3%"
      ],
-     "n_up": 3,
-     "n_down": 2,
+     "n_up": 5,
+     "n_down": 9,
      "r2h": -1.34,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 3,
-     "n_down_live": 5
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-ALGO",
@@ -2602,20 +2591,19 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 18점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -0.8%",
-      "2시간 등락 -0.8%"
+      "24시간 등락 -1.6%",
+      "2시간 등락 +0.0%"
      ],
-     "n_up": 1,
-     "n_down": 4,
-     "r2h": -0.8,
+     "n_up": 5,
+     "n_down": 7,
+     "r2h": 0.0,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 1,
-     "n_down_live": 4
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-WLFI",
@@ -2629,52 +2617,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +3.6%",
-      "2시간 등락 +0.0%"
+      "24시간 등락 +2.4%",
+      "2시간 등락 -1.0%"
      ],
-     "n_up": 2,
-     "n_down": 2,
-     "r2h": 0.0,
+     "n_up": 4,
+     "n_down": 3,
+     "r2h": -0.99,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 3,
-     "n_down_live": 2
-    },
-    {
-     "market": "KRW-CASHCAT",
-     "name": "캐시캣",
-     "price": 69.9,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 0,
-     "daily": 4,
-     "why": [
-      "10분봉 상방 0점: 없음",
-      "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 100 · 하방 0",
-      "일봉 매수점수(어제까지) 4점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +15.5%",
-      "2시간 등락 -1.1%"
-     ],
-     "n_up": 1,
-     "n_down": 5,
-     "r2h": -1.13,
-     "pb_up": true,
-     "pb_dn": false,
-     "live_up": 100.0,
-     "live_down": 0,
-     "n_up_live": 2,
-     "n_down_live": 5
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-CHIP",
      "name": "유에스디에이아이",
-     "price": 29.0,
+     "price": 29.2,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2683,20 +2643,19 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +10.7%",
-      "2시간 등락 -2.0%"
+      "24시간 등락 +11.4%",
+      "2시간 등락 -1.4%"
      ],
-     "n_up": 1,
-     "n_down": 2,
-     "r2h": -2.03,
+     "n_up": 3,
+     "n_down": 4,
+     "r2h": -1.35,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 1,
-     "n_down_live": 2
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-SANC",
@@ -2710,25 +2669,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +2.1%",
+      "24시간 등락 +2.2%",
       "2시간 등락 +0.0%"
      ],
-     "n_up": 4,
-     "n_down": 2,
+     "n_up": 0,
+     "n_down": 4,
      "r2h": 0.0,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
+     "live_up": null,
+     "live_down": null,
      "n_up_live": 0,
-     "n_down_live": 2
+     "n_down_live": 0
     },
     {
      "market": "KRW-PUFFER",
      "name": "퍼퍼",
-     "price": 19.6,
+     "price": 19.5,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2737,47 +2695,19 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -5.7%",
-      "2시간 등락 -1.0%"
+      "24시간 등락 -7.6%",
+      "2시간 등락 -1.5%"
      ],
      "n_up": 3,
-     "n_down": 5,
-     "r2h": -1.01,
+     "n_down": 9,
+     "r2h": -1.52,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 2,
-     "n_down_live": 3
-    },
-    {
-     "market": "KRW-T",
-     "name": "쓰레스홀드",
-     "price": 4.57,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 0,
-     "daily": 8,
-     "why": [
-      "10분봉 상방 0점: 없음",
-      "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
-      "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +7.1%",
-      "2시간 등락 +0.2%"
-     ],
-     "n_up": 3,
-     "n_down": 2,
-     "r2h": 0.22,
-     "pb_up": false,
-     "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 4,
-     "n_down_live": 2
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-BLEND",
@@ -2791,25 +2721,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -4.1%",
+      "24시간 등락 -3.1%",
       "2시간 등락 -0.2%"
      ],
-     "n_up": 1,
-     "n_down": 4,
+     "n_up": 2,
+     "n_down": 5,
      "r2h": -0.2,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 1,
-     "n_down_live": 3
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-DATA",
      "name": "데이터네트워크",
-     "price": 70.0,
+     "price": 69.9,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2818,20 +2747,19 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -0.3%",
-      "2시간 등락 -0.4%"
+      "24시간 등락 -0.4%",
+      "2시간 등락 -0.6%"
      ],
      "n_up": 1,
-     "n_down": 6,
-     "r2h": -0.43,
+     "n_down": 8,
+     "r2h": -0.57,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 3,
-     "n_down_live": 5
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-KITE",
@@ -2845,20 +2773,45 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 9점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +15.0%",
+      "24시간 등락 +15.8%",
       "2시간 등락 +2.7%"
      ],
-     "n_up": 3,
-     "n_down": 3,
+     "n_up": 8,
+     "n_down": 5,
      "r2h": 2.67,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 5,
-     "n_down_live": 3
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
+    },
+    {
+     "market": "KRW-CP",
+     "name": "클러스터프로토콜",
+     "price": 5.85,
+     "held": false,
+     "score": 0,
+     "buy": 0,
+     "sell": 0,
+     "daily": 8,
+     "why": [
+      "10분봉 상방 0점: 없음",
+      "10분봉 하방 0점: 없음",
+      "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
+      "24시간 등락 -2.3%",
+      "2시간 등락 -1.0%"
+     ],
+     "n_up": 6,
+     "n_down": 7,
+     "r2h": -1.02,
+     "pb_up": false,
+     "pb_dn": false,
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-META2",
@@ -2872,18 +2825,17 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -4.9%",
+      "24시간 등락 -4.8%",
       "2시간 등락 +0.2%"
      ],
-     "n_up": 2,
-     "n_down": 0,
+     "n_up": 1,
+     "n_down": 1,
      "r2h": 0.24,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
+     "live_up": null,
+     "live_down": null,
      "n_up_live": 0,
      "n_down_live": 0
     },
@@ -2899,20 +2851,45 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -5.5%",
+      "24시간 등락 -5.9%",
       "2시간 등락 -1.0%"
      ],
-     "n_up": 3,
-     "n_down": 5,
+     "n_up": 0,
+     "n_down": 8,
      "r2h": -1.04,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
+     "live_up": null,
+     "live_down": null,
      "n_up_live": 0,
-     "n_down_live": 5
+     "n_down_live": 0
+    },
+    {
+     "market": "KRW-ELSA",
+     "name": "헤이엘사",
+     "price": 141.0,
+     "held": false,
+     "score": 0,
+     "buy": 0,
+     "sell": 0,
+     "daily": 3,
+     "why": [
+      "10분봉 상방 0점: 없음",
+      "10분봉 하방 0점: 없음",
+      "일봉 매수점수(어제까지) 3점 (롱 진입은 37점↑ 코인만)",
+      "24시간 등락 -2.1%",
+      "2시간 등락 -1.4%"
+     ],
+     "n_up": 3,
+     "n_down": 6,
+     "r2h": -1.4,
+     "pb_up": false,
+     "pb_dn": false,
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-AZTEC",
@@ -2926,52 +2903,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
       "24시간 등락 +4.3%",
       "2시간 등락 +2.5%"
      ],
-     "n_up": 7,
+     "n_up": 10,
      "n_down": 0,
      "r2h": 2.52,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 7,
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
      "n_down_live": 0
-    },
-    {
-     "market": "KRW-NMR",
-     "name": "뉴메레르",
-     "price": 10080.0,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 0,
-     "daily": 8,
-     "why": [
-      "10분봉 상방 0점: 없음",
-      "10분봉 하방 0점: 없음",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 0",
-      "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -2.0%",
-      "2시간 등락 +3.1%"
-     ],
-     "n_up": 3,
-     "n_down": 2,
-     "r2h": 3.14,
-     "pb_up": false,
-     "pb_dn": false,
-     "live_up": 0,
-     "live_down": 0,
-     "n_up_live": 3,
-     "n_down_live": 2
     },
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1068.0,
+     "price": 1078.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2980,20 +2929,45 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 4점: 큰 장 눌림 뒤 재출발(4)",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 4",
       "일봉 매수점수(어제까지) 3점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -9.1%",
-      "2시간 등락 -0.5%"
+      "24시간 등락 -8.3%",
+      "2시간 등락 +0.5%"
      ],
-     "n_up": 1,
-     "n_down": 6,
-     "r2h": -0.47,
+     "n_up": 5,
+     "n_down": 9,
+     "r2h": 0.47,
      "pb_up": false,
      "pb_dn": true,
-     "live_up": 0,
-     "live_down": 4,
-     "n_up_live": 2,
-     "n_down_live": 6
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
+    },
+    {
+     "market": "KRW-TRUST",
+     "name": "인튜이션",
+     "price": 104.0,
+     "held": false,
+     "score": 0,
+     "buy": 0,
+     "sell": 4,
+     "daily": 35,
+     "why": [
+      "10분봉 상방 0점: 없음",
+      "10분봉 하방 4점: 큰 장 눌림 뒤 재출발(4)",
+      "일봉 매수점수(어제까지) 35점 (롱 진입은 37점↑ 코인만)",
+      "24시간 등락 -8.8%",
+      "2시간 등락 -5.5%"
+     ],
+     "n_up": 3,
+     "n_down": 12,
+     "r2h": -5.45,
+     "pb_up": false,
+     "pb_dn": true,
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-FF",
@@ -3007,25 +2981,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 4점: 큰 장 눌림 뒤 재출발(4)",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 4",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -14.5%",
-      "2시간 등락 +0.5%"
+      "24시간 등락 -14.8%",
+      "2시간 등락 +0.3%"
      ],
      "n_up": 1,
-     "n_down": 5,
-     "r2h": 0.45,
+     "n_down": 9,
+     "r2h": 0.3,
      "pb_up": false,
      "pb_dn": true,
-     "live_up": 0,
-     "live_down": 4,
-     "n_up_live": 1,
-     "n_down_live": 5
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-KAT",
      "name": "카타나",
-     "price": 3.55,
+     "price": 3.51,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -3034,25 +3007,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 4점: 큰 장 눌림 뒤 재출발(4)",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 4",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -10.5%",
-      "2시간 등락 -0.3%"
+      "24시간 등락 -14.5%",
+      "2시간 등락 -0.8%"
      ],
-     "n_up": 0,
-     "n_down": 4,
-     "r2h": -0.28,
+     "n_up": 1,
+     "n_down": 8,
+     "r2h": -0.84,
      "pb_up": false,
      "pb_dn": true,
-     "live_up": 0,
-     "live_down": 4,
+     "live_up": null,
+     "live_down": null,
      "n_up_live": 0,
-     "n_down_live": 4
+     "n_down_live": 0
     },
     {
      "market": "KRW-STRK",
      "name": "스타크넷",
-     "price": 56.5,
+     "price": 56.2,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -3061,52 +3033,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 4점: 큰 장 눌림 뒤 재출발(4)",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 4",
       "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -7.6%",
-      "2시간 등락 -0.7%"
+      "24시간 등락 -7.7%",
+      "2시간 등락 -0.3%"
      ],
-     "n_up": 4,
-     "n_down": 5,
-     "r2h": -0.71,
+     "n_up": 7,
+     "n_down": 9,
+     "r2h": -0.35,
      "pb_up": false,
      "pb_dn": true,
-     "live_up": 0,
-     "live_down": 4,
-     "n_up_live": 4,
-     "n_down_live": 6
-    },
-    {
-     "market": "KRW-MANTRA",
-     "name": "만트라",
-     "price": 2.6,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 4,
-     "daily": 0,
-     "why": [
-      "10분봉 상방 0점: 없음",
-      "10분봉 하방 4점: 큰 장 눌림 뒤 재출발(4)",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 4",
-      "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -15.1%",
-      "2시간 등락 +1.2%"
-     ],
-     "n_up": 4,
-     "n_down": 5,
-     "r2h": 1.17,
-     "pb_up": false,
-     "pb_dn": true,
-     "live_up": 0,
-     "live_down": 4,
+     "live_up": null,
+     "live_down": null,
      "n_up_live": 0,
-     "n_down_live": 5
+     "n_down_live": 0
     },
     {
      "market": "KRW-ZETA",
      "name": "제타체인",
-     "price": 49.0,
+     "price": 48.6,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -3115,25 +3059,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 7점: 급등락 점수 80점(7)",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 7",
       "일봉 매수점수(어제까지) 55점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -36.1%",
-      "2시간 등락 -9.6% — 추격 금지 구간"
+      "24시간 등락 -36.5%",
+      "2시간 등락 -10.5% — 추격 금지 구간"
      ],
-     "n_up": 1,
-     "n_down": 10,
-     "r2h": -9.58,
+     "n_up": 3,
+     "n_down": 16,
+     "r2h": -10.5,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 7,
-     "n_up_live": 1,
-     "n_down_live": 10
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-RITUAL",
      "name": "리추얼",
-     "price": 59.3,
+     "price": 59.7,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -3142,25 +3085,24 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 7점: 급등락 점수 80점(7)",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 7",
       "일봉 매수점수(어제까지) 0점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 -3.2%",
-      "2시간 등락 +0.5%"
+      "24시간 등락 -4.2%",
+      "2시간 등락 +0.7%"
      ],
-     "n_up": 10,
-     "n_down": 4,
-     "r2h": 0.51,
+     "n_up": 16,
+     "n_down": 7,
+     "r2h": 0.68,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 7,
-     "n_up_live": 10,
-     "n_down_live": 4
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     },
     {
      "market": "KRW-LA",
      "name": "라그랑주",
-     "price": 47.9,
+     "price": 47.7,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -3169,20 +3111,45 @@
      "why": [
       "10분봉 상방 0점: 없음",
       "10분봉 하방 27점: 몰아친 뒤 힘 빠짐(27)",
-      "진행 중인 10분봉(잠정) 상방 0 · 하방 27",
       "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
-      "24시간 등락 +22.8%",
+      "24시간 등락 +22.2%",
       "2시간 등락 +2.6%"
      ],
-     "n_up": 1,
-     "n_down": 4,
+     "n_up": 3,
+     "n_down": 5,
      "r2h": 2.57,
      "pb_up": false,
      "pb_dn": false,
-     "live_up": 0,
-     "live_down": 27,
-     "n_up_live": 1,
-     "n_down_live": 4
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
+    },
+    {
+     "market": "KRW-AHT",
+     "name": "아하토큰",
+     "price": 1.24,
+     "held": false,
+     "score": 0,
+     "buy": 0,
+     "sell": 34,
+     "daily": 8,
+     "why": [
+      "10분봉 상방 0점: 없음",
+      "10분봉 하방 34점: 급등(급락) 뒤 꺾임(27), 급등락 점수 80점(7)",
+      "일봉 매수점수(어제까지) 8점 (롱 진입은 37점↑ 코인만)",
+      "24시간 등락 +27.4%",
+      "2시간 등락 +22.8% — 추격 금지 구간"
+     ],
+     "n_up": 13,
+     "n_down": 7,
+     "r2h": 22.77,
+     "pb_up": false,
+     "pb_dn": false,
+     "live_up": null,
+     "live_down": null,
+     "n_up_live": 0,
+     "n_down_live": 0
     }
    ],
    "last_sell": {
@@ -3193,7 +3160,7 @@
     "KRW-DOS": "2026-12-09T01:31+09:00",
     "KRW-TRUST": "2026-12-10T15:45+09:00"
    },
-   "last_run": "2026-12-10T15:45+09:00",
+   "last_run": "2026-12-10T15:50+09:00",
    "enabled": true,
    "config": {
     "enabled": true,
@@ -3653,5 +3620,5 @@
    "sell": 18
   }
  },
- "last_run": "2026-12-10T15:40+09:00"
+ "last_run": "2026-12-10T15:50+09:00"
 }

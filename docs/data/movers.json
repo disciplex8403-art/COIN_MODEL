@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T15:40+09:00",
+ "updated_at": "2026-12-10T15:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,194 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-LA",
+   "ticker": "LA",
+   "name": "라그랑주",
+   "price": 47.7,
+   "t": 1796885436223,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884800000,
+   "dir": -1,
+   "score": 27,
+   "label": "하방",
+   "th": 16,
+   "r2h": 2.57,
+   "r24": 22.19,
+   "conds": [
+    {
+     "name": "몰아친 뒤 힘 빠짐",
+     "w": 27
+    }
+   ],
+   "daily": 8
+  },
+  {
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 1.24,
+   "t": 1796885436223,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884800000,
+   "dir": -1,
+   "score": 34,
+   "label": "하방",
+   "th": 16,
+   "r2h": 22.77,
+   "r24": 27.44,
+   "conds": [
+    {
+     "name": "급등(급락) 뒤 꺾임",
+     "w": 27
+    },
+    {
+     "name": "급등락 점수 80점",
+     "w": 7
+    }
+   ],
+   "daily": 8
+  },
+  {
+   "market": "KRW-PONS",
+   "ticker": "PONS",
+   "name": "폰즈",
+   "price": 187.0,
+   "t": 1796885436223,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884800000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": 1.08,
+   "r24": 19.87,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-CAP",
+   "ticker": "CAP",
+   "name": "캡",
+   "price": 125.0,
+   "t": 1796885436223,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884800000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": -0.79,
+   "r24": 10.62,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-0G",
+   "ticker": "0G",
+   "name": "제로지",
+   "price": 125.0,
+   "t": 1796885436223,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884800000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": 5.04,
+   "r24": 12.61,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-AGLD",
+   "ticker": "AGLD",
+   "name": "어드벤처골드",
+   "price": 149.0,
+   "t": 1796885436223,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884800000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": -0.67,
+   "r24": 12.03,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 9
+  },
+  {
+   "market": "KRW-T",
+   "ticker": "T",
+   "name": "쓰레스홀드",
+   "price": 4.64,
+   "t": 1796885436223,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884800000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": 1.31,
+   "r24": 8.67,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 8
+  },
+  {
+   "market": "KRW-CASHCAT",
+   "ticker": "CASHCAT",
+   "name": "캐시캣",
+   "price": 70.1,
+   "t": 1796885436223,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884800000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": -0.99,
+   "r24": 15.82,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
   {
    "market": "KRW-LA",
    "ticker": "LA",
@@ -2122,11 +2310,14 @@
   }
  ],
  "new": [
-  "KRW-LA|strat|-1|1796884200000",
-  "KRW-AHT|strat|1|1796884200000",
-  "KRW-CAP|strat|1|1796884200000",
-  "KRW-0G|strat|1|1796884200000",
-  "KRW-AGLD|strat|1|1796884200000"
+  "KRW-LA|strat|-1|1796884800000",
+  "KRW-AHT|strat|-1|1796884800000",
+  "KRW-PONS|strat|1|1796884800000",
+  "KRW-CAP|strat|1|1796884800000",
+  "KRW-0G|strat|1|1796884800000",
+  "KRW-AGLD|strat|1|1796884800000",
+  "KRW-T|strat|1|1796884800000",
+  "KRW-CASHCAT|strat|1|1796884800000"
  ],
  "listings": []
 }
