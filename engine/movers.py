@@ -215,10 +215,19 @@ def _pattern_at(done, min_val24):
     return out
 
 
-def top_markets(tickers, n=TOP_N):
+MOVE_N = 15                 # 거래대금 상위 밖에서도: 오늘 등락이 큰 코인 상위 N개 (조용하던 코인이 갑자기 튀는 경우)
+MOVE_MIN_VAL = 1e9          #   단, 24시간 거래대금 10억 원 이상만 (체결이 안 되는 코인 제외)
+
+
+def top_markets(tickers, n=TOP_N, n_move=MOVE_N):
+    """스캔·후보 대상: 24시간 거래대금 상위 n + 오늘(09:00 이후) 등락 폭 상위 n_move."""
     rows = [t for t in (tickers or []) if str(t.get("market", "")).startswith("KRW-")]
     rows.sort(key=lambda t: t.get("acc_trade_price_24h") or 0, reverse=True)
-    return rows[:n]
+    out = rows[:n]
+    seen = {t["market"] for t in out}
+    mv = [t for t in rows[n:] if (t.get("acc_trade_price_24h") or 0) >= MOVE_MIN_VAL]
+    mv.sort(key=lambda t: -abs(t.get("signed_change_rate") or 0))
+    return out + [t for t in mv[:n_move] if t["market"] not in seen]
 
 
 def scan(tickers, by_id, fetch_minutes, now, top_n=TOP_N):

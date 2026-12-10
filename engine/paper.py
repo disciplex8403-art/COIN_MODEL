@@ -39,6 +39,7 @@ MIN_ORDER = 5000    # 업비트 최소 주문 금액
 COOLDOWN_H = 6      # 판 코인은 6시간 동안 다시 사지 않음 (단기 2시간)
 SHORT_COOLDOWN_H = 2
 TOP_LONG, TOP_SHORT = 20, 30
+MOVE_SHORT = 15           # 단기: 거래대금 상위 밖에서도 오늘 등락 폭 상위 15개 (조용하던 코인의 급등·급락)
 CAND_HIT_HOURS = 3
 SHORT_CAND_MIN = 60
 SHORT_GRACE_MIN = 30
@@ -132,10 +133,13 @@ def pos_value(q, p):
     return q["qty"] * p
 
 
-def top_markets(all_t, n):
+def top_markets(all_t, n, n_move=0):
+    """거래대금 상위 n (+ 오늘 등락 폭 상위 n_move, 24시간 거래대금 10억↑). 스테이블코인 제외."""
     tk = [t for t in (all_t or []) if t.get("market", "").startswith("KRW-") and t["market"].split("-")[1] not in STABLE]
     tk.sort(key=lambda t: -(t.get("acc_trade_price_24h") or 0))
-    return [t["market"] for t in tk[:n]]
+    out = [t["market"] for t in tk[:n]]
+    mv = sorted([t for t in tk[n:] if (t.get("acc_trade_price_24h") or 0) >= 1e9], key=lambda t: -abs(t.get("signed_change_rate") or 0))
+    return out + [t["market"] for t in mv[:n_move]]
 
 
 def _names(lst):
@@ -150,7 +154,7 @@ def candidates(cfg, st, now, watch, hits, all_t):
     for h in sorted(hits, key=lambda h: -h.get("t", 0)):
         if now_ms - h.get("t", 0) <= win * 60e3 and h["market"] not in recent:
             recent.append(h["market"])
-    tops = top_markets(all_t, TOP_SHORT if short else TOP_LONG)
+    tops = top_markets(all_t, TOP_SHORT, MOVE_SHORT) if short else top_markets(all_t, TOP_LONG)
     return list(dict.fromkeys(list(st["positions"]) + list(watch) + recent + tops))
 
 

@@ -49,11 +49,13 @@ def fetch_minutes_range(market, unit, total):
     return bars
 
 
-def universe(n=40):
+def universe(n=40, n_move=15):
+    """거래대금 상위 n + 그 밖에서 오늘 등락 폭 상위 n_move (24시간 거래대금 10억↑) — 봇 후보와 같은 기준."""
     tk = upbit.fetch_all_tickers() or []
     tk = [t for t in tk if t["market"].startswith("KRW-") and t["market"].split("-")[1] not in STABLE]
     tk.sort(key=lambda t: -(t.get("acc_trade_price_24h") or 0))
-    return [t["market"] for t in tk[:n]]
+    mv = sorted([t for t in tk[n:] if (t.get("acc_trade_price_24h") or 0) >= 1e9], key=lambda t: -abs(t.get("signed_change_rate") or 0))
+    return [t["market"] for t in tk[:n]] + [t["market"] for t in mv[:n_move]]
 
 
 def cached(path, fn):
@@ -323,7 +325,7 @@ def main(argv=None):
     os.makedirs(a.cache, exist_ok=True)
     t0 = time.time()
     uni = cached(f"{a.cache}/uni.json", lambda: universe(a.n))
-    for m in ("KRW-KAT", "KRW-TRUST", "KRW-ZETA", "KRW-AXIS", "KRW-IOTX"):
+    for m in ("KRW-KAT", "KRW-TRUST", "KRW-ZETA", "KRW-AXIS", "KRW-IOTX", "KRW-MPLX"):
         if m not in uni:
             uni.append(m)
     today = datetime.now(timezone.utc).date()
@@ -334,7 +336,7 @@ def main(argv=None):
         data[m] = (d, h4)
     btc = data["KRW-BTC"][0] if "KRW-BTC" in data else upbit.closed_only(upbit.fetch_daily("KRW-BTC", a.days), today)
     data10 = {}
-    for m in uni[:a.n10] + [x for x in ("KRW-KAT", "KRW-TRUST", "KRW-ZETA", "KRW-AXIS") if x not in uni[:a.n10]]:
+    for m in list(dict.fromkeys(uni[:a.n10] + uni[a.n:] + ["KRW-KAT", "KRW-TRUST", "KRW-ZETA", "KRW-AXIS", "KRW-MPLX"])):
         data10[m] = cached(f"{a.cache}/m10_{a.days10}_{m}.json", lambda: fetch_minutes_range(m, 10, a.days10 * 144))
     fetch_s = round(time.time() - t0)
 
