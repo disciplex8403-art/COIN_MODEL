@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T04:30+09:00",
+ "updated_at": "2026-12-11T04:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,94 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 64.1,
+   "t": 1796931645878,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796931000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-IOTX",
+   "ticker": "IOTX",
+   "name": "아이오텍스",
+   "price": 5.46,
+   "t": 1796931645878,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796931000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-ZETA",
+   "ticker": "ZETA",
+   "name": "제타체인",
+   "price": 44.3,
+   "t": 1796931645878,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796931000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 39
+  },
+  {
+   "market": "KRW-STRK",
+   "ticker": "STRK",
+   "name": "스타크넷",
+   "price": 60.4,
+   "t": 1796931645878,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796931000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-IOTX",
    "ticker": "IOTX",
@@ -1988,123 +2076,13 @@
     }
    ],
    "daily": 1
-  },
-  {
-   "market": "KRW-NMR",
-   "ticker": "NMR",
-   "name": "뉴메레르",
-   "price": 10040.0,
-   "t": 1796910039580,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796909400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-KITE",
-   "ticker": "KITE",
-   "name": "카이트",
-   "price": 158.0,
-   "t": 1796910039580,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796908800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 9
-  },
-  {
-   "market": "KRW-KITE",
-   "ticker": "KITE",
-   "name": "카이트",
-   "price": 158.0,
-   "t": 1796910039580,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796909400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 9
-  },
-  {
-   "market": "KRW-ZETA",
-   "ticker": "ZETA",
-   "name": "제타체인",
-   "price": 47.1,
-   "t": 1796909455999,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796908800000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 39
-  },
-  {
-   "market": "KRW-0G",
-   "ticker": "0G",
-   "name": "제로지",
-   "price": 119.0,
-   "t": 1796909455999,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796908800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [
-  "KRW-IOTX|strat|-1|1796930400000",
-  "KRW-MPLX|strat|1|1796930400000",
-  "KRW-ZETA|strat|-1|1796930400000",
-  "KRW-NMR|strat|1|1796930400000"
+  "KRW-RITUAL|strat|1|1796931000000",
+  "KRW-IOTX|strat|-1|1796931000000",
+  "KRW-ZETA|strat|-1|1796931000000",
+  "KRW-STRK|strat|1|1796931000000"
  ],
  "listings": []
 }
