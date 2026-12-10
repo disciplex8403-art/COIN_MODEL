@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T13:20+09:00",
+ "updated_at": "2026-12-10T13:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,129 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-TRUST",
+   "ticker": "TRUST",
+   "name": "인튜이션",
+   "price": 109.0,
+   "t": 1796877041085,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796876400000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": 3.81,
+   "r24": 16.7,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 35
+  },
+  {
+   "market": "KRW-WET",
+   "ticker": "WET",
+   "name": "휴미디파이",
+   "price": 45.2,
+   "t": 1796877041085,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796876400000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": 1.79,
+   "r24": 10.95,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 8
+  },
+  {
+   "market": "KRW-LA",
+   "ticker": "LA",
+   "name": "라그랑주",
+   "price": 46.4,
+   "t": 1796877041085,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796876400000,
+   "dir": -1,
+   "score": 69,
+   "label": "하방",
+   "th": 16,
+   "r2h": 6.42,
+   "r24": 19.9,
+   "conds": [
+    {
+     "name": "단숨에 과열",
+     "w": 35
+    },
+    {
+     "name": "몰아친 뒤 힘 빠짐",
+     "w": 27
+    },
+    {
+     "name": "급등락 점수 80점",
+     "w": 7
+    }
+   ],
+   "daily": 8
+  },
+  {
+   "market": "KRW-CASHCAT",
+   "ticker": "CASHCAT",
+   "name": "캐시캣",
+   "price": 71.9,
+   "t": 1796877041085,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796875800000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": 1.13,
+   "r24": 20.71,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
+  {
+   "market": "KRW-CASHCAT",
+   "ticker": "CASHCAT",
+   "name": "캐시캣",
+   "price": 71.9,
+   "t": 1796877041085,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796876400000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": 1.7,
+   "r24": 20.44,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
   {
    "market": "KRW-TRUST",
    "ticker": "TRUST",
@@ -893,10 +1016,11 @@
   }
  ],
  "new": [
-  "KRW-TRUST|strat|1|1796875800000",
-  "KRW-WET|strat|1|1796875800000",
-  "KRW-PONS|strat|1|1796875800000",
-  "KRW-LA|strat|-1|1796875800000"
+  "KRW-TRUST|strat|1|1796876400000",
+  "KRW-WET|strat|1|1796876400000",
+  "KRW-LA|strat|-1|1796876400000",
+  "KRW-CASHCAT|strat|1|1796875800000",
+  "KRW-CASHCAT|strat|1|1796876400000"
  ],
  "listings": []
 }
