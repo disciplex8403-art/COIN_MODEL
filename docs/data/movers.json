@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T16:32+09:00",
+ "updated_at": "2026-12-10T16:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,157 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 1.47,
+   "t": 1796888434510,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796887800000,
+   "dir": -1,
+   "score": 42,
+   "label": "하방",
+   "th": 16,
+   "r2h": 43.69,
+   "r24": 51.33,
+   "conds": [
+    {
+     "name": "단숨에 과열",
+     "w": 35
+    },
+    {
+     "name": "급등락 점수 80점",
+     "w": 7
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-WAVES",
+   "ticker": "WAVES",
+   "name": "웨이브",
+   "price": 200.0,
+   "t": 1796888434510,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796887800000,
+   "dir": -1,
+   "score": 93,
+   "label": "하방",
+   "th": 16,
+   "r2h": 22.7,
+   "r24": 23.46,
+   "conds": [
+    {
+     "name": "단숨에 과열",
+     "w": 35
+    },
+    {
+     "name": "몰아친 뒤 힘 빠짐",
+     "w": 29
+    },
+    {
+     "name": "급등(급락) 뒤 꺾임",
+     "w": 22
+    },
+    {
+     "name": "급등락 점수 80점",
+     "w": 7
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-0G",
+   "ticker": "0G",
+   "name": "제로지",
+   "price": 129.0,
+   "t": 1796888434510,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796887800000,
+   "dir": -1,
+   "score": 51,
+   "label": "하방",
+   "th": 16,
+   "r2h": 7.5,
+   "r24": 15.18,
+   "conds": [
+    {
+     "name": "몰아친 뒤 힘 빠짐",
+     "w": 29
+    },
+    {
+     "name": "급등(급락) 뒤 꺾임",
+     "w": 22
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-ONG",
+   "ticker": "ONG",
+   "name": "온톨로지가스",
+   "price": 71.7,
+   "t": 1796888434510,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796887800000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 100,
+   "r2h": 3.03,
+   "r24": 11.76,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 50
+    },
+    {
+     "name": "꼬리 짧은 장대봉",
+     "w": 25
+    },
+    {
+     "name": "평균선에서 너무 멀지 않음",
+     "w": 25
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-CASHCAT",
+   "ticker": "CASHCAT",
+   "name": "캐시캣",
+   "price": 70.4,
+   "t": 1796888434510,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796887800000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 100,
+   "r2h": 0.86,
+   "r24": 13.37,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 50
+    },
+    {
+     "name": "꼬리 짧은 장대봉",
+     "w": 25
+    },
+    {
+     "name": "평균선에서 너무 멀지 않음",
+     "w": 25
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-AHT",
    "ticker": "AHT",
@@ -3020,6 +3171,12 @@
    "daily": 9
   }
  ],
- "new": [],
+ "new": [
+  "KRW-AHT|strat|-1|1796887800000",
+  "KRW-WAVES|strat|-1|1796887800000",
+  "KRW-0G|strat|-1|1796887800000",
+  "KRW-ONG|strat|1|1796887800000",
+  "KRW-CASHCAT|strat|1|1796887800000"
+ ],
  "listings": []
 }
