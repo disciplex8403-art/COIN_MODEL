@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T07:00+09:00",
+ "updated_at": "2026-12-11T07:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-API3",
+   "ticker": "API3",
+   "name": "에이피아이쓰리",
+   "price": 216.0,
+   "t": 1796940639814,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796940000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-CAP",
+   "ticker": "CAP",
+   "name": "캡",
+   "price": 136.0,
+   "t": 1796940639814,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796940000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-WAVES",
+   "ticker": "WAVES",
+   "name": "웨이브",
+   "price": 175.0,
+   "t": 1796940639814,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796940000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-ZETA",
    "ticker": "ZETA",
@@ -2186,76 +2252,12 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-FF",
-   "ticker": "FF",
-   "name": "팔콘파이낸스",
-   "price": 60.6,
-   "t": 1796919038346,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796918400000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 885.0,
-   "t": 1796919038346,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796918400000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-FF",
-   "ticker": "FF",
-   "name": "팔콘파이낸스",
-   "price": 61.9,
-   "t": 1796918456823,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796917800000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [
-  "KRW-ZETA|strat|-1|1796939400000"
+  "KRW-API3|strat|1|1796940000000",
+  "KRW-CAP|strat|1|1796940000000",
+  "KRW-WAVES|strat|1|1796940000000"
  ],
  "listings": []
 }
