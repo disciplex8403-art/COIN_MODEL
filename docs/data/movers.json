@@ -1,9 +1,303 @@
 {
- "updated_at": "2026-12-10T09:12+09:00",
+ "updated_at": "2026-12-10T09:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796861400000,
+   "dir": 1,
+   "score": 95,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "5.1배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+4.21%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+3.00%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+3.87%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "13.8억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-IOTX",
+   "ticker": "IOTX",
+   "name": "아이오텍스",
+   "price": 6.19,
+   "t": 1796862033204
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796861400000,
+   "dir": 1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "15.2배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "4.1"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+8.48%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+5.14%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+3.08%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "21.4억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-ZETA",
+   "ticker": "ZETA",
+   "name": "제타체인",
+   "price": 61.8,
+   "t": 1796862033204
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796861400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +17.85% (≥8%)",
+    "거래량 26.3배 (≥3.5)",
+    "RSI 79.8 (≥78)"
+   ],
+   "market": "KRW-ZETA",
+   "ticker": "ZETA",
+   "name": "제타체인",
+   "price": 61.8,
+   "t": 1796862033204
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796861400000,
+   "dir": 1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 20,
+     "max": 25,
+     "txt": "4.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.8"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "+1.15%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.59%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+3.81%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "4.4억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 70.4,
+   "t": 1796862033204
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796861400000,
+   "dir": -1,
+   "score": 100,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "20.8배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.3"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-4.60%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "-4.79%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-5.81%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "8.5억원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-HOME",
+   "ticker": "HOME",
+   "name": "디파이앱",
+   "price": 4.8,
+   "t": 1796862033204
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796861400000,
+   "dir": 1,
+   "score": 91,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "9.2배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.7"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+3.26%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+0.84%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 1,
+     "max": 10,
+     "txt": "+0.07%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "5.6억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 60.3,
+   "t": 1796862033204
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796861400000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +8.33% (≥8%)",
+    "거래량 3.6배 (≥3.5)",
+    "윗꼬리 비율 0.60 (≥0.55)"
+   ],
+   "market": "KRW-PONS",
+   "ticker": "PONS",
+   "name": "폰즈",
+   "price": 195.0,
+   "t": 1796862033204
+  },
   {
    "kind": "score",
    "stage": "close",
@@ -1446,8 +1740,13 @@
   }
  ],
  "new": [
-  "KRW-AXIS|score|1|1796860800000",
-  "KRW-BLEND|score|-1|1796860800000"
+  "KRW-IOTX|score|1|1796861400000",
+  "KRW-ZETA|score|1|1796861400000",
+  "KRW-ZETA|pattern|SHORT_TOP|1796861400000",
+  "KRW-FF|score|1|1796861400000",
+  "KRW-HOME|score|-1|1796861400000",
+  "KRW-RITUAL|score|1|1796861400000",
+  "KRW-PONS|pattern|SHORT_TOP|1796861400000"
  ],
  "listings": []
 }
