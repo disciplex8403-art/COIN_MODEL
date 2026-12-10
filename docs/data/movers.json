@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T23:01+09:00",
+ "updated_at": "2026-12-10T23:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 64.4,
+   "t": 1796911845712,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796911200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-WET",
+   "ticker": "WET",
+   "name": "휴미디파이",
+   "price": 43.6,
+   "t": 1796911845712,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796911200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 9
+  },
   {
    "market": "KRW-ZETA",
    "ticker": "ZETA",
@@ -2090,127 +2134,11 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-MPLX",
-   "ticker": "MPLX",
-   "name": "메타플렉스",
-   "price": 62.5,
-   "t": 1796890233610,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796889600000,
-   "dir": 1,
-   "score": 100.0,
-   "label": "상방",
-   "th": 100,
-   "r2h": -2.8,
-   "r24": 15.96,
-   "conds": [
-    {
-     "name": "큰 장 눌림 뒤 재출발",
-     "w": 50
-    },
-    {
-     "name": "꼬리 짧은 장대봉",
-     "w": 25
-    },
-    {
-     "name": "평균선에서 너무 멀지 않음",
-     "w": 25
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-CAP",
-   "ticker": "CAP",
-   "name": "캡",
-   "price": 124.0,
-   "t": 1796890233610,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796889600000,
-   "dir": 1,
-   "score": 100.0,
-   "label": "상방",
-   "th": 100,
-   "r2h": 0.0,
-   "r24": 9.73,
-   "conds": [
-    {
-     "name": "큰 장 눌림 뒤 재출발",
-     "w": 50
-    },
-    {
-     "name": "꼬리 짧은 장대봉",
-     "w": 25
-    },
-    {
-     "name": "평균선에서 너무 멀지 않음",
-     "w": 25
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-WAVES",
-   "ticker": "WAVES",
-   "name": "웨이브",
-   "price": 178.0,
-   "t": 1796890233610,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796889600000,
-   "dir": -1,
-   "score": 32,
-   "label": "하방",
-   "th": 16,
-   "r2h": 7.93,
-   "r24": 10.62,
-   "conds": [
-    {
-     "name": "몰아친 뒤 힘 빠짐",
-     "w": 32
-    }
-   ],
-   "daily": 22
-  },
-  {
-   "market": "KRW-CASHCAT",
-   "ticker": "CASHCAT",
-   "name": "캐시캣",
-   "price": 70.5,
-   "t": 1796890233610,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796889600000,
-   "dir": 1,
-   "score": 100.0,
-   "label": "상방",
-   "th": 100,
-   "r2h": 1.15,
-   "r24": 11.02,
-   "conds": [
-    {
-     "name": "큰 장 눌림 뒤 재출발",
-     "w": 50
-    },
-    {
-     "name": "꼬리 짧은 장대봉",
-     "w": 25
-    },
-    {
-     "name": "평균선에서 너무 멀지 않음",
-     "w": 25
-    }
-   ],
-   "daily": 9
   }
  ],
  "new": [
-  "KRW-ZETA|strat|-1|1796910600000",
-  "KRW-NMR|strat|1|1796910600000"
+  "KRW-RITUAL|strat|1|1796911200000",
+  "KRW-WET|strat|-1|1796911200000"
  ],
  "listings": []
 }
