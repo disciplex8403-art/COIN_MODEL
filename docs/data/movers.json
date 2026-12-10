@@ -1,9 +1,182 @@
 {
- "updated_at": "2026-12-10T10:30+09:00",
+ "updated_at": "2026-12-10T10:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796866200000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "5.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.6"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 15,
+     "max": 25,
+     "txt": "+1.21%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 15,
+     "max": 15,
+     "txt": "+1.03%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+1.38%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "2.4억원"
+    }
+   ],
+   "hot": false,
+   "label": "급등 후보",
+   "market": "KRW-STRK",
+   "ticker": "STRK",
+   "name": "스타크넷",
+   "price": 58.4,
+   "t": 1796866836029
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796866200000,
+   "dir": 1,
+   "score": 85,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "38.4배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 15,
+     "max": 15,
+     "txt": "3.9"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "+6.04%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 0,
+     "max": 15,
+     "txt": "-1.03%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "+4.37%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "17.2억원"
+    }
+   ],
+   "hot": true,
+   "label": "급등 후보",
+   "market": "KRW-CKB",
+   "ticker": "CKB",
+   "name": "너보스",
+   "price": 1.9,
+   "t": 1796866836029
+  },
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796866200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +11.56% (≥8%)",
+    "거래량 71.2배 (≥3.5)",
+    "윗꼬리 비율 0.62 (≥0.55)"
+   ],
+   "market": "KRW-CKB",
+   "ticker": "CKB",
+   "name": "너보스",
+   "price": 1.9,
+   "t": 1796866836029
+  },
+  {
+   "kind": "score",
+   "stage": "close",
+   "barT": 1796866200000,
+   "dir": -1,
+   "score": 80,
+   "items": [
+    {
+     "name": "거래량 배율",
+     "pts": 25,
+     "max": 25,
+     "txt": "12.3배"
+    },
+    {
+     "name": "거래량 Z-score",
+     "pts": 10,
+     "max": 15,
+     "txt": "2.2"
+    },
+    {
+     "name": "10분 변동률",
+     "pts": 25,
+     "max": 25,
+     "txt": "-2.45%"
+    },
+    {
+     "name": "5분 변동률",
+     "pts": 0,
+     "max": 15,
+     "txt": "+0.00%"
+    },
+    {
+     "name": "가격 가속도",
+     "pts": 10,
+     "max": 10,
+     "txt": "-3.44%p"
+    },
+    {
+     "name": "10분 거래대금",
+     "pts": 10,
+     "max": 10,
+     "txt": "7,241만원"
+    }
+   ],
+   "hot": false,
+   "label": "급락 후보",
+   "market": "KRW-CLEAR",
+   "ticker": "CLEAR",
+   "name": "클리어풀",
+   "price": 20.0,
+   "t": 1796866836029
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -2505,10 +2678,10 @@
   }
  ],
  "new": [
-  "KRW-STABLE|pattern|SURGE_START|1796865600000",
-  "KRW-CKB|score|1|1796863800000",
-  "KRW-AHT|score|-1|1796863800000",
-  "KRW-IN|score|-1|1796865000000"
+  "KRW-STRK|score|1|1796866200000",
+  "KRW-CKB|score|1|1796866200000",
+  "KRW-CKB|pattern|SHORT_TOP|1796866200000",
+  "KRW-CLEAR|score|-1|1796866200000"
  ],
  "listings": []
 }
