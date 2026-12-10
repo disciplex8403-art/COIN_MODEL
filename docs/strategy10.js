@@ -93,7 +93,11 @@
   }
   function evalBars(bars, S, i, barMin = 10) {
     const n = bars.length; i = i == null ? n - 1 : i;
-    const dayBars = 144 * (10 / barMin), F = flagsAt(bars, i, dayBars, barMin), W = (S && S.weights) || {}, names = {};
+    const dayBars = 144 * (10 / barMin), W = (S && S.weights) || {}, names = {}, sh = (S && S.short) || {};
+    // 평가 기간: 최근 w봉 안에 켜진 조건 (엔진 strategy.m10_eval 과 같음)
+    const F = { 1: [], "-1": [] };
+    for (const [d, w] of [[1, sh.win_up || 1], [-1, sh.win_down || 1]])
+      for (let j = Math.max(50, i - w + 1); j <= i; j++) for (const k of flagsAt(bars, j, dayBars, barMin)[d]) if (!F[d].includes(k)) F[d].push(k);
     for (const c of (S && S.conds) || []) names[c.code] = c.name;
     const res = {};
     for (const [d, key] of [[1, "up"], [-1, "down"]]) {

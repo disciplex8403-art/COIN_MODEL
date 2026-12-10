@@ -171,3 +171,30 @@ process.stdout.write(JSON.stringify(o));"""
         self.assertGreater(sum(len(py[i][1]) + len(py[i][-1]) for i in py), 100)
         self.assertEqual(set(__import__("engine.research", fromlist=["MCODES"]).MCODES), set(json.loads(subprocess.run(
             ["node", "-e", f"require({json.dumps(js)});process.stdout.write(JSON.stringify(Strat10.CODES))"], capture_output=True, text=True).stdout)))
+
+
+class TestWindow(unittest.TestCase):
+    def test_window_union_python_and_js(self):
+        random.seed(3)
+        bars, p = [], 100.0
+        for i in range(260):
+            o = p
+            p *= 1 + random.gauss(0, 0.006) + random.choice([0] * 25 + [0.07, -0.07])
+            v = random.lognormvariate(6, 0.6)
+            bars.append(dict(t=i * 600, o=o, h=max(o, p) * 1.003, l=min(o, p) * 0.997, c=p, v=v, val=v * p * 1000))
+        S = SG.load(os.path.join(ROOT, "docs", "data", "strategy.json"))
+        W = {f"{k}|{d}": 1 for k in FT.COND if FT.COND[k][0] == "short" for d in (1, -1)}
+        S1 = dict(S, weights=W, short=dict(S["short"], win_up=1, win_down=1))
+        S3 = dict(S, weights=W, short=dict(S["short"], win_up=3, win_down=3))
+        F = FT.m10_flags(bars)
+        e3 = SG.m10_eval(bars, S3)
+        union = {k for k in F if any(F[k][1][-3:])}
+        self.assertEqual({x["code"] for x in e3["up_on"]}, union)
+        self.assertGreaterEqual(e3["up"], SG.m10_eval(bars, S1)["up"])
+        js = os.path.join(ROOT, "docs", "strategy10.js")
+        code = f"require({json.dumps(js)});const e=Strat10.eval({json.dumps(bars)},{json.dumps(S3)});process.stdout.write(JSON.stringify(e.up_on.map(x=>x.code).sort()))"
+        try:
+            r = subprocess.run(["node", "-e", code], check=True, capture_output=True, text=True, timeout=60)
+        except (FileNotFoundError, subprocess.CalledProcessError) as ex:
+            self.skipTest(f"node 실행 불가: {ex}")
+        self.assertEqual(json.loads(r.stdout), sorted(union))

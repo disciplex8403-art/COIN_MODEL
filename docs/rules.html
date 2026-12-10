@@ -38,7 +38,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:3px 0;font-size:14px}
 <p style="margin:0 0 6px">조건마다 <b>점수</b>가 있고, 지금 켜진 조건의 점수를 <b>더한 값</b>이 그 코인의 점수입니다. 표마다 점수 합계는 100점입니다.</p>
 <ul style="margin:4px 0 8px">
 <li>점수는 <b>실제로 맞았던 정도</b>로 정했습니다 (업비트 코인 40개 약 3년치, 10분봉은 60일치).</li>
-<li>같은 조건이 며칠 동안 여러 번 켜져도 <b>한 번만</b> 셉니다.</li>
+<li><b>평가 기간</b>: 그 순간만 보지 않고 최근 일정 기간(장기 N일, 단기 N봉) 안에 켜진 조건을 셉니다. 기간은 검증에서 승률이 가장 높았던 값입니다. 같은 조건이 그 안에 여러 번 켜져도 <b>한 번만</b> 셉니다.</li>
 <li>검증에서 <b>오히려 손해였던 조건은 뺐습니다</b>.</li>
 </ul>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -59,13 +59,13 @@ async function load(){
 }
 // 표마다: 제목, 한 줄 설명, 열 [머리글, 값 함수]
 function TABS(S){const L=S.long,T=S.short;return[
-  {t:"장기 매수",color:"buy",title:"장기 매수 ▲ (일봉)",help:`최근 3일 안에 켜진 조건 점수를 더함. <b>${L.buy_th}점↑</b>이고 매도점수보다 높으면 매수.`,
+  {t:"장기 매수",color:"buy",title:"장기 매수 ▲ (일봉)",help:`최근 <b>${L.win||3}일</b> 안에 켜진 조건 점수를 더함. <b>${L.buy_th}점↑</b>이고 매도점수보다 높으면 매수.`,
    cols:[["14일 뒤 오른 비율",c=>`${c.hit}% <span class='k'>(평소 ${c.base}%)</span>`],["14일 뒤 평균",c=>sg(c.avg)],["다른 코인보다",c=>sg(c.vs)]]},
-  {t:"장기 매도",color:"sell",title:"장기 매도 ▼ (일봉)",help:`최근 3일 안에 켜진 조건 점수를 더함. <b>${L.sell_th}점↑</b>이고 매수점수 이상이면 정리.`,
+  {t:"장기 매도",color:"sell",title:"장기 매도 ▼ (일봉)",help:`최근 <b>${L.win||3}일</b> 안에 켜진 조건 점수를 더함. <b>${L.sell_th}점↑</b>이고 매수점수보다 높으면 정리.`,
    cols:[["14일 뒤 내린 비율",c=>`${c.hit}% <span class='k'>(평소 ${c.base}%)</span>`],["14일 뒤 평균",c=>sg(c.avg)],["다른 코인보다",c=>sg(c.vs)]]},
-  {t:"단기 상방",color:"buy",title:"단기 상방 ▲ (10분봉)",help:`<b>${T.up_th}점↑</b> + 일봉 매수점수 <b>${L.short_daily_min}점↑</b> 코인이면 매수. 일봉이 오르는 코인 안에서 다시 검증했더니 이 조건만 이익이라 이것만 남겼습니다(아래 숫자도 그런 코인 기준).`,
+  {t:"단기 상방",color:"buy",title:"단기 상방 ▲ (10분봉)",help:`최근 <b>${(T.win_up||1)*10}분</b> 안에 켜진 조건 점수. <b>${T.up_th}점↑</b> + 일봉 매수점수 <b>${L.short_daily_min}점↑</b> 코인이면 매수. 일봉이 오르는 코인 안에서 다시 검증했더니 이 조건만 이익이라 이것만 남겼습니다(아래 숫자도 그런 코인 기준).`,
    cols:[["60분 뒤 평균",c=>sg(c.avg)],["4시간 뒤 평균",c=>sg(c.r4h)],["횟수",c=>c.n]]},
-  {t:"단기 하방",color:"sell",title:"단기 하방 ▼ (10분봉)",help:`마지막 10분봉에 켜진 조건 점수를 더함. <b>${T.down_th}점↑</b>이면 보유 정리 · 숏(허용 시). 대부분 '크게 움직인 뒤'에만 켜지는 조건이라 평소엔 0점입니다.`,
+  {t:"단기 하방",color:"sell",title:"단기 하방 ▼ (10분봉)",help:`최근 <b>${(T.win_down||1)*10}분</b> 안에 켜진 조건 점수를 더함. <b>${T.down_th}점↑</b>이면 보유 정리 · 숏(허용 시). 대부분 '크게 움직인 뒤'에만 켜지는 조건이라 평소엔 0점입니다.`,
    cols:[["60분 안에 내린 비율",c=>`${c.hit}% <span class='k'>(평소 ${c.base}%)</span>`],["60분 뒤 평균",c=>c.avg==null?"-":(c.avg>0?"−":"+")+Math.abs(c.avg)+"%"],["4시간 뒤 평균",c=>c.r4h==null?"-":(c.r4h>0?"−":"+")+Math.abs(c.r4h)+"%"]]}]}
 function render(S){
   document.getElementById("strat_meta").textContent=`검증 ${(S.research||"").slice(0,10)} · 숫자는 그 조건이 켜졌던 때의 결과입니다 (과거 기록, 수익 보장 아님).`;

@@ -108,8 +108,10 @@ def build(R):
     ws, fs = _norm({k: L["emp_sell"].get(k, 0.0) if oks(k) else 0.0 for k in scodes})
     wd, fd = _norm({k: emp_dn.get(k, 0.0) for k in mcodes})
     # 단기 상방: '일봉 매수점수가 높은 코인' 안에서 다시 잰 배점 (research emp_up_f, 합계 100). 없으면 예전 방식(엑셀 배점)
-    if S.get("emp_up_f"):
+    if S.get("emp_up_f") and sum(S["emp_up_f"].values()) > 0:
         wu = {k: round(S["emp_up_f"].get(k, 0)) for k in mcodes}
+    elif S.get("win_short"):                            # 재산정 표본이 부족하면: 모의 실행에서 확인된 '눌림 뒤 재출발'만
+        wu = {k: (100 if k == "M_PULLBACK" else 0) for k in mcodes}
     else:
         wu = {k: (PULLBACK_W if k == "M_PULLBACK" else int(FT.COND[k][5]) if (df.get(f"{k}|1", {}).get("avg") or 0) > 0 else 0) for k in mcodes}
     # 겹치는 조건(특이 코인 예전 조건 ↔ 전략표 조건)은 점수가 높은 쪽 하나만
@@ -123,6 +125,21 @@ def build(R):
         cand = [(v["win"] or 0, int(k.split("|")[0])) for k, v in S["upf_sims"].items() if (v["n"] or 0) >= 15 and (v["avg"] or 0) > 0]
         if cand:
             best_T = max(cand)[1]
+    # 평가 기간(찰나 vs 최근 N일·N봉): 모의 실행 승률이 가장 높은 것 (거래 20건↑ / 단기 15건↑, 평균 수익 > 비교 대상 최저)
+    win_l, tb_e, ts_e = 3, 30, 20
+    if L.get("win_long"):
+        cand = [((v["win"] or 0), (v["avg"] or -99), k) for k, v in L["win_long"].items() if (v["n"] or 0) >= 20]
+        if cand:
+            _, _, k = max(cand)
+            win_l, tb_e, ts_e = (int(x) for x in k.split("|"))
+    win_up, win_dn = 1, 1
+    ws_ = S.get("win_short") or {}
+    up_c = [((v["win"] or 0), (v["avg"] or -99), int(k.split("|")[1]), int(k.split("|")[2])) for k, v in ws_.items() if k.startswith("롱|") and (v["n"] or 0) >= 15 and (v["avg"] or 0) > 0]
+    dn_c = [((v["win"] or 0), (v["avg"] or -99), int(k.split("|")[1])) for k, v in ws_.items() if k.startswith("숏|") and (v["n"] or 0) >= 15 and (v["avg"] or 0) > 0]
+    if up_c:
+        _, _, win_up, best_T = max(up_c)                  # 평가 기간과 일봉 기준을 함께 고름
+    if dn_c:
+        win_dn = max(dn_c)[2]
     tf = 10
     tc = S.get("tf_cmp") or {}
     if tc.get("5") and tc.get("10"):                    # 5분봉이 롱 전략 승률에서 확실히 낫다면 5분봉
@@ -164,8 +181,9 @@ def build(R):
                short={k: dict(dir=v.get("top5", {}).get("dir"), avg=v.get("top5", {}).get("avg"), n=v.get("top5", {}).get("n")) for k, v in S["compare"].items()})
     # 기준값: 모의 실행에서 가장 나았던 조합(연구 배점 기준 매수 30 · 매도 20 · 단기 일봉 15 · 하방 9)을 100점 배점으로 환산
     return dict(generated=datetime.now(KST).isoformat(timespec="minutes"), research=R["generated"], universe=len(R["universe"]),
-                long=dict(buy_th=round(30 * fb), sell_th=round(20 * fs), short_daily_min=round(best_T * fb)),
-                short=dict(up_th=55, down_th=round(9 * fd), tf=tf),
+                long=dict(buy_th=round(tb_e * fb), sell_th=round(ts_e * fs), short_daily_min=round(best_T * fb), win=win_l),
+                short=dict(up_th=55, down_th=round(9 * fd), tf=tf, win_up=win_up, win_down=win_dn),
+                win_compare=dict(long=L.get("win_long"), short=ws_),
                 tf_compare={k: v.get("sims") for k, v in tc.items()},
                 method=dict(choice="합산", compare=cmp), weights=W, conds=conds, dropped=dropped, not_testable=FT.NOT_TESTABLE,
                 old_map=[dict(old=a, new=b) for a, b in OLD_MAP])
@@ -201,7 +219,8 @@ def long_eval(d, h4, btc, S, i=None):
     W = S["weights"]
     bc = [k for k, x in FT.COND.items() if x[0] == "long" and x[1] == "BUY"]
     sc = [k for k, x in FT.COND.items() if x[0] == "long" and x[1] == "SELL"]
-    bo, so = _on(F, i, bc, W_LONG), _on(F, i, sc, W_LONG)
+    wl = int((S.get("long") or {}).get("win", W_LONG))          # 평가 기간: 최근 wl일 안에 켜진 조건
+    bo, so = _on(F, i, bc, wl), _on(F, i, sc, wl)
     item = lambda k: dict(code=k, name=PLAIN.get(k, (FT.COND[k][3],))[0], w=W.get(k, 0))  # noqa: E731
     return dict(buy=round(min(100.0, sum(W.get(k, 0) for k in bo)), 1), sell=round(min(100.0, sum(W.get(k, 0) for k in so)), 1),
                 buy_on=sorted([item(k) for k in bo], key=lambda x: -x["w"]), sell_on=sorted([item(k) for k in so], key=lambda x: -x["w"]))
@@ -214,9 +233,11 @@ def m10_eval(bars, S, i=None):
     F = FT.m10_flags(bars)
     i = len(bars) - 1 if i is None else i
     W = S["weights"]
+    sh = S.get("short") or {}
     out = {}
     for d, key in ((1, "up"), (-1, "down")):
-        on = [k for k in F if F[k][d][i]]
+        w = int(sh.get("win_up" if d > 0 else "win_down", 1))      # 평가 기간: 최근 w봉 안에 켜진 조건
+        on = [k for k in F if any(F[k][d][max(0, i - w + 1):i + 1])]
         out[key] = round(min(100.0, sum(W.get(f"{k}|{d}", 0) for k in on)), 1)
         out[key + "_on"] = sorted([dict(code=k, name=PLAIN.get(k, (FT.COND[k][3],))[0], w=W.get(f"{k}|{d}", 0)) for k in on], key=lambda x: -x["w"])
     out["r24"] = round((bars[i]["c"] / bars[i - 144]["c"] - 1) * 100, 2) if i >= 144 else None
