@@ -275,6 +275,29 @@ def m10_eval(bars, S, i=None):
     return out
 
 
+EXITS = {   # 셋업별 청산 방식 (research.py 모의와 같은 값)
+    "trend": dict(label="추세(손절5·추적5·최대 12시간)", stop_loss=5.0, take_profit=0.0, trail=5.0, max_h=12),
+    "mr": dict(label="되돌림(평균선 복귀 청산·손절3·최대 2시간)", stop_loss=3.0, take_profit=0.0, trail=50.0, max_h=2),
+    "quick": dict(label="빠른(익절2·손절2·최대 2시간)", stop_loss=2.0, take_profit=2.0, trail=50.0, max_h=2),
+}
+
+
+def setup_eval(bars, S, i=None):
+    """단기 셋업(검증으로 고른 진입 패턴) 중 마지막 마감 봉에서 켜진 것 + 평균선(EMA20)·24시간 변동폭."""
+    sets = (S.get("short") or {}).get("setups") or []
+    if not bars or len(bars) < 60 or not sets:
+        return dict(fired=[], ema20=None, v24=None)
+    F = FT.m10_flags(bars)
+    i = len(bars) - 1 if i is None else i
+    from . import indicators as ind
+    e20 = ind.ema([b["c"] for b in bars], 20)
+    seg = bars[max(0, i - 144):i + 1]
+    lo = min(b["l"] for b in seg)
+    v24 = (max(b["h"] for b in seg) / lo - 1) * 100 if lo else 0
+    fired = [x for x in sets if F.get(x["code"], {}).get(x["dir"], [False] * (i + 1))[i]]
+    return dict(fired=fired, ema20=e20[i], v24=round(v24, 1))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--research", default="research/result.json")

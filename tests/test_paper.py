@@ -280,3 +280,36 @@ class TestGuardCli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSetups(unittest.TestCase):
+    SET_L = dict(code="V_BB_REVERT", dir=1, name="밴드 복귀", exit="mr", filter={"v24_min": 10}, win=60, avg=0.5)
+    SET_S = dict(code="M_EXHAUST", dir=-1, name="급등 뒤 꺾임", exit="quick", filter={}, win=55, avg=0.4)
+
+    def run_(self, b, now, price, fired, v24=12, ema20=None, daily=0):
+        S2 = dict(S, short=dict(S["short"], setups=[self.SET_L, self.SET_S]))
+        MDX.L, MDX.M, MDX.D = {}, {}, {"KRW-B": daily}
+        with mock.patch.object(P.SG, "long_eval", fake_long), mock.patch.object(P.SG, "m10_eval", fake_m10), \
+                mock.patch.object(P.SG, "setup_eval", lambda bars, S_: dict(fired=fired, ema20=ema20, v24=v24)):
+            return P.step(b.cfg, b.st, now, ["KRW-B"], [], {"KRW-B": price}, NAMES, MDX, [], S2)
+
+    def test_mr_setup_entry_and_mean_exit(self):
+        b = Bot(dict(mode="short", initial_cash=1_000_000))
+        self.assertEqual(self.run_(b, NOW, 50.0, [self.SET_L], v24=5), [])                      # 변동폭 필터 미달
+        t = self.run_(b, NOW, 50.0, [self.SET_L])
+        self.assertIn("셋업 '밴드 복귀'", t[0]["reason"][0])
+        self.assertEqual(b.st["positions"]["KRW-B"]["style"], "mr")
+        self.assertEqual(self.run_(b, NOW + timedelta(minutes=10), 50.3, [], ema20=51.0), [])
+        t = self.run_(b, NOW + timedelta(minutes=20), 51.2, [], ema20=51.0)
+        self.assertIn("평균선 복귀", t[0]["reason"][0])
+
+    def test_quick_short_tp_and_time(self):
+        b = Bot(dict(mode="short", initial_cash=1_000_000, allow_short=True))
+        t = self.run_(b, NOW, 50.0, [self.SET_S])
+        self.assertEqual(t[0]["side"], "SHORT")
+        t = self.run_(b, NOW + timedelta(minutes=10), 48.8, [])
+        self.assertIn("익절", t[0]["reason"][0])
+        b = Bot(dict(mode="short", initial_cash=1_000_000, allow_short=True))
+        self.run_(b, NOW, 50.0, [self.SET_S])
+        self.assertIn("보유 시간 만료", self.run_(b, NOW + timedelta(hours=2, minutes=5), 50.1, [])[0]["reason"][0])
+        self.assertEqual(Bot(dict(mode="short", initial_cash=1_000_000)).step(NOW, {"KRW-B": 50.0}), [])   # 숏 허용 안 하면 숏 셋업 무시

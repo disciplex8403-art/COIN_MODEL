@@ -179,10 +179,13 @@ def evaluate(cfg, m, md, S, held=False):
         r2h = (el or e).get("r2h")
         if r2h is not None:
             why.append(f"2시간 등락 {r2h:+.1f}%" + (" — 추격 금지 구간" if abs(r2h) >= CHASE_MAX else ""))
+        se = SG.setup_eval(md.m10(m), S)
+        if se["fired"]:
+            why.insert(0, "셋업: " + ", ".join(f"{x['name']}({'롱' if x['dir'] > 0 else '숏'}, 승률 {x.get('win')}%)" for x in se["fired"]))
         pb_up = any(x["code"] == "M_PULLBACK" for x in e["up_on"] + (el["up_on"] if el else []))
         pb_dn = any(x["code"] == "M_PULLBACK" for x in e["down_on"] + (el["down_on"] if el else []))
         return dict(score=e["up"], buy=e["up"], sell=e["down"], daily=ds, why=why, n_up=len(e["up_on"]), n_down=len(e["down_on"]),
-                    r2h=r2h, pb_up=pb_up, pb_dn=pb_dn,
+                    r2h=r2h, pb_up=pb_up, pb_dn=pb_dn, setups=se["fired"], ema20=se["ema20"], v24=se["v24"],
                     live_up=el["up"] if el else None, live_down=el["down"] if el else None,
                     n_up_live=len(el["up_on"]) if el else 0, n_down_live=len(el["down_on"]) if el else 0)
     closed = SG.long_eval(md.closed_daily(m), md.closed_h4(m), md.btc(), S) if hasattr(md, "closed_daily") else None
@@ -241,7 +244,12 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
             held_d = (now - datetime.fromisoformat(q["t"])).total_seconds() / 86400
             r = by.get(m, {})
             b, s = r.get("buy"), r.get("sell")
-            if not why and b is not None:
+            st_ = q.get("style")
+            if not why and st_ == "mr" and r.get("ema20") is not None and (1 if not is_short else -1) * (p - r["ema20"]) >= 0:
+                why = f"평균선 복귀: 10분봉 EMA20 {r['ema20']:.4g} 도달 (현재 {g:+.1f}%)"
+            if not why and st_ in ("mr", "quick") and held_d * 24 >= q.get("max_h", 2):
+                why = f"보유 시간 만료: {held_d * 24:.1f}시간 (현재 {g:+.1f}%)"
+            if not why and b is not None and st_ in (None, "trend"):
                 if short:
                     n_against = r.get("n_up" if is_short else "n_down", 0)
                     grace = held_d * 1440 < SHORT_GRACE_MIN and n_against < 2
@@ -263,7 +271,37 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
         # 2) 매수 (롱) — 점수 높은 순
         eq = equity()
         slot = eq * cfg["pos_pct"] / 100
-        for r in sorted([r for r in rows if r.get("score") is not None], key=lambda r: -(r["buy"] - r["sell"])):
+        sets_mode = short and bool((S.get("short") or {}).get("setups"))
+        if sets_mode:                                           # 단기: 검증으로 고른 셋업으로 진입 (롱·숏), 셋업별 청산 방식
+            for r in sorted([r for r in rows if r.get("setups")], key=lambda r: -max(x.get("win") or 0 for x in r["setups"])):
+                m = r["market"]
+                if m in pos or len(pos) >= cfg["max_pos"] or not cooled(m) or in_block(now):
+                    continue
+                for x in sorted(r["setups"], key=lambda x: -(x.get("win") or 0)):
+                    flt = x.get("filter") or {}
+                    if x["dir"] < 0 and not cfg.get("allow_short"):
+                        continue
+                    if flt.get("v24_min") and (r.get("v24") or 0) < flt["v24_min"]:
+                        continue
+                    if flt.get("dl_min") and (r.get("daily") or 0) < flt["dl_min"]:
+                        continue
+                    ex = SG.EXITS[x["exit"]]
+                    budget = min(st["cash"], slot)
+                    if budget < MIN_ORDER:
+                        break
+                    side = "BUY" if x["dir"] > 0 else "SHORT"
+                    px = r["price"] * (1 + SLIP if x["dir"] > 0 else 1 - SLIP)
+                    fee = budget * FEE
+                    qty = (budget - fee) / px
+                    st["cash"] -= budget
+                    base_q = dict(name=r["name"], qty=qty, entry=px, cost=budget, t=iso, score=r["score"], reason=r["why"], style=x["exit"], setup=x["name"],
+                                  max_h=ex["max_h"], exit=dict(stop_loss=ex["stop_loss"], take_profit=ex["take_profit"], trail=ex["trail"]))
+                    pos[m] = dict(base_q, side="SHORT", collateral=budget - fee, trough=px) if side == "SHORT" else dict(base_q, tl=iso, pl=px, n=1, peak=px)
+                    first = f"셋업 '{x['name']}' ({'롱' if x['dir'] > 0 else '숏'}) · 검증 승률 {x.get('win')}%, 평균 {x.get('avg')}% · 청산: {ex['label']}"
+                    trades.append(dict(t=iso, bot=cfg.get("name"), mode=cfg.get("mode"), market=m, name=r["name"], side=side, price=px, qty=qty,
+                                       amount=round(budget - fee), fee=round(fee), reason=[first] + r["why"], score=r["score"]))
+                    break
+        for r in sorted([r for r in rows if r.get("score") is not None and not sets_mode], key=lambda r: -(r["buy"] - r["sell"])):
             m, b, s = r["market"], r["buy"], r["sell"]
             q = pos.get(m)
             if q and q.get("side") == "SHORT":
@@ -313,7 +351,7 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
             trades.append(dict(t=iso, bot=cfg.get("name"), mode=cfg.get("mode"), market=m, name=r["name"], side="BUY", price=px, qty=qty,
                                amount=round(budget - fee), fee=round(fee), reason=[first] + r["why"], score=r["score"]))
         # 3) 숏 진입 (허용한 봇만)
-        if cfg.get("allow_short"):
+        if cfg.get("allow_short") and not (short and (S.get("short") or {}).get("setups")):
             eq = equity()
             for r in sorted([r for r in rows if r.get("score") is not None], key=lambda r: -(r["sell"] - r["buy"])):
                 m, b, s = r["market"], r["buy"], r["sell"]
