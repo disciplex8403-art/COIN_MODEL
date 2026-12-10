@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T13:50+09:00",
+ "updated_at": "2026-12-10T14:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,37 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-LA",
+   "ticker": "LA",
+   "name": "라그랑주",
+   "price": 47.8,
+   "t": 1796878850173,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796878200000,
+   "dir": -1,
+   "score": 69,
+   "label": "하방",
+   "th": 16,
+   "r2h": 7.29,
+   "r24": 22.02,
+   "conds": [
+    {
+     "name": "단숨에 과열",
+     "w": 35
+    },
+    {
+     "name": "몰아친 뒤 힘 빠짐",
+     "w": 27
+    },
+    {
+     "name": "급등락 점수 80점",
+     "w": 7
+    }
+   ],
+   "daily": 8
+  },
   {
    "market": "KRW-WET",
    "ticker": "WET",
@@ -1193,8 +1224,7 @@
   }
  ],
  "new": [
-  "KRW-WET|strat|1|1796877600000",
-  "KRW-LA|strat|-1|1796877600000"
+  "KRW-LA|strat|-1|1796878200000"
  ],
  "listings": []
 }
