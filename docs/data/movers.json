@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T01:50+09:00",
+ "updated_at": "2026-12-11T02:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 1.22,
+   "t": 1796922067399,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796921400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 61.2,
+   "t": 1796922067399,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796921400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-LA",
+   "ticker": "LA",
+   "name": "라그랑주",
+   "price": 44.2,
+   "t": 1796922067399,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796921400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-AHT",
    "ticker": "AHT",
@@ -1966,100 +2032,12 @@
     }
    ],
    "daily": 9
-  },
-  {
-   "market": "KRW-AHT",
-   "ticker": "AHT",
-   "name": "아하토큰",
-   "price": 1.24,
-   "t": 1796900459535,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796899800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-KAT",
-   "ticker": "KAT",
-   "name": "카타나",
-   "price": 3.45,
-   "t": 1796900459535,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796899800000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-LA",
-   "ticker": "LA",
-   "name": "라그랑주",
-   "price": 44.9,
-   "t": 1796900459535,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796899800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-CHIP",
-   "ticker": "CHIP",
-   "name": "유에스디에이아이",
-   "price": 29.1,
-   "t": 1796900459535,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796899800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [
-  "KRW-AHT|strat|1|1796920800000",
-  "KRW-NMR|strat|1|1796920800000",
-  "KRW-JTO|strat|1|1796920800000"
+  "KRW-AHT|strat|1|1796921400000",
+  "KRW-FF|strat|-1|1796921400000",
+  "KRW-LA|strat|1|1796921400000"
  ],
  "listings": []
 }
