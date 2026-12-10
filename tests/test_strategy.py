@@ -123,3 +123,23 @@ fs.writeFileSync({json.dumps(out)},Buffer.from(b));"""
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMarketData(unittest.TestCase):
+    def test_closed_and_live_bars(self):
+        from datetime import datetime, timezone
+        from engine.run import MarketData
+        now = datetime(2026, 12, 10, 0, 6, tzinfo=timezone.utc)              # 09:06 KST: 09:00 봉 6분 진행
+        def fm(m, unit, count):
+            out = []
+            for k in range(70):
+                t = datetime.fromtimestamp(now.timestamp() - (now.timestamp() % 600) - k * 600, timezone.utc)
+                out.append(dict(candle_date_time_utc=t.strftime("%Y-%m-%dT%H:%M:%S"), opening_price=1, high_price=1, low_price=1, trade_price=1,
+                                candle_acc_trade_volume=60.0 if k == 0 else 100.0, candle_acc_trade_price=60.0))
+            return out
+        md = MarketData(now, {}, S=SG.load(os.path.join(ROOT, "docs", "data", "strategy.json")), fetch_daily=lambda m: [], fetch_minutes=fm)
+        closed, live = md.m10("X"), md.m10_live("X")
+        self.assertEqual(len(closed), 69)
+        self.assertEqual(len(live), 70)
+        self.assertAlmostEqual(live[-1]["v"], 100.0)                           # 6분 60 → 10분 환산 100
+        self.assertIsNone(MarketData(datetime(2026, 12, 10, 0, 2, tzinfo=timezone.utc), {}, S=md.S, fetch_minutes=fm).m10_live("X"))

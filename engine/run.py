@@ -148,22 +148,48 @@ class MarketData:
             self._h4[m] = bars
         return self._h4[m]
 
-    def m10(self, m):
+    def _raw10(self, m):
         if m not in self._m10:
-            bars = movers.to_bars(self._fm(m, 10, 200))
-            ts = self.now.timestamp()
-            self._m10[m] = [b for b in bars if b["t"] + 600 <= ts]          # 마감된 봉만
+            self._m10[m] = movers.to_bars(self._fm(m, 10, 200))
         return self._m10[m]
 
+    def m10(self, m):
+        """마감된 10분봉만."""
+        ts = self.now.timestamp()
+        return [b for b in self._raw10(m) if b["t"] + 600 <= ts]
+
+    def m10_live(self, m, min_elapsed=4):
+        """마감된 봉 + 진행 중인 봉(거래량은 10분 기준으로 환산). 진행 4분 미만이면 None."""
+        ts = self.now.timestamp()
+        raw = self._raw10(m)
+        cur = [b for b in raw if b["t"] <= ts < b["t"] + 600]
+        if not cur:
+            return None
+        el = (ts - cur[-1]["t"]) / 60
+        if el < min_elapsed:
+            return None
+        k = 10 / el
+        live = dict(cur[-1], v=cur[-1]["v"] * k, val=cur[-1].get("val", 0) * k)
+        return [b for b in raw if b["t"] + 600 <= ts] + [live]
+
+    def closed_daily(self, m):
+        return upbit.closed_only(self.daily(m), self.now.date())
+
+    def closed_h4(self, m):
+        ts = self.now.timestamp()
+        return [b for b in self.h4(m) if b["t"] + 4 * 3600 <= ts]
+
     def daily_closed_score(self, m):
+        """어제까지 마감된 일봉 기준 장기 매수점수 (단기 봇의 추세 필터). 전략표가 바뀌면 다시 계산."""
         today = str(self.now.date())
+        ver = f"4|{self.S.get('research', '')}"
         c = self.cache.get(m)
-        if c and c.get("date") == today and c.get("v") == 3:
+        if c and c.get("date") == today and c.get("v") == ver:
             return c["buy"]
-        d = upbit.closed_only(self.daily(m), self.now.date())
+        d = self.closed_daily(m)
         h4 = [b for b in self.h4(m) if b["d"] < self.now.date()]
         e = strategy.long_eval(d, h4, upbit.closed_only(self.btc(), self.now.date()), self.S)
-        self.cache[m] = dict(date=today, v=3, buy=e["buy"], sell=e["sell"])
+        self.cache[m] = dict(date=today, v=ver, buy=e["buy"], sell=e["sell"])
         return e["buy"]
 
 
@@ -211,7 +237,7 @@ def run_paper(a, now, coins, hits, all_t, prices, by_id, md=None):
         if px.get(m) is None and isinstance(v, (int, float)):
             px[m] = v
     names = {m: (i.get("korean") or m) for m, i in by_id.items()}
-    cache = {m: v for m, v in doc.get("cache", {}).items() if v.get("date") == str(now.date()) and v.get("v") == 3}   # 오늘 것만 유지
+    cache = {m: v for m, v in doc.get("cache", {}).items() if v.get("date") == str(now.date())}   # 오늘 것만 유지
     md = md or MarketData(now, cache)
     md.cache = cache if md.cache is None else md.cache
     watch = [c["market"] for c in coins]
@@ -342,7 +368,7 @@ def main(argv=None):
     save(mv_path, mv)
     # 즐겨찾기 코인: 새 전략표 점수 (장기 매수·매도 + 10분봉 상방·하방)
     p_doc = paper.migrate(load(os.path.join(a.data, "paper.json"), None))
-    md = MarketData(now, {m: v for m, v in p_doc.get("cache", {}).items() if v.get("date") == str(now.date()) and v.get("v") == 3})
+    md = MarketData(now, {m: v for m, v in p_doc.get("cache", {}).items() if v.get("date") == str(now.date())})
     for r in results:
         if r.get("error"):
             continue

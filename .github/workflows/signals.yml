@@ -48,8 +48,8 @@ jobs:
           # 다른 실행이 먼저 데이터를 올렸으면 이번 실행 결과(더 최신)를 우선해 합친다 (-X theirs = 이번 커밋 쪽)
           for i in 1 2 3 4; do git pull --rebase -X theirs && git push && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
           exit 1
-      - name: 5-minute price check (paper bots)
-        # 10분 판단 사이 5분 시점에 보유 포지션의 손절·익절·수익 보호만 다시 확인. 보유가 없으면 바로 끝냄.
+      - name: 5-minute check (paper bots)
+        # 10분 판단 사이 5분 시점: 보유 포지션 손절·추적 손절 + 단기 봇은 진행 중인 10분봉으로 진입 판단
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC || secrets.NFTY_TOPIC2 || secrets.NFTY_TOPIC }}
         run: |
@@ -57,7 +57,7 @@ jobs:
           wait=$(( START + 300 - $(date +%s) ))
           if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
           out=$(python -m engine.guard --data docs/data); echo "$out"
-          case "$out" in *"청산 없음"*) exit 0;; esac     # 청산이 없으면 커밋하지 않음
+          case "$out" in *"거래 없음"*) exit 0;; esac     # 거래가 없으면 커밋하지 않음
           git add -A docs/data
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "data: paper 5-min check [skip ci]"

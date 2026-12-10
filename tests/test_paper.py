@@ -26,6 +26,8 @@ class MD:
 
     def m10(self, m): return m
 
+    def m10_live(self, m): return ("live", m) if m in getattr(self, "LIVE", {}) else None
+
     def daily_closed_score(self, m): return self.D.get(m, 0)
 
 
@@ -35,7 +37,10 @@ def fake_long(d, h4, btc, S):
 
 
 def fake_m10(bars, S):
-    u, d, nu, nd = MDX.M.get(bars, (0, 0, 0, 0))
+    if isinstance(bars, tuple):
+        u, d, nu, nd = MDX.LIVE[bars[1]]
+    else:
+        u, d, nu, nd = MDX.M.get(bars, (0, 0, 0, 0))
     return dict(up=u, down=d, up_on=[dict(code=f"U{i}", name="상", w=1) for i in range(nu)], down_on=[dict(code=f"D{i}", name="하", w=1) for i in range(nd)], r24=1.0)
 
 
@@ -117,6 +122,9 @@ class TestLongMode(unittest.TestCase):
     def test_exits(self):
         b = Bot()
         b.step(NOW, {"KRW-A": 100.0}, L={"KRW-A": (35, 0)})
+        self.assertEqual(b.step(NOW + timedelta(hours=2), {"KRW-A": 101.0}, L={"KRW-A": (10, 25)}), [])          # 하루 안 지남
+        self.assertEqual(b.step(NOW + timedelta(days=1), {"KRW-A": 105.0}, L={"KRW-A": (25, 25)}), [])           # 매도 = 매수 → 보유
+        self.assertEqual(b.step(NOW + timedelta(days=1), {"KRW-A": 105.0}, L={"KRW-A": (10, 25)}, M={"KRW-A": (60, 0, 3, 0)}), [])  # 10분봉 급등 중
         t = b.step(NOW + timedelta(days=1), {"KRW-A": 105.0}, L={"KRW-A": (10, 25)})
         self.assertIn("매도점수 25", t[0]["reason"][0])
         b = Bot()
@@ -146,8 +154,22 @@ class TestShortMode(unittest.TestCase):
         t = self.bot().step(NOW, {"KRW-B": 50.0}, M=M, D={"KRW-B": 20}, watch=("KRW-B",))
         self.assertEqual(t[0]["side"], "BUY")
         self.assertIn("일봉 매수점수 20", t[0]["reason"][0])
-        k855 = datetime(2026, 12, 4, 23, 55, tzinfo=timezone.utc)                                               # 08:55 KST
-        self.assertEqual(self.bot().step(k855, {"KRW-B": 50.0}, M=M, D={"KRW-B": 20}, watch=("KRW-B",)), [])
+        k900 = datetime(2026, 12, 5, 0, 0, tzinfo=timezone.utc)                                                 # 09:00 KST: 일봉 바뀌는 순간
+        self.assertEqual(self.bot().step(k900, {"KRW-B": 50.0}, M=M, D={"KRW-B": 20}, watch=("KRW-B",)), [])
+        self.assertEqual(len(self.bot().step(k900, {"KRW-B": 50.0}, M={"KRW-B": (66, 0, 3, 0)}, D={"KRW-B": 20}, watch=("KRW-B",))), 1)  # 아주 강하면 예외
+        k855 = datetime(2026, 12, 4, 23, 55, tzinfo=timezone.utc)                                               # 08:55 는 이제 막지 않음
+        self.assertEqual(len(self.bot().step(k855, {"KRW-B": 50.0}, M=M, D={"KRW-B": 20}, watch=("KRW-B",))), 1)
+
+    def test_live_bar_entry(self):
+        b = self.bot()
+        MDX.LIVE = {"KRW-B": (64, 0, 3, 0)}
+        try:
+            self.assertEqual(b.step(NOW, {"KRW-B": 50.0}, M={"KRW-B": (20, 0, 1, 0)}, D={"KRW-B": 20}, watch=("KRW-B",)), [])   # 잠정 64 < 55+10
+            MDX.LIVE = {"KRW-B": (66, 0, 3, 0)}
+            t = b.step(NOW, {"KRW-B": 50.0}, M={"KRW-B": (20, 0, 1, 0)}, D={"KRW-B": 20}, watch=("KRW-B",))
+            self.assertIn("진행 중인 10분봉(잠정)", t[0]["reason"][0])
+        finally:
+            MDX.LIVE = {}
 
     def test_grace_trail_and_expiry(self):
         b = self.bot()
@@ -229,7 +251,12 @@ class TestGuardCli(unittest.TestCase):
             json.dump(cfg, f)
         with open(os.path.join(d, "paper.json"), "w") as f:
             json.dump(dict(bots={"b2": b.st}, cache={}), f, default=str)
-        self.assertEqual(G.main(["--data", d, "--check"]), 1)
+        self.assertEqual(G.main(["--data", d, "--check"]), 0)                                      # 단기 봇이 있으면 점검함
+        with open(os.path.join(d, "paper_config.json"), "w") as f:
+            json.dump(dict(bots=[dict(cfg["bots"][0], enabled=False)]), f)
+        self.assertEqual(G.main(["--data", d, "--check"]), 1)                                      # 보유도 없고 켜진 단기 봇도 없음
+        with open(os.path.join(d, "paper_config.json"), "w") as f:
+            json.dump(cfg, f)
         b.step(NOW, {"KRW-B": 50.0}, M={"KRW-B": (60, 0, 2, 0)}, D={"KRW-B": 20}, watch=("KRW-B",))
         with open(os.path.join(d, "paper.json"), "w") as f:
             json.dump(dict(bots={"b2": b.st}, cache={}), f, default=str)

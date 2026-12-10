@@ -42,7 +42,8 @@ TOP_LONG, TOP_SHORT = 20, 30
 CAND_HIT_HOURS = 3
 SHORT_CAND_MIN = 60
 SHORT_GRACE_MIN = 30
-SHORT_BLOCK_KST = ((8, 50), (9, 20))
+SHORT_BLOCK_KST = ((8, 58), (9, 3))      # 일봉이 바뀌는 09:00 직전·직후 5분만 (신호가 아주 강하면 예외)
+LIVE_EXTRA = 10           # 진행 중인 10분봉(잠정)으로 진입할 때는 기준 + 10점
 TRANCHES = 3
 STABLE = {"USDT", "USDC", "USDS", "USD1", "DAI", "TUSD", "PYUSD", "USDE"}
 SIDE_KO = {"BUY": "매수", "SELL": "매도", "SHORT": "숏 진입", "COVER": "숏 청산"}
@@ -151,20 +152,35 @@ def candidates(cfg, st, now, watch, hits, all_t):
     return list(dict.fromkeys(list(st["positions"]) + list(watch) + recent + tops))
 
 
-def evaluate(cfg, m, md, S):
-    """후보 한 코인 점수. md: 시세 공급자 (daily(m), h4(m), m10(m), daily_closed_score(m))."""
+def evaluate(cfg, m, md, S, held=False):
+    """후보 한 코인 점수. md: 시세 공급자 (daily, closed_daily, h4, closed_h4, btc, m10, m10_live, daily_closed_score)."""
     if cfg.get("mode") == "short":
         e = SG.m10_eval(md.m10(m), S)
+        lb = md.m10_live(m) if hasattr(md, "m10_live") else None
+        el = SG.m10_eval(lb, S) if lb else None
         ds = md.daily_closed_score(m)
-        why = [f"10분봉 상방 {e['up']:g}점: {_names(e['up_on'])}", f"10분봉 하방 {e['down']:g}점: {_names(e['down_on'])}",
-               f"일봉 장기 매수점수(전날까지) {ds:g}점 (롱 진입은 {cfg['daily_min']:g}점↑ 코인만)"]
+        why = [f"10분봉 상방 {e['up']:g}점: {_names(e['up_on'])}", f"10분봉 하방 {e['down']:g}점: {_names(e['down_on'])}"]
+        if el:
+            why.append(f"진행 중인 10분봉(잠정) 상방 {el['up']:g} · 하방 {el['down']:g}")
+        why.append(f"일봉 매수점수(어제까지) {ds:g}점 (롱 진입은 {cfg['daily_min']:g}점↑ 코인만)")
         if e.get("r24") is not None:
             why.append(f"24시간 등락 {e['r24']:+.1f}%")
         return dict(score=e["up"], buy=e["up"], sell=e["down"], daily=ds, why=why, n_up=len(e["up_on"]), n_down=len(e["down_on"]),
-                    down_codes=[x["code"] for x in e["down_on"]], up_codes=[x["code"] for x in e["up_on"]])
-    e = SG.long_eval(md.daily(m), md.h4(m), md.btc(), S)
-    why = [f"매수점수 {e['buy']:g}: {_names(e['buy_on'])}", f"매도점수 {e['sell']:g}: {_names(e['sell_on'])}"]
-    return dict(score=e["buy"], buy=e["buy"], sell=e["sell"], why=why)
+                    live_up=el["up"] if el else None, live_down=el["down"] if el else None,
+                    n_up_live=len(el["up_on"]) if el else 0, n_down_live=len(el["down_on"]) if el else 0)
+    closed = SG.long_eval(md.closed_daily(m), md.closed_h4(m), md.btc(), S) if hasattr(md, "closed_daily") else None
+    live = SG.long_eval(md.daily(m), md.h4(m), md.btc(), S)
+    c = closed or live
+    buy = max(c["buy"], live["buy"])               # 매수는 장중(잠정) 신호도 반영 — 돌파 당일 바로 올라타기
+    why = [f"매수점수 {buy:g}: {_names(live['buy_on'] if live['buy'] > c['buy'] else c['buy_on'])}" + (" (장중 잠정)" if live["buy"] > c["buy"] else ""),
+           f"매도점수 {c['sell']:g}: {_names(c['sell_on'])} (마감된 일봉 기준)"]
+    row = dict(score=buy, buy=buy, sell=c["sell"], why=why)
+    if held:                                       # 보유 중이면 10분봉 흐름도 봄 (급등 중엔 점수로 팔지 않음)
+        try:
+            row["m10_up"] = SG.m10_eval(md.m10(m), S)["up"]
+        except Exception:  # noqa
+            row["m10_up"] = 0
+    return row
 
 
 def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
@@ -181,7 +197,7 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
             row.update(score=None, why=["현재가 없음"])
         else:
             try:
-                row.update(evaluate(cfg, m, md, S))
+                row.update(evaluate(cfg, m, md, S, held=m in pos))
             except Exception as ex:  # noqa: 한 코인 실패가 전체를 막지 않게
                 row.update(score=None, why=[f"분석 실패: {type(ex).__name__}"])
         rows.append(row)
@@ -217,9 +233,11 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                     elif not grace and is_short and b >= B and b > s:
                         why = f"상방 신호: 10분봉 상방 {b:g}점 ≥ {B:g} (현재 {g:+.1f}%)"
                 else:
-                    if not is_short and s >= Sl and s >= b:
+                    # 점수로 파는 건: 하루 이상 보유 + 매도점수 > 매수점수(마감 일봉 기준) + 지금 10분봉이 급등 중이 아닐 때
+                    surging = (r.get("m10_up") or 0) >= S["short"]["up_th"]
+                    if not is_short and s >= Sl and s > b and held_d >= 1 and not surging:
                         why = f"매도점수 {s:g} ≥ {Sl:g} (매수 {b:g}) (현재 {g:+.1f}%)"
-                    elif is_short and b >= B and b > s:
+                    elif is_short and b >= B and b > s and held_d >= 1:
                         why = f"매수점수 {b:g} ≥ {B:g} (현재 {g:+.1f}%)"
             if not why and held_d >= cfg["max_hold_days"]:
                 why = f"보유 기간 만료: {held_d * 24:.1f}시간 (현재 {g:+.1f}%)" if cfg["max_hold_days"] < 2 else f"보유 기간 만료: {held_d:.1f}일 (현재 {g:+.1f}%)"
@@ -234,11 +252,19 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
             if q and q.get("side") == "SHORT":
                 continue
             if short:
-                if q or len(pos) >= cfg["max_pos"] or in_block(now) or not cooled(m):
+                if q or len(pos) >= cfg["max_pos"] or not cooled(m) or r.get("daily", 0) < cfg["daily_min"]:
                     continue
-                if not (b >= B and b > s and r.get("daily", 0) >= cfg["daily_min"]):
+                lu, ld = r.get("live_up"), r.get("live_down")
+                if b >= B and b > s:
+                    first = f"10분봉 상방 {b:g}점 ≥ {B:g} + 일봉 매수점수 {r['daily']:g} ≥ {cfg['daily_min']:g}"
+                    strong = b >= B + LIVE_EXTRA
+                elif lu is not None and lu >= B + LIVE_EXTRA and lu > (ld or 0):
+                    first = f"진행 중인 10분봉(잠정) 상방 {lu:g}점 ≥ {B + LIVE_EXTRA:g} + 일봉 매수점수 {r['daily']:g} ≥ {cfg['daily_min']:g}"
+                    strong = True
+                else:
                     continue
-                first = f"10분봉 상방 {b:g}점 ≥ {B:g} + 일봉 매수점수 {r['daily']:g} ≥ {cfg['daily_min']:g}"
+                if in_block(now) and not strong:
+                    continue
                 budget = min(st["cash"], slot)
             else:
                 if not (b >= B and b > s):
@@ -275,9 +301,15 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                 if m in pos or len(pos) >= cfg["max_pos"] or not cooled(m):
                     continue
                 if short:
-                    if in_block(now) or not (s >= Sl and s > b):
+                    ld, lu = r.get("live_down"), r.get("live_up")
+                    if s >= Sl and s > b:
+                        first = f"10분봉 하방 {s:g}점 ≥ {Sl:g} (상방 {b:g})"
+                    elif ld is not None and ld >= Sl + LIVE_EXTRA and ld > (lu or 0):
+                        first = f"진행 중인 10분봉(잠정) 하방 {ld:g}점 ≥ {Sl + LIVE_EXTRA:g}"
+                    else:
                         continue
-                    first = f"10분봉 하방 {s:g}점 ≥ {Sl:g} (상방 {b:g})"
+                    if in_block(now) and s < Sl + LIVE_EXTRA and (ld or 0) < Sl + LIVE_EXTRA:
+                        continue
                 else:
                     if not (s >= Sl + 15 and b < Sl / 2):
                         continue
