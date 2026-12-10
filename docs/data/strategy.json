@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T17:27+09:00",
+ "generated": "2026-12-10T17:28+09:00",
  "research": "2026-12-10T17:27+09:00",
  "universe": 55,
  "long": {
@@ -14,7 +14,50 @@
   "tf": 10,
   "win_up": 3,
   "win_down": 1,
-  "combo": "롱|눌림목+꼬리+이격|25"
+  "combo": "롱|눌림목+꼬리+이격|25",
+  "setups": [
+   {
+    "code": "M_PULLBACK",
+    "dir": -1,
+    "name": "하락장 반등 실패 뒤 재하락",
+    "filter": {},
+    "filter_label": "전체",
+    "exit": "trend",
+    "exit_label": "추세(손절5·추적5·최대 12시간)",
+    "n": 865,
+    "win": 51.2,
+    "avg": 0.6,
+    "per_day": 17.9
+   },
+   {
+    "code": "M_PULLBACK",
+    "dir": 1,
+    "name": "상승장 눌림 뒤 재상승",
+    "filter": {
+     "dl_min": 15
+    },
+    "filter_label": "일봉 15↑",
+    "exit": "trend",
+    "exit_label": "추세(손절5·추적5·최대 12시간)",
+    "n": 254,
+    "win": 44.5,
+    "avg": 0.58,
+    "per_day": 5.3
+   },
+   {
+    "code": "M_PANIC",
+    "dir": -1,
+    "name": "급등 뒤 힘 빠짐(되밀림)",
+    "filter": {},
+    "filter_label": "전체",
+    "exit": "mr",
+    "exit_label": "되돌림(평균선 복귀 청산·손절3·최대 2시간)",
+    "n": 51,
+    "win": 49.0,
+    "avg": 0.51,
+    "per_day": 1.1
+   }
+  ]
  },
  "combo_compare": {
   "롱|눌림목|15": {

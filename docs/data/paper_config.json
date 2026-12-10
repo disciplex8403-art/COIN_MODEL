@@ -30,7 +30,8 @@
       "max_hold_days": 2,
       "buy_score": 70,
       "sell_score": 40,
-      "reset_id": "1796680177829"
+      "reset_id": "1796680177829",
+      "allow_short": true
     }
   ]
 }

@@ -76,6 +76,10 @@ function render(S){
     for(const c of rs)h+=`<tr><td><b>${esc(c.name)}</b><div class="k">${esc(c.desc)}</div></td><td class="num"><span class="tag ${tb.color}">${c.weight}</span></td>${tb.cols.map(x=>`<td class="num">${x[1](c)}</td>`).join("")}</tr>`;
     box.insertAdjacentHTML("beforeend",h+"</table></div>");
   }
+  const SU=(S.short&&S.short.setups)||[];
+  if(SU.length){let h=`<h2>단기 봇 셋업 (10분봉 · 하나만 켜져도 진입)</h2><div class="card" style="overflow-x:auto"><div class="k" style="margin-bottom:4px">셋업 10여 개 × 롱/숏 × 필터 × 청산 3가지를 검증해서 <b>거래 50건↑ · 승률 40%↑ · 비용 뺀 평균 +0.2%↑</b>만 남겼습니다. 셋업마다 청산 방식이 다릅니다. 숏 셋업은 봇의 '숏' 설정이 켜져 있어야 씁니다.</div><table><tr><th>셋업</th><th>방향</th><th>조건</th><th>청산</th><th>승률</th><th>평균</th><th>하루</th></tr>`;
+    for(const x of SU)h+=`<tr><td><b>${esc(x.name)}</b></td><td><span class="tag ${x.dir>0?"buy":"sell"}">${x.dir>0?"롱":"숏"}</span></td><td class="k">${esc(x.filter_label)}</td><td class="k">${esc(x.exit_label)}</td><td class="num">${x.win}%</td><td class="num">${sg(x.avg)}</td><td class="num">${x.per_day}건</td></tr>`;
+    box.insertAdjacentHTML("beforeend",h+"</table></div>")}
   const by={};for(const d of S.dropped||[])(by[d.table]=by[d.table]||[]).push(d.name);
   (document.getElementById("drop_box")||{}).innerHTML=Object.entries(by).map(([t,ns])=>`<div><b>${esc(t)}</b>: ${ns.map(esc).join(", ")}</div>`).join("")+
     `<div style="margin-top:6px">대부분 '많이 빠졌을 때 그냥 사기' 류(고점 대비 40%↓, 저점 재시험, 아랫꼬리 등)와 10분봉 추격 신호입니다. 검증에서 오히려 손해였습니다.</div>`+
@@ -90,6 +94,8 @@ function render(S){
 function sheets(S){
   const out=TABS(S).map(tb=>({name:tb.t,widths:[26,52,7,22,14,14],rows:[["조건","무슨 뜻","점수",...tb.cols.map(c=>c[0])]].concat(S.conds.filter(c=>c.table===tb.t).map(c=>
     [c.name,c.desc,c.weight,...tb.cols.map(x=>String(x[1](c)).replace(/<[^>]+>/g,""))]))}));
+  const SU=(S.short&&S.short.setups)||[];
+  if(SU.length)out.push({name:"단기 셋업",widths:[26,6,14,34,8,8,8],rows:[["셋업","방향","조건","청산","승률%","평균%","하루 건수"]].concat(SU.map(x=>[x.name,x.dir>0?"롱":"숏",x.filter_label,x.exit_label,x.win,x.avg,x.per_day]))});
   const by=(S.dropped||[]).map(d=>[d.table,d.name]);
   out.push({name:"뺀 조건",widths:[14,30],rows:[["표","조건"]].concat(by)});
   out.push({name:"예전 신호",widths:[36,70],rows:[["예전 신호","지금"]].concat((S.old_map||[]).map(x=>[x.old,x.new]))});
@@ -127,11 +133,10 @@ load().then(S=>{if(!S){document.getElementById("strat_meta").textContent="전략
 <div class="card"><b class="n">모드 2. 단기매매 (10분봉)</b>
 <ul>
 <li><b>보는 코인</b>: 보유 · 거래대금 상위 30 · 오늘 등락 폭 상위 15 · 즐겨찾기 · 최근 60분 특이 코인.</li>
-<li><b>매수</b>: 일봉 매수점수(어제까지)가 기준 이상인 <b>오르는 흐름의 코인</b>에서, <b>'큰 장 눌림 뒤 재출발'</b>이 나오고 <b>꼬리가 짧고 평균선에서 너무 멀지 않을 때</b>(로직표 v2 필터). 10분봉 상승·돌파 신호만 보고 사는 건 검증에서 평균 손해라 뺐습니다(특이 코인 예전 '급등 점수 80점'·'횡보 후 급등 돌파'도 같은 결과).</li>
-<li><b>숏·정리</b>: 단기 하방 점수가 기준 이상일 때 — '단숨에 과열', '몰아친 뒤 힘 빠짐', '급등 뒤 꺾임'(2시간 +8% 뒤 반전).</li>
-<li><b>청산</b>: 손절 −5% · +5% 넘은 뒤 최고점 대비 −5% · 하방 신호 · 최대 12시간.</li>
-<li><b>추격 금지</b>: 2시간 안에 이미 ±8% 넘게 움직인 코인은 그 방향으로 새로 들어가지 않습니다(눌림 뒤 재출발만 예외).</li>
-<li><b>5분 점검</b>: 진행 중인 10분봉도 봐서, 잠정 점수가 기준 +10 이상이면 봉이 끝나기 전에 들어갑니다.</li>
+<li><b>진입</b>: 전략표 아래 <b>'단기 봇 셋업'</b> 중 하나가 마감된 10분봉에서 켜지면 바로 들어갑니다(롱·숏). 예전처럼 '눌림 + 꼬리 + 이격'이 한꺼번에 맞아야 하는 방식은 하루 1건 안팎이라, 검증을 통과한 셋업을 따로따로 쓰게 바꿨습니다.</li>
+<li><b>청산은 셋업별로</b>: 추세형 = 손절 −5% · 최고점 대비 −5% · 최대 12시간 / 되돌림형 = 10분봉 평균선(EMA20)에 닿으면 · 손절 −3% · 최대 2시간 / 빠른형 = +2% 익절 · −2% 손절 · 최대 2시간.</li>
+<li><b>잠잠하다 급등(횡보 후 돌파)</b>은 따라 사면 승률 38~42%·평균 −0.4~−0.6%로 손해라 넣지 않았습니다. 밴드 이탈 후 복귀·RSI 극단 반전·평균선 과이격 반등·돌파 후 되돌림 지지도 시험했지만 비용을 빼면 평균 손해였습니다.</li>
+<li><b>5분 점검</b>: 보유 코인 가격(손절·익절·평균선 복귀)을 5분 시점에도 확인합니다.</li>
 <li><b>급등주 로직표 v2</b>: 6개 조건 패키지(80점↑)로 바로 사면 승률 33%·평균 −0.6%, 손절 −2%·+3% 절반 익절·EMA20 이탈 청산도 승률 23~35%로 지금 방식(손절 −5%·추적 −5%)보다 낮았습니다. 그래서 진입 신호가 아니라 <b>눌림목 진입을 거르는 필터</b>로만 썼습니다.</li>
 <li><b>왜 10분봉인가</b>: 같은 조건으로 5분봉과 비교하니 승률이 10분봉 52~58%, 5분봉 41~51%로 10분봉이 높았습니다(최근 30일).</li>
 </ul></div>

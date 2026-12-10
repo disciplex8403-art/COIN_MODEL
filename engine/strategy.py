@@ -211,7 +211,7 @@ def build(R):
     # 기준값: 모의 실행에서 가장 나았던 조합(연구 배점 기준 매수 30 · 매도 20 · 단기 일봉 15 · 하방 9)을 100점 배점으로 환산
     return dict(generated=datetime.now(KST).isoformat(timespec="minutes"), research=R["generated"], universe=len(R["universe"]),
                 long=dict(buy_th=round(tb_e * fb), sell_th=round(ts_e * fs), short_daily_min=round(best_T * fb), win=win_l),
-                short=dict(up_th=up_th, down_th=round(9 * fd), tf=tf, win_up=win_up, win_down=win_dn, combo=combo),
+                short=dict(up_th=up_th, down_th=round(9 * fd), tf=tf, win_up=win_up, win_down=win_dn, combo=combo, setups=pick_setups(S.get("act_cmp") or {})),
                 combo_compare=S.get("combo_cmp"), xlsx_compare=S.get("xlsx_cmp"),
                 win_compare=dict(long=L.get("win_long"), short=ws_),
                 tf_compare={k: v.get("sims") for k, v in tc.items()},
@@ -280,6 +280,29 @@ EXITS = {   # 셋업별 청산 방식 (research.py 모의와 같은 값)
     "mr": dict(label="되돌림(평균선 복귀 청산·손절3·최대 2시간)", stop_loss=3.0, take_profit=0.0, trail=50.0, max_h=2),
     "quick": dict(label="빠른(익절2·손절2·최대 2시간)", stop_loss=2.0, take_profit=2.0, trail=50.0, max_h=2),
 }
+
+
+SETUP_MIN = dict(n=50, win=40.0, avg=0.2)   # 채택 기준: 검증 거래 50건↑, 승률 40%↑, 비용 뺀 평균 +0.2%↑
+SETUP_NAMES = {("M_PULLBACK", 1): "상승장 눌림 뒤 재상승", ("M_PULLBACK", -1): "하락장 반등 실패 뒤 재하락",
+               ("M_PANIC", 1): "투매 뒤 힘 빠짐(반등)", ("M_PANIC", -1): "급등 뒤 힘 빠짐(되밀림)",
+               ("M_EXHAUST", 1): "급락 뒤 꺾임(반등)", ("M_EXHAUST", -1): "급등 뒤 꺾임(하락)"}
+FLT = {"전체": {}, "24h 변동폭 10%↑": {"v24_min": 10}, "일봉 15↑": {"dl_min": 15}}
+
+
+def pick_setups(act):
+    """research act_cmp → 단기 봇이 쓸 셋업 (셋업·방향마다 가장 나은 필터·청산 하나)."""
+    best = {}
+    for key, x in act.items():
+        side, code, flt, ex = key.split("|")
+        if x["n"] < SETUP_MIN["n"] or (x["win"] or 0) < SETUP_MIN["win"] or (x["avg"] or 0) < SETUP_MIN["avg"]:
+            continue
+        d = 1 if side == "롱" else -1
+        style = "trend" if ex.startswith("추세") else "mr" if ex.startswith("되돌림") else "quick"
+        k = (code, d)
+        if k not in best or x["avg"] > best[k]["avg"] + 1e-9:
+            best[k] = dict(code=code, dir=d, name=SETUP_NAMES.get((code, d)) or PLAIN.get(code, (code,))[0], filter=FLT.get(flt, {}), filter_label=flt, exit=style,
+                           exit_label=EXITS[style]["label"], n=x["n"], win=x["win"], avg=x["avg"], per_day=x.get("per_day"))
+    return sorted(best.values(), key=lambda x: -x["avg"])
 
 
 def setup_eval(bars, S, i=None):

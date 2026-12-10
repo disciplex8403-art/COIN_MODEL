@@ -410,6 +410,9 @@ async function analyze(tk){ // 단기 전략표 조건 (엔진 movers.scan 과 �
       if(e[key]>=Math.min(100,th[key]+x)&&e[key]>e[oth])out.push({...base,stage,barT:bt*1000,dir:d,score:e[key],label:d>0?"상방":"하방",th:Math.min(100,th[key]+x),r2h:e.r2h,r24:e.r24,
         conds:e[key+"_on"].filter(c=>c.w>0).map(c=>({name:c.name,w:c.w}))});
   }
+  if(closed.length>=60)for(const x of Strat10.setups(closed,STRAT).fired) // 단기 봇 셋업 (마감 봉)
+    out.push({...base,stage:"close",barT:closed.at(-1).t*1000,dir:x.dir,score:100,label:`셋업 ${x.dir>0?"롱":"숏"}`,th:100,setup:x.name,
+      conds:[{name:`${x.name} · 검증 승률 ${x.win}% · 평균 ${x.avg>0?"+":""}${x.avg}%${(x.filter||{}).dl_min?` · 일봉 ${x.filter.dl_min}↑ 코인만 봇 진입`:""}`,w:100}]});
   return out;
 }
 
@@ -421,7 +424,7 @@ if(hits.some(h=>h.kind!=="strat")){hits=hits.filter(h=>h.kind==="strat");ls.set(
 const hitKey=h=>`${h.market}|strat|${h.dir}`; // 코인·방향별 최신 하나
 const hitSide=h=>h.dir>0?"BUY":"SELL";
 const labelName=h=>h.dir>0?"단기 상방":"단기 하방";
-const shortLabel=h=>`${h.dir>0?"상방":"하방"} ${Math.round(h.score)}`;
+const shortLabel=h=>h.setup?`${h.dir>0?"롱":"숏"} 셋업`:`${h.dir>0?"상방":"하방"} ${Math.round(h.score)}`;
 const chip=h=>el("span",{class:"tag "+(h.dir>0?"buy":"sell"),style:"margin:2px 4px 2px 0"},shortLabel(h));
 function processHits(found){
   const meta=jls("alarms",{}),now=Date.now(),ring=[];

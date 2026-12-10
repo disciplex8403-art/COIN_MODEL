@@ -145,5 +145,13 @@
     res.r24 = i >= dayBars ? (bars[i].c / bars[i - dayBars].c - 1) * 100 : null;
     return res;
   }
-  g.Strat10 = { flagsAt, eval: evalBars, CODES };
+  // 단기 봇 셋업: 마지막 봉에서 켜진 셋업 (엔진 strategy.setup_eval 과 같음)
+  function setupsAt(bars, S, i, barMin = 10) {
+    const sets = (S && S.short && S.short.setups) || [], n = bars.length; i = i == null ? n - 1 : i;
+    if (!sets.length || n < 60) return { fired: [], v24: null };
+    const dayBars = 144 * (10 / barMin), F = flagsAt(bars, i, dayBars, barMin), seg = bars.slice(Math.max(0, i - 144), i + 1);
+    const lo = Math.min(...seg.map(b => b.l)), v24 = lo ? (Math.max(...seg.map(b => b.h)) / lo - 1) * 100 : 0;
+    return { fired: sets.filter(x => F[x.dir].includes(x.code) && !((x.filter || {}).v24_min > v24)), v24 };
+  }
+  g.Strat10 = { flagsAt, eval: evalBars, setups: setupsAt, CODES };
 })(typeof window !== "undefined" ? window : globalThis);

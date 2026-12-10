@@ -198,3 +198,39 @@ class TestWindow(unittest.TestCase):
         except (FileNotFoundError, subprocess.CalledProcessError) as ex:
             self.skipTest(f"node 실행 불가: {ex}")
         self.assertEqual(json.loads(r.stdout), sorted(union))
+
+
+class TestSetupPick(unittest.TestCase):
+    def test_pick(self):
+        act = {"숏|M_PULLBACK|전체|추세(손절5·추적5·12h)": dict(n=800, win=51, avg=0.6, per_day=17),
+               "숏|M_PULLBACK|전체|빠른(익절2·손절2·2h)": dict(n=800, win=49, avg=-0.2, per_day=17),
+               "롱|M_PULLBACK|일봉 15↑|추세(손절5·추적5·12h)": dict(n=250, win=44, avg=0.58, per_day=5),
+               "숏|M_PANIC|전체|되돌림(평균선 복귀·손절3·2h)": dict(n=51, win=49, avg=0.51, per_day=1),
+               "숏|M_EXHAUST|전체|추세(손절5·추적5·12h)": dict(n=44, win=41, avg=0.31, per_day=1),
+               "롱|V_BB_REVERT|전체|빠른(익절2·손절2·2h)": dict(n=900, win=55, avg=-0.1, per_day=20)}
+        P = SG.pick_setups(act)
+        self.assertEqual([(x["code"], x["dir"], x["exit"]) for x in P], [("M_PULLBACK", -1, "trend"), ("M_PULLBACK", 1, "trend"), ("M_PANIC", -1, "mr")])
+        self.assertEqual(P[1]["filter"], {"dl_min": 15})
+        self.assertEqual(P[0]["name"], "하락장 반등 실패 뒤 재하락")
+
+    def test_setups_python_and_js(self):
+        random.seed(11)
+        bars, p = [], 100.0
+        for i in range(400):
+            o = p
+            p *= 1 + random.gauss(0, 0.006) + random.choice([0] * 20 + [0.06, -0.06, 0.09, -0.09])
+            v = random.lognormvariate(6, 0.6)
+            bars.append(dict(t=i * 600, o=o, h=max(o, p) * 1.003, l=min(o, p) * 0.997, c=p, v=v, val=v * p * 1000))
+        S = dict(short=dict(setups=[dict(code=k, dir=d, filter={}) for k in ("M_PULLBACK", "M_PANIC", "V_BB_REVERT") for d in (1, -1)]))
+        py = {i: sorted(f"{x['code']}{x['dir']}" for x in SG.setup_eval(bars[:i + 1], S)["fired"]) for i in range(80, len(bars))}
+        js = os.path.join(ROOT, "docs", "strategy10.js")
+        code = f"""require({json.dumps(js)});const b={json.dumps(bars)},S={json.dumps(S)},o={{}};
+for(let i=80;i<b.length;i++)o[i]=Strat10.setups(b.slice(0,i+1),S).fired.map(x=>x.code+x.dir).sort();
+process.stdout.write(JSON.stringify(o));"""
+        try:
+            r = subprocess.run(["node", "-e", code], check=True, capture_output=True, timeout=60, text=True)
+        except (FileNotFoundError, subprocess.CalledProcessError) as e:
+            self.skipTest(f"node 실행 불가: {e}")
+        jsr = json.loads(r.stdout)
+        self.assertEqual([i for i in py if sorted(jsr[str(i)]) != py[i]][:5], [])
+        self.assertGreater(sum(map(len, py.values())), 5)

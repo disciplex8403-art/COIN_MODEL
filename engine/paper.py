@@ -247,9 +247,9 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
             st_ = q.get("style")
             if not why and st_ == "mr" and r.get("ema20") is not None and (1 if not is_short else -1) * (p - r["ema20"]) >= 0:
                 why = f"평균선 복귀: 10분봉 EMA20 {r['ema20']:.4g} 도달 (현재 {g:+.1f}%)"
-            if not why and st_ in ("mr", "quick") and held_d * 24 >= q.get("max_h", 2):
+            if not why and st_ and held_d * 24 >= q.get("max_h", 2):
                 why = f"보유 시간 만료: {held_d * 24:.1f}시간 (현재 {g:+.1f}%)"
-            if not why and b is not None and st_ in (None, "trend"):
+            if not why and b is not None and not st_:
                 if short:
                     n_against = r.get("n_up" if is_short else "n_down", 0)
                     grace = held_d * 1440 < SHORT_GRACE_MIN and n_against < 2

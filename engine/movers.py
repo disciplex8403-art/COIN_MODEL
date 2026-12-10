@@ -82,6 +82,16 @@ def scan(tickers, by_id, md, S, now):
                     hits.append({**base, "kind": "strat", "stage": stage, "barT": bt * 1000, "dir": d, "score": e[key],
                                  "label": "상방" if d > 0 else "하방", "th": min(100, th[key] + extra), "r2h": e.get("r2h"), "r24": e.get("r24"),
                                  "conds": [dict(name=x["name"], w=x["w"]) for x in e[key + "_on"] if x["w"] > 0]})
+        se_sets = S["short"].get("setups") or []
+        if se_sets:                                    # 단기 봇 셋업 (검증 통과한 진입 패턴) — 마감된 봉 기준
+            for i in range(len(bars) - LOOKBACK_BARS, len(bars)):
+                se = SG.setup_eval(bars[:i + 1], S)
+                for x in se["fired"]:
+                    if (x["filter"].get("v24_min") or 0) > (se["v24"] or 0):
+                        continue
+                    hits.append({**base, "kind": "strat", "stage": "close", "barT": bars[i]["t"] * 1000, "dir": x["dir"], "score": 100,
+                                 "label": f"셋업 {'롱' if x['dir'] > 0 else '숏'}", "th": 100, "setup": x["name"],
+                                 "conds": [dict(name=f"{x['name']} · 검증 승률 {x['win']}% · 평균 {x['avg']:+g}%", w=100)]})
     return hits
 
 
