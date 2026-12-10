@@ -202,7 +202,7 @@ def long_eval(d, h4, btc, S, i=None):
     bc = [k for k, x in FT.COND.items() if x[0] == "long" and x[1] == "BUY"]
     sc = [k for k, x in FT.COND.items() if x[0] == "long" and x[1] == "SELL"]
     bo, so = _on(F, i, bc, W_LONG), _on(F, i, sc, W_LONG)
-    item = lambda k: dict(code=k, name=FT.COND[k][3], w=W.get(k, 0))  # noqa: E731
+    item = lambda k: dict(code=k, name=PLAIN.get(k, (FT.COND[k][3],))[0], w=W.get(k, 0))  # noqa: E731
     return dict(buy=round(min(100.0, sum(W.get(k, 0) for k in bo)), 1), sell=round(min(100.0, sum(W.get(k, 0) for k in so)), 1),
                 buy_on=sorted([item(k) for k in bo], key=lambda x: -x["w"]), sell_on=sorted([item(k) for k in so], key=lambda x: -x["w"]))
 
@@ -218,7 +218,7 @@ def m10_eval(bars, S, i=None):
     for d, key in ((1, "up"), (-1, "down")):
         on = [k for k in F if F[k][d][i]]
         out[key] = round(min(100.0, sum(W.get(f"{k}|{d}", 0) for k in on)), 1)
-        out[key + "_on"] = sorted([dict(code=k, name=FT.COND[k][3], w=W.get(f"{k}|{d}", 0)) for k in on], key=lambda x: -x["w"])
+        out[key + "_on"] = sorted([dict(code=k, name=PLAIN.get(k, (FT.COND[k][3],))[0], w=W.get(f"{k}|{d}", 0)) for k in on], key=lambda x: -x["w"])
     out["r24"] = round((bars[i]["c"] / bars[i - 144]["c"] - 1) * 100, 2) if i >= 144 else None
     out["r2h"] = round((bars[i]["c"] / bars[i - 12]["c"] - 1) * 100, 2) if i >= 12 else None      # 추격 매수 판단용 (2시간 등락)
     return out
