@@ -127,7 +127,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
 
 <!-- 2. 특이 코인 -->
 <section class="tab" id="t2">
-  <h2>특이 코인 <span class="k">10분봉 · 점수 80점↑ 또는 4구간 · 최근 6시간</span></h2>
+  <h2>특이 코인 <span class="k">단기 전략표(10분봉) 상방·하방 기준 이상 · 최근 6시간</span></h2>
   <div class="row" style="justify-content:flex-start"><button id="scanbtn" class="sm">지금 스캔</button><button id="btbtn" class="sm">📊 분석</button><span class="sub" id="scanst"></span></div>
   <div class="card" id="btpanel" hidden>
     <div class="row"><b>규칙 검증 분석</b><button class="sm" id="bt_close">닫기</button></div>
@@ -364,7 +364,7 @@ function recentBlock(c){ // 최근 3일 안에 실제 난 신호 (원문)
 }
 function stateLine(st){if(!st)return"";return `RSI ${st.rsi??"-"} · 50일선 ${st.vs_sma50??"-"} · 150일EMA ${st.vs_ema150??"-"} · ${st.cross_20_100??""}`}
 
-// ---------- 2. 특이 코인: 실시간 스캐너 (점수표 80점↑ + 10분봉 4구간) / 상장 예정
+// ---------- 2. 특이 코인: 실시간 스캐너 (단기 전략표 조건, strategy10.js) / 상장 예정
 const CS=window.CoinScan, UPB="https://api.upbit.com/v1", NOTICE="https://api-manager.upbit.com/api/v1/announcements";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const cfgN=()=>parseInt(ls.get("s_n"))||30;
