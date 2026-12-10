@@ -77,7 +77,7 @@ class TestStrategy(unittest.TestCase):
         for t in ("장기 매수", "장기 매도", "단기 하방"):                                   # 합계 100점 배점
             self.assertAlmostEqual(sum(c["weight"] for c in S["conds"] if c["table"] == t), 100, delta=3)
         self.assertTrue(S["dropped"])
-        self.assertEqual(S["weights"]["M_PULLBACK|1"], SG.PULLBACK_W)
+        self.assertGreater(S["weights"]["M_PULLBACK|1"], 0)
         e = SG.long_eval(walk(300), None, None, S)
         self.assertTrue(0 <= e["buy"] <= 100 and 0 <= e["sell"] <= 100)
         self.assertAlmostEqual(e["buy"], min(100, sum(x["w"] for x in e["buy_on"])), places=1)

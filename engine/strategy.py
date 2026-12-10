@@ -82,6 +82,9 @@ OLD_MAP = [
 ]
 
 
+DUPS = [("M_SCORE80", "M_RET"), ("M_SCORE80", "M_RVOL"), ("M_SQZ_BRK", "M_BRKVOL")]
+
+
 def _norm(ws):
     """표 하나의 배점을 합계 100점으로 (엑셀 점수표처럼). 돌려주는 값: (정수 배점, 배율)"""
     tot = sum(w for w in ws.values() if w > 0)
@@ -104,8 +107,28 @@ def build(R):
     wb, fb = _norm({k: L["emp_buy"].get(k, 0.0) if okb(k) else 0.0 for k in bcodes})
     ws, fs = _norm({k: L["emp_sell"].get(k, 0.0) if oks(k) else 0.0 for k in scodes})
     wd, fd = _norm({k: emp_dn.get(k, 0.0) for k in mcodes})
-    # 단기 상방: 엑셀 배점을 쓰되, 일봉 추세 코인에서도 60분 뒤 평균이 마이너스인 조건은 뺌
-    wu = {k: (PULLBACK_W if k == "M_PULLBACK" else int(FT.COND[k][5]) if (df.get(f"{k}|1", {}).get("avg") or 0) > 0 else 0) for k in mcodes}
+    # 단기 상방: '일봉 매수점수가 높은 코인' 안에서 다시 잰 배점 (research emp_up_f, 합계 100). 없으면 예전 방식(엑셀 배점)
+    if S.get("emp_up_f"):
+        wu = {k: round(S["emp_up_f"].get(k, 0)) for k in mcodes}
+    else:
+        wu = {k: (PULLBACK_W if k == "M_PULLBACK" else int(FT.COND[k][5]) if (df.get(f"{k}|1", {}).get("avg") or 0) > 0 else 0) for k in mcodes}
+    # 겹치는 조건(특이 코인 예전 조건 ↔ 전략표 조건)은 점수가 높은 쪽 하나만
+    for a_, b_ in DUPS:
+        for w in (wu, wd):
+            if w.get(a_, 0) > 0 and w.get(b_, 0) > 0:
+                w[a_ if w[a_] < w[b_] else b_] = 0
+    # 단기 일봉 필터: 모의 실행에서 승률이 가장 높았던 기준 (거래 15건 이상)
+    best_T = 15
+    if S.get("upf_sims"):
+        cand = [(v["win"] or 0, int(k.split("|")[0])) for k, v in S["upf_sims"].items() if (v["n"] or 0) >= 15 and (v["avg"] or 0) > 0]
+        if cand:
+            best_T = max(cand)[1]
+    tf = 10
+    tc = S.get("tf_cmp") or {}
+    if tc.get("5") and tc.get("10"):                    # 5분봉이 롱 전략 승률에서 확실히 낫다면 5분봉
+        w10 = [v["win"] or 0 for k, v in tc["10"]["sims"].items() if k.startswith("롱")]
+        w5 = [v["win"] or 0 for k, v in tc["5"]["sims"].items() if k.startswith("롱")]
+        tf = 5 if sum(w5) / len(w5) > sum(w10) / len(w10) + 3 else 10
     W = {**wb, **ws, **{f"{k}|1": v for k, v in wu.items()}, **{f"{k}|-1": v for k, v in wd.items()}}
     conds, dropped = [], []
 
@@ -141,8 +164,9 @@ def build(R):
                short={k: dict(dir=v.get("top5", {}).get("dir"), avg=v.get("top5", {}).get("avg"), n=v.get("top5", {}).get("n")) for k, v in S["compare"].items()})
     # 기준값: 모의 실행에서 가장 나았던 조합(연구 배점 기준 매수 30 · 매도 20 · 단기 일봉 15 · 하방 9)을 100점 배점으로 환산
     return dict(generated=datetime.now(KST).isoformat(timespec="minutes"), research=R["generated"], universe=len(R["universe"]),
-                long=dict(buy_th=round(30 * fb), sell_th=round(20 * fs), short_daily_min=round(15 * fb)),
-                short=dict(up_th=55, down_th=round(9 * fd)),
+                long=dict(buy_th=round(30 * fb), sell_th=round(20 * fs), short_daily_min=round(best_T * fb)),
+                short=dict(up_th=55, down_th=round(9 * fd), tf=tf),
+                tf_compare={k: v.get("sims") for k, v in tc.items()},
                 method=dict(choice="합산", compare=cmp), weights=W, conds=conds, dropped=dropped, not_testable=FT.NOT_TESTABLE,
                 old_map=[dict(old=a, new=b) for a, b in OLD_MAP])
 

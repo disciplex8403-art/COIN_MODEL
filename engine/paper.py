@@ -24,7 +24,7 @@ KST = timezone(timedelta(hours=9))
 CFG_V = 3           # 설정 형식 (점수 방식·배점 단위가 바뀌면 올림 → 예전 기준값은 새 기본값으로 바꿈)
 MODES = {"long": "매집·추세 올라타기", "short": "단기매매(10분봉)"}
 DEFAULTS = dict(enabled=True, allow_short=False, initial_cash=10_000_000, pos_pct=20, max_pos=5, stop_loss=20.0, take_profit=0.0,
-                trail=15.0, max_hold_days=120, buy_score=48, sell_score=25, daily_min=24, reset_id="init", v=CFG_V)
+                trail=15.0, max_hold_days=120, buy_score=48, sell_score=25, daily_min=24, reset_id="init", v=CFG_V, th_ver="")
 MODE_DEFAULTS = {
     "long": dict(DEFAULTS),
     "short": dict(DEFAULTS, pos_pct=10, stop_loss=5.0, take_profit=0.0, trail=5.0, max_hold_days=0.5, buy_score=55, sell_score=20, daily_min=24),
@@ -71,9 +71,13 @@ def config(raw, mode=None):
     mode = mode or raw.get("mode") or "long"
     mode = mode if mode in MODES else "long"
     old = int(raw.get("v") or 1) < CFG_V
-    c = dict(MODE_DEFAULTS[mode], **strat_defaults(mode), mode=mode, id=str(raw.get("id") or "bot1"), name=str(raw.get("name") or "봇 1")[:20])
+    S = SG.load()
+    sd = strat_defaults(mode, S)
+    c = dict(MODE_DEFAULTS[mode], **sd, mode=mode, id=str(raw.get("id") or "bot1"), name=str(raw.get("name") or "봇 1")[:20])
+    # 전략표(배점)가 다시 검증돼 바뀌면 점수 기준(매수·매도·일봉 최소)도 새 기준으로 — 배점과 기준은 한 쌍
+    stale = raw.get("th_ver") != S.get("research")
     for k, v in raw.items():
-        if k not in DEFAULTS or k == "v" or (old and k in STRAT_KEYS):
+        if k not in DEFAULTS or k in ("v", "th_ver") or (old and k in STRAT_KEYS) or (stale and k in sd):
             continue
         if k in LIMITS:
             try:
@@ -90,6 +94,7 @@ def config(raw, mode=None):
             v = str(v)
         c[k] = v
     c["v"] = CFG_V
+    c["th_ver"] = S.get("research")
     return c
 
 

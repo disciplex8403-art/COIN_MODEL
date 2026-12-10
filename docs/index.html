@@ -803,7 +803,9 @@ const PP_FIELDS=[["initial_cash","투자금(시작 금액, 원)"],["pos_pct","�
 function ppMigrate(d){if(!d)return null;if(d.bots)return d;return{bots:{bot1:d},order:["bot1"],last_run:d.last_run}} // 예전(봇 하나) 형식
 const PP_STRAT=["stop_loss","take_profit","trail","max_hold_days","buy_score","sell_score","daily_min"];
 function ppV2(b){ // 예전 설정(v<2): 점수 방식이 바뀌어 기준값은 새 기본값으로 (엔진도 같은 규칙)
-  if(b.v===3)return b;const d=PP_DEFS[b.mode||"long"],o={...b,v:3};for(const k of PP_STRAT)o[k]=d[k];return o}
+  const d=PP_DEFS[b.mode||"long"],sv=STRAT&&STRAT.research;
+  if(b.v===3&&(!sv||b.th_ver===sv))return b;
+  const o={...b,v:3,th_ver:sv||b.th_ver};for(const k of (b.v===3?["buy_score","sell_score","daily_min"]:PP_STRAT))o[k]=d[k];return o} // 전략표가 바뀌면 점수 기준도 새 기준으로
 function ppBots(){return ppBots0().map(ppV2)}
 function ppBots0(){ // 설정 목록: paper_config.json → 없으면 상태에 저장된 설정 → 기본 봇 1
   if(paperCfg&&Array.isArray(paperCfg.bots)&&paperCfg.bots.length)return paperCfg.bots;
@@ -939,7 +941,7 @@ async function ppWrite(bots,msg,note){ // 전체 봇 설정 저장 → 엔진이
 }
 function ppCollect(reset){
   const bots=ppBots().map(b=>({...b})),i=bots.findIndex(b=>b.id===ppSel),b=bots[i],P=paperDoc&&paperDoc.bots[ppSel];
-  b.name=($("pp_name").value.trim()||b.name).slice(0,20);b.mode=$("pp_mode").value;b.enabled=$("pp_on").checked;b.allow_short=$("pp_short").checked;b.v=3;
+  b.name=($("pp_name").value.trim()||b.name).slice(0,20);b.mode=$("pp_mode").value;b.enabled=$("pp_on").checked;b.allow_short=$("pp_short").checked;b.v=3;b.th_ver=STRAT&&STRAT.research||b.th_ver;
   for(const [k] of PP_FIELDS){const v=parseFloat($("pp_"+k).value.replace(/,/g,""));if(isFinite(v))b[k]=v}
   if(reset)b.reset_id=String(Date.now());else b.reset_id=String(b.reset_id||(P&&P.reset_id)||"init");
   return{bots,b,P};

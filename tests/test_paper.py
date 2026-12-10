@@ -51,7 +51,7 @@ class Bot:
     def __init__(self, cfg=None):
         cfg = cfg or {}
         th = dict(buy_score=55, sell_score=17.6, daily_min=15) if cfg.get("mode") == "short" else dict(buy_score=30, sell_score=20, daily_min=15)
-        self.cfg = P.config({**th, **cfg, "v": 3})          # 테스트는 기준값을 고정 (전략표 기준이 바뀌어도 같은 결과)
+        self.cfg = P.config({**th, **cfg, "v": 3, "th_ver": P.SG.load().get("research")})          # 테스트는 기준값을 고정 (전략표 기준이 바뀌어도 같은 결과)
         self.st = P.fresh_state(self.cfg, NOW)
 
     def step(self, now, prices, L=None, M=None, D=None, watch=("KRW-A",), hits=()):
@@ -70,7 +70,8 @@ class TestConfig(unittest.TestCase):
         d = P.strat_defaults("short")
         self.assertEqual((old["buy_score"], old["sell_score"], old["daily_min"], old["pos_pct"], old["allow_short"], old["v"]),
                          (d["buy_score"], d["sell_score"], d["daily_min"], 40, True, 3))
-        self.assertEqual(P.config(dict(buy_score=45, v=3))["buy_score"], 45)
+        self.assertEqual(P.config(dict(buy_score=45, v=3, th_ver=P.SG.load()["research"]))["buy_score"], 45)
+        self.assertEqual(P.config(dict(buy_score=45, v=3, th_ver="old"))["buy_score"], P.strat_defaults("long")["buy_score"])   # 전략표가 바뀌면 기준도 새로
         self.assertEqual(P.config({})["buy_score"], P.strat_defaults("long")["buy_score"])
 
 
@@ -252,7 +253,7 @@ class TestGuardCli(unittest.TestCase):
         import tempfile
         from engine import guard as G
         d = tempfile.mkdtemp()
-        cfg = dict(bots=[dict(id="b2", name="봇 2", mode="short", initial_cash=1_000_000, buy_score=55, sell_score=17.6, daily_min=15, v=3)])
+        cfg = dict(bots=[dict(id="b2", name="봇 2", mode="short", initial_cash=1_000_000, buy_score=55, sell_score=17.6, daily_min=15, v=3, th_ver=P.SG.load().get("research"))])
         b = Bot(cfg["bots"][0])
         with open(os.path.join(d, "paper_config.json"), "w") as f:
             json.dump(cfg, f)
