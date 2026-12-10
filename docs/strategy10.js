@@ -34,7 +34,7 @@
     for (let i = n - 1; i < c.length; i++) { const seg = c.slice(i - n + 1, i + 1), m = mean(seg), sd = Math.sqrt(seg.reduce((s, x) => s + (x - m) ** 2, 0) / n); up[i] = m + k * sd; lo[i] = m - k * sd; w[i] = m ? 4 * sd / m : 0 }
     return [up, lo, w];
   }
-  const CODES = ["X_VOLSPIKE", "X_BOXBRK", "X_WICK", "X_TREND", "X_SQZ", "X_NOTFAR", "M_RET", "M_EMA", "M_RVOL", "M_BRKVOL", "M_RSI", "M_MACD", "M_BRK", "M_ATRBRK", "M_FLOW", "M_PULLBACK", "M_SCORE80", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC"];
+  const CODES = ["V_BB_REVERT", "V_RSI_EXT", "V_STRETCH", "V_RETEST", "X_VOLSPIKE", "X_BOXBRK", "X_WICK", "X_TREND", "X_SQZ", "X_NOTFAR", "M_RET", "M_EMA", "M_RVOL", "M_BRKVOL", "M_RSI", "M_MACD", "M_BRK", "M_ATRBRK", "M_FLOW", "M_PULLBACK", "M_SCORE80", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC"];
 
   function flagsAt(b, i, dayBars = 144, barMin = 10) {
     const out = { 1: [], "-1": [] }, n = b.length;
@@ -70,6 +70,26 @@
         const r24 = (c[i] / c[i - dayBars] - 1) * 100;
         if (d * r24 >= 8 && d * (c[i] - e9[i]) > 0 && d * (c[i] - o[i]) > 0)
           for (let k = i - 3; k < i; k++) if (e21[k] != null && ((d > 0 && l[k] <= e21[k]) || (d < 0 && h[k] >= e21[k]))) { on("M_PULLBACK"); break }
+      }
+      // 변동성 되돌림·재시험
+      if (bl[i - 1] != null && bl[i] != null) {
+        if (d > 0 && c[i - 1] < bl[i - 1] && c[i] > bl[i] && c[i] > o[i]) on("V_BB_REVERT");
+        if (d < 0 && c[i - 1] > bu[i - 1] && c[i] < bu[i] && c[i] < o[i]) on("V_BB_REVERT");
+      }
+      if (r[i] != null && r[i - 1] != null) {
+        if (d > 0 && r[i - 1] <= 25 && r[i] > r[i - 1] && c[i] > o[i]) on("V_RSI_EXT");
+        if (d < 0 && r[i - 1] >= 75 && r[i] < r[i - 1] && c[i] < o[i]) on("V_RSI_EXT");
+      }
+      if (at[i - 1] && e20[i - 1] != null && d * (c[i] - o[i]) > 0 && d * (e20[i - 1] - c[i - 1]) >= 2.5 * at[i - 1]) on("V_STRETCH");
+      if (i >= 30 && at[i]) {
+        for (let k = i - 6; k < i; k++) {
+          const lvl = d > 0 ? Math.max(...h.slice(k - 20, k)) : Math.min(...l.slice(k - 20, k));
+          if ((d > 0 && c[k] > lvl) || (d < 0 && c[k] < lvl)) {
+            let touched = false; for (let j = k + 1; j <= i; j++) if ((d > 0 && l[j] <= lvl + 0.5 * at[i]) || (d < 0 && h[j] >= lvl - 0.5 * at[i])) { touched = true; break }
+            if (touched && d * (c[i] - lvl) > 0 && d * (c[i] - o[i]) > 0) on("V_RETEST");
+            break;
+          }
+        }
       }
       // 로직표 v2 (엑셀)
       if (d * (c[i] - o[i]) > 0 && v[i] >= 2.5 * av) on("X_VOLSPIKE");

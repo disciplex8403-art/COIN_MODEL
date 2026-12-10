@@ -233,12 +233,14 @@ def short_rows(data10, dscore=None, dsell=None, bar_min=10, since=None):
             if b[i]["val"] < 5e6 / k or (since and b[i]["t"] < since):   # 10분 거래대금 500만 원 미만 제외
                 continue
             r24h = pct(b[i]["c"], b[i - day]["c"])
+            lo24 = min(x["l"] for x in b[i - day:i + 1])
+            v24 = (max(x["h"] for x in b[i - day:i + 1]) / lo24 - 1) * 100 if lo24 else 0       # 24시간 변동폭(%)
             hot = 1 if r24h >= 8 else -1 if r24h <= -8 else 0      # 24시간 ±8% = 방향성 큰 장
             fl = {d: sum(1 << j for j, k in enumerate(codes) if F[k][d][i]) for d in (1, -1)}
             fw = {w: {d: sum(1 << j for j, k in enumerate(codes) if any(F[k][d][i - w + 1:i + 1])) for d in (1, -1)} for w in WINS_SHORT}
             on = {d: sum(1 << j for j, k in enumerate(codes) if F[k][d][i] and not F[k][d][i - 1]) for d in (1, -1)}
             rows.append(dict(m=m, i=i, t=b[i]["t"], c=b[i]["c"], fl=fl, fw=fw, on=on, r3=pct(b[i + 3 * k]["c"], b[i]["c"]), r6=pct(b[i + 6 * k]["c"], b[i]["c"]),
-                             r12=pct(b[i + 12 * k]["c"], b[i]["c"]), r24=pct(b[i + 24 * k]["c"], b[i]["c"]), hot=hot, split=i / n,
+                             r12=pct(b[i + 12 * k]["c"], b[i]["c"]), r24=pct(b[i + 24 * k]["c"], b[i]["c"]), hot=hot, split=i / n, v24=v24,
                              dl=ds.get(b[i]["d"] - timedelta(days=1), 0), dsl=dss.get(b[i]["d"] - timedelta(days=1), 0)))
     return rows
 
@@ -353,6 +355,42 @@ def short_sim_x(rows, fn, bars_data, ema20, sl=2.0, tp1=3.0, trail=1.5, max_bars
             cl = d * pct(bars[j]["c"], e)
             ret = (0.5 * tp1 + 0.5 * cl) if half else cl
         trades.append(ret - COST)
+        last[r["m"]] = j + cooldown
+    return dict(n=len(trades), win=rate([x > 0 for x in trades]), avg=avg(trades), total=round(sum(trades), 1) if trades else 0)
+
+
+def short_sim_mr(rows, fn, bars_data, ema20, sl=3.0, max_bars=12, tp=None, dl_min=None, v24_min=None, cooldown=3):
+    """되돌림 청산: 가격이 EMA20(평균선)으로 돌아오면 청산 · 손절 sl% · 최대 max_bars 봉 · (tp% 도달 시 익절)."""
+    trades, last, days = [], {}, set()
+    for r in rows:
+        u, dn = fn(r)
+        if u <= 0 and dn <= 0:
+            continue
+        d = 1 if u >= dn else -1
+        if dl_min is not None and d > 0 and r["dl"] < dl_min:
+            continue
+        if v24_min is not None and r["v24"] < v24_min:
+            continue
+        if r["i"] < last.get(r["m"], -999):
+            continue
+        e, bars, em = r["c"], bars_data[r["m"]], ema20[r["m"]]
+        ret, j = None, r["i"]
+        for j in range(r["i"] + 1, min(len(bars), r["i"] + 1 + max_bars)):
+            x = bars[j]
+            fav, adv = (pct(x["h"], e), pct(x["l"], e)) if d > 0 else (-pct(x["l"], e), -pct(x["h"], e))
+            if adv <= -sl:
+                ret = -sl
+                break
+            if tp and fav >= tp:
+                ret = tp
+                break
+            if em[j] is not None and d * (x["c"] - em[j]) >= 0:
+                ret = d * pct(x["c"], e)
+                break
+        if ret is None:
+            ret = d * pct(bars[j]["c"], e)
+        trades.append(ret - COST)
+        days.add(r["t"] // 86400)
         last[r["m"]] = j + cooldown
     return dict(n=len(trades), win=rate([x > 0 for x in trades]), avg=avg(trades), total=round(sum(trades), 1) if trades else 0)
 
@@ -585,6 +623,24 @@ def main(argv=None):
     for nm_, fl_ in {"현재": [], "현재+꼬리 짧음": ["X_WICK"], "현재+역배열·유동성": ["X_TREND"], "현재+이격 4.5%↓": ["X_NOTFAR"]}.items():
         f = (lambda fl_: lambda r: (0, 100 if dn_cur(r) >= 9 and all(xb(r, -1, k) for k in fl_) else 0))(fl_)
         combo_cmp[f"숏|{nm_}|-"] = short_sim(s_te, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, short_only=True)
+    # ── 단기 활발 매매 후보: 셋업별 (방향 · 변동성 필터 · 청산 방식)
+    te_days = max(1, (max(r["t"] for r in s_te) - min(r["t"] for r in s_te)) / 86400) if s_te else 1
+    setups = ["V_BB_REVERT", "V_RSI_EXT", "V_STRETCH", "V_RETEST", "M_PULLBACK", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC", "M_BRKVOL"]
+    act_cmp = {}
+    for k in setups:
+        j_ = MCODES.index(k)
+        for d in (1, -1):
+            f = (lambda j_, d: lambda r: ((100, 0) if d > 0 else (0, 100)) if r["fl"][d] >> j_ & 1 else (0, 0))(j_, d)
+            for flt, kw in (("전체", {}), ("24h 변동폭 10%↑", {"v24_min": 10}), ("일봉 15↑", {"dl_min": 15} if d > 0 else None)):
+                if kw is None:
+                    continue
+                side = "롱" if d > 0 else "숏"
+                rs = s_te if "v24_min" not in kw else [r for r in s_te if r["v24"] >= kw["v24_min"]]
+                tr = short_sim(rs, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0)
+                mr = short_sim_mr(s_te, f, data10, ema20, **kw)
+                q = short_sim(rs, f, 50, 0, 2.0, 2.0, 12, bars_data=data10, dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0)
+                for ex, x in (("추세(손절5·추적5·12h)", tr), ("되돌림(평균선 복귀·손절3·2h)", mr), ("빠른(익절2·손절2·2h)", q)):
+                    act_cmp[f"{side}|{k}|{flt}|{ex}"] = dict(x, per_day=round(x["n"] / te_days, 1))
     pk_stats = {}
     for d in (1, -1):
         for lo_, hi_ in ((80, 101), (60, 80), (40, 60)):
@@ -663,7 +719,7 @@ def main(argv=None):
                long=dict(cut=str(cut), n_rows=len(rows), n_train=len(tr), n_test=len(te), base_hit_train=base_tr, base_hit_all=base_all, base_hit_test=base_te,
                          buy=dict(train=st_b_tr, test=st_b_te, all=st_b_all), sell=dict(train=st_s_tr, test=st_s_te, all=st_s_all),
                          emp_buy=emp_b, emp_sell=emp_s, compare=cmp_long, sims=sims, buy_hold_test=bh, win_long=win_long),
-               short=dict(n_rows=len(srows), n_train=len(s_tr), n_test=len(s_te), cond_train=sst_tr, cond_test=sst_te, cond_all=sst_all, cond_hot=sst_hot, cond_calm=sst_calm, dfilter=dfilter, dfilter_sell=dfs, lsims=lsims, emp_up_f=emp_uf, upf_sims=upf_sims, tf_cmp=tf_cmp, win_short=win_short, xlsx_cmp=xlsx_cmp, pk_stats=pk_stats, combo_cmp=combo_cmp,
+               short=dict(n_rows=len(srows), n_train=len(s_tr), n_test=len(s_te), cond_train=sst_tr, cond_test=sst_te, cond_all=sst_all, cond_hot=sst_hot, cond_calm=sst_calm, dfilter=dfilter, dfilter_sell=dfs, lsims=lsims, emp_up_f=emp_uf, upf_sims=upf_sims, tf_cmp=tf_cmp, win_short=win_short, xlsx_cmp=xlsx_cmp, pk_stats=pk_stats, combo_cmp=combo_cmp, act_cmp=act_cmp,
                           emp=emp_m, compare=cmp_short, sims=ssims),
                case=case, not_testable=FT.NOT_TESTABLE, log=net.LOG[-20:])
     with open(f"{a.out}/result.json", "w") as f:
@@ -737,6 +793,10 @@ def report(R):
     for k, x in S["combo_cmp"].items():
         a_, b_, c_ = k.split("|")
         out.append(f"| {a_} | {b_} | {c_} | {x['n']} | {x['win']} | {x['avg']} |")
+    out += ["", "## 단기 활발 매매 후보 — 셋업별 (검증기간, 비용 포함, 승률 순)", "| 방향 | 셋업 | 필터 | 청산 | 거래 | 하루 | 승률 | 평균% |", "|---|---|---|---|---|---|---|---|"]
+    for k, x in sorted(S["act_cmp"].items(), key=lambda kv: -((kv[1]["win"] or 0) if kv[1]["n"] >= 20 else -1)):
+        a_, b_, c_, d_ = k.split("|")
+        out.append(f"| {a_} | {nm[b_]} | {c_} | {d_} | {x['n']} | {x['per_day']} | {x['win']} | {x['avg']} |")
     out += ["", "## 단기 상방 재산정 배점 (일봉 매수점수 15↑ 코인 안에서, 합계 100)", ", ".join(f"{nm[k]} {v}" for k, v in sorted(S["emp_up_f"].items(), key=lambda kv: -kv[1]) if v > 0)]
     out += ["", "| 일봉≥ | 상방≥ | 거래 | 승률 | 평균% |", "|---|---|---|---|---|"]
     for k, x in S["upf_sims"].items():

@@ -352,7 +352,9 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
 
 
 def price_exit(cfg, q, p):
-    """가격만 보는 청산 조건 (손절·익절·수익 보호). 최고가/최저가도 갱신. (이유 또는 None, 현재 수익률 %)"""
+    """가격만 보는 청산 조건 (손절·익절·수익 보호). 최고가/최저가도 갱신. (이유 또는 None, 현재 수익률 %)
+    포지션에 셋업별 청산 값(q["exit"] = {stop_loss, take_profit, trail})이 있으면 그것을 씀."""
+    cfg = {**cfg, **(q.get("exit") or {})}
     if q.get("side") == "SHORT":
         q["trough"] = min(q.get("trough", q["entry"]), p)
         g, pk = (q["entry"] - p) / q["entry"] * 100, (q["entry"] - q["trough"]) / q["entry"] * 100

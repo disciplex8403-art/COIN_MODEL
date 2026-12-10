@@ -59,6 +59,11 @@ COND = {
     "M_EXHAUST": ("short", "BOTH", "과열 소진", "단기 과열 반전", "12봉 ±8%↑ 이동 + 거래량 3.5배 + 반대쪽 긴 꼬리(55%↑)", 0, "기존(RSI 78 조건 제외)"),
     "M_SCORE80": ("short", "BOTH", "가격 모멘텀", "급등락 점수표 80점↑", "예전 특이 코인 점수표(거래량 배율·Z점수·10분·5분 변동·가속·거래대금)가 80점 이상 — 5분 변동은 봉 안 절반으로 근사", 0, "특이 코인"),
     "M_SQZ_BRK": ("short", "BOTH", "돌파", "횡보 후 급등(급락) 돌파", "상방: 볼린저 폭이 하위 25%로 눌린 뒤 48봉 최고가를 장대양봉·거래량 3배로 돌파(2시간 +15% 미만) / 하방: 48봉 최저가를 장대음봉·거래량 3배로 이탈", 0, "특이 코인"),
+    # ── 변동성 되돌림·재시험 (단기 활발 매매용 후보)
+    "V_BB_REVERT": ("short", "BOTH", "되돌림", "밴드 밖 이탈 후 복귀", "직전 봉이 볼린저(20,2) 하단(상단) 밖에서 마감, 이번 봉이 안으로 복귀하며 반대 방향 봉", 0, "신규"),
+    "V_RSI_EXT": ("short", "BOTH", "되돌림", "RSI 극단 후 반전", "직전 봉 RSI 25 이하(75 이상)에서 이번 봉 RSI가 돌아서며 반대 방향 봉", 0, "신규"),
+    "V_STRETCH": ("short", "BOTH", "되돌림", "평균선에서 과하게 벌어진 뒤 반등", "직전 봉 종가가 EMA20보다 ATR 2.5배 넘게 아래(위), 이번 봉 반대 방향", 0, "신규"),
+    "V_RETEST": ("short", "BOTH", "돌파 재시험", "돌파 뒤 되돌림 지지", "최근 6봉 안에 20봉 고점(저점) 돌파 → 돌파선까지 되돌렸다가(ATR 0.5배 이내) 다시 같은 방향 마감", 0, "신규"),
     # ── 급등주 단기매매 판별 로직표 v2 (엑셀): 매수 6개 조건 (하방은 같은 조건을 반대로)
     "X_VOLSPIKE": ("short", "BOTH", "로직표 v2", "거래량 스파이크 2.5배", "같은 방향 봉의 거래량이 직전 20봉 평균의 2.5배 이상", 30, "엑셀 v2"),
     "X_BOXBRK": ("short", "BOTH", "로직표 v2", "박스권 + 볼린저 상단 돌파", "종가가 직전 12봉 최고가(최저가)와 볼린저(20,2) 상단(하단)을 함께 넘음", 25, "엑셀 v2"),
@@ -332,6 +337,27 @@ def m10_flags(b, day_bars=144, bar_min=10):
                 if d * r24 >= 8 and d * (c[i] - e9[i]) > 0 and d * (c[i] - o[i]) > 0:
                     if any(e21[k] is not None and ((d > 0 and l[k] <= e21[k]) or (d < 0 and h[k] >= e21[k])) for k in range(i - 3, i)):
                         F["M_PULLBACK"][d][i] = True
+            # 변동성 되돌림·재시험
+            if bl[i - 1] is not None and bl[i] is not None:
+                if d > 0 and c[i - 1] < bl[i - 1] and c[i] > bl[i] and c[i] > o[i]:
+                    F["V_BB_REVERT"][d][i] = True
+                if d < 0 and c[i - 1] > bu[i - 1] and c[i] < bu[i] and c[i] < o[i]:
+                    F["V_BB_REVERT"][d][i] = True
+            if r[i] is not None and r[i - 1] is not None:
+                if d > 0 and r[i - 1] <= 25 and r[i] > r[i - 1] and c[i] > o[i]:
+                    F["V_RSI_EXT"][d][i] = True
+                if d < 0 and r[i - 1] >= 75 and r[i] < r[i - 1] and c[i] < o[i]:
+                    F["V_RSI_EXT"][d][i] = True
+            if at[i - 1] and e20[i - 1] is not None and d * (c[i] - o[i]) > 0 and d * (e20[i - 1] - c[i - 1]) >= 2.5 * at[i - 1]:
+                F["V_STRETCH"][d][i] = True
+            if i >= 30 and at[i]:
+                for k in range(i - 6, i):
+                    lvl = max(h[k - 20:k]) if d > 0 else min(l[k - 20:k])
+                    if (d > 0 and c[k] > lvl) or (d < 0 and c[k] < lvl):
+                        touched = any((d > 0 and l[j] <= lvl + 0.5 * at[i]) or (d < 0 and h[j] >= lvl - 0.5 * at[i]) for j in range(k + 1, i + 1))
+                        if touched and d * (c[i] - lvl) > 0 and d * (c[i] - o[i]) > 0:
+                            F["V_RETEST"][d][i] = True
+                        break
             # 로직표 v2 (엑셀)
             if d * (c[i] - o[i]) > 0 and v[i] >= 2.5 * av:
                 F["X_VOLSPIKE"][d][i] = True
