@@ -44,7 +44,7 @@ CAND_HIT_HOURS = 3
 SHORT_CAND_MIN = 60
 SHORT_GRACE_MIN = 30
 SHORT_BLOCK_KST = ((8, 58), (9, 3))      # 일봉이 바뀌는 09:00 직전·직후 5분만 (신호가 아주 강하면 예외)
-LIVE_EXTRA = 10           # 진행 중인 10분봉(잠정)으로 진입할 때는 기준 + 10점
+LIVE_EXTRA = 10           # 진행 중인 10분봉(잠정)으로 진입할 때는 기준 + 10점 (최대 100점)
 CHASE_MAX = 8.0           # 2시간에 이미 ±8% 넘게 움직였으면 그 방향으로 새로 진입하지 않음 (눌림목 재출발만 예외)
                           #   연구: 2시간 +8% 뒤 거래량 폭발은 60분 뒤 평균 하락(단기 과열 반전) — 늦은 추격은 고점 매수
 TRANCHES = 3
@@ -274,9 +274,9 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                 lu, ld = r.get("live_up"), r.get("live_down")
                 if b >= B and b > s:
                     first = f"10분봉 상방 {b:g}점 ≥ {B:g} + 일봉 매수점수 {r['daily']:g} ≥ {cfg['daily_min']:g}"
-                    strong = b >= B + LIVE_EXTRA
-                elif lu is not None and lu >= B + LIVE_EXTRA and lu > (ld or 0):
-                    first = f"진행 중인 10분봉(잠정) 상방 {lu:g}점 ≥ {B + LIVE_EXTRA:g} + 일봉 매수점수 {r['daily']:g} ≥ {cfg['daily_min']:g}"
+                    strong = b >= min(100, B + LIVE_EXTRA)
+                elif lu is not None and lu >= min(100, B + LIVE_EXTRA) and lu > (ld or 0):
+                    first = f"진행 중인 10분봉(잠정) 상방 {lu:g}점 ≥ {min(100, B + LIVE_EXTRA):g} + 일봉 매수점수 {r['daily']:g} ≥ {cfg['daily_min']:g}"
                     strong = True
                 else:
                     continue
@@ -323,11 +323,11 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                     ld, lu = r.get("live_down"), r.get("live_up")
                     if s >= Sl and s > b:
                         first = f"10분봉 하방 {s:g}점 ≥ {Sl:g} (상방 {b:g})"
-                    elif ld is not None and ld >= Sl + LIVE_EXTRA and ld > (lu or 0):
-                        first = f"진행 중인 10분봉(잠정) 하방 {ld:g}점 ≥ {Sl + LIVE_EXTRA:g}"
+                    elif ld is not None and ld >= min(100, Sl + LIVE_EXTRA) and ld > (lu or 0):
+                        first = f"진행 중인 10분봉(잠정) 하방 {ld:g}점 ≥ {min(100, Sl + LIVE_EXTRA):g}"
                     else:
                         continue
-                    if in_block(now) and s < Sl + LIVE_EXTRA and (ld or 0) < Sl + LIVE_EXTRA:
+                    if in_block(now) and s < min(100, Sl + LIVE_EXTRA) and (ld or 0) < min(100, Sl + LIVE_EXTRA):
                         continue
                     if (r.get("r2h") or 0) <= -CHASE_MAX and not r.get("pb_dn"):
                         continue                                    # 이미 크게 내린 뒤 숏 추격 금지

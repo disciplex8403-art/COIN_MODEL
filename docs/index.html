@@ -407,7 +407,7 @@ async function analyze(tk){ // 단기 전략표 조건 (엔진 movers.scan 과 �
   for(const [stage,bars,bt] of evs){
     if(bars.length<60)continue;const e=Strat10.eval(bars,STRAT),x=stage==="live"?10:0;
     for(const [d,key,oth] of [[1,"up","down"],[-1,"down","up"]])
-      if(e[key]>=th[key]+x&&e[key]>e[oth])out.push({...base,stage,barT:bt*1000,dir:d,score:e[key],label:d>0?"상방":"하방",th:th[key]+x,r2h:e.r2h,r24:e.r24,
+      if(e[key]>=Math.min(100,th[key]+x)&&e[key]>e[oth])out.push({...base,stage,barT:bt*1000,dir:d,score:e[key],label:d>0?"상방":"하방",th:Math.min(100,th[key]+x),r2h:e.r2h,r24:e.r24,
         conds:e[key+"_on"].filter(c=>c.w>0).map(c=>({name:c.name,w:c.w}))});
   }
   return out;

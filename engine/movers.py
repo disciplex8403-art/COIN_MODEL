@@ -78,9 +78,9 @@ def scan(tickers, by_id, md, S, now):
         for stage, bt, e in evs:
             extra = LIVE_EXTRA if stage == "live" else 0
             for d, key, oth in ((1, "up", "down"), (-1, "down", "up")):
-                if e[key] >= th[key] + extra and e[key] > e[oth]:
+                if e[key] >= min(100, th[key] + extra) and e[key] > e[oth]:
                     hits.append({**base, "kind": "strat", "stage": stage, "barT": bt * 1000, "dir": d, "score": e[key],
-                                 "label": "상방" if d > 0 else "하방", "th": th[key] + extra, "r2h": e.get("r2h"), "r24": e.get("r24"),
+                                 "label": "상방" if d > 0 else "하방", "th": min(100, th[key] + extra), "r2h": e.get("r2h"), "r24": e.get("r24"),
                                  "conds": [dict(name=x["name"], w=x["w"]) for x in e[key + "_on"] if x["w"] > 0]})
     return hits
 

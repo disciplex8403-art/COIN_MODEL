@@ -88,6 +88,7 @@ OLD_MAP = [
 ]
 
 
+COMBO_FILTERS = {"X_WICK": "꼬리", "X_NOTFAR": "이격", "X_TREND": "정배열", "X_VOLSPIKE": "거래량 2.5배"}   # research combos_up 이름과 맞춤
 DUPS = [("M_SCORE80", "M_RET"), ("M_SCORE80", "M_RVOL"), ("M_SQZ_BRK", "M_BRKVOL")]
 
 
@@ -113,8 +114,24 @@ def build(R):
     wb, fb = _norm({k: L["emp_buy"].get(k, 0.0) if okb(k) else 0.0 for k in bcodes})
     ws, fs = _norm({k: L["emp_sell"].get(k, 0.0) if oks(k) else 0.0 for k in scodes})
     wd, fd = _norm({k: emp_dn.get(k, 0.0) for k in mcodes})
-    # 단기 상방: '일봉 매수점수가 높은 코인' 안에서 다시 잰 배점 (research emp_up_f, 합계 100). 없으면 예전 방식(엑셀 배점)
-    if S.get("emp_up_f") and sum(S["emp_up_f"].values()) > 0:
+    # 단기 상방 (로직표 v2 융합): '눌림 뒤 재출발' + 검증에서 승률을 올린 v2 필터 조합을 100점표로.
+    #   눌림 뒤 재출발 50점(필수) + 고른 필터들이 나머지 50점 → 100점이면 진입. 필터가 없으면 눌림 뒤 재출발 100점.
+    combo = None
+    up_th = 55
+    cc = [((v["win"] or 0), (v["avg"] or -99), k) for k, v in (S.get("combo_cmp") or {}).items() if k.startswith("롱|") and (v["n"] or 0) >= 20 and (v["avg"] or 0) > 0]
+    if cc:
+        _, _, combo = max(cc)
+    if combo:
+        fl_ = [k for k, nm in COMBO_FILTERS.items() if nm in combo.split("|")[1]]
+        wu = {k: 0 for k in mcodes}
+        if fl_:
+            wu["M_PULLBACK"] = 50
+            for k in fl_:
+                wu[k] = round(50 / len(fl_))
+            up_th = 100
+        else:
+            wu["M_PULLBACK"] = 100
+    elif S.get("emp_up_f") and sum(S["emp_up_f"].values()) > 0:
         wu = {k: round(S["emp_up_f"].get(k, 0)) for k in mcodes}
     elif S.get("win_short"):                            # 재산정 표본이 부족하면: 모의 실행에서 확인된 '눌림 뒤 재출발'만
         wu = {k: (100 if k == "M_PULLBACK" else 0) for k in mcodes}
@@ -144,6 +161,8 @@ def build(R):
     dn_c = [((v["win"] or 0), (v["avg"] or -99), int(k.split("|")[1])) for k, v in ws_.items() if k.startswith("숏|") and (v["n"] or 0) >= 15 and (v["avg"] or 0) > 0]
     if up_c:
         _, _, win_up, best_T = max(up_c)                  # 평가 기간과 일봉 기준을 함께 고름
+    if combo:
+        best_T = int(combo.split("|")[2])                 # 고른 조합의 일봉 기준
     if dn_c:
         win_dn = max(dn_c)[2]
     tf = 10
@@ -188,7 +207,8 @@ def build(R):
     # 기준값: 모의 실행에서 가장 나았던 조합(연구 배점 기준 매수 30 · 매도 20 · 단기 일봉 15 · 하방 9)을 100점 배점으로 환산
     return dict(generated=datetime.now(KST).isoformat(timespec="minutes"), research=R["generated"], universe=len(R["universe"]),
                 long=dict(buy_th=round(tb_e * fb), sell_th=round(ts_e * fs), short_daily_min=round(best_T * fb), win=win_l),
-                short=dict(up_th=55, down_th=round(9 * fd), tf=tf, win_up=win_up, win_down=win_dn),
+                short=dict(up_th=up_th, down_th=round(9 * fd), tf=tf, win_up=win_up, win_down=win_dn, combo=combo),
+                combo_compare=S.get("combo_cmp"), xlsx_compare=S.get("xlsx_cmp"),
                 win_compare=dict(long=L.get("win_long"), short=ws_),
                 tf_compare={k: v.get("sims") for k, v in tc.items()},
                 method=dict(choice="합산", compare=cmp), weights=W, conds=conds, dropped=dropped, not_testable=FT.NOT_TESTABLE,

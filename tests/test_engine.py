@@ -410,7 +410,7 @@ class TestEndToEnd(unittest.TestCase):
         self.assertEqual(n2, 0)          # 같은 신호는 다시 보내지 않음
         self.assertLessEqual(len([x for x in sent if "특이 코인" in x[0]]), 1)   # 같은 봉의 특이 코인은 한 번만 알림
         self.assertEqual(len([x for x in sent if "상장 예정" in x[0]]), 1)
-        sig = [x for x in sent if "특이 코인" not in x[0] and "상장 예정" not in x[0]]
+        sig = [x for x in sent if "특이 코인" not in x[0] and "상장 예정" not in x[0] and "전략 신호" not in x[0] and "모의투자" not in x[0]]
         self.assertEqual(len(sig), 1)
         self.assertIn("점", sig[0][1])                                  # 알림: 신호 이름 · 기본 점수
 
