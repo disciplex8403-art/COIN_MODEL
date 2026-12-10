@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T00:30+09:00",
+ "updated_at": "2026-12-11T00:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -2276,10 +2276,6 @@
    "daily": 9
   }
  ],
- "new": [
-  "KRW-AHT|strat|1|1796916000000",
-  "KRW-NMR|strat|1|1796916000000",
-  "KRW-O|strat|-1|1796916000000"
- ],
+ "new": [],
  "listings": []
 }
