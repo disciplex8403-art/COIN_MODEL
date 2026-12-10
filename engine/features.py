@@ -57,6 +57,8 @@ COND = {
     "M_FLOW": ("short", "BOTH", "수급", "체결 우위 (봉 위치 근사)", "종가가 봉 범위의 상위(하위) 25% + 몸통 50%↑ (체결강도 대신 봉 모양으로 근사)", 8, "엑셀(근사)"),
     "M_PULLBACK": ("short", "BOTH", "추세 눌림", "큰 장 눌림목 재출발", "24시간 ±8%↑ 같은 방향 장에서 최근 3봉 안에 EMA21까지 되돌렸다가 EMA9 위(아래)로 다시 마감", 0, "신규"),
     "M_EXHAUST": ("short", "BOTH", "과열 소진", "단기 과열 반전", "12봉 ±8%↑ 이동 + 거래량 3.5배 + 반대쪽 긴 꼬리(55%↑)", 0, "기존(RSI 78 조건 제외)"),
+    "M_SCORE80": ("short", "BOTH", "가격 모멘텀", "급등락 점수표 80점↑", "예전 특이 코인 점수표(거래량 배율·Z점수·10분·5분 변동·가속·거래대금)가 80점 이상 — 5분 변동은 봉 안 절반으로 근사", 0, "특이 코인"),
+    "M_SQZ_BRK": ("short", "BOTH", "돌파", "횡보 후 급등(급락) 돌파", "상방: 볼린저 폭이 하위 25%로 눌린 뒤 48봉 최고가를 장대양봉·거래량 3배로 돌파(2시간 +15% 미만) / 하방: 48봉 최저가를 장대음봉·거래량 3배로 이탈", 0, "특이 코인"),
     "M_HOT_RSI": ("short", "BOTH", "과열 소진", "과열 지표 반전 후보", "12봉 ±8%↑ 이동 + 거래량 3.5배 + RSI 78↑(22↓) — 꼬리 없이도 (예전 '단기 과열 고점' 조건 그대로)", 0, "기존(검증용)"),
     "M_PANIC": ("short", "BOTH", "과열 소진", "투매(급등) 후 소진", "직전 봉 12봉 ±8% + 거래량 3.5배, 이번 봉 거래량 45%↓ + 극점 방어", 0, "기존"),
 }
@@ -250,8 +252,9 @@ def daily_flags(d, h4=None, btc=None):
     return F
 
 
-def m10_flags(b):
-    """10분봉 [{t,o,h,l,c,v}] 시간순 → {code: {1: [bool], -1: [bool]}} (단기 조건, 상방=1 / 하방=-1)"""
+def m10_flags(b, day_bars=144, bar_min=10):
+    """10분봉(또는 5분봉) [{t,o,h,l,c,v}] 시간순 → {code: {1: [bool], -1: [bool]}} (단기 조건, 상방=1 / 하방=-1).
+    day_bars: 24시간에 해당하는 봉 수 (10분봉 144, 5분봉 288). 그 밖의 봉 개수(20·48·12)는 봉 단위 그대로."""
     n = len(b)
     o = [x["o"] for x in b]
     h = [x["h"] for x in b]
@@ -266,6 +269,13 @@ def m10_flags(b):
     at = ind.atr(h, l, c)
     va20 = ind.sma(v, 20)
     ret = [0.0] + [(c[i] / c[i - 1] - 1) * 100 if c[i - 1] else 0.0 for i in range(1, n)]
+    val = [x.get("val") or x["c"] * x["v"] for x in b]
+    minval = 3e7 * bar_min / 10
+    bbw = [None] * n
+    for k in range(47, n):
+        seg = c[k - 47:k + 1]
+        mu = sum(seg) / 48
+        bbw[k] = 4 * (sum((x - mu) ** 2 for x in seg) / 48) ** 0.5 / mu if mu else 0
     for i in range(50, n):
         seg = ret[i - 48:i]
         mu = sum(seg) / 48
@@ -301,11 +311,31 @@ def m10_flags(b):
                     F["M_MACD"][d][i] = True
             if body >= 0.5 and ((d > 0 and clv >= 0.75 and c[i] > o[i]) or (d < 0 and clv <= 0.25 and c[i] < o[i])):
                 F["M_FLOW"][d][i] = True
-            if i >= 144 and e21[i] is not None and e9[i] is not None:
-                r24 = (c[i] / c[i - 144] - 1) * 100
+            if i >= day_bars and e21[i] is not None and e9[i] is not None:
+                r24 = (c[i] / c[i - day_bars] - 1) * 100
                 if d * r24 >= 8 and d * (c[i] - e9[i]) > 0 and d * (c[i] - o[i]) > 0:
                     if any(e21[k] is not None and ((d > 0 and l[k] <= e21[k]) or (d < 0 and h[k] >= e21[k])) for k in range(i - 3, i)):
                         F["M_PULLBACK"][d][i] = True
+            # 특이 코인 점수표 (80점↑)
+            if i >= 50:
+                z = (v[i] - sum(v[i - 48:i]) / 48) / ((sum((x - sum(v[i - 48:i]) / 48) ** 2 for x in v[i - 48:i]) / 48) ** 0.5 or 1e-12)
+                a10, a5, ap = d * ret[i], d * ret[i] / 2, d * (ret[i] - ret[i - 1])
+                pts = (25 if vr >= 5 else 20 if vr >= 3 else 10 if vr >= 2 else 0) + (15 if z >= 3 else 10 if z >= 2 else 5 if z >= 1.5 else 0) \
+                    + (25 if a10 >= 2 else 20 if a10 >= 1.5 else 15 if a10 >= 1 else 5 if a10 >= 0.5 else 0) \
+                    + (15 if a5 >= 0.75 else 10 if a5 >= 0.5 else 5 if a5 >= 0.25 else 0) + int(round(max(0.0, min(10.0, ap * 10)))) + (10 if val[i] >= minval else 0)
+                if pts >= 80:
+                    F["M_SCORE80"][d][i] = True
+            # 특이 코인 '횡보 후 급등 돌파' / '거래량 동반 저점 붕괴'
+            if i >= 62:
+                hi48, lo48 = max(h[i - 48:i]), min(l[i - 48:i])
+                v48r = v[i] / ((sum(v[i - 48:i]) / 48) or 1e-12)
+                if d > 0 and c[i] > hi48 and v48r >= 3 and c[i] > o[i] and body >= 0.65 and (c[i] / c[i - 12] - 1) * 100 < 15:
+                    if i - 1 - 143 - 47 >= 0 and bbw[i - 1] is not None:
+                        ws = sorted(x for x in bbw[i - 144:i] if x is not None)
+                        if ws and bbw[i - 1] <= ws[int(0.25 * (len(ws) - 1))]:
+                            F["M_SQZ_BRK"][d][i] = True
+                if d < 0 and c[i] < lo48 and v48r >= 3 and c[i] < o[i] and body >= 0.65:
+                    F["M_SQZ_BRK"][d][i] = True
             # 기존: 단기 과열 반전 (d 방향 = 반전 후 예상 방향). 상승 과열 → 하방(-1)
             if i >= 12:
                 r12 = (c[i] / c[i - 12] - 1) * 100

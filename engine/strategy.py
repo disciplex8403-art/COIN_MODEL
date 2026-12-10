@@ -57,6 +57,8 @@ PLAIN = {
     "M_ATRBRK": ("크게 뚫음", "돌파한 폭이 평소 변동폭의 0.3배 이상"),
     "M_FLOW": ("사는(파는) 쪽이 셈", "10분봉이 고가(저가) 근처에서 마감한 큰 몸통 봉"),
     "M_EXHAUST": ("급등(급락) 뒤 꺾임", "2시간 ±8% 움직인 뒤 거래량 3.5배 + 반대쪽 긴 꼬리"),
+    "M_SCORE80": ("급등락 점수 80점", "예전 특이 코인 점수표(거래량·변동률·가속) 80점 이상"),
+    "M_SQZ_BRK": ("잠잠하다 터진 돌파(이탈)", "좁게 눌려 있다가 8시간 최고가(최저가)를 거래량 3배 장대봉으로 뚫음"),
     "M_HOT_RSI": ("단숨에 과열", "2시간 ±8% 움직이며 거래량 3.5배, 과열 지표(RSI) 78 이상(22 이하)"),
     "M_PANIC": ("몰아친 뒤 힘 빠짐", "2시간 ±8% 몰아친 다음 봉에서 거래량이 반 이하로 줄고 더 못 감"),
 }
@@ -122,7 +124,7 @@ def build(R):
         add(k, "장기 매도", k, ws[k], n=a.get("n"), hit=a.get("hit"), base=base["hit"], avg=a.get("avg"), vs=a.get("avg_x"))
     for k in mcodes:
         f, a = df.get(f"{k}|1", {}), S["cond_all"].get(f"{k}|1", {})
-        if k in ("M_EXHAUST", "M_PANIC", "M_HOT_RSI"):
+        if k in ("M_EXHAUST", "M_PANIC", "M_HOT_RSI"):    # 반전 조건: 상방 표에서는 쓰지 않음
             wu[k] = 0
         add(f"{k}|1", "단기 상방", k, wu[k], n=f.get("n"), avg=f.get("avg"), r4h=f.get("r24"), solo=a.get("avg"))
     for k in mcodes:
