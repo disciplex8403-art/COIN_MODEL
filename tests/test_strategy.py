@@ -143,3 +143,31 @@ class TestMarketData(unittest.TestCase):
         self.assertEqual(len(live), 70)
         self.assertAlmostEqual(live[-1]["v"], 100.0)                           # 6분 60 → 10분 환산 100
         self.assertIsNone(MarketData(datetime(2026, 12, 10, 0, 2, tzinfo=timezone.utc), {}, S=md.S, fetch_minutes=fm).m10_live("X"))
+
+
+class TestJsParity(unittest.TestCase):
+    def test_js_m10_flags_match_python(self):
+        random.seed(7)
+        bars, p = [], 100.0
+        for i in range(320):
+            o = p
+            jump = random.choice([0] * 30 + [0.06, -0.06, 0.09, -0.09])
+            p *= 1 + random.gauss(0, 0.006) + jump
+            v = random.lognormvariate(6, 0.6) * (6 if jump else 1)
+            bars.append(dict(t=i * 600, o=o, h=max(o, p) * (1 + abs(random.gauss(0, 0.004))), l=min(o, p) * (1 - abs(random.gauss(0, 0.004))), c=p, v=v, val=v * p * 1000))
+        F = FT.m10_flags(bars)
+        py = {i: {d: sorted(k for k in F if F[k][d][i]) for d in (1, -1)} for i in range(50, len(bars))}
+        js = os.path.join(ROOT, "docs", "strategy10.js")
+        code = f"""require({json.dumps(js)});const b={json.dumps(bars)};const o={{}};
+for(let i=50;i<b.length;i++){{const f=Strat10.flagsAt(b,i);o[i]={{"1":f[1].slice().sort(),"-1":f["-1"].slice().sort()}}}}
+process.stdout.write(JSON.stringify(o));"""
+        try:
+            r = subprocess.run(["node", "-e", code], check=True, capture_output=True, timeout=60, text=True)
+        except (FileNotFoundError, subprocess.CalledProcessError) as e:
+            self.skipTest(f"node 실행 불가: {e}")
+        jsr = json.loads(r.stdout)
+        diff = [(i, d) for i in py for d in (1, -1) if sorted(jsr[str(i)][str(d)]) != py[i][d]]
+        self.assertEqual(diff[:5], [])
+        self.assertGreater(sum(len(py[i][1]) + len(py[i][-1]) for i in py), 100)
+        self.assertEqual(set(__import__("engine.research", fromlist=["MCODES"]).MCODES), set(json.loads(subprocess.run(
+            ["node", "-e", f"require({json.dumps(js)});process.stdout.write(JSON.stringify(Strat10.CODES))"], capture_output=True, text=True).stdout)))

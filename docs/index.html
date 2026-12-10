@@ -105,10 +105,8 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
   <details class="card"><summary>특이 코인 스캔 설정</summary>
     <div class="set">
       <span>스캔 대상: 거래대금 상위 N개</span><input id="s_n" class="num" inputmode="numeric">
-      <span>점수표 '10분 거래대금' 최소 기준(원)</span><input id="s_v2" class="num" inputmode="numeric">
-      <span>4구간 판별: 직전 48봉 평균 10분 거래대금 하한(원)</span><input id="s_v3" class="num" inputmode="numeric">
-      <span>알람 점수 기준</span><input id="s_th" class="num" inputmode="numeric">
     </div>
+    <p class="sub">거래대금 상위 N개 + 오늘 등락 폭 상위 15개(24시간 거래대금 10억↑)를 10분봉 단기 전략표 조건으로 검사합니다. 상방·하방 점수가 기준 이상이면 특이 코인으로 띄웁니다 (기준은 전략표, 진행 중인 봉은 기준 +10).</p>
     <div class="row" style="margin-top:8px;justify-content:flex-start"><button id="s_save">설정 저장</button><button id="s_clear">특이 코인 기록 지우기</button></div>
     <p class="sub">업비트 요청 한도 때문에 대상 30개 기준 1회 스캔에 약 8~10초 걸립니다.</p>
   </details>
@@ -192,6 +190,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
   <button data-t="4"><b>📖</b>전략 설명</button>
 </nav>
 <script src="scanner.js"></script>
+<script src="strategy10.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -368,7 +367,9 @@ function stateLine(st){if(!st)return"";return `RSI ${st.rsi??"-"} · 50일선 ${
 // ---------- 2. 특이 코인: 실시간 스캐너 (점수표 80점↑ + 10분봉 4구간) / 상장 예정
 const CS=window.CoinScan, UPB="https://api.upbit.com/v1", NOTICE="https://api-manager.upbit.com/api/v1/announcements";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const cfgN=()=>parseInt(ls.get("s_n"))||30, cfgV2=()=>parseFloat(ls.get("s_v2"))||3e7, cfgV3=()=>parseFloat(ls.get("s_v3"))||1e7, cfgTh=()=>parseFloat(ls.get("s_th"))||80;
+const cfgN=()=>parseInt(ls.get("s_n"))||30;
+let STRAT=null; // 전략표 (docs/data/strategy.json): 배점·기준 — 엔진과 같은 계산
+async function loadStrat(){try{STRAT=await dget("strategy.json")}catch(e){try{STRAT=await (await fetch("data/strategy.json")).json()}catch(e2){}}if(typeof ppStrat==="function")ppStrat(STRAT)}
 const HIT_KEEP=6*3600e3, KST=9*3600e3, WD="일월화수목금토";
 const hhmm=t=>{const d=new Date(t+KST);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")};
 const mdw=t=>{const d=new Date(t+KST);return `${d.getUTCMonth()+1}/${d.getUTCDate()}(${WD[d.getUTCDay()]})`};
@@ -392,16 +393,23 @@ async function topMarkets(n){
   }
   t=t.filter(x=>x.market.startsWith("KRW-"));
   allTick=Object.fromEntries(t.map(x=>[x.market,x]));updPrices(); // 즐겨찾기 현재가도 같이 갱신
-  return t.sort((a,b)=>b.acc_trade_price_24h-a.acc_trade_price_24h).slice(0,n);
+  t.sort((a,b)=>b.acc_trade_price_24h-a.acc_trade_price_24h);
+  const top=t.slice(0,n),mv=t.slice(n).filter(x=>x.acc_trade_price_24h>=1e9).sort((a,b)=>Math.abs(b.signed_change_rate)-Math.abs(a.signed_change_rate)).slice(0,15);
+  return top.concat(mv); // 거래대금 상위 + 오늘 등락 폭 상위 15 (조용하던 코인의 급등·급락)
 }
-async function analyze(tk){
-  const m=tk.market,now=Date.now();
-  const bb=CS.toBars(await upget(`/candles/minutes/${CS.BARMIN}?market=${m}&count=200`));
-  const b1=CS.toBars(await upget(`/candles/minutes/1?market=${m}&count=100`));
-  const base={market:m,ticker:tickOf(m),name:nameOf(m),price:tk.trade_price,t:now},out=[];
-  const sc=CS.evalScore(bb,b1,tk.trade_price,now,cfgV2()).filter(h=>h.score>=cfgTh()).sort((a,b)=>b.score-a.score);
-  if(sc.length){const h={...base,...sc[0]};delete h.raw;out.push(h)}
-  for(const p of CS.evalPattern(bb,now,cfgV3()))out.push({...p,...base}); // base.name(코인명) 우선
+async function analyze(tk){ // 단기 전략표 조건 (엔진 movers.scan 과 같은 계산)
+  if(!STRAT)await loadStrat();if(!STRAT)return[];
+  const m=tk.market,now=Date.now(),raw=CS.toBars(await upget(`/candles/minutes/10?market=${m}&count=200`)).map(b=>({...b,t:b.t/1000})); // 초 단위
+  const closed=raw.filter(b=>b.t+600<=now/1000),cur=raw.find(b=>b.t<=now/1000&&now/1000<b.t+600),out=[];
+  const base={market:m,ticker:tickOf(m),name:nameOf(m),price:tk.trade_price,t:now,kind:"strat"},th={up:STRAT.short.up_th,down:STRAT.short.down_th};
+  const evs=[["close",closed,closed.length?closed.at(-1).t:0]];
+  if(cur){const el=(now/1000-cur.t)/60;if(el>=4){const k=10/el;evs.push(["live",closed.concat([{...cur,v:cur.v*k,val:(cur.val||0)*k}]),cur.t])}}
+  for(const [stage,bars,bt] of evs){
+    if(bars.length<60)continue;const e=Strat10.eval(bars,STRAT),x=stage==="live"?10:0;
+    for(const [d,key,oth] of [[1,"up","down"],[-1,"down","up"]])
+      if(e[key]>=th[key]+x&&e[key]>e[oth])out.push({...base,stage,barT:bt*1000,dir:d,score:e[key],label:d>0?"상방":"하방",th:th[key]+x,r2h:e.r2h,r24:e.r24,
+        conds:e[key+"_on"].filter(c=>c.w>0).map(c=>({name:c.name,w:c.w}))});
+  }
   return out;
 }
 
@@ -409,21 +417,20 @@ async function analyze(tk){
 const jls=(k,d)=>{try{return JSON.parse(ls.get(k)||"")}catch(e){return d}};
 let hits=jls("hits",[]);
 let scanning=false,lastScan=0,scanErr="";
-const hitKey=h=>`${h.market}|${h.kind}|${h.kind==="score"?h.dir:h.label}`;
-// 10분봉 조건 → 매수·매도 신호 이름 (engine/catalog.py 와 같은 이름)
-const HIT_SIG={SURGE_START:["BUY","횡보 후 급등 돌파"],PANIC_BOTTOM:["BUY","투매 후 매도세 소진"],SHORT_TOP:["SELL","단기 과열 고점"],CRASH_START:["SELL","거래량 동반 저점 붕괴"]};
-const hitSide=h=>h.kind==="score"?(h.dir>0?"BUY":"SELL"):(HIT_SIG[h.label]||["BUY"])[0];
-const labelName=h=>h.kind==="score"?(h.dir>0?"단기 급등 가속":"단기 급락 가속"):(HIT_SIG[h.label]||[0,h.label])[1];
-const shortLabel=h=>h.kind==="score"?`${h.dir>0?"급등 가속":"급락 가속"} ${h.score}`:labelName(h);
-const chip=h=>el("span",{class:"tag "+(hitSide(h)==="BUY"?"buy":"sell"),style:"margin:2px 4px 2px 0"},`${hitSide(h)==="BUY"?"매수":"매도"}·${shortLabel(h)}`);
+if(hits.some(h=>h.kind!=="strat")){hits=hits.filter(h=>h.kind==="strat");ls.set("hits",JSON.stringify(hits))} // 예전 점수표 기록 정리
+const hitKey=h=>`${h.market}|strat|${h.dir}`; // 코인·방향별 최신 하나
+const hitSide=h=>h.dir>0?"BUY":"SELL";
+const labelName=h=>h.dir>0?"단기 상방":"단기 하방";
+const shortLabel=h=>`${h.dir>0?"상방":"하방"} ${Math.round(h.score)}`;
+const chip=h=>el("span",{class:"tag "+(h.dir>0?"buy":"sell"),style:"margin:2px 4px 2px 0"},shortLabel(h));
 function processHits(found){
   const meta=jls("alarms",{}),now=Date.now(),ring=[];
   for(const h of found){
     hits=hits.filter(x=>hitKey(x)!==hitKey(h));hits.unshift(h);
-    if(h.kind==="score"){ // 같은 코인·같은 방향 10분(한 봉) 내 1회, 점수가 10점 이상 오르면 재알림
-      const k=`${h.market}|S|${h.dir}`,p=meta[k];
+    { // 같은 코인·같은 방향은 한 봉(10분)에 1회, 점수가 10점 이상 오르면 다시 알림
+      const k=`${h.market}|T|${h.dir}`,p=meta[k];
       if(!p||now-p.t>=10*60e3||h.score>=p.score+10){meta[k]={t:now,score:h.score};ring.push(h)}
-    }else{const k=`${h.market}|P|${h.label}|${h.barT}`;if(!meta[k]){meta[k]={t:now};ring.push(h)}}
+    }
   }
   hits=hits.filter(x=>now-x.t<24*3600e3).slice(0,80);ls.set("hits",JSON.stringify(hits));
   for(const k in meta)if(now-meta[k].t>2*86400e3)delete meta[k];ls.set("alarms",JSON.stringify(meta));
@@ -477,7 +484,7 @@ let engineMv=null;
 async function loadEngine(){ // GitHub 엔진(10분마다)이 저장한 결과: 앱이 꺼져 있던 동안의 특이 코인도 목록에 합침
   try{engineMv=await dget("movers.json")}catch(e){engineMv=null;return}
   const now=Date.now();let ch=false;const add=[];
-  if(engineMv.bar_min!==CS.BARMIN)return; // 기준 봉이 다른 예전 결과는 무시
+  if(engineMv.kind!=="strat")return; // 예전 점수표 결과는 무시
   for(const h of engineMv.hits||[]){
     if(!h||now-h.t>=HIT_KEEP)continue;
     const i=hits.findIndex(x=>hitKey(x)===hitKey(h));
@@ -519,13 +526,16 @@ function detail(g,fav){
     el("span",{},el("button",{class:"sm",onclick:e=>{e.stopPropagation();btOpen(g.market)}},"📊 분석")," ",
       el("button",{class:"sm",onclick:e=>{e.stopPropagation();addWatch(g.market)}},fav?"★ 즐겨찾기 중":"☆ 즐겨찾기 추가"))));
   for(const h of g.list){
-    const up=h.dir>0,why=h.kind==="score"?h.items.filter(i=>i.pts).map(i=>`${i.name} ${i.txt} → ${i.pts}/${i.max}점`):h.conds;
+    const up=h.dir>0,chase=h.r2h!=null&&Math.abs(h.r2h)>=8&&Math.sign(h.r2h)===h.dir;
+    const dl=h.daily!=null?h.daily:((engineMv&&engineMv.hits||[]).find(x=>x.market===h.market&&x.daily!=null)||{}).daily;
+    const need=STRAT?STRAT.long.short_daily_min:24;
     d.append(el("div",{style:"margin-top:8px"},
-      el("span",{class:"tag "+(hitSide(h)==="BUY"?"buy":"sell")},`${hitSide(h)==="BUY"?"매수":"매도"} 신호 · ${labelName(h)}${h.kind==="score"?` (점수표 ${h.score}점)`:""}`),
-      el("span",{class:"badge"},h.stage==="live"?"장중·잠정":"10분봉 확정"),
-      h.hot?el("span",{class:"badge hot"},`과열 주의 (40분 ${up?"+":"−"}4%↑)`):"",
+      el("span",{class:"tag "+(up?"buy":"sell")},`${labelName(h)} ${Math.round(h.score)}점 (기준 ${h.th??"-"})`),
+      el("span",{class:"badge"},h.stage==="live"?"진행 중 봉·잠정":"10분봉 확정"),
+      chase?el("span",{class:"badge hot"},`추격 주의 (2시간 ${h.r2h>0?"+":""}${h.r2h.toFixed(1)}%)`):"",
       el("span",{class:"k"},`${hhmm(h.t)}${h.src==="engine"?" · 서버 감지":""}`),
-      el("ul",{class:"why"},...why.map(x=>el("li",{},x)))));
+      el("ul",{class:"why"},...(h.conds||[]).map(c=>el("li",{},`${c.name} (${c.w}점)`)),
+        up?el("li",{class:"k"},dl==null?`단기 봇은 일봉 매수점수 ${need}↑ 코인만 삼 (이 코인 일봉 점수: 서버 계산 후 표시)`:`일봉 매수점수 ${dl} — ${dl>=need?"단기 봇 매수 대상":`${need} 미만이라 단기 봇은 사지 않음`}`):"")));
   }
   return d;
 }
@@ -570,7 +580,8 @@ function renderListings(){
 }
 
 function scanInit(){
-  if(ls.get("scan_ver")!=="10m"){ls.set("s_v2","");ls.set("s_v3","");ls.set("hits","[]");hits=[];ls.set("scan_ver","10m")} // 30분봉 시절 설정·기록 초기화
+  if(ls.get("scan_ver")!=="strat"){ls.set("hits","[]");hits=[];ls.set("scan_ver","strat")} // 예전 점수표 기록 초기화
+  loadStrat();
   const tog=(id,key)=>{$(id).checked=ls.get(key)!=="0";$(id).onchange=()=>{ls.set(key,$(id).checked?"1":"0");unlockAudio();if(key==="pnotify"&&$(id).checked)notifInit()}};
   tog("autoscan","auto");tog("sound","sound");tog("pnotify","pnotify");
   scanInit2();
@@ -578,7 +589,7 @@ function scanInit(){
     alarm("알림 테스트",ok?"휴대폰 알림창도 확인하세요.":(LN()?"휴대폰 알림이 꺼져 있습니다. 위 체크와 휴대폰 설정 > 앱 > 코인신호 > 알림을 확인하세요.":"이 환경에서는 휴대폰 알림을 쓸 수 없습니다 (설치한 앱에서 가능)."),"",1)};
   $("scanbtn").onclick=()=>{unlockAudio();scan()};
   $("toast").onclick=()=>{hideToast();showTab(2)};
-  $("s_save").onclick=()=>{const n=Math.max(5,Math.min(150,parseInt($("s_n").value)||30));ls.set("s_n",n);ls.set("s_v2",parseFloat($("s_v2").value.replace(/,/g,""))||3e7);ls.set("s_v3",parseFloat($("s_v3").value.replace(/,/g,""))||1e7);ls.set("s_th",parseFloat($("s_th").value)||80);scanInit2();msg("스캔 설정 저장됨");renderMovers()};
+  $("s_save").onclick=()=>{const n=Math.max(5,Math.min(150,parseInt($("s_n").value)||30));ls.set("s_n",n);scanInit2();msg("스캔 설정 저장됨");renderMovers()};
   $("s_clear").onclick=()=>{hits=[];ls.set("hits","[]");render();msg("특이 코인 기록을 지웠습니다")};
   notifInit();renderMovers();loadEngine();loadListings();scan();
   setInterval(()=>{if($("autoscan").checked&&document.visibilityState==="visible")scan()},60e3);
@@ -586,7 +597,7 @@ function scanInit(){
   setInterval(()=>{if(document.visibilityState==="visible"){loadEngine();refreshSignals(true);loadPaper()}},5*60e3);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&$("autoscan").checked&&Date.now()-lastScan>50e3)scan()});
 }
-function scanInit2(){$("s_n").value=cfgN();$("s_v2").value=cfgV2();$("s_v3").value=cfgV3();$("s_th").value=cfgTh()}
+function scanInit2(){$("s_n").value=cfgN()}
 
 // ---------- 업비트 평단 불러오기 (자산조회 API)
 const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");

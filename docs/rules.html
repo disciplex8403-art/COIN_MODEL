@@ -30,7 +30,8 @@ ul{margin:6px 0;padding-left:20px}li{margin:3px 0;font-size:14px}
 <h1>전략 설명</h1>
 <div class="k">코인 점수를 매기는 조건표와 모의투자 봇이 사고파는 규칙입니다.</div>
 
-<div class="jump"><a href="#strat">전략표</a><a href="#paper">모의투자 봇</a><a href="#sig">이전 신호표</a><a href="#judge">판정 방법</a><a href="#refs">근거 자료</a><a href="#orig">원래 12개 전략</a><a href="#score">10분봉 ① 점수표</a><a href="#zone">10분봉 ② 4구간</a><a href="#list">상장 예정</a><a href="#bt">규칙 검증 분석</a><a href="#paper">모의투자 봇</a></div>
+<div class="jump"><a href="#strat">전략표</a><a href="#paper">모의투자 봇</a></div>
+
 
 <h2 id="strat">전략표</h2>
 <div class="card">
@@ -38,7 +39,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:3px 0;font-size:14px}
 <ul style="margin:4px 0 8px">
 <li>점수는 <b>실제로 맞았던 정도</b>로 정했습니다 (업비트 코인 40개 약 3년치, 10분봉은 60일치).</li>
 <li>같은 조건이 며칠 동안 여러 번 켜져도 <b>한 번만</b> 셉니다.</li>
-<li>검증에서 <b>오히려 손해였던 조건은 뺐습니다</b> (아래 '뺀 조건').</li>
+<li>검증에서 <b>오히려 손해였던 조건은 뺐습니다</b>.</li>
 </ul>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
 <button id="xlsx_btn" style="font:inherit;font-weight:700;border:1px solid var(--ac);color:var(--ac);background:var(--card);border-radius:8px;padding:6px 12px">⬇ 엑셀로 받기</button>
@@ -46,13 +47,6 @@ ul{margin:6px 0;padding-left:20px}li{margin:3px 0;font-size:14px}
 <div id="strat_meta" class="k" style="margin-top:6px">불러오는 중…</div>
 </div>
 <div id="strat_box"></div>
-<h2>뺀 조건</h2>
-<div class="card k" id="drop_box">불러오는 중…</div>
-<h2>점수 계산 방식</h2>
-<div class="card"><p style="margin:0">예전에는 비슷한 신호끼리 묶어 가장 센 것만 크게 치는 방식이었고, 지금은 <b>켜진 조건 점수를 그냥 더합니다</b>(엑셀 점수표와 같은 방식). 같은 조건으로 비교해 보니 검증으로 정한 점수에서는 거의 같았고(+3.6% vs +3.7%), 엑셀 점수 그대로일 때는 더하는 쪽이 나았습니다(+0.9% vs +0.6%). 차이가 거의 없어 이해하기 쉬운 더하기로 바꿨습니다.</p>
-<div id="method_box"></div></div>
-<h2>예전 신호는 어디로 갔나</h2>
-<div class="card" id="oldmap_box"><span class="k">불러오는 중…</span></div>
 <script src="xlsx.js"></script>
 <script>
 (function(){
@@ -83,15 +77,15 @@ function render(S){
     box.insertAdjacentHTML("beforeend",h+"</table></div>");
   }
   const by={};for(const d of S.dropped||[])(by[d.table]=by[d.table]||[]).push(d.name);
-  document.getElementById("drop_box").innerHTML=Object.entries(by).map(([t,ns])=>`<div><b>${esc(t)}</b>: ${ns.map(esc).join(", ")}</div>`).join("")+
+  (document.getElementById("drop_box")||{}).innerHTML=Object.entries(by).map(([t,ns])=>`<div><b>${esc(t)}</b>: ${ns.map(esc).join(", ")}</div>`).join("")+
     `<div style="margin-top:6px">대부분 '많이 빠졌을 때 그냥 사기' 류(고점 대비 40%↓, 저점 재시험, 아랫꼬리 등)와 10분봉 추격 신호입니다. 검증에서 오히려 손해였습니다.</div>`+
     Object.entries(S.not_testable||{}).map(([k,v])=>`<div style="margin-top:4px">검증 못 함: ${esc(k)} (과거 호가 기록 없음)</div>`).join("");
   const M=S.method&&S.method.compare;
   if(M){const nm={"합산·경험배점":"더하기 (지금)","현재방식·경험배점":"묶어서 센 것만 (예전)","합산·엑셀배점":"더하기 · 엑셀 점수 그대로","현재방식·엑셀배점":"예전 방식 · 엑셀 점수 그대로"};
     let h=`<table><tr><th>방식</th><th>장기: 점수 상위 10% 코인의 14일 뒤 (다른 코인보다)</th></tr>`;
     for(const k of Object.keys(M.long))h+=`<tr><td>${esc(nm[k]||k)}</td><td class="num">${sg(M.long[k].avg_x)}</td></tr>`;
-    document.getElementById("method_box").innerHTML=h+"</table>"}
-  document.getElementById("oldmap_box").innerHTML="<table>"+(S.old_map||[]).map(x=>`<tr><td>${esc(x.old)}</td><td class="k">${esc(x.new)}</td></tr>`).join("")+"</table>";
+    (document.getElementById("method_box")||{}).innerHTML=h+"</table>"}
+  (document.getElementById("oldmap_box")||{}).innerHTML="<table>"+(S.old_map||[]).map(x=>`<tr><td>${esc(x.old)}</td><td class="k">${esc(x.new)}</td></tr>`).join("")+"</table>";
 }
 function sheets(S){
   const out=TABS(S).map(tb=>({name:tb.t,widths:[26,52,7,22,14,14],rows:[["조건","무슨 뜻","점수",...tb.cols.map(c=>c[0])]].concat(S.conds.filter(c=>c.table===tb.t).map(c=>
@@ -117,207 +111,6 @@ document.getElementById("xlsx_btn").onclick=download;
 load().then(S=>{if(!S){document.getElementById("strat_meta").textContent="전략표를 불러오지 못했습니다 (인터넷 연결 확인).";return}SJ=S;render(S)});
 })();
 </script>
-<details style="margin-top:14px"><summary style="font-weight:700;color:var(--mut)">이전 신호표 (2026-12-10 개편 전, 참고)</summary>
-<!-- SIGNALS:BEGIN (python -m engine.catalog_doc 로 생성) -->
-<h2 id="sig">매수·매도 신호표</h2>
-<div class="card"><p class="k" style="margin:0 0 6px">원래 12개 전략과 10분봉 특이 코인 조건에서 겹치는 것을 하나로 합쳤습니다. 각 신호는 <b>매수 또는 매도 한쪽</b>으로만 쓰이고, 비슷한 신호는 같은 그룹으로 묶여 점수를 두 번 세지 않습니다.</p><p class="k" style="margin:0">기본 점수 = 근거 등급(논문·자료) + 실측 적중률(기준선 대비 초과분) + 중요도. 실측: 2023-12~2026-12 · 주요 8개 코인 · 일봉 · 7일 뒤 기준 (같은 기간 아무 날 상승 확률 44.2%).</p></div>
-<h2>매수 신호 <span class='k'>기본 점수 높은 순</span></h2><div class='card' style='overflow-x:auto'><table><tr><th>신호 (조건)</th><th>기간</th><th>근거</th><th>실측 7일 적중</th><th>점수</th></tr>
-<tr><td><b>거래량 동반 고점 돌파</b><div class='k'>20일 최고가를 평소 거래량의 1.5배 이상으로 뚫고 마감</div></td><td>일봉<div class='k'>추세</div></td><td><span title='고점 돌파(TRB)는 비트코인에서 가장 일관되게 유효한 규칙'>★★★★★</span><div class='k'>고점 돌파(TRB)는 비트코인에서 가장 일관되게 유효한 규칙</div></td><td class='num'>54% <span class='k'>(기준선 대비 +10.0%p · 323건)</span></td><td class='num'><b>84</b></td></tr>
-<tr><td><b>추세 재진입 (ATR)</b><div class='k'>저점 대비 ATR 3배 이상 반등해 추적선 위로 마감</div></td><td>일봉<div class='k'>추세</div></td><td><span title='시계열 모멘텀(추세 추종) 근거 강함'>★★★★☆</span><div class='k'>시계열 모멘텀(추세 추종) 근거 강함</div></td><td class='num'>53% <span class='k'>(기준선 대비 +8.6%p · 144건)</span></td><td class='num'><b>71</b></td></tr>
-<tr><td><b>50일선 회복</b><div class='k'>종가가 50일 이동평균 위로 올라감</div></td><td>일봉<div class='k'>추세</div></td><td><span title='이동평균 규칙은 암호화폐에서 예측력 확인, 매수 신호가 더 유효'>★★★★☆</span><div class='k'>이동평균 규칙은 암호화폐에서 예측력 확인, 매수 신호가 더 유효</div></td><td class='num'>47% <span class='k'>(기준선 대비 +3.0%p · 250건)</span></td><td class='num'><b>60</b></td></tr>
-<tr><td><b>골든크로스 (20일&gt;100일)</b><div class='k'>20일선이 100일선을 위로 교차</div></td><td>일봉<div class='k'>추세</div></td><td><span title='이동평균 교차 규칙 근거 있음'>★★★★☆</span><div class='k'>이동평균 교차 규칙 근거 있음</div></td><td class='num'>43% <span class='k'>(기준선 대비 -1.6%p · 47건)</span></td><td class='num'><b>59</b></td></tr>
-<tr><td><b>횡보 후 급등 돌파 (10분)</b><div class='k'>조용하던 코인이 48봉 최고가를 장대양봉·거래량 3배로 돌파</div></td><td>10분봉<div class='k'>추세</div></td><td><span title='고빈도 돌파 규칙 근거 있음, 단 단기라 잡음 큼'>★★★☆☆</span><div class='k'>고빈도 돌파 규칙 근거 있음, 단 단기라 잡음 큼</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>56</b></td></tr>
-<tr><td><b>투매 후 매도세 소진 (10분)</b><div class='k'>12봉 −8% 하락 뒤 거래량 폭발 봉 다음 봉에서 거래량 45% 이하로 급감, 저점 방어</div></td><td>10분봉<div class='k'>역추세</div></td><td><span title='위와 같은 원리의 단기판'>★★★☆☆</span><div class='k'>위와 같은 원리의 단기판</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>52</b></td></tr>
-<tr><td><b>장기 추세선(150일) 회복</b><div class='k'>종가가 150일 지수이동평균 위로 올라감</div></td><td>일봉<div class='k'>추세</div></td><td><span title='단, 장기선 상향 돌파의 상당수는 한 달 안에 되돌아감'>★★★★☆</span><div class='k'>단, 장기선 상향 돌파의 상당수는 한 달 안에 되돌아감</div></td><td class='num'>40% <span class='k'>(기준선 대비 -3.7%p · 131건)</span></td><td class='num'><b>50</b></td></tr>
-<tr><td><b>투매 후 매도세 소진</b><div class='k'>하락 중 거래량 폭발(또는 대량 청산) 뒤 거래량이 크게 줄고 아랫꼬리</div></td><td>일봉<div class='k'>역추세</div></td><td><span title='거래량을 동반한 단기 반전 근거 있음'>★★★☆☆</span><div class='k'>거래량을 동반한 단기 반전 근거 있음</div></td><td class='num'>39% <span class='k'>(기준선 대비 -5.1%p · 233건)</span></td><td class='num'><b>45</b></td></tr>
-<tr><td><b>지지선 반등 (아랫꼬리)</b><div class='k'>주봉·월봉 저점이나 30일 박스 하단에서 아랫꼬리를 남기고 지지선 위 마감</div></td><td>일봉<div class='k'>역추세</div></td><td><span title='캔들 꼬리 단독의 예측력은 약함'>★★☆☆☆</span><div class='k'>캔들 꼬리 단독의 예측력은 약함</div></td><td class='num'>42% <span class='k'>(기준선 대비 -2.3%p · 1,420건)</span></td><td class='num'><b>44</b></td></tr>
-<tr><td><b>단기 급등 가속 (10분)</b><div class='k'>10분봉 급등·급락 점수표 80점↑ (상승 쪽)</div></td><td>10분봉<div class='k'>추세</div></td><td><span title='단기 거래량 급증 뒤에는 되돌림도 잦음'>★★☆☆☆</span><div class='k'>단기 거래량 급증 뒤에는 되돌림도 잦음</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>40</b></td></tr>
-<tr><td><b>과매도 진입 (RSI 30 하회)</b><div class='k'>RSI가 30 아래로 내려감 (미보유일 때만, 관찰용)</div></td><td>일봉<div class='k'>역추세</div></td><td><span title='하락장에서는 &#x27;떨어지는 칼날&#x27;이 되기 쉬움'>★☆☆☆☆</span><div class='k'>하락장에서는 &#x27;떨어지는 칼날&#x27;이 되기 쉬움</div></td><td class='num'>44% <span class='k'>(기준선 대비 -0.5%p · 158건)</span></td><td class='num'><b>37</b></td></tr>
-<tr><td><b>과매도 탈출 (RSI 30 회복)</b><div class='k'>RSI가 30 아래에 있다가 다시 30 위로 올라옴</div></td><td>일봉<div class='k'>역추세</div></td><td><span title='RSI 과매수·과매도 규칙은 대규모 검증에서 우위가 없었음'>★★☆☆☆</span><div class='k'>RSI 과매수·과매도 규칙은 대규모 검증에서 우위가 없었음</div></td><td class='num'>39% <span class='k'>(기준선 대비 -5.2%p · 154건)</span></td><td class='num'><b>34</b></td></tr>
-<tr><td><b>숏 과밀 역발상</b><div class='k'>펀딩비가 며칠 연속 음수(숏 쏠림) + 아랫꼬리 또는 미결제약정 증가</div></td><td>일봉<div class='k'>역추세</div></td><td><span title='숏 쏠림 뒤 반등 사례는 많지만 단기 검증은 일관되지 않음'>★★☆☆☆</span><div class='k'>숏 쏠림 뒤 반등 사례는 많지만 단기 검증은 일관되지 않음</div></td><td class='num'>0% <span class='k'>(기준선 대비 -44.2%p · 15건)</span></td><td class='num'><b>25</b></td></tr>
-</table></div>
-<h2>매도 신호 <span class='k'>기본 점수 높은 순</span></h2><div class='card' style='overflow-x:auto'><table><tr><th>신호 (조건)</th><th>기간</th><th>근거</th><th>실측 7일 적중</th><th>점수</th></tr>
-<tr><td><b>내 손절선 도달</b><div class='k'>입력한 매수가 대비 손절 기준(기본 −5%) 도달</div></td><td>내 매수가<div class='k'>추세</div></td><td><span title='손실 제한 원칙'>★★★★★</span><div class='k'>손실 제한 원칙</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>88</b></td></tr>
-<tr><td><b>장기 추세선(150일) 이탈</b><div class='k'>종가가 150일 지수이동평균 아래로 내려감</div></td><td>일봉<div class='k'>추세</div></td><td><span title='장기 추세 이탈은 큰 하락 구간을 피하는 데 유효'>★★★★☆</span><div class='k'>장기 추세 이탈은 큰 하락 구간을 피하는 데 유효</div></td><td class='num'>65% <span class='k'>(기준선 대비 +8.9%p · 139건)</span></td><td class='num'><b>75</b></td></tr>
-<tr><td><b>데드크로스 (20일&lt;100일)</b><div class='k'>20일선이 100일선을 아래로 교차</div></td><td>일봉<div class='k'>추세</div></td><td><span title='이동평균 교차 규칙 근거'>★★★★☆</span><div class='k'>이동평균 교차 규칙 근거</div></td><td class='num'>62% <span class='k'>(기준선 대비 +6.0%p · 55건)</span></td><td class='num'><b>70</b></td></tr>
-<tr><td><b>내 목표 수익 도달</b><div class='k'>입력한 매수가 대비 익절 기준 도달</div></td><td>내 매수가<div class='k'>역추세</div></td><td><span title='수익 실현 원칙'>★★★★☆</span><div class='k'>수익 실현 원칙</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>68</b></td></tr>
-<tr><td><b>지지선·직전 저점 이탈</b><div class='k'>주봉·월봉 저점, 박스 하단, 직전 저점 아래로 종가 마감</div></td><td>일봉<div class='k'>추세</div></td><td><span title='돌파 규칙의 반대 방향, 손실 제한 효과'>★★★★☆</span><div class='k'>돌파 규칙의 반대 방향, 손실 제한 효과</div></td><td class='num'>58% <span class='k'>(기준선 대비 +1.7%p · 1,213건)</span></td><td class='num'><b>65</b></td></tr>
-<tr><td><b>추적 손절선 이탈 (ATR)</b><div class='k'>최고점 대비 ATR 3배 넘게 밀려 마감</div></td><td>일봉<div class='k'>추세</div></td><td><span title='추세 추종의 기본 청산 규칙'>★★★★☆</span><div class='k'>추세 추종의 기본 청산 규칙</div></td><td class='num'>57% <span class='k'>(기준선 대비 +0.8%p · 152건)</span></td><td class='num'><b>59</b></td></tr>
-<tr><td><b>거래량 동반 저점 붕괴 (10분)</b><div class='k'>48봉 최저가를 장대음봉·거래량 3배로 이탈</div></td><td>10분봉<div class='k'>추세</div></td><td><span title='단기 하락 돌파'>★★★☆☆</span><div class='k'>단기 하락 돌파</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>56</b></td></tr>
-<tr><td><b>단기 과열 고점 (10분)</b><div class='k'>12봉 +8% 상승 뒤 거래량 3.5배 + 긴 윗꼬리 또는 RSI 78↑</div></td><td>10분봉<div class='k'>역추세</div></td><td><span title='위와 같은 원리의 단기판'>★★★☆☆</span><div class='k'>위와 같은 원리의 단기판</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>56</b></td></tr>
-<tr><td><b>롱 과열 (펀딩비)</b><div class='k'>펀딩비가 과열 기준 이상이거나 며칠 연속 양수 + 미결제약정 증가</div></td><td>일봉<div class='k'>역추세</div></td><td><span title='롱 쏠림·레버리지 과열 뒤 되돌림 사례 다수'>★★★☆☆</span><div class='k'>롱 쏠림·레버리지 과열 뒤 되돌림 사례 다수</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>56</b></td></tr>
-<tr><td><b>50일선 이탈</b><div class='k'>종가가 50일 이동평균 아래로 내려감</div></td><td>일봉<div class='k'>추세</div></td><td><span title='이동평균 규칙 근거'>★★★★☆</span><div class='k'>이동평균 규칙 근거</div></td><td class='num'>56% <span class='k'>(기준선 대비 +0.2%p · 257건)</span></td><td class='num'><b>54</b></td></tr>
-<tr><td><b>20일선 이탈</b><div class='k'>보유 중 종가가 20일선 아래로 내려감</div></td><td>일봉<div class='k'>추세</div></td><td><span title='단기 추세 이탈'>★★★☆☆</span><div class='k'>단기 추세 이탈</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>52</b></td></tr>
-<tr><td><b>저항선 돌파 실패 (윗꼬리)</b><div class='k'>위쪽 저항(주봉·월봉 고점, 박스 상단)에 닿았다가 못 넘고 마감</div></td><td>일봉<div class='k'>역추세</div></td><td><span title='캔들 꼬리 단독 근거 약함'>★★☆☆☆</span><div class='k'>캔들 꼬리 단독 근거 약함</div></td><td class='num'>57% <span class='k'>(기준선 대비 +1.0%p · 2,461건)</span></td><td class='num'><b>51</b></td></tr>
-<tr><td><b>급등 후 매수세 소진</b><div class='k'>상승 중 거래량 폭발 뒤 거래량이 크게 줄고 윗꼬리</div></td><td>일봉<div class='k'>역추세</div></td><td><span title='비정상적 거래량 급증 뒤 수익률이 낮아지는 경향(암호화폐)'>★★★☆☆</span><div class='k'>비정상적 거래량 급증 뒤 수익률이 낮아지는 경향(암호화폐)</div></td><td class='num'>52% <span class='k'>(기준선 대비 -3.3%p · 242건)</span></td><td class='num'><b>49</b></td></tr>
-<tr><td><b>단기 급락 가속 (10분)</b><div class='k'>10분봉 급등·급락 점수표 80점↑ (하락 쪽)</div></td><td>10분봉<div class='k'>추세</div></td><td><span title='단기 급락 뒤 되돌림도 잦음'>★★☆☆☆</span><div class='k'>단기 급락 뒤 되돌림도 잦음</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>40</b></td></tr>
-<tr><td><b>반등 목표 도달 (RSI 50)</b><div class='k'>과매도 반등으로 산 뒤 RSI가 50에 도달 (보유 중일 때만)</div></td><td>일봉<div class='k'>역추세</div></td><td><span title='평균회귀 익절'>★★☆☆☆</span><div class='k'>평균회귀 익절</div></td><td class='num'><span class='k'>없음</span></td><td class='num'><b>40</b></td></tr>
-<tr><td><b>돌파 실패 (돌파선 재이탈)</b><div class='k'>최근 거래량 동반 돌파 뒤 다시 돌파선 아래로 마감</div></td><td>일봉<div class='k'>추세</div></td><td><span title='가짜 돌파는 빠른 되돌림으로 이어지는 경우가 많음'>★★★☆☆</span><div class='k'>가짜 돌파는 빠른 되돌림으로 이어지는 경우가 많음</div></td><td class='num'>46% <span class='k'>(기준선 대비 -10.3%p · 165건)</span></td><td class='num'><b>35</b></td></tr>
-</table></div>
-<h2 id="judge">매수점수·매도점수 판정 방법</h2>
-<div class="card"><ul>
-<li><b>기간별 가중치</b>: 일봉 마감 확정 ×1 · 일봉 장중(미확정) ×0.7 · 10분봉 확정 ×0.6 · 10분봉 진행 중 ×0.45. 오래 확정된 신호일수록 믿을 만하다고 봅니다.</li>
-<li><b>최근성</b>: 일봉 신호는 오늘 ×1 · 1일 전 ×0.75 · 2일 전 ×0.5 · 3일 전부터 0. 10분봉 신호는 90분마다 절반으로 줄어듭니다.</li>
-<li><b>추세 국면</b>: 종가가 150일 지수이동평균 위이고 20일선 &gt; 100일선이면 <b>상승</b>, 둘 다 반대면 <b>하락</b>, 그 외 횡보.
- 상승장: 추세 매수 ×1.15 · 역추세 매수 ×1.05 · 추세 매도 ×0.9 · 역추세 매도 ×0.8.
- 하락장은 반대(역추세 매수 ×0.75). 추세를 거스르는 신호는 실측에서도 약했습니다.</li>
-<li><b>겹침 제거</b>: 같은 그룹(예: '지지선·직전 저점 이탈'과 '돌파 실패')은 가장 높은 점수 + 나머지의 25%만 더합니다.</li>
-<li><b>합산</b>: 그룹끼리는 100 × (1 − Π(1 − 그룹점수/100)). 근거가 여러 개 겹칠수록 오르지만 100을 넘지 않습니다.</li>
-<li><b>판정</b>: 둘 다 30점 미만이면 <b>신호 약함</b>, 차이가 20점 이상이면 <b>매수 우위 / 매도 우위</b>, 그 사이는 <b>혼조(관망)</b>.
- 일봉과 10분봉이 서로 반대를 가리키면 <b>기간 충돌</b>로 따로 표시합니다 (예: 일봉은 매수, 단기는 매도 → 단기 조정 가능성).</li>
-</ul></div>
-<h2 id="refs">근거 자료</h2>
-<div class="card"><ul>
-<li><b>Gerritsen 외 (2020), Finance Research Letters</b> — 비트코인 2010~2019: 고점 돌파(trading range breakout) 규칙이 가장 유효, 추세가 강한 장에서 특히</li>
-<li><b>Corbet 외 (2019), Finance Research Letters</b> — 이동평균·돌파 규칙 유효, 매수 신호가 매도 신호보다 수익이 큼</li>
-<li><b>Hudson &amp; Urquhart (2021), Annals of Operations Research</b> — 약 1만 5천 개 기술적 규칙: 암호화폐에서 유의한 예측력, 하락 구간 방어</li>
-<li><b>Liu &amp; Tsyvinski (2021), Review of Financial Studies</b> — 암호화폐에는 강한 시계열 모멘텀(추세 지속)이 있음</li>
-<li><b>Han·Kang·Ryu (2024), 시계열·횡단면 모멘텀 연구</b> — 현실적 비용을 넣어도 시계열 모멘텀 근거는 강하고 횡단면은 약함</li>
-<li><b>EdgeTools (2025), RSI 대규모 검증</b> — RSI 과매수·과매도 규칙은 다중검정 보정 후 통계적 우위 없음</li>
-<li><b>Jamaloodeen 외 (2018), 캔들 패턴 연구</b> — 망치형·유성형은 종가 기준으로는 예측력이 낮음</li>
-<li><b>Garfinkel 외, 암호화폐 비정상 거래량 연구</b> — 비정상적으로 거래량이 큰 코인은 이후 수익률이 낮은 경향</li>
-<li><b>CoinPaprika (2026), 비트코인 200일선 검증</b> — 200일선 상향 돌파 36번 중 25번은 30일 안에 다시 아래로</li>
-<li><b>Kraken·CryptoQuant 자료</b> — 극단적 펀딩비(롱·숏 쏠림)는 되돌림에 앞선 경우가 많지만 시점은 불확실</li>
-<li><b>이 앱의 실측</b> — 2023-12~2026-12 · 주요 8개 코인 · 일봉 · 7일 뒤 기준 (같은 기간 아무 날 상승 확률 44.2%). 3년 중 하락 구간이 길어 매도 신호는 우연히 맞을 확률이 높았으므로 기준선 대비로 평가했습니다.</li>
-</ul></div>
-<!-- SIGNALS:END -->
-</details>
-
-<h2 id="orig">원래 12개 전략 (세부 조건)</h2>
-<details class="card"><summary>엑셀 '매매 전략 요약' 원본 조건 펼치기 — 위 신호표의 각 신호가 어디서 왔는지</summary>
-
-<h2>공통 기준</h2>
-<div class="card"><ul>
-<li><b>일봉 마감 = 매일 09:00 KST</b> (업비트 일봉 경계). 주봉은 월요일 09:00, 월봉은 1일 09:00 시작.</li>
-<li><b>마감 확정</b>: 마감된 일봉으로 판단. <b>장중·미확정</b>: 오늘 진행 중인 봉에 현재가를 반영해 판단(마감 때 달라질 수 있음). 규칙 1은 현재가 기준.</li>
-<li><b>매수가 입력 = 보유 중</b>: 규칙 1·2의 매도가 켜지고 규칙 11은 꺼짐. 입력 안 하면 미보유로 보고 나머지 매도 신호는 '보유자 기준'으로 표시.</li>
-<li>손절 −5% / 익절 +10% 기본. 비트코인은 모으는 코인이라 손절 기본 꺼짐.</li>
-<li>'평균 거래량' = 직전 20일 평균. '꼬리를 남겼다' = 꼬리 길이가 봉 전체 길이의 40% 이상. '직전 저점' = 좌우 2봉보다 낮은 가장 최근 저점.</li>
-<li>코인별 전략 상태는 <b>최근 3일 안에 실제 발생한 이벤트</b>만 표시합니다.</li>
-</ul></div>
-
-<h2>전략 목록 (표의 우선순위 순)</h2>
-
-<div class="card"><b class="n">1. 지정가격 도달</b>
-<div><span class="tag sell">매도</span></div>
-<div class="row">현재가가 입력한 매수가 대비 <b>−5%(손절)</b> 또는 <b>+10%(익절)</b>에 도달.</div></div>
-
-<div class="card"><b class="n">2. 평균회귀 (RSI)</b>
-<div><span class="tag buy">매수</span></div>
-<div class="row">RSI(14)가 전일 30 미만 → 오늘 30 이상으로 복귀.</div>
-<div><span class="tag sell">매도</span><span class="k">보유 중일 때</span></div>
-<div class="row">아래 중 하나: RSI가 50 이상으로 상승 / 종가가 20일선 아래로 이탈 / 종가가 직전 저점 아래로 이탈.</div></div>
-
-<div class="card"><b class="n">3. 지지·저항 + 아랫·윗꼬리</b>
-<div><span class="tag buy">매수</span></div>
-<div class="row">주봉(좌우 2개)·월봉(좌우 1개) 피벗 고저점 또는 직전 30일 박스 상·하단을 지지선으로 보고, 저가가 지지선 ±0.5 ATR 구간에 닿으며 아랫꼬리 비율 ≥ 40%, 종가가 지지선 위.</div>
-<div><span class="tag sell">매도</span></div>
-<div class="row">손절: 지지선 아래로 0.25 ATR 넘게 종가 마감. 익절: 위쪽 저항선(피벗 고점·박스 상단)의 0.25 ATR 이내까지 갔지만 종가가 못 넘음.</div></div>
-
-<div class="card"><b class="n">4. 거래량 확인① (돌파)</b>
-<div><span class="tag buy">매수</span></div>
-<div class="row">종가가 직전 20일 최고가를 넘고, 거래량이 평균의 <b>1.5배 이상</b>.</div>
-<div><span class="tag sell">매도</span></div>
-<div class="row">그런 돌파가 있었던 뒤 10일 안에 종가가 돌파선 아래로 마감.</div></div>
-
-<div class="card"><b class="n">5. 거래량 확인② (투매/과열 종료)</b>
-<div><span class="tag buy">매수</span></div>
-<div class="row">5일 안에 하락봉(20일선 아래)에서 거래량이 평균의 2배 이상 폭발한 뒤, 오늘 거래량이 폭발일의 60% 미만으로 줄고 아랫꼬리 ≥ 40%.</div>
-<div><span class="tag sell">매도</span></div>
-<div class="row">상승봉에서 같은 방식으로 폭발 후 거래량 감소 + 윗꼬리 ≥ 40%.</div></div>
-
-<div class="card"><b class="n">6. 파생 지표 (펀딩비·청산)</b>
-<div><span class="tag buy">매수</span></div>
-<div class="row">숏 과밀(일평균 펀딩비 3일 연속 음수) + 아랫꼬리, 또는 대량 청산(미결제약정 하루 −5% 이하 + 거래량 2배) 뒤 3일 안에 거래량 감소.</div>
-<div><span class="tag sell">매도</span></div>
-<div class="row">종가가 직전 저점 아래로 이탈, 또는 롱 과열(일평균 8시간 펀딩비 ≥ 0.03%).</div>
-<div class="k">선물 시장이 없는 코인은 이 규칙이 적용되지 않습니다. (OKX → Bybit → Binance 순으로 데이터 시도)</div></div>
-
-<div class="card"><b class="n">7. ATR 추적매매</b>
-<div class="k">표의 문구가 앞뒤가 맞지 않아 슈퍼트렌드식으로 해석했습니다.</div>
-<div><span class="tag buy">매수</span></div>
-<div class="row">관망 중 최저 종가 + 2.5×ATR(14) 위로 종가 마감.</div>
-<div><span class="tag sell">매도</span></div>
-<div class="row">보유 중 최고 종가 − 2.5×ATR 아래로 종가 마감.</div></div>
-
-<div class="card"><b class="n">8. 50일선</b>
-<div><span class="tag buy">매수</span></div><div class="row">종가가 50일 단순이동평균을 아래에서 위로 돌파.</div>
-<div><span class="tag sell">매도</span></div><div class="row">종가가 50일선 아래로 이탈.</div></div>
-
-<div class="card"><b class="n">9. 150일 지수이동평균</b>
-<div><span class="tag buy">매수</span></div><div class="row">종가가 150일 EMA를 위로 돌파.</div>
-<div><span class="tag sell">매도</span></div><div class="row">종가가 150일 EMA 아래로 이탈.</div></div>
-
-<div class="card"><b class="n">10. 20/100일선 교차</b>
-<div><span class="tag buy">매수</span></div><div class="row">20일선이 100일선을 위로 돌파 (골든크로스).</div>
-<div><span class="tag sell">매도</span></div><div class="row">20일선이 100일선 아래로 하락 (데드크로스).</div></div>
-
-<div class="card"><b class="n">11. RSI 과매도 역추세</b>
-<div><span class="tag buy">매수</span><span class="k">미보유일 때</span></div>
-<div class="row">RSI(14)가 전일 30 초과 → 오늘 30 이하로 하락. 매도 조건 없음(손절 −5%로 관리).</div></div>
-
-<div class="card"><b class="n">12. 펀딩비 장기 추세</b>
-<div><span class="tag buy">매수</span></div><div class="row">일평균 펀딩비가 <b>45일 연속 음수</b> + 미결제약정이 최근 7일간 3% 이상 증가.</div>
-<div><span class="tag sell">매도</span></div><div class="row">45일 연속 양수 + 미결제약정 7일간 3% 이상 증가.</div>
-<div class="k">조건이 매우 엄격해 거의 발생하지 않습니다.</div></div>
-
-</details>
-
-<h2 id="list">상장 예정 알림</h2>
-<div class="card"><ul>
-<li>업비트 <b>거래 공지</b> 중 '신규 거래지원·디지털 자산 추가' 공지를 읽어 <b>거래지원 개시 시점</b>을 뽑습니다.</li>
-<li>개시 시점이 <b>지금부터 7일 이내</b>인 코인만 D-day와 함께 보여 줍니다. 새 공지가 처음 잡히면 한 번 알람.</li>
-<li>공지 문구에서 시간을 못 찾으면 '공지 본문 확인 필요'로 표시합니다. 30분마다 다시 확인.</li>
-</ul></div>
-
-<h2 id="score">10분봉 감지 조건 ① 급등·급락 점수표 (80점 이상) <span class="k">→ 신호: 단기 급등 가속 / 단기 급락 가속</span></h2>
-<div class="card">
-<div class="row"><b>한 줄 요약</b>: <b>10분봉</b> 기준으로 거래량이 평소보다 확 늘면서 10분·5분 가격이 한쪽으로 빠르게 움직이면 점수가 높아집니다. 100점 만점에 <b>80점 이상</b>이면 알람 + 특이 코인 등록.</div>
-<div class="k">엑셀은 30분봉 기준이라, 10분봉에 맞게 가격 기준을 약 절반으로 낮췄습니다. 봉 개수(직전 20봉·48봉)는 그대로입니다.</div>
-<table><tr><th>항목 (배점)</th><th>쉽게 말하면</th><th>점수</th></tr>
-<tr><td>거래량 배율 (25)</td><td>이번 10분 거래량이 직전 20개 봉 평균의 몇 배인지</td><td>5배↑ 25 · 3배↑ 20 · 2배↑ 10</td></tr>
-<tr><td>거래량 Z-score (15)</td><td>직전 48봉(8시간) 거래량 분포에서 얼마나 튀는지 (로그 기준)</td><td>3↑ 15 · 2↑ 10 · 1.5↑ 5</td></tr>
-<tr><td>10분 변동률 (25)</td><td>10분 전 가격 대비 등락</td><td>±2%↑ 25 · 1.5%↑ 20 · 1%↑ 15 · 0.5%↑ 5</td></tr>
-<tr><td>5분 변동률 (15)</td><td>최근 5분도 같은 방향인지</td><td>±0.75%↑ 15 · 0.5%↑ 10 · 0.25%↑ 5</td></tr>
-<tr><td>가격 가속도 (10)</td><td>이번 10분 등락 − 직전 10분 등락 (빨라지는지)</td><td>1%p 이상이면 10점, 비례</td></tr>
-<tr><td>거래대금 (10)</td><td>이번 10분 거래대금이 최소 기준(기본 3천만 원) 이상</td><td>충족 10</td></tr></table>
-<ul>
-<li><b>장중·잠정</b>: 10분봉 시작 3분 뒤부터 매분 계산. 진행 중인 봉은 '평균 × 경과시간/10'과 비교해 공정하게 봅니다.</li>
-<li><b>10분봉 확정</b>: 봉이 끝나면 완성된 봉으로 다시 계산.</li>
-<li>급등·급락은 같은 표로 방향만 바꿔 계산하고, 점수가 높은 쪽으로 표시합니다.</li>
-<li>직전 4봉(40분)에 이미 ±4% 넘게 움직였으면 <span class="tag" style="color:#d98a00;border:1px solid #d98a00">과열 주의</span> 표시.</li>
-<li>같은 코인·같은 방향은 10분에 한 번만 알람 (점수가 10점 이상 더 오르면 다시 알람).</li>
-<li>참고: 65~79점은 관심 후보, 80점↑은 강한 급변 후보. <b>자동 매매 신호가 아닙니다.</b></li>
-</ul></div>
-
-<h2 id="zone">10분봉 감지 조건 ② 4구간 <span class="k">→ 신호: 횡보 후 급등 돌파 · 단기 과열 고점 · 거래량 동반 저점 붕괴 · 투매 후 매도세 소진(10분)</span></h2>
-<div class="card">
-<div class="row"><b>한 줄 요약</b>: <b>10분봉이 마감된 뒤</b> 아래 4가지 중 하나에 모든 조건이 맞으면 알람 + 특이 코인 등록.</div>
-<div class="k">엑셀(30분봉)의 봉 개수와 수치를 그대로 10분봉에 적용해, 기간은 1/3로 짧아졌습니다: 48봉 = <b>8시간</b>, 12봉 = <b>2시간</b>, 변동성 비교 144봉 = 24시간.</div>
-<div style="margin-top:8px"><span class="tag up">급등 초입</span><span class="k">SURGE_START</span></div>
-<div class="row">조용하던 코인(변동폭이 최근 144봉 중 하위 25%로 좁아짐)이 <b>48봉(8시간) 최고가를 장대양봉으로 돌파</b>. 거래량 평균 3배↑, 몸통이 봉 길이의 65%↑, 12봉(2시간) 상승률은 아직 15% 미만.</div>
-<div><span class="tag dn">단기 고점</span><span class="k">SHORT_TOP</span></div>
-<div class="row">12봉(2시간)에 이미 <b>+8%↑</b> 오른 뒤 거래량 3.5배↑로 터지면서 <b>윗꼬리가 길거나(55%↑) RSI 78↑</b> — 과열·매도 물량 신호.</div>
-<div><span class="tag dn">급락 초입</span><span class="k">CRASH_START</span></div>
-<div class="row"><b>48봉(8시간) 최저가를 장대음봉으로 이탈</b>. 거래량 평균 3배↑, 몸통 65%↑.</div>
-<div><span class="tag up">투매 마무리</span><span class="k">PANIC_BOTTOM</span></div>
-<div class="row">12봉(2시간) <b>−8%↓</b> 빠진 뒤 직전 봉에서 거래량 3.5배↑로 투매가 나오고, 이번 봉은 거래량이 그 45% 이하로 급감 + 저가가 안 깨짐 + 양봉이거나 아랫꼬리 45%↑ — 매도세가 잦아드는 신호.</div>
-<div class="k">잡코인 걸러내기: 직전 48봉 평균 10분 거래대금이 하한(기본 1천만 원) 미만이면 판별하지 않습니다.</div>
-</div>
-
-<h2 id="bt">규칙 검증 분석 (📊 분석)</h2>
-<div class="card"><ul>
-<li>특이 코인 탭의 <b>📊 분석</b>에서 코인과 기간을 고르면, 그 기간의 <b>매일 마감 일봉마다 12개 규칙을 엔진과 똑같이 다시 평가</b>합니다(규칙 1 지정가격은 제외).</li>
-<li>신호가 난 날 종가를 기준으로 1·3·7·14일 뒤 가격을 봅니다. <b>7일 뒤 신호 방향으로 움직였으면 적중</b> (매수는 상승, 매도는 하락).</li>
-<li>규칙·방향별로 <b>7일 적중률이 높은 순</b>으로 보여 줍니다. 3건 미만은 흐리게 표시(우연일 수 있음).</li>
-<li>분석 기간은 최대 <b>5년</b>입니다 (신규 상장 코인은 상장 60일 이후부터).</li>
-<li>같은 신호가 며칠 연속 나도 실제 알림처럼 한 번만 셉니다. 계산은 GitHub에서 1~2분 걸리고, 결과는 7일간 '최근 분석'에서 다시 볼 수 있습니다.</li>
-<li><b>앞으로 예측</b>: 최근 마감 종가 기준 1·3·7일 뒤 <b>상승 확률</b>과 <b>가격 범위</b>(중앙값, 50%·80% 범위)를 보여 줍니다.
- 기본은 최근 1년 동안 같은 기간(1·3·7일)의 실제 가격 움직임 분포이고, 최근 3일 안에 신호가 났다면 그 규칙이 분석 기간에 신호 뒤 보인 움직임을
- 표본 수만큼 섞습니다(표본 n건이면 n/(n+5) 비중). 그래프 오른쪽 파란 띠가 80%·50% 범위, 점선이 중앙값입니다. 분석 종료일이 최근 마감일일 때만 그래프에 이어서 그립니다.</li>
-<li>예측은 '확률 범위'일 뿐 가격을 맞히는 것이 아닙니다. 과거 성과가 앞으로도 같다는 보장은 없습니다.</li>
-</ul></div>
-
 <h2 id="paper">모의투자 봇 (💰 모의투자)</h2>
 <div class="card"><ul>
 <li><b>사이버머니</b>로만 사고팝니다. GitHub 엔진이 <b>10분마다</b> 판단하고, 그 사이 <b>5분 시점</b>에 보유 코인의 손절·추적 손절만 다시 확인합니다. 수수료 0.05%·미끄러짐 0.1% 반영.</li>
@@ -335,21 +128,13 @@ load().then(S=>{if(!S){document.getElementById("strat_meta").textContent="전략
 </ul></div>
 <div class="card"><b class="n">모드 2. 단기매매 (10분봉)</b>
 <ul>
-<li><b>후보</b>: 보유 + <b>거래대금 상위 30</b> + 즐겨찾기 + 최근 60분 특이 코인.</li>
+<li><b>후보</b>: 보유 + <b>거래대금 상위 30</b> + 즐겨찾기 + <b>오늘 등락 폭 상위 15</b>(24시간 거래대금 10억↑, 조용하던 코인의 급등·급락) + 최근 60분 특이 코인.</li>
 <li><b>매수</b>: 어제까지 <b>일봉 매수점수 ≥ 24</b>(오르는 흐름인 코인) + 10분봉 상방점수 ≥ 55 + 상방 &gt; 하방. 핵심은 <b>'큰 장 눌림목 재출발'</b>(24시간 +8%↑ 코인이 EMA21까지 눌렸다가 다시 오를 때).</li>
 <li>왜: 10분봉 상승·돌파 신호만 보고 사면 60분·4시간 뒤 <b>평균 손해</b>였습니다(알트코인은 10분 단위로 되돌림이 강함). 일봉 추세가 받쳐 주는 코인에서만 이익이었습니다 — 검증기간 63건, 승률 56%, 거래당 +1.9%(표본이 작아 참고용).</li>
 <li><b>청산</b>: 손절 −5% · 추적 손절(+5% 넘은 뒤 최고점 대비 −5%) · 하방점수 ≥ 20(진입 30분 안엔 하방 조건 2개↑일 때만) · 최대 12시간. 일봉이 바뀌는 08:58~09:03에는 새로 진입하지 않습니다(점수가 기준+10 이상이면 예외).</li>
 <li><b>추격 금지</b>: 2시간 안에 이미 ±8% 넘게 움직인 코인은 그 방향으로 새로 들어가지 않습니다('큰 장 눌림 뒤 재출발'만 예외). 검증에서 2시간 +8% 급등 뒤엔 60분 뒤 평균이 하락이었습니다.</li>
 <li><b>5분 점검</b>: 10분 판단 사이 5분 시점에 <b>진행 중인 10분봉</b>도 봅니다. 잠정 점수가 기준+10(65점) 이상이면 봉이 끝나기 전에 들어가 급등 초입을 5~10분 일찍 잡습니다.</li>
 </ul></div>
-<h2>특이 코인 스캔 방식</h2>
-<div class="card"><ul>
-<li>업비트 원화 마켓 <b>24시간 거래대금 상위 30개</b>(설정 변경 가능)를 앱이 켜져 있는 동안 <b>1분마다</b> 스캔합니다.</li>
-<li>코인마다 10분봉 200개·1분봉 100개를 받아 계산하고, 결과에는 <b>어떤 조건에 해당했는지</b>를 함께 적습니다.</li>
-<li>최근 6시간 기록이 목록에 남습니다. 알람은 화면 상단 배너 + 소리(설정에서 끌 수 있음).</li>
-<li>앱을 닫거나 화면이 꺼지면 앱 안의 스캔은 멈추지만, <b>GitHub 엔진이 10분마다</b> 그 사이 마감된 10분봉들을 같은 조건으로 검사해 ntfy/텔레그램 알림을 보냅니다(그래서 서버 알림은 10분 정도 늦을 수 있음). 엔진이 잡은 코인은 목록에 “서버 감지”로 표시됩니다.</li>
-</ul></div>
-
 <p class="k">신호는 규칙 기반 참고 자료이며 수익을 보장하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>
 </main>
 </body>

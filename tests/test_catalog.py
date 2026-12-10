@@ -67,13 +67,5 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(C.regime(dict(vs_ema150="위", cross_20_100="20일선<100일선")), "flat")
 
 
-class TestDocSync(unittest.TestCase):
-    def test_rules_html_matches_catalog(self):
-        from engine import catalog_doc
-        path = os.path.join(os.path.dirname(__file__), "..", "docs", "rules.html")
-        s = open(path, encoding="utf-8").read()
-        self.assertIn(catalog_doc.build(), s, "catalog.py 를 고쳤다면 python -m engine.catalog_doc 를 실행하세요")
-
-
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,36 +1,22 @@
-"""특이 코인 + 상장 예정 (앱 docs/scanner.js 와 같은 계산).
+"""특이 코인 + 상장 예정.
 
-특이 코인 = 업비트 원화마켓 24시간 거래대금 상위 TOP_N 개를 10분봉으로 검사해
-  ① 급등·급락 점수표(100점) SCORE_TH 점 이상  또는
-  ② 4구간(SURGE_START / SHORT_TOP / CRASH_START / PANIC_BOTTOM) 조건을 모두 충족.
+특이 코인 = 스캔 대상(24시간 거래대금 상위 TOP_N + 오늘 등락 폭 상위 MOVE_N) 중 '단기 전략표' 조건으로
+  10분봉 상방 점수 ≥ 기준 또는 하방 점수 ≥ 기준인 코인 (docs/data/strategy.json 의 배점·기준, 봇과 같은 계산).
+  마감된 10분봉(확정)과 진행 중인 10분봉(잠정, 거래량 10분 환산, 기준 +10)을 본다.
+  (예전 '급등·급락 점수표 80점'과 '4구간'은 전략표 조건으로 옮겨 검증·배점함 — 점수표 80점·횡보 후 돌파·과열 반전·투매 소진)
 상장 예정 = 업비트 거래 공지에서 7일 이내 '거래지원 개시' 일정.
 """
 from __future__ import annotations
-import math
 import re
 from datetime import datetime, timezone
 
 TOP_N = 30                  # 스캔 대상: 거래대금 상위 N
-SCORE_TH = 80               # 점수표 알람 기준
-MIN_VAL_BAR = 3e7           # 점수표 '10분 거래대금' 최소 기준 (원, 30분봉 1억의 1/3)
-MIN_VAL_AVG48 = 1e7         # 4구간: 직전 48봉 평균 10분 거래대금 하한 (원)
 KEEP_HOURS = 6              # movers.json 에 남기는 기록 시간
 LISTINGS_ON_SERVER = False  # 업비트 공지 서버가 GitHub 서버(해외 IP) 요청을 403으로 막아 꺼 둠 (앱에서 확인)
-LOOKBACK_BARS = 4           # 엔진은 10분마다 실행(지연·누락 대비 마지막 완성봉 4개 검사, 봉별 1회만 알림)
-
-BAR_MIN = 10                # 기준 봉 (분). 봉 개수(48·12·20)와 4구간 수치는 엑셀 그대로, 점수표 가격 기준만 약 1/2
+LOOKBACK_BARS = 2           # 마감된 10분봉 최근 2개 검사 (실행 지연 대비, 봉별 1회만 알림)
+LIVE_EXTRA = 10             # 진행 중인 봉(잠정)은 기준 +10점
+BAR_MIN = 10
 MIN, BAR = 60, BAR_MIN * 60  # 초
-
-LABELS = {"SURGE_START": "급등 초입", "SHORT_TOP": "단기 고점", "CRASH_START": "급락 초입", "PANIC_BOTTOM": "투매 마무리"}
-
-
-def _mean(a):
-    return sum(a) / len(a) if a else 0.0
-
-
-def _std(a):
-    m = _mean(a)
-    return math.sqrt(_mean([(x - m) ** 2 for x in a])) if a else 0.0
 
 
 def pct(x):
@@ -55,166 +41,6 @@ def to_bars(arr):
     return sorted(out, key=lambda b: b["t"])
 
 
-def _ret(a, b):
-    return None if a is None or not b else (a / b - 1) * 100
-
-
-def price_at(b1, now, price):
-    def f(t):
-        if t >= now - 1:
-            return price
-        p = None
-        for b in b1:
-            if b["t"] + MIN <= t:
-                p = b["c"]
-            else:
-                break
-        return p
-    return f
-
-
-# ---------- ① 점수표
-def zscore(v, hist):
-    L = [math.log1p(x) for x in hist]
-    s = _std(L)
-    return (math.log1p(v) - _mean(L)) / s if s > 0 else 0.0
-
-
-def score2(x, min_val=MIN_VAL_BAR):
-    out = {}
-    r10, r5, r10p = x["r10"] or 0, x["r5"] or 0, x["r10p"] or 0
-    for d in (1, -1):
-        items = []
-
-        def add(name, pts, mx, txt):
-            items.append(dict(name=name, pts=pts, max=mx, txt=txt))
-        rv, z = x["rvol"], x["z"]
-        add("거래량 배율", 25 if rv >= 5 else 20 if rv >= 3 else 10 if rv >= 2 else 0, 25, f"{rv:.1f}배")
-        add("거래량 Z-score", 15 if z >= 3 else 10 if z >= 2 else 5 if z >= 1.5 else 0, 15, f"{z:.1f}")
-        a = d * r10
-        add("10분 변동률", 25 if a >= 2 else 20 if a >= 1.5 else 15 if a >= 1 else 5 if a >= 0.5 else 0, 25, pct(x["r10"]))
-        a = d * r5
-        add("5분 변동률", 15 if a >= 0.75 else 10 if a >= 0.5 else 5 if a >= 0.25 else 0, 15, pct(x["r5"]))
-        acc = r10 - r10p
-        add("가격 가속도", int(round(max(0.0, min(10.0, d * acc * 10)))), 10, f"{acc:+.2f}%p")
-        add("10분 거래대금", 10 if x["val"] >= min_val else 0, 10, won(x["val"]) + "원")
-        out[d] = dict(score=sum(i["pts"] for i in items), items=items, hot=x["r40"] is not None and d * x["r40"] >= 4)
-    return out
-
-
-def eval_score(bb, b1, price, now, min_val=MIN_VAL_BAR, lookback=1):
-    cs = int(now // BAR) * BAR
-    done = [b for b in bb if b["t"] < cs]
-    cur = next((b for b in bb if b["t"] == cs), None)
-    P = price_at(b1, now, price)
-    xs = []
-    if len(done) < 30:
-        return []
-    el = (now - cs) / MIN
-    if cur and el >= 3:             # 진행 중 봉: 같은 경과시간 기준선과 비교 (잠정)
-        k, p10 = el / BAR_MIN, P(now - BAR)
-        xs.append(dict(stage="live", barT=cs, rvol=cur["v"] / ((_mean([b["v"] for b in done[-20:]]) * k) or 1),
-                       z=zscore(cur["v"] / k, [b["v"] for b in done[-48:]]), r10=_ret(price, p10), r5=_ret(price, P(now - 5 * MIN)),
-                       r10p=_ret(p10, P(now - 2 * BAR)), r40=_ret(price, P(now - 4 * BAR)), val=cur["val"]))
-    for j in range(lookback):       # 완성봉 (확정)
-        sub = done[:len(done) - j]
-        if len(sub) < 21:
-            break
-        last, prior = sub[-1], sub[:-1]
-        e = last["t"] + BAR
-        xs.append(dict(stage="close", barT=last["t"], rvol=last["v"] / (_mean([b["v"] for b in prior[-20:]]) or 1),
-                       z=zscore(last["v"], [b["v"] for b in prior[-48:]]), r10=_ret(last["c"], prior[-1]["c"]),
-                       r5=_ret(last["c"], P(e - 5 * MIN)), r10p=_ret(prior[-1]["c"], prior[-2]["c"]),
-                       r40=_ret(last["c"], prior[-4]["c"]) if len(prior) >= 4 else None, val=last["val"]))
-    hits = []
-    for x in xs:
-        sc = score2(x, min_val)
-        d = 1 if sc[1]["score"] >= sc[-1]["score"] else -1
-        r = sc[d]
-        hits.append(dict(kind="score", stage=x["stage"], barT=x["barT"], dir=d, score=r["score"], items=r["items"],
-                         hot=r["hot"], label="급등 후보" if d > 0 else "급락 후보"))
-    return hits
-
-
-# ---------- ② 4구간 (마감 확정 봉)
-def rsi14(closes):
-    if len(closes) < 15:
-        return None
-    g = l = 0.0
-    for i in range(1, 15):
-        d = closes[i] - closes[i - 1]
-        g += max(d, 0)
-        l += max(-d, 0)
-    g, l = g / 14, l / 14
-    for i in range(15, len(closes)):
-        d = closes[i] - closes[i - 1]
-        g, l = (g * 13 + max(d, 0)) / 14, (l * 13 + max(-d, 0)) / 14
-    return 100.0 if l == 0 else 100 - 100 / (1 + g / l)
-
-
-def _bbw(done, k):
-    cl = [b["c"] for b in done[k - 47:k + 1]]
-    m = _mean(cl)
-    return 4 * _std(cl) / m if m else 0.0
-
-
-def squeeze(done, j):
-    """48봉 볼린저밴드 폭이 최근 144봉 하위 25% 이하인가 (j 봉 기준)."""
-    if j - 143 - 47 < 0:
-        return None
-    ws = [_bbw(done, k) for k in range(j - 143, j + 1)]
-    q25 = sorted(ws)[int(0.25 * (len(ws) - 1))]
-    return ws[-1] <= q25
-
-
-def eval_pattern(bb, now, min_val24=MIN_VAL_AVG48, lookback=1):
-    cs = int(now // BAR) * BAR
-    allDone = [b for b in bb if b["t"] < cs]
-    out = []
-    for jj in range(lookback):
-        done = allDone[:len(allDone) - jj]
-        out += _pattern_at(done, min_val24)
-    return out
-
-
-def _pattern_at(done, min_val24):
-    n = len(done)
-    i = n - 1
-    if n < 62:
-        return []
-    c, p = done[i], done[i - 1]
-    win = lambda end: done[end - 48:end]  # noqa: E731
-    avgV = lambda end: _mean([b["v"] for b in win(end)])  # noqa: E731
-    if _mean([b["val"] for b in win(i)]) < min_val24:
-        return []
-    rng = lambda b: (b["h"] - b["l"]) or 1e-12  # noqa: E731
-    body = lambda b: abs(b["c"] - b["o"]) / rng(b)  # noqa: E731
-    uw = lambda b: (b["h"] - max(b["o"], b["c"])) / rng(b)  # noqa: E731
-    lw = lambda b: (min(b["o"], b["c"]) - b["l"]) / rng(b)  # noqa: E731
-    r6 = lambda k: (done[k]["c"] / done[k - 12]["c"] - 1) * 100  # noqa: E731
-    hi, lo = max(b["h"] for b in win(i)), min(b["l"] for b in win(i))
-    vr = c["v"] / (avgV(i) or 1)
-    rsi, sq = rsi14([b["c"] for b in done]), squeeze(done, i - 1)
-    out = []
-
-    def add(label, d, conds):
-        out.append(dict(kind="pattern", stage="close", barT=c["t"], dir=d, label=label, conds=conds))
-    if sq and c["c"] > hi and r6(i) < 15 and vr >= 3 and c["c"] > c["o"] and body(c) >= 0.65:
-        add("SURGE_START", 1, ["변동성 수축(BB폭 하위25%)", f"48봉(8시간) 최고가 돌파 ({pf(hi)} → {pf(c['c'])})", f"12봉(2시간) 상승률 {pct(r6(i))} (<15%)",
-                               f"거래량 {vr:.1f}배 (≥3.0)", f"양봉 몸통비율 {body(c):.2f} (≥0.65)"])
-    if r6(i) >= 8 and vr >= 3.5 and (uw(c) >= 0.55 or (rsi is not None and rsi >= 78)):
-        add("SHORT_TOP", -1, [f"12봉(2시간) 상승률 {pct(r6(i))} (≥8%)", f"거래량 {vr:.1f}배 (≥3.5)",
-                              f"윗꼬리 비율 {uw(c):.2f} (≥0.55)" if uw(c) >= 0.55 else f"RSI {rsi:.1f} (≥78)"])
-    if c["c"] < lo and vr >= 3 and c["c"] < c["o"] and body(c) >= 0.65:
-        add("CRASH_START", -1, [f"48봉(8시간) 최저가 이탈 ({pf(lo)} → {pf(c['c'])})", f"거래량 {vr:.1f}배 (≥3.0)", f"음봉 몸통비율 {body(c):.2f} (≥0.65)"])
-    pvr = p["v"] / (avgV(i - 1) or 1)
-    if r6(i - 1) <= -8 and c["l"] >= p["l"] and pvr >= 3.5 and c["v"] <= 0.45 * p["v"] and (c["c"] >= c["o"] or lw(c) >= 0.45):
-        add("PANIC_BOTTOM", 1, [f"직전 봉 기준 12봉(2시간) 하락률 {pct(r6(i - 1))} (≤-8%)", f"신저가 방어 (저가 {pf(c['l'])} ≥ 직전 {pf(p['l'])})",
-                                f"직전 봉 거래량 {pvr:.1f}배 (≥3.5)", f"현재 거래량 직전의 {round(c['v'] / p['v'] * 100)}% (≤45%)",
-                                "양봉" if c["c"] >= c["o"] else f"아랫꼬리 {lw(c):.2f} (≥0.45)"])
-    return out
-
-
 MOVE_N = 15                 # 거래대금 상위 밖에서도: 오늘 등락이 큰 코인 상위 N개 (조용하던 코인이 갑자기 튀는 경우)
 MOVE_MIN_VAL = 1e9          #   단, 24시간 거래대금 10억 원 이상만 (체결이 안 되는 코인 제외)
 
@@ -230,38 +56,44 @@ def top_markets(tickers, n=TOP_N, n_move=MOVE_N):
     return out + [t for t in mv[:n_move] if t["market"] not in seen]
 
 
-def scan(tickers, by_id, fetch_minutes, now, top_n=TOP_N):
-    """fetch_minutes(market, unit, count) -> 업비트 분봉 원본 리스트."""
+def scan(tickers, by_id, md, S, now):
+    """md: run.MarketData (10분봉 공유), S: 전략표. 돌려주는 값: 특이 코인 목록 (코인·방향·봉별 하나)."""
+    from . import strategy as SG
+    th = dict(up=S["short"]["up_th"], down=S["short"]["down_th"])
     hits = []
-    for tk in top_markets(tickers, top_n):
+    for tk in top_markets(tickers):
         m, price = tk["market"], tk.get("trade_price")
-        bb = to_bars(fetch_minutes(m, BAR_MIN, 200))
-        b1 = to_bars(fetch_minutes(m, 1, 100))
-        if not bb or price is None:
+        try:
+            bars = md.m10(m)
+        except Exception:  # noqa
+            continue
+        if len(bars) < 60 or price is None:
             continue
         info = by_id.get(m, {})
         base = dict(market=m, ticker=m.split("-")[1], name=info.get("korean") or m, price=price, t=int(now * 1000))
-        sc = [h for h in eval_score(bb, b1, price, now, lookback=LOOKBACK_BARS) if h["score"] >= SCORE_TH]
-        best = {}
-        for h in sc:                                  # 봉별로 최고 점수 하나
-            if h["barT"] not in best or h["score"] > best[h["barT"]]["score"]:
-                best[h["barT"]] = h
-        for h in best.values():
-            hits.append({**h, **base, "barT": h["barT"] * 1000})
-        for h in eval_pattern(bb, now, lookback=LOOKBACK_BARS):
-            hits.append({**h, **base, "barT": h["barT"] * 1000})
+        evs = [("close", bars[i]["t"], SG.m10_eval(bars, S, i)) for i in range(len(bars) - LOOKBACK_BARS, len(bars))]
+        live = md.m10_live(m)
+        if live:
+            evs.append(("live", live[-1]["t"], SG.m10_eval(live, S)))
+        for stage, bt, e in evs:
+            extra = LIVE_EXTRA if stage == "live" else 0
+            for d, key, oth in ((1, "up", "down"), (-1, "down", "up")):
+                if e[key] >= th[key] + extra and e[key] > e[oth]:
+                    hits.append({**base, "kind": "strat", "stage": stage, "barT": bt * 1000, "dir": d, "score": e[key],
+                                 "label": "상방" if d > 0 else "하방", "th": th[key] + extra, "r2h": e.get("r2h"), "r24": e.get("r24"),
+                                 "conds": [dict(name=x["name"], w=x["w"]) for x in e[key + "_on"] if x["w"] > 0]})
     return hits
 
 
 def hit_key(h):
-    return f"{h['market']}|{h['kind']}|{h['dir'] if h['kind'] == 'score' else h['label']}|{h['barT']}"
+    return f"{h['market']}|{h.get('kind', 'strat')}|{h['dir']}|{h['barT']}"
 
 
 def alert_text(h):
-    t = f"{h['label']} {h['score']}점" if h["kind"] == "score" else f"{LABELS.get(h['label'], h['label'])}({h['label']})"
-    why = [f"{i['name']} {i['txt']}({i['pts']}점)" for i in h["items"] if i["pts"]] if h["kind"] == "score" else h["conds"]
-    stage = "장중·잠정" if h["stage"] == "live" else f"{BAR_MIN}분봉 확정"
-    return f"{h['name']}({h['ticker']}) {t} · {stage} · 현재가 {pf(h['price'])}\n  - " + "\n  - ".join(why)
+    stage = "진행 중 봉·잠정" if h["stage"] == "live" else f"{BAR_MIN}분봉 확정"
+    why = ", ".join(f"{c['name']}({c['w']:g})" for c in h["conds"])
+    extra = f" · 일봉 매수점수 {h['daily']:g}" if h.get("daily") is not None else ""
+    return f"{h['name']}({h['ticker']}) {h['label']} {h['score']:g}점 · {stage} · 현재가 {pf(h['price'])}{extra}\n  - {why}"
 
 
 # ---------- 상장 예정

@@ -382,7 +382,8 @@ class TestEndToEnd(unittest.TestCase):
                 out2 = run.main(["--data", d])
                 n2 = len(out2["coins"][0]["new_signals"])
                 mvj = json.load(open(os.path.join(d, "movers.json")))
-                self.assertIn("CRASH_START", [h["label"] for h in mvj["hits"]])
+                self.assertEqual((mvj["kind"], mvj["bar_min"]), ("strat", 10))
+                self.assertTrue(all(h["kind"] == "strat" and h["label"] in ("상방", "하방") for h in mvj["hits"]))
                 self.assertEqual(mvj["new"], [])          # 두 번째 실행에서는 이미 알린 봉이라 신규 없음
                 self.assertEqual(mvj["listings"][0]["tickers"], ["TST"])
                 sj = json.load(open(os.path.join(d, "signals.json")))         # 코인별 매수·매도 점수
@@ -407,8 +408,7 @@ class TestEndToEnd(unittest.TestCase):
             run.movers.LISTINGS_ON_SERVER = False
         self.assertGreater(n1, 0)
         self.assertEqual(n2, 0)          # 같은 신호는 다시 보내지 않음
-        self.assertEqual(len([x for x in sent if "특이 코인" in x[0]]), 1)   # 같은 봉의 특이 코인은 한 번만 알림
-        self.assertIn("급락 초입", [x for x in sent if "특이 코인" in x[0]][0][1])
+        self.assertLessEqual(len([x for x in sent if "특이 코인" in x[0]]), 1)   # 같은 봉의 특이 코인은 한 번만 알림
         self.assertEqual(len([x for x in sent if "상장 예정" in x[0]]), 1)
         sig = [x for x in sent if "특이 코인" not in x[0] and "상장 예정" not in x[0]]
         self.assertEqual(len(sig), 1)

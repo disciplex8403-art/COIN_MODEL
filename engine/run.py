@@ -336,14 +336,21 @@ def main(argv=None):
     prev_mv = load(mv_path, {})
     ts = now.timestamp()
     all_t = upbit.fetch_all_tickers([m["market"] for m in markets])
-    hits = movers.scan(all_t, by_id, upbit.fetch_minutes, ts)
+    p_doc = paper.migrate(load(os.path.join(a.data, "paper.json"), None))
+    md = MarketData(now, {m: v for m, v in p_doc.get("cache", {}).items() if v.get("date") == str(now.date())})
+    hits = movers.scan(all_t, by_id, md, md.S, ts)
+    for h in hits:                                  # 특이 코인에 일봉 매수점수(어제까지)도 표시 — 단기 봇의 매수 조건
+        try:
+            h["daily"] = md.daily_closed_score(h["market"])
+        except Exception:  # noqa
+            pass
     new_hits = []
     for h in hits:
         k = "SCAN|" + movers.hit_key(h)
         if k not in sent:
             sent[k] = now.isoformat()
             new_hits.append(h)
-    keep = {movers.hit_key(h): h for h in (prev_mv.get("hits") or []) if prev_mv.get("bar_min") == movers.BAR_MIN and ts * 1000 - h.get("t", 0) < movers.KEEP_HOURS * 3600e3}
+    keep = {movers.hit_key(h): h for h in (prev_mv.get("hits") or []) if h.get("kind") == "strat" and ts * 1000 - h.get("t", 0) < movers.KEEP_HOURS * 3600e3}
     for h in hits:
         k = movers.hit_key(h)
         old = keep.get(k)
@@ -362,13 +369,12 @@ def main(argv=None):
         sent[f"LIST|{x['id']}"] = now.isoformat()
     if new_ls and not a.no_notify:
         notify.send(f"상장 예정 {len(new_ls)}건", "\n\n".join(movers.listing_text(x) for x in new_ls), 4)
-    mv = dict(updated_at=now.astimezone(KST).isoformat(timespec="minutes"), bar_min=movers.BAR_MIN, top_n=movers.TOP_N, score_th=movers.SCORE_TH,
+    mv = dict(updated_at=now.astimezone(KST).isoformat(timespec="minutes"), bar_min=movers.BAR_MIN, top_n=movers.TOP_N, kind="strat",
+              th=dict(up=md.S["short"]["up_th"], down=md.S["short"]["down_th"], live_extra=movers.LIVE_EXTRA),
               hits=sorted(keep.values(), key=lambda h: h["t"], reverse=True), new=[movers.hit_key(h) for h in new_hits],
               listings=listings)
     save(mv_path, mv)
     # 즐겨찾기 코인: 새 전략표 점수 (장기 매수·매도 + 10분봉 상방·하방)
-    p_doc = paper.migrate(load(os.path.join(a.data, "paper.json"), None))
-    md = MarketData(now, {m: v for m, v in p_doc.get("cache", {}).items() if v.get("date") == str(now.date())})
     for r in results:
         if r.get("error"):
             continue
