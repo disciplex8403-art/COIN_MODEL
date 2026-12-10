@@ -160,6 +160,13 @@ class TestShortMode(unittest.TestCase):
         k855 = datetime(2026, 12, 4, 23, 55, tzinfo=timezone.utc)                                               # 08:55 는 이제 막지 않음
         self.assertEqual(len(self.bot().step(k855, {"KRW-B": 50.0}, M=M, D={"KRW-B": 20}, watch=("KRW-B",))), 1)
 
+    def test_no_chasing(self):
+        with mock.patch.object(P.SG, "long_eval", fake_long), mock.patch.object(P.SG, "m10_eval", lambda bars, S: dict(fake_m10(bars, S), r2h=15.0)):
+            MDX.L, MDX.M, MDX.D = {}, {"KRW-B": (70, 0, 3, 0)}, {"KRW-B": 30}
+            b = self.bot()
+            self.assertEqual(P.step(b.cfg, b.st, NOW, ["KRW-B"], [], {"KRW-B": 50.0}, NAMES, MDX, [], S), [])        # 2시간 +15% 뒤 추격 금지
+            self.assertIn("추격 금지", " ".join(b.st["candidates"][0]["why"]))
+
     def test_live_bar_entry(self):
         b = self.bot()
         MDX.LIVE = {"KRW-B": (64, 0, 3, 0)}

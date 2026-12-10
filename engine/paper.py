@@ -44,6 +44,8 @@ SHORT_CAND_MIN = 60
 SHORT_GRACE_MIN = 30
 SHORT_BLOCK_KST = ((8, 58), (9, 3))      # 일봉이 바뀌는 09:00 직전·직후 5분만 (신호가 아주 강하면 예외)
 LIVE_EXTRA = 10           # 진행 중인 10분봉(잠정)으로 진입할 때는 기준 + 10점
+CHASE_MAX = 8.0           # 2시간에 이미 ±8% 넘게 움직였으면 그 방향으로 새로 진입하지 않음 (눌림목 재출발만 예외)
+                          #   연구: 2시간 +8% 뒤 거래량 폭발은 60분 뒤 평균 하락(단기 과열 반전) — 늦은 추격은 고점 매수
 TRANCHES = 3
 STABLE = {"USDT", "USDC", "USDS", "USD1", "DAI", "TUSD", "PYUSD", "USDE"}
 SIDE_KO = {"BUY": "매수", "SELL": "매도", "SHORT": "숏 진입", "COVER": "숏 청산"}
@@ -165,7 +167,13 @@ def evaluate(cfg, m, md, S, held=False):
         why.append(f"일봉 매수점수(어제까지) {ds:g}점 (롱 진입은 {cfg['daily_min']:g}점↑ 코인만)")
         if e.get("r24") is not None:
             why.append(f"24시간 등락 {e['r24']:+.1f}%")
+        r2h = (el or e).get("r2h")
+        if r2h is not None:
+            why.append(f"2시간 등락 {r2h:+.1f}%" + (" — 추격 금지 구간" if abs(r2h) >= CHASE_MAX else ""))
+        pb_up = any(x["code"] == "M_PULLBACK" for x in e["up_on"] + (el["up_on"] if el else []))
+        pb_dn = any(x["code"] == "M_PULLBACK" for x in e["down_on"] + (el["down_on"] if el else []))
         return dict(score=e["up"], buy=e["up"], sell=e["down"], daily=ds, why=why, n_up=len(e["up_on"]), n_down=len(e["down_on"]),
+                    r2h=r2h, pb_up=pb_up, pb_dn=pb_dn,
                     live_up=el["up"] if el else None, live_down=el["down"] if el else None,
                     n_up_live=len(el["up_on"]) if el else 0, n_down_live=len(el["down_on"]) if el else 0)
     closed = SG.long_eval(md.closed_daily(m), md.closed_h4(m), md.btc(), S) if hasattr(md, "closed_daily") else None
@@ -265,6 +273,8 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                     continue
                 if in_block(now) and not strong:
                     continue
+                if (r.get("r2h") or 0) >= CHASE_MAX and not r.get("pb_up"):
+                    continue                                        # 이미 크게 오른 뒤 추격 금지
                 budget = min(st["cash"], slot)
             else:
                 if not (b >= B and b > s):
@@ -310,6 +320,8 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                         continue
                     if in_block(now) and s < Sl + LIVE_EXTRA and (ld or 0) < Sl + LIVE_EXTRA:
                         continue
+                    if (r.get("r2h") or 0) <= -CHASE_MAX and not r.get("pb_dn"):
+                        continue                                    # 이미 크게 내린 뒤 숏 추격 금지
                 else:
                     if not (s >= Sl + 15 and b < Sl / 2):
                         continue

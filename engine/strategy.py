@@ -193,6 +193,7 @@ def m10_eval(bars, S, i=None):
         out[key] = round(min(100.0, sum(W.get(f"{k}|{d}", 0) for k in on)), 1)
         out[key + "_on"] = sorted([dict(code=k, name=FT.COND[k][3], w=W.get(f"{k}|{d}", 0)) for k in on], key=lambda x: -x["w"])
     out["r24"] = round((bars[i]["c"] / bars[i - 144]["c"] - 1) * 100, 2) if i >= 144 else None
+    out["r2h"] = round((bars[i]["c"] / bars[i - 12]["c"] - 1) * 100, 2) if i >= 12 else None      # 추격 매수 판단용 (2시간 등락)
     return out
 
 
