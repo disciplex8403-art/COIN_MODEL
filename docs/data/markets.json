@@ -198,6 +198,12 @@
   "english": "The Interfold"
  },
  {
+  "market": "KRW-IOTX",
+  "ticker": "IOTX",
+  "korean": "아이오텍스",
+  "english": "IoTeX"
+ },
+ {
   "market": "KRW-ETHFI",
   "ticker": "ETHFI",
   "korean": "이더파이",
@@ -756,6 +762,12 @@
   "english": "Starknet"
  },
  {
+  "market": "KRW-CLEAR",
+  "ticker": "CLEAR",
+  "korean": "클리어풀",
+  "english": "Clearpool"
+ },
+ {
   "market": "KRW-HP",
   "ticker": "HP",
   "korean": "히포프로토콜",
@@ -940,12 +952,6 @@
   "ticker": "XAUT",
   "korean": "테더골드",
   "english": "Tether Gold"
- },
- {
-  "market": "KRW-CPOOL",
-  "ticker": "CPOOL",
-  "korean": "클리어풀",
-  "english": "Clearpool"
  },
  {
   "market": "KRW-CAP",

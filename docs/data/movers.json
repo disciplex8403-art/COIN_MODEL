@@ -1,9 +1,26 @@
 {
- "updated_at": "2026-12-10T08:50+09:00",
+ "updated_at": "2026-12-10T09:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "score_th": 80,
  "hits": [
+  {
+   "kind": "pattern",
+   "stage": "close",
+   "barT": 1796860200000,
+   "dir": -1,
+   "label": "SHORT_TOP",
+   "conds": [
+    "12봉(2시간) 상승률 +8.94% (≥8%)",
+    "거래량 5.8배 (≥3.5)",
+    "윗꼬리 비율 1.00 (≥0.55)"
+   ],
+   "market": "KRW-PONS",
+   "ticker": "PONS",
+   "name": "폰즈",
+   "price": 194.0,
+   "t": 1796860851208
+  },
   {
    "kind": "pattern",
    "stage": "close",
@@ -857,8 +874,7 @@
   }
  ],
  "new": [
-  "KRW-AXIS|pattern|SURGE_START|1796859600000",
-  "KRW-PONS|pattern|SHORT_TOP|1796859600000"
+  "KRW-PONS|pattern|SHORT_TOP|1796860200000"
  ],
  "listings": []
 }
