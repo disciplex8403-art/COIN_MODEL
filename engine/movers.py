@@ -71,8 +71,9 @@ def scan(tickers, by_id, md, S, now):
             continue
         info = by_id.get(m, {})
         base = dict(market=m, ticker=m.split("-")[1], name=info.get("korean") or m, price=price, t=int(now * 1000))
-        evs = [("close", bars[i]["t"], SG.m10_eval(bars, S, i)) for i in range(len(bars) - LOOKBACK_BARS, len(bars))]
-        live = md.m10_live(m)
+        se_sets = S["short"].get("setups") or []
+        evs = [] if se_sets else [("close", bars[i]["t"], SG.m10_eval(bars, S, i)) for i in range(len(bars) - LOOKBACK_BARS, len(bars))]
+        live = None if se_sets else md.m10_live(m)
         if live:
             evs.append(("live", live[-1]["t"], SG.m10_eval(live, S)))
         for stage, bt, e in evs:
@@ -82,7 +83,6 @@ def scan(tickers, by_id, md, S, now):
                     hits.append({**base, "kind": "strat", "stage": stage, "barT": bt * 1000, "dir": d, "score": e[key],
                                  "label": "상방" if d > 0 else "하방", "th": min(100, th[key] + extra), "r2h": e.get("r2h"), "r24": e.get("r24"),
                                  "conds": [dict(name=x["name"], w=x["w"]) for x in e[key + "_on"] if x["w"] > 0]})
-        se_sets = S["short"].get("setups") or []
         if se_sets:                                    # 단기 봇 셋업 (검증 통과한 진입 패턴) — 마감된 봉 기준
             for i in range(len(bars) - LOOKBACK_BARS, len(bars)):
                 se = SG.setup_eval(bars[:i + 1], S)
@@ -100,6 +100,8 @@ def hit_key(h):
 
 
 def alert_text(h):
+    if h.get("setup"):
+        return f"{h['name']}({h['ticker']}) 단기 {h['label']}: {h['setup']} · {BAR_MIN}분봉 확정 · 현재가 {pf(h['price'])}\n  - {h['conds'][0]['name']}"
     stage = "진행 중 봉·잠정" if h["stage"] == "live" else f"{BAR_MIN}분봉 확정"
     why = ", ".join(f"{c['name']}({c['w']:g})" for c in h["conds"])
     extra = f" · 일봉 매수점수 {h['daily']:g}" if h.get("daily") is not None else ""

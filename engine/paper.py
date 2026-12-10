@@ -163,8 +163,40 @@ def candidates(cfg, st, now, watch, hits, all_t):
     return list(dict.fromkeys(list(st["positions"]) + list(watch) + recent + tops))
 
 
+def setup_row(cfg, m, md, S):
+    """단기 봇(셋업 방식) 후보 한 줄: 켜진 셋업 · 봇이 실제로 들어갈 수 있는지 · 이유."""
+    bars = md.m10(m)
+    se = SG.setup_eval(bars, S)
+    ds = md.daily_closed_score(m)
+    why, ok_l, ok_s, names = [], False, False, []
+    for x in se["fired"]:
+        flt, side = x.get("filter") or {}, "롱" if x["dir"] > 0 else "숏"
+        block = None
+        if x["dir"] < 0 and not cfg.get("allow_short"):
+            block = "이 봇은 숏 꺼짐"
+        elif flt.get("dl_min") and (ds or 0) < flt["dl_min"]:
+            block = f"일봉 매수점수 {ds:g} < {flt['dl_min']}"
+        elif flt.get("v24_min") and (se["v24"] or 0) < flt["v24_min"]:
+            block = f"24시간 변동폭 {se['v24']}% < {flt['v24_min']}%"
+        names.append(dict(name=x["name"], dir=x["dir"], ok=block is None))
+        why.append(f"{side} 셋업 '{x['name']}' — " + (f"진입 대상 · 청산: {SG.EXITS[x['exit']]['label']}" if block is None else f"켜졌지만 진입 안 함 ({block})"))
+        ok_l |= block is None and x["dir"] > 0
+        ok_s |= block is None and x["dir"] < 0
+    if not se["fired"]:
+        why.append("켜진 셋업 없음 — 셋업이 나올 때까지 대기")
+    need = [x for x in (S["short"].get("setups") or []) if (x.get("filter") or {}).get("dl_min")]
+    why.append(f"일봉 매수점수(어제까지) {ds:g}점" + (f" — 롱 셋업 '{need[0]['name']}'은 {need[0]['filter']['dl_min']}점↑ 코인만" if need else ""))
+    r2h = (bars[-1]["c"] / bars[-13]["c"] - 1) * 100 if len(bars) > 13 else None
+    if se["v24"] is not None:
+        why.append(f"24시간 변동폭 {se['v24']}%" + (f" · 2시간 등락 {r2h:+.1f}%" if r2h is not None else ""))
+    return dict(score=100 if (ok_l or ok_s) else 0, buy=100 if ok_l else 0, sell=100 if ok_s else 0, daily=ds, why=why,
+                setups=se["fired"], set_names=names, ema20=se["ema20"], v24=se["v24"], r2h=r2h)
+
+
 def evaluate(cfg, m, md, S, held=False):
     """후보 한 코인 점수. md: 시세 공급자 (daily, closed_daily, h4, closed_h4, btc, m10, m10_live, daily_closed_score)."""
+    if cfg.get("mode") == "short" and (S.get("short") or {}).get("setups"):
+        return setup_row(cfg, m, md, S)
     if cfg.get("mode") == "short":
         e = SG.m10_eval(md.m10(m), S)
         lb = md.m10_live(m) if hasattr(md, "m10_live") else None

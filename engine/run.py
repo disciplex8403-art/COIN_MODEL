@@ -200,6 +200,13 @@ def v2_judge(v, th):
         out.append(("LBUY", 24, f"장기 매수 구간: 매수점수 {L['buy']:g} (매도 {L['sell']:g})", L["buy_on"]))
     if L["sell"] >= th["long"]["sell_th"] and L["sell"] >= L["buy"]:
         out.append(("LSELL", 24, f"장기 매도 구간: 매도점수 {L['sell']:g} (매수 {L['buy']:g})", L["sell_on"]))
+    if v.get("setup") is not None:                 # 단기: 셋업 방식 (점수표 대신)
+        for x in v["setup"]["fired"]:
+            if x.get("dl_min") and v.get("daily_closed", 0) < x["dl_min"]:
+                continue
+            side = "롱" if x["dir"] > 0 else "숏"
+            out.append((f"SET{x['dir']}", 2, f"단기 {side} 셋업: {x['name']} (검증 승률 {x['win']}%, 평균 {x['avg']:+g}%)", []))
+        return out
     if S["up"] >= th["short"]["up_th"] and S["up"] > S["down"] and v.get("daily_closed", 0) >= th["long"]["short_daily_min"]:
         out.append(("SUP", 2, f"단기 상방 진입 조건: 10분봉 상방 {S['up']:g} · 일봉 매수점수 {v['daily_closed']:g}", S["up_on"]))
     if S["down"] >= th["short"]["down_th"] and S["down"] > S["up"]:
@@ -221,7 +228,7 @@ def v2_alerts(results, sent, now, a):
                 continue
             sent[k] = now.isoformat()
             names = ", ".join(f"{x['name']}({x['w']:g})" for x in on if x["w"] > 0)
-            msgs.append(f"{r['name']} — {text}\n  {names}")
+            msgs.append(f"{r['name']} — {text}" + (f"\n  {names}" if names else ""))
     if msgs and not a.no_notify:
         notify.send(f"즐겨찾기 전략 신호 {len(msgs)}건", "\n\n".join(msgs), 3)
     return msgs
@@ -382,6 +389,9 @@ def main(argv=None):
             m = r["market"]
             r["v2"] = dict(long=strategy.long_eval(md.daily(m), md.h4(m), md.btc(), md.S), short=strategy.m10_eval(md.m10(m), md.S),
                            daily_closed=md.daily_closed_score(m), th=dict(long=md.S["long"], short=md.S["short"]))
+            if md.S["short"].get("setups"):
+                se = strategy.setup_eval(md.m10(m), md.S)
+                r["v2"]["setup"] = dict(fired=[dict(name=x["name"], dir=x["dir"], win=x["win"], avg=x["avg"], dl_min=(x.get("filter") or {}).get("dl_min")) for x in se["fired"]], v24=se["v24"])
         except Exception as ex:  # noqa
             net.LOG.append(f"전략 점수 계산 실패({r['market']}): {type(ex).__name__}")
     v2_alerts(results, sent, now, a)

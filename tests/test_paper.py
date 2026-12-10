@@ -313,3 +313,14 @@ class TestSetups(unittest.TestCase):
         self.run_(b, NOW, 50.0, [self.SET_S])
         self.assertIn("보유 시간 만료", self.run_(b, NOW + timedelta(hours=2, minutes=5), 50.1, [])[0]["reason"][0])
         self.assertEqual(Bot(dict(mode="short", initial_cash=1_000_000)).step(NOW, {"KRW-B": 50.0}), [])   # 숏 허용 안 하면 숏 셋업 무시
+
+
+class TestSetupRow(unittest.TestCase):
+    def test_row_text(self):
+        S2 = dict(S, short=dict(S["short"], setups=[TestSetups.SET_L, TestSetups.SET_S]))
+        MDX.L, MDX.M, MDX.D = {}, {}, {"KRW-B": 3}
+        with mock.patch.object(P.SG, "setup_eval", lambda bars, S_: dict(fired=[TestSetups.SET_L, TestSetups.SET_S], ema20=1, v24=12)):
+            r = P.evaluate(dict(mode="short", allow_short=False), "KRW-B", MDX, S2)
+        self.assertEqual((r["buy"], r["sell"]), (100, 0))
+        self.assertTrue(any("숏 꺼짐" in x for x in r["why"]))
+        self.assertEqual([x["ok"] for x in r["set_names"]], [True, False])

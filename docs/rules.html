@@ -35,10 +35,10 @@ ul{margin:6px 0;padding-left:20px}li{margin:3px 0;font-size:14px}
 
 <h2 id="strat">전략표</h2>
 <div class="card">
-<p style="margin:0 0 6px">조건마다 <b>점수</b>가 있고, 지금 켜진 조건의 점수를 <b>더한 값</b>이 그 코인의 점수입니다. 표마다 점수 합계는 100점입니다.</p>
+<p style="margin:0 0 6px"><b>장기(일봉)</b>는 점수표입니다. 켜진 조건 점수를 더해서 기준 이상이면 매수·매도합니다(표마다 합계 100점). <b>단기(10분봉)</b>는 점수 대신 <b>셋업</b>입니다. 검증을 통과한 진입 패턴 중 하나만 켜져도 들어가고, 청산은 셋업마다 정해진 방식으로 합니다.</p>
 <ul style="margin:4px 0 8px">
 <li>점수는 <b>실제로 맞았던 정도</b>로 정했습니다 (업비트 코인 40개 약 3년치, 10분봉은 60일치).</li>
-<li><b>평가 기간</b>: 그 순간만 보지 않고 최근 일정 기간(장기 N일, 단기 N봉) 안에 켜진 조건을 셉니다. 기간은 검증에서 승률이 가장 높았던 값입니다. 같은 조건이 그 안에 여러 번 켜져도 <b>한 번만</b> 셉니다.</li>
+<li><b>평가 기간(장기)</b>: 그 순간만 보지 않고 최근 며칠 안에 켜진 조건을 셉니다. 기간은 검증에서 승률이 가장 높았던 값입니다. 같은 조건이 그 안에 여러 번 켜져도 <b>한 번만</b> 셉니다.</li>
 <li>검증에서 <b>오히려 손해였던 조건은 뺐습니다</b>.</li>
 </ul>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -67,20 +67,26 @@ function TABS(S){const L=S.long,T=S.short;return[
    cols:[["60분 뒤 평균",c=>sg(c.avg)],["4시간 뒤 평균",c=>sg(c.r4h)],["횟수",c=>c.n]]},
   {t:"단기 하방",color:"sell",title:"단기 하방 ▼ (10분봉)",help:`최근 <b>${(T.win_down||1)*10}분</b> 안에 켜진 조건 점수를 더함. <b>${T.down_th}점↑</b>이면 보유 정리 · 숏(허용 시). 대부분 '크게 움직인 뒤'에만 켜지는 조건이라 평소엔 0점입니다.`,
    cols:[["60분 안에 내린 비율",c=>`${c.hit}% <span class='k'>(평소 ${c.base}%)</span>`],["60분 뒤 평균",c=>c.avg==null?"-":(c.avg>0?"−":"+")+Math.abs(c.avg)+"%"],["4시간 뒤 평균",c=>c.r4h==null?"-":(c.r4h>0?"−":"+")+Math.abs(c.r4h)+"%"]]}]}
+const DESC={M_PULLBACK:{1:"하루 새 8%↑ 오른 코인이 잠깐 밀렸다가(10분봉 평균선까지) 다시 위로 마감",[-1]:"하루 새 8%↓ 내린 코인이 잠깐 반등했다가 다시 아래로 마감"},
+    M_PANIC:{1:"2시간 −8% 투매 뒤 거래량이 반 이하로 줄고 더 안 빠짐",[-1]:"2시간 +8% 급등 뒤 거래량이 반 이하로 줄고 더 못 오름"},
+    M_EXHAUST:{1:"2시간 −8% 뒤 거래량 폭증 + 긴 아랫꼬리",[-1]:"2시간 +8% 뒤 거래량 폭증 + 긴 윗꼬리"}};
+const FL=x=>x.filter&&x.filter.dl_min?`일봉 매수점수 ${x.filter.dl_min}점↑ 코인만`:x.filter&&x.filter.v24_min?`24시간 변동폭 ${x.filter.v24_min}%↑만`:"모든 후보 코인";
+const useSet=S=>!!(S.short&&(S.short.setups||[]).length);
+const tabsOf=S=>TABS(S).filter(tb=>!useSet(S)||tb.t.startsWith("장기"));
 function render(S){
   document.getElementById("strat_meta").textContent=`검증 ${(S.research||"").slice(0,10)} · 숫자는 그 조건이 켜졌던 때의 결과입니다 (과거 기록, 수익 보장 아님).`;
   const box=document.getElementById("strat_box");box.innerHTML="";
-  for(const tb of TABS(S)){
+  for(const tb of tabsOf(S)){
     const rs=S.conds.filter(c=>c.table===tb.t);
     let h=`<h2>${tb.title}</h2><div class="card" style="overflow-x:auto"><div class="k" style="margin-bottom:4px">${tb.help}</div><table><tr><th>조건</th><th>점수</th>${tb.cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr>`;
     for(const c of rs)h+=`<tr><td><b>${esc(c.name)}</b><div class="k">${esc(c.desc)}</div></td><td class="num"><span class="tag ${tb.color}">${c.weight}</span></td>${tb.cols.map(x=>`<td class="num">${x[1](c)}</td>`).join("")}</tr>`;
     box.insertAdjacentHTML("beforeend",h+"</table></div>");
   }
   const SU=(S.short&&S.short.setups)||[];
-  if(SU.length){let h=`<h2>단기 봇 셋업 (10분봉 · 하나만 켜져도 진입)</h2><div class="card" style="overflow-x:auto"><div class="k" style="margin-bottom:4px">셋업 10여 개 × 롱/숏 × 필터 × 청산 3가지를 검증해서 <b>거래 50건↑ · 승률 40%↑ · 비용 뺀 평균 +0.2%↑</b>만 남겼습니다. 셋업마다 청산 방식이 다릅니다. 숏 셋업은 봇의 '숏' 설정이 켜져 있어야 씁니다.</div><table><tr><th>셋업</th><th>방향</th><th>조건</th><th>청산</th><th>승률</th><th>평균</th><th>하루</th></tr>`;
-    for(const x of SU)h+=`<tr><td><b>${esc(x.name)}</b></td><td><span class="tag ${x.dir>0?"buy":"sell"}">${x.dir>0?"롱":"숏"}</span></td><td class="k">${esc(x.filter_label)}</td><td class="k">${esc(x.exit_label)}</td><td class="num">${x.win}%</td><td class="num">${sg(x.avg)}</td><td class="num">${x.per_day}건</td></tr>`;
+  if(SU.length){let h=`<h2>단기 봇 셋업 ▲▼ (10분봉 · 하나만 켜져도 진입)</h2><div class="card" style="overflow-x:auto"><div class="k" style="margin-bottom:4px">마감된 10분봉에서 셋업이 켜지면 롱(▲) 또는 숏(▼)으로 들어갑니다. 진입 패턴 10여 개를 롱/숏 · 필터 · 청산 3가지로 나눠 검증해서 <b>거래 50건↑ · 승률 40%↑ · 비용 뺀 평균 +0.2%↑</b>만 남겼습니다. 숏 셋업은 봇의 '숏 허용'이 켜져 있어야 씁니다. 특이 코인도 이 셋업이 켜진 코인입니다.</div><table><tr><th>셋업</th><th>방향</th><th>대상</th><th>청산</th><th>승률</th><th>1회 평균</th><th>하루</th></tr>`;
+    for(const x of SU)h+=`<tr><td><b>${esc(x.name)}</b><div class="k">${esc((DESC[x.code]||{})[x.dir]||"")}</div></td><td><span class="tag ${x.dir>0?"buy":"sell"}">${x.dir>0?"롱 ▲":"숏 ▼"}</span></td><td class="k">${esc(FL(x))}</td><td class="k">${esc(x.exit_label)}</td><td class="num">${x.win}%</td><td class="num">${sg(x.avg)}</td><td class="num">${x.per_day}건</td></tr>`;
     box.insertAdjacentHTML("beforeend",h+"</table></div>")}
-  const by={};for(const d of S.dropped||[])(by[d.table]=by[d.table]||[]).push(d.name);
+  const by={};for(const d of S.dropped||[])if(!useSet(S)||String(d.table).startsWith("장기"))(by[d.table]=by[d.table]||[]).push(d.name);
   (document.getElementById("drop_box")||{}).innerHTML=Object.entries(by).map(([t,ns])=>`<div><b>${esc(t)}</b>: ${ns.map(esc).join(", ")}</div>`).join("")+
     `<div style="margin-top:6px">대부분 '많이 빠졌을 때 그냥 사기' 류(고점 대비 40%↓, 저점 재시험, 아랫꼬리 등)와 10분봉 추격 신호입니다. 검증에서 오히려 손해였습니다.</div>`+
     Object.entries(S.not_testable||{}).map(([k,v])=>`<div style="margin-top:4px">검증 못 함: ${esc(k)} (과거 호가 기록 없음)</div>`).join("");
@@ -92,16 +98,16 @@ function render(S){
   (document.getElementById("oldmap_box")||{}).innerHTML="<table>"+(S.old_map||[]).map(x=>`<tr><td>${esc(x.old)}</td><td class="k">${esc(x.new)}</td></tr>`).join("")+"</table>";
 }
 function sheets(S){
-  const out=TABS(S).map(tb=>({name:tb.t,widths:[26,52,7,22,14,14],rows:[["조건","무슨 뜻","점수",...tb.cols.map(c=>c[0])]].concat(S.conds.filter(c=>c.table===tb.t).map(c=>
+  const out=tabsOf(S).map(tb=>({name:tb.t,widths:[26,52,7,22,14,14],rows:[["조건","무슨 뜻","점수",...tb.cols.map(c=>c[0])]].concat(S.conds.filter(c=>c.table===tb.t).map(c=>
     [c.name,c.desc,c.weight,...tb.cols.map(x=>String(x[1](c)).replace(/<[^>]+>/g,""))]))}));
   const SU=(S.short&&S.short.setups)||[];
-  if(SU.length)out.push({name:"단기 셋업",widths:[26,6,14,34,8,8,8],rows:[["셋업","방향","조건","청산","승률%","평균%","하루 건수"]].concat(SU.map(x=>[x.name,x.dir>0?"롱":"숏",x.filter_label,x.exit_label,x.win,x.avg,x.per_day]))});
-  const by=(S.dropped||[]).map(d=>[d.table,d.name]);
+  if(SU.length)out.push({name:"단기 셋업",widths:[26,52,6,22,34,8,8,8],rows:[["셋업","무슨 뜻","방향","대상","청산","승률%","1회 평균%","하루 건수"]].concat(SU.map(x=>[x.name,(DESC[x.code]||{})[x.dir]||"",x.dir>0?"롱":"숏",FL(x),x.exit_label,x.win,x.avg,x.per_day]))});
+  const by=(S.dropped||[]).filter(d=>!useSet(S)||String(d.table).startsWith("장기")).map(d=>[d.table,d.name]);
   out.push({name:"뺀 조건",widths:[14,30],rows:[["표","조건"]].concat(by)});
   out.push({name:"예전 신호",widths:[36,70],rows:[["예전 신호","지금"]].concat((S.old_map||[]).map(x=>[x.old,x.new]))});
   out.push({name:"안내",widths:[18,90],header:0,rows:[["코인신호 전략표",`검증 ${(S.research||"").slice(0,10)}`],
-    ["점수","켜진 조건 점수의 합. 표마다 합계 100점(단기 상방은 엑셀 점수표 점수 사용). 같은 조건이 여러 번 켜져도 한 번만 셈"],
-    ["기준",`장기 매수 ${S.long.buy_th}↑ · 장기 매도 ${S.long.sell_th}↑ · 단기 상방 ${S.short.up_th}↑ + 일봉 매수점수 ${S.long.short_daily_min}↑ · 단기 하방 ${S.short.down_th}↑`],
+    ["장기","켜진 조건 점수의 합(표마다 합계 100점). 같은 조건이 여러 번 켜져도 한 번만 셈"],
+    ["기준",useSet(S)?`장기 매수 ${S.long.buy_th}↑ · 장기 매도 ${S.long.sell_th}↑ · 단기는 '단기 셋업' 시트의 셋업 중 하나가 켜지면 진입`:`장기 매수 ${S.long.buy_th}↑ · 장기 매도 ${S.long.sell_th}↑ · 단기 상방 ${S.short.up_th}↑ + 일봉 매수점수 ${S.long.short_daily_min}↑ · 단기 하방 ${S.short.down_th}↑`],
     ["주의","과거 기록이며 수익을 보장하지 않습니다. 검증 기간 대부분이 하락장이었습니다."]]});
   return out;
 }
