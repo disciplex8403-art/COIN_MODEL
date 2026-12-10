@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T15:30+09:00",
+ "updated_at": "2026-12-10T15:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,121 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-LA",
+   "ticker": "LA",
+   "name": "라그랑주",
+   "price": 47.8,
+   "t": 1796884830812,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884200000,
+   "dir": -1,
+   "score": 27,
+   "label": "하방",
+   "th": 16,
+   "r2h": 2.35,
+   "r24": 22.82,
+   "conds": [
+    {
+     "name": "몰아친 뒤 힘 빠짐",
+     "w": 27
+    }
+   ],
+   "daily": 8
+  },
+  {
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 1.27,
+   "t": 1796884830812,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884200000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": 20.59,
+   "r24": 26.02,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 8
+  },
+  {
+   "market": "KRW-CAP",
+   "ticker": "CAP",
+   "name": "캡",
+   "price": 124.0,
+   "t": 1796884830812,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884200000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": -1.59,
+   "r24": 9.73,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-0G",
+   "ticker": "0G",
+   "name": "제로지",
+   "price": 125.0,
+   "t": 1796884830812,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884200000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": 4.24,
+   "r24": 10.81,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-AGLD",
+   "ticker": "AGLD",
+   "name": "어드벤처골드",
+   "price": 148.0,
+   "t": 1796884830812,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796884200000,
+   "dir": 1,
+   "score": 100.0,
+   "label": "상방",
+   "th": 55,
+   "r2h": 0.0,
+   "r24": 10.53,
+   "conds": [
+    {
+     "name": "큰 장 눌림 뒤 재출발",
+     "w": 100
+    }
+   ],
+   "daily": 9
+  },
   {
    "market": "KRW-LA",
    "ticker": "LA",
@@ -2007,10 +2122,11 @@
   }
  ],
  "new": [
-  "KRW-LA|strat|-1|1796883600000",
-  "KRW-AHT|strat|1|1796883600000",
-  "KRW-CAP|strat|1|1796883600000",
-  "KRW-0G|strat|1|1796883600000"
+  "KRW-LA|strat|-1|1796884200000",
+  "KRW-AHT|strat|1|1796884200000",
+  "KRW-CAP|strat|1|1796884200000",
+  "KRW-0G|strat|1|1796884200000",
+  "KRW-AGLD|strat|1|1796884200000"
  ],
  "listings": []
 }
