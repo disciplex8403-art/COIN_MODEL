@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T09:40+09:00",
+ "updated_at": "2026-12-11T09:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-WAVES",
+   "ticker": "WAVES",
+   "name": "웨이브",
+   "price": 183.0,
+   "t": 1796950240700,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796949600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-MANTRA",
+   "ticker": "MANTRA",
+   "name": "만트라",
+   "price": 2.49,
+   "t": 1796950240700,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796949600000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-CYBER",
+   "ticker": "CYBER",
+   "name": "사이버",
+   "price": 293.0,
+   "t": 1796950240700,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796949600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-AHT",
    "ticker": "AHT",
@@ -3154,100 +3220,12 @@
     }
    ],
    "daily": 1
-  },
-  {
-   "market": "KRW-AHT",
-   "ticker": "AHT",
-   "name": "아하토큰",
-   "price": 1.27,
-   "t": 1796928051439,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796927400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-MPLX",
-   "ticker": "MPLX",
-   "name": "메타플렉스",
-   "price": 59.3,
-   "t": 1796928051439,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796927400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-FF",
-   "ticker": "FF",
-   "name": "팔콘파이낸스",
-   "price": 60.9,
-   "t": 1796928051439,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796927400000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-CYBER",
-   "ticker": "CYBER",
-   "name": "사이버",
-   "price": 265.0,
-   "t": 1796928051439,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796927400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [
-  "KRW-AHT|strat|1|1796949000000",
-  "KRW-ALGO|strat|1|1796949000000",
-  "KRW-CYBER|strat|1|1796949000000"
+  "KRW-WAVES|strat|1|1796949600000",
+  "KRW-MANTRA|strat|-1|1796949600000",
+  "KRW-CYBER|strat|1|1796949600000"
  ],
  "listings": []
 }
