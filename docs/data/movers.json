@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T18:10+09:00",
+ "updated_at": "2026-12-11T18:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 59.1,
+   "t": 1796980843285,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796980200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-ZETA",
+   "ticker": "ZETA",
+   "name": "제타체인",
+   "price": 37.7,
+   "t": 1796980843285,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796980200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 38
+  },
+  {
+   "market": "KRW-BREV",
+   "ticker": "BREV",
+   "name": "브레비스",
+   "price": 86.0,
+   "t": 1796980843285,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796980200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-AXIS",
    "ticker": "AXIS",
@@ -1922,56 +1988,12 @@
     }
    ],
    "daily": 1
-  },
-  {
-   "market": "KRW-CAP",
-   "ticker": "CAP",
-   "name": "캡",
-   "price": 136.0,
-   "t": 1796958649054,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796958000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-PONS",
-   "ticker": "PONS",
-   "name": "폰즈",
-   "price": 143.0,
-   "t": 1796958649054,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796958000000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 9
   }
  ],
  "new": [
-  "KRW-AXIS|strat|1|1796979600000",
-  "KRW-FF|strat|-1|1796979600000",
-  "KRW-UP2|strat|-1|1796979600000"
+  "KRW-FF|strat|-1|1796980200000",
+  "KRW-ZETA|strat|-1|1796980200000",
+  "KRW-BREV|strat|1|1796980200000"
  ],
  "listings": []
 }
