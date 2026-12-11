@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T04:10+09:00",
+ "updated_at": "2026-12-12T04:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-BABY",
+   "ticker": "BABY",
+   "name": "바빌론",
+   "price": 7.75,
+   "t": 1797016851308,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797016200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-ZKC",
+   "ticker": "ZKC",
+   "name": "바운드리스",
+   "price": 28.4,
+   "t": 1797016851308,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797016200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-IOTX",
+   "ticker": "IOTX",
+   "name": "아이오텍스",
+   "price": 4.69,
+   "t": 1797016851308,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797016200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-PROS",
    "ticker": "PROS",
@@ -2934,146 +3000,12 @@
     }
    ],
    "daily": 1
-  },
-  {
-   "market": "KRW-NMR",
-   "ticker": "NMR",
-   "name": "뉴메레르",
-   "price": 11040.0,
-   "t": 1796995244636,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796994600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-USDS",
-   "ticker": "USDS",
-   "name": "유에스디에스",
-   "price": 2835.0,
-   "t": 1796995244636,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796994600000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-MPLX",
-   "ticker": "MPLX",
-   "name": "메타플렉스",
-   "price": 54.6,
-   "t": 1796995244636,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796994600000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-AXIS",
-   "ticker": "AXIS",
-   "name": "액시스로보틱스",
-   "price": 99.0,
-   "t": 1796994649037,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796994000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 9
-  },
-  {
-   "market": "KRW-NMR",
-   "ticker": "NMR",
-   "name": "뉴메레르",
-   "price": 10930.0,
-   "t": 1796994649037,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796994000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-ELSA",
-   "ticker": "ELSA",
-   "name": "헤이엘사",
-   "price": 159.0,
-   "t": 1796994649037,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796994000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [
-  "KRW-PROS|strat|1|1797015600000",
-  "KRW-BARD|strat|1|1797015600000",
-  "KRW-CAP|strat|1|1797015600000",
-  "KRW-AHT|strat|-1|1797015600000",
-  "KRW-KITE|strat|-1|1797015600000"
+  "KRW-BABY|strat|1|1797016200000",
+  "KRW-ZKC|strat|1|1797016200000",
+  "KRW-IOTX|strat|-1|1797016200000"
  ],
  "listings": []
 }
