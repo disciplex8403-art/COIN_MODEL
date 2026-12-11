@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T17:50+09:00",
+ "updated_at": "2026-12-11T18:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 59.7,
+   "t": 1796979663463,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796979000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-KAT",
+   "ticker": "KAT",
+   "name": "카타나",
+   "price": 3.07,
+   "t": 1796979663463,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1796979000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-CAP",
    "ticker": "CAP",
@@ -1856,77 +1900,11 @@
     }
    ],
    "daily": 9
-  },
-  {
-   "market": "KRW-NMR",
-   "ticker": "NMR",
-   "name": "뉴메레르",
-   "price": 10360.0,
-   "t": 1796958061617,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796957400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-0G",
-   "ticker": "0G",
-   "name": "제로지",
-   "price": 151.0,
-   "t": 1796958061617,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796957400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-CVC",
-   "ticker": "CVC",
-   "name": "시빅",
-   "price": 18.6,
-   "t": 1796958061617,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1796957400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [
-  "KRW-CAP|strat|1|1796978400000",
-  "KRW-TRUST|strat|-1|1796978400000"
+  "KRW-FF|strat|-1|1796979000000",
+  "KRW-KAT|strat|-1|1796979000000"
  ],
  "listings": []
 }
