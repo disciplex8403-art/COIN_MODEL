@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T01:30+09:00",
+ "updated_at": "2026-12-13T01:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,94 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-TFUEL",
+   "ticker": "TFUEL",
+   "name": "쎄타퓨엘",
+   "price": 8.84,
+   "t": 1797093643146,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797093000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-KITE",
+   "ticker": "KITE",
+   "name": "카이트",
+   "price": 103.0,
+   "t": 1797093643146,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797093000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 9
+  },
+  {
+   "market": "KRW-ZKC",
+   "ticker": "ZKC",
+   "name": "바운드리스",
+   "price": 26.0,
+   "t": 1797093643146,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797093000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-STABLE",
+   "ticker": "STABLE",
+   "name": "스테이블",
+   "price": 18.4,
+   "t": 1797093643146,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797093000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-CASHCAT",
    "ticker": "CASHCAT",
@@ -1988,120 +2076,13 @@
     }
    ],
    "daily": 8
-  },
-  {
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 71.5,
-   "t": 1797072041638,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797071400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-MANTRA",
-   "ticker": "MANTRA",
-   "name": "만트라",
-   "price": 3.11,
-   "t": 1797072041638,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797071400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-PONS",
-   "ticker": "PONS",
-   "name": "폰즈",
-   "price": 182.0,
-   "t": 1797072041638,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797071400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 9
-  },
-  {
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 964.0,
-   "t": 1797072041638,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797071400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-HUNT",
-   "ticker": "HUNT",
-   "name": "헌트",
-   "price": 98.3,
-   "t": 1797072041638,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797071400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 8
   }
  ],
  "new": [
-  "KRW-CASHCAT|strat|1|1797092400000"
+  "KRW-TFUEL|strat|1|1797093000000",
+  "KRW-KITE|strat|-1|1797093000000",
+  "KRW-ZKC|strat|-1|1797093000000",
+  "KRW-STABLE|strat|-1|1797093000000"
  ],
  "listings": []
 }
