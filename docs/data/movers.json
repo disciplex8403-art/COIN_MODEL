@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T13:20+09:00",
+ "updated_at": "2026-12-12T13:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-O",
+   "ticker": "O",
+   "name": "오원익스체인지",
+   "price": 941.0,
+   "t": 1797049850827,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797049200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-AHT",
+   "ticker": "AHT",
+   "name": "아하토큰",
+   "price": 0.966,
+   "t": 1797049850827,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797049200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 3
+  },
   {
    "market": "KRW-ZKC",
    "ticker": "ZKC",
@@ -2560,121 +2604,11 @@
     }
    ],
    "daily": 1
-  },
-  {
-   "market": "KRW-BABY",
-   "ticker": "BABY",
-   "name": "바빌론",
-   "price": 7.57,
-   "t": 1797028248500,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797027600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-VVV",
-   "ticker": "VVV",
-   "name": "베니스토큰",
-   "price": 29560.0,
-   "t": 1797028248500,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797027600000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-PROS",
-   "ticker": "PROS",
-   "name": "파로스",
-   "price": 1026.0,
-   "t": 1797027649715,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797027000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 27
-  },
-  {
-   "market": "KRW-IOTX",
-   "ticker": "IOTX",
-   "name": "아이오텍스",
-   "price": 4.77,
-   "t": 1797027649715,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797027000000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-VVV",
-   "ticker": "VVV",
-   "name": "베니스토큰",
-   "price": 29600.0,
-   "t": 1797027649715,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797027000000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [
-  "KRW-ZKC|strat|1|1797048600000",
-  "KRW-DATA|strat|1|1797048600000"
+  "KRW-O|strat|1|1797049200000",
+  "KRW-AHT|strat|-1|1797049200000"
  ],
  "listings": []
 }
