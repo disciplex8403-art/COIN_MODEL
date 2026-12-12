@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T01:50+09:00",
+ "updated_at": "2026-12-13T02:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,94 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-CAP",
+   "ticker": "CAP",
+   "name": "캡",
+   "price": 172.0,
+   "t": 1797094855348,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797094200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 27
+  },
+  {
+   "market": "KRW-CASHCAT",
+   "ticker": "CASHCAT",
+   "name": "캐시캣",
+   "price": 76.6,
+   "t": 1797094855348,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797094200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 9
+  },
+  {
+   "market": "KRW-ZKC",
+   "ticker": "ZKC",
+   "name": "바운드리스",
+   "price": 26.2,
+   "t": 1797094855348,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797094200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-XPL",
+   "ticker": "XPL",
+   "name": "플라즈마",
+   "price": 33.8,
+   "t": 1797094855348,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797094200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-CASHCAT",
    "ticker": "CASHCAT",
@@ -2120,34 +2208,13 @@
     }
    ],
    "daily": 9
-  },
-  {
-   "market": "KRW-HUNT",
-   "ticker": "HUNT",
-   "name": "헌트",
-   "price": 101.0,
-   "t": 1797072638167,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797072000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 8
   }
  ],
  "new": [
-  "KRW-CASHCAT|strat|1|1797093600000",
-  "KRW-XPL|strat|1|1797093600000",
-  "KRW-STABLE|strat|-1|1797093600000"
+  "KRW-CAP|strat|-1|1797094200000",
+  "KRW-CASHCAT|strat|1|1797094200000",
+  "KRW-ZKC|strat|-1|1797094200000",
+  "KRW-XPL|strat|1|1797094200000"
  ],
  "listings": []
 }
