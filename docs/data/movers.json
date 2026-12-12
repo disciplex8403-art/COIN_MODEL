@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T11:01+09:00",
+ "updated_at": "2026-12-12T11:07+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -3178,8 +3178,6 @@
    "daily": 0
   }
  ],
- "new": [
-  "KRW-USDS|strat|-1|1797040200000"
- ],
+ "new": [],
  "listings": []
 }
