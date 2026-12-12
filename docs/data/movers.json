@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T02:14+09:00",
+ "updated_at": "2026-12-13T02:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-TFUEL",
+   "ticker": "TFUEL",
+   "name": "쎄타퓨엘",
+   "price": 8.9,
+   "t": 1797096043616,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797095400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-CAP",
+   "ticker": "CAP",
+   "name": "캡",
+   "price": 171.0,
+   "t": 1797096043616,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797095400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 27
+  },
+  {
+   "market": "KRW-ZKC",
+   "ticker": "ZKC",
+   "name": "바운드리스",
+   "price": 25.8,
+   "t": 1797096043616,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797095400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-TFUEL",
    "ticker": "TFUEL",
@@ -2186,59 +2252,12 @@
     }
    ],
    "daily": 9
-  },
-  {
-   "market": "KRW-META",
-   "ticker": "META",
-   "name": "메타디움",
-   "price": 8.02,
-   "t": 1797074437002,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797073800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-TRUST",
-   "ticker": "TRUST",
-   "name": "인튜이션",
-   "price": 100.0,
-   "t": 1797074437002,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797073800000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 36
   }
  ],
  "new": [
-  "KRW-TFUEL|strat|1|1797094800000",
-  "KRW-CASHCAT|strat|1|1797094800000",
-  "KRW-ZKC|strat|-1|1797094800000",
-  "KRW-PIEVERSE|strat|-1|1797094800000",
-  "KRW-XPL|strat|1|1797094800000",
-  "KRW-STABLE|strat|-1|1797094800000"
+  "KRW-TFUEL|strat|1|1797095400000",
+  "KRW-CAP|strat|-1|1797095400000",
+  "KRW-ZKC|strat|-1|1797095400000"
  ],
  "listings": []
 }
