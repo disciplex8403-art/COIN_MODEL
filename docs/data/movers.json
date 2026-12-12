@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T13:10+09:00",
+ "updated_at": "2026-12-12T13:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-ZKC",
+   "ticker": "ZKC",
+   "name": "바운드리스",
+   "price": 26.1,
+   "t": 1797049241866,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797048600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-DATA",
+   "ticker": "DATA",
+   "name": "데이터네트워크",
+   "price": 75.3,
+   "t": 1797049241866,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797048600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-PROS",
    "ticker": "PROS",
@@ -2626,36 +2670,11 @@
     }
    ],
    "daily": 1
-  },
-  {
-   "market": "KRW-PROS",
-   "ticker": "PROS",
-   "name": "파로스",
-   "price": 1014.0,
-   "t": 1797027043800,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797026400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 27
   }
  ],
  "new": [
-  "KRW-PROS|strat|1|1797048000000",
-  "KRW-BARD|strat|1|1797048000000",
-  "KRW-DATA|strat|1|1797048000000",
-  "KRW-AHT|strat|-1|1797047400000",
-  "KRW-AHT|strat|-1|1797048000000"
+  "KRW-ZKC|strat|1|1797048600000",
+  "KRW-DATA|strat|1|1797048600000"
  ],
  "listings": []
 }
