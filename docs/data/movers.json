@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T03:30+09:00",
+ "updated_at": "2026-12-13T03:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-KITE",
+   "ticker": "KITE",
+   "name": "카이트",
+   "price": 104.0,
+   "t": 1797100839525,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797100200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 9
+  },
   {
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
@@ -2145,9 +2167,7 @@
   }
  ],
  "new": [
-  "KRW-RITUAL|strat|1|1797099600000",
-  "KRW-HUNT|strat|1|1797099600000",
-  "KRW-CAP|strat|-1|1797099600000"
+  "KRW-KITE|strat|-1|1797100200000"
  ],
  "listings": []
 }
