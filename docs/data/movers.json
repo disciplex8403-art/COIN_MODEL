@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T05:00+09:00",
+ "updated_at": "2026-12-13T05:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -2122,9 +2122,6 @@
    "daily": 1
   }
  ],
- "new": [
-  "KRW-BABY|strat|-1|1797105000000",
-  "KRW-HUNT|strat|1|1797105000000"
- ],
+ "new": [],
  "listings": []
 }
