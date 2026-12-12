@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T05:10+09:00",
+ "updated_at": "2026-12-13T05:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 74.0,
+   "t": 1797106843666,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797106200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-TFUEL",
+   "ticker": "TFUEL",
+   "name": "쎄타퓨엘",
+   "price": 8.87,
+   "t": 1797106843666,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797106200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-BABY",
    "ticker": "BABY",
@@ -2032,96 +2076,11 @@
     }
    ],
    "daily": 8
-  },
-  {
-   "market": "KRW-KITE",
-   "ticker": "KITE",
-   "name": "카이트",
-   "price": 104.0,
-   "t": 1797084640221,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797084000000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 9
-  },
-  {
-   "market": "KRW-PONS",
-   "ticker": "PONS",
-   "name": "폰즈",
-   "price": 183.0,
-   "t": 1797084640221,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797084000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 9
-  },
-  {
-   "market": "KRW-CASHCAT",
-   "ticker": "CASHCAT",
-   "name": "캐시캣",
-   "price": 74.3,
-   "t": 1797084640221,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797084000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 9
-  },
-  {
-   "market": "KRW-META2",
-   "ticker": "META2",
-   "name": "메타다오",
-   "price": 2920.0,
-   "t": 1797084640221,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797084000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
- "new": [],
+ "new": [
+  "KRW-RITUAL|strat|1|1797106200000",
+  "KRW-TFUEL|strat|1|1797106200000"
+ ],
  "listings": []
 }
