@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T10:50+09:00",
+ "updated_at": "2026-12-13T11:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-KITE",
+   "ticker": "KITE",
+   "name": "카이트",
+   "price": 99.0,
+   "t": 1797127258399,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797126600000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 9
+  },
   {
    "market": "KRW-MANTRA",
    "ticker": "MANTRA",
@@ -1680,55 +1702,10 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-BABY",
-   "ticker": "BABY",
-   "name": "바빌론",
-   "price": 7.11,
-   "t": 1797105651610,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797105000000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-HUNT",
-   "ticker": "HUNT",
-   "name": "헌트",
-   "price": 92.5,
-   "t": 1797105651610,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797105000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 8
   }
  ],
  "new": [
-  "KRW-MANTRA|strat|-1|1797126000000",
-  "KRW-DATA|strat|-1|1797126000000"
+  "KRW-KITE|strat|-1|1797126600000"
  ],
  "listings": []
 }
