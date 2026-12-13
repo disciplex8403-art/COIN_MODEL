@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T04:00+09:00",
+ "updated_at": "2026-12-14T04:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-UP2",
+   "ticker": "UP2",
+   "name": "슈퍼폼",
+   "price": 53.5,
+   "t": 1797189042655,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797188400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-O",
+   "ticker": "O",
+   "name": "오원익스체인지",
+   "price": 790.0,
+   "t": 1797189042655,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797188400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-CFX",
    "ticker": "CFX",
@@ -1903,9 +1947,8 @@
   }
  ],
  "new": [
-  "KRW-CFX|strat|1|1797187800000",
-  "KRW-PIEVERSE|strat|1|1797187800000",
-  "KRW-MANTRA|strat|-1|1797187800000"
+  "KRW-UP2|strat|1|1797188400000",
+  "KRW-O|strat|-1|1797188400000"
  ],
  "listings": []
 }
