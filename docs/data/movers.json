@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T22:50+09:00",
+ "updated_at": "2026-12-13T23:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -2606,10 +2606,6 @@
    "daily": 0
   }
  ],
- "new": [
-  "KRW-EUL|strat|1|1797169200000",
-  "KRW-KAIA|strat|1|1797169200000",
-  "KRW-LIT|strat|1|1797169200000"
- ],
+ "new": [],
  "listings": []
 }
