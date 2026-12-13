@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T22:00+09:00",
+ "updated_at": "2026-12-13T22:10+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
@@ -38,7 +38,7 @@
    "name": "비트코인",
    "ticker": "BTC",
    "buy_price": 88180264,
-   "price": 64609000.0,
+   "price": 64553000.0,
    "status": {
     "close": 64389000.0,
     "date": "2026-12-12",
@@ -178,15 +178,20 @@
        "code": "M_MACD",
        "name": "추세 힘 커짐",
        "w": 0
-      },
-      {
-       "code": "M_FLOW",
-       "name": "사는(파는) 쪽이 셈",
-       "w": 0
       }
      ],
      "down": 0,
      "down_on": [
+      {
+       "code": "M_RSI",
+       "name": "힘이 같은 쪽으로",
+       "w": 0
+      },
+      {
+       "code": "X_WICK",
+       "name": "꼬리 짧은 장대봉",
+       "w": 0
+      },
       {
        "code": "X_TREND",
        "name": "10분봉 정배열 + 거래 충분",
@@ -198,8 +203,8 @@
        "w": 0
       }
      ],
-     "r24": 0.05,
-     "r2h": 0.23
+     "r24": -0.01,
+     "r2h": 0.04
     },
     "daily_closed": 1,
     "th": {
@@ -456,8 +461,18 @@
      "down": 0,
      "down_on": [
       {
+       "code": "M_EMA",
+       "name": "짧은 평균선 정렬",
+       "w": 0
+      },
+      {
        "code": "M_RSI",
        "name": "힘이 같은 쪽으로",
+       "w": 0
+      },
+      {
+       "code": "X_WICK",
+       "name": "꼬리 짧은 장대봉",
        "w": 0
       },
       {
@@ -471,8 +486,8 @@
        "w": 0
       }
      ],
-     "r24": 0.0,
-     "r2h": 0.28
+     "r24": -0.09,
+     "r2h": 0.09
     },
     "daily_closed": 1,
     "th": {
@@ -706,6 +721,11 @@
        "w": 25
       },
       {
+       "code": "M_MACD",
+       "name": "추세 힘 커짐",
+       "w": 0
+      },
+      {
        "code": "M_FLOW",
        "name": "사는(파는) 쪽이 셈",
        "w": 0
@@ -713,26 +733,6 @@
      ],
      "down": 0,
      "down_on": [
-      {
-       "code": "M_EMA",
-       "name": "짧은 평균선 정렬",
-       "w": 0
-      },
-      {
-       "code": "M_RSI",
-       "name": "힘이 같은 쪽으로",
-       "w": 0
-      },
-      {
-       "code": "M_FLOW",
-       "name": "사는(파는) 쪽이 셈",
-       "w": 0
-      },
-      {
-       "code": "X_WICK",
-       "name": "꼬리 짧은 장대봉",
-       "w": 0
-      },
       {
        "code": "X_TREND",
        "name": "10분봉 정배열 + 거래 충분",
@@ -744,8 +744,8 @@
        "w": 0
       }
      ],
-     "r24": 0.35,
-     "r2h": 0.0
+     "r24": 0.5,
+     "r2h": -0.05
     },
     "daily_closed": 1,
     "th": {
@@ -842,7 +842,7 @@
    "name": "오원익스체인지",
    "ticker": "O",
    "buy_price": null,
-   "price": 785.0,
+   "price": 788.0,
    "status": {
     "close": 864.0,
     "date": "2026-12-12",
@@ -989,11 +989,6 @@
        "w": 25
       },
       {
-       "code": "M_RET",
-       "name": "10분 만에 크게 움직임",
-       "w": 0
-      },
-      {
        "code": "M_RSI",
        "name": "힘이 같은 쪽으로",
        "w": 0
@@ -1010,15 +1005,9 @@
       }
      ],
      "down": 0,
-     "down_on": [
-      {
-       "code": "M_RSI",
-       "name": "힘이 같은 쪽으로",
-       "w": 0
-      }
-     ],
-     "r24": -18.74,
-     "r2h": 1.29
+     "down_on": [],
+     "r24": -18.34,
+     "r2h": 0.77
     },
     "daily_closed": 1,
     "th": {
@@ -1087,7 +1076,7 @@
    },
    "score": {
     "buy": 0,
-    "sell": 55,
+    "sell": 54,
     "verdict": "매도 우위",
     "regime": "flat",
     "conflict": false,
@@ -1114,18 +1103,6 @@
       "side": "SELL",
       "group": "단기 급락",
       "tf": "10m",
-      "score": 18,
-      "base": 40,
-      "tfw": 0.6,
-      "decay": 0.73,
-      "regime_w": 1.0
-     },
-     {
-      "code": "S_PLUNGE",
-      "name": "단기 급락 가속 (10분)",
-      "side": "SELL",
-      "group": "단기 급락",
-      "tf": "10m",
       "score": 16,
       "base": 40,
       "tfw": 0.6,
@@ -1138,10 +1115,22 @@
       "side": "SELL",
       "group": "단기 급락",
       "tf": "10m",
+      "score": 15,
+      "base": 40,
+      "tfw": 0.6,
+      "decay": 0.63,
+      "regime_w": 1.0
+     },
+     {
+      "code": "S_PLUNGE",
+      "name": "단기 급락 가속 (10분)",
+      "side": "SELL",
+      "group": "단기 급락",
+      "tf": "10m",
       "score": 6,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.27,
+      "decay": 0.25,
       "regime_w": 1.0
      }
     ]
