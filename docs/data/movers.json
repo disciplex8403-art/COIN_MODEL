@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T05:10+09:00",
+ "updated_at": "2026-12-14T05:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,116 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-UP2",
+   "ticker": "UP2",
+   "name": "슈퍼폼",
+   "price": 54.6,
+   "t": 1797193245466,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797192600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-META2",
+   "ticker": "META2",
+   "name": "메타다오",
+   "price": 2772.0,
+   "t": 1797193245466,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797192600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-MON",
+   "ticker": "MON",
+   "name": "모나드",
+   "price": 9.2,
+   "t": 1797193245466,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797192600000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-AXIS",
+   "ticker": "AXIS",
+   "name": "액시스로보틱스",
+   "price": 89.1,
+   "t": 1797193245466,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797192600000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 9
+  },
+  {
+   "market": "KRW-O",
+   "ticker": "O",
+   "name": "오원익스체인지",
+   "price": 786.0,
+   "t": 1797193245466,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797192600000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-CFX",
    "ticker": "CFX",
@@ -1922,57 +2032,14 @@
     }
    ],
    "daily": 1
-  },
-  {
-   "market": "KRW-PONS",
-   "ticker": "PONS",
-   "name": "폰즈",
-   "price": 203.0,
-   "t": 1797171641874,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797171000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 44.5% · 평균 +0.58%",
-     "w": 100
-    }
-   ],
-   "daily": 27
-  },
-  {
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 783.0,
-   "t": 1797171042638,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797170400000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [
-  "KRW-CFX|strat|1|1797192000000",
-  "KRW-DATA|strat|1|1797192000000",
-  "KRW-UP2|strat|1|1797192000000",
-  "KRW-O|strat|-1|1797192000000"
+  "KRW-UP2|strat|1|1797192600000",
+  "KRW-META2|strat|1|1797192600000",
+  "KRW-MON|strat|-1|1797192600000",
+  "KRW-AXIS|strat|-1|1797192600000",
+  "KRW-O|strat|-1|1797192600000"
  ],
  "listings": []
 }
