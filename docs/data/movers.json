@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T06:20+09:00",
+ "updated_at": "2026-12-14T06:30+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -2122,9 +2122,6 @@
    "daily": 8
   }
  ],
- "new": [
-  "KRW-AXIS|strat|-1|1797196200000",
-  "KRW-O|strat|-1|1797196200000"
- ],
+ "new": [],
  "listings": []
 }
