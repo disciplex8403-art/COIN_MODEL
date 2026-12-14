@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T02:40+09:00",
+ "updated_at": "2026-12-15T02:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -714,8 +714,6 @@
    "daily": 0
   }
  ],
- "new": [
-  "KRW-RITUAL|strat|-1|1797269400000"
- ],
+ "new": [],
  "listings": []
 }
