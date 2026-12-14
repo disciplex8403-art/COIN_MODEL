@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T16:30+09:00",
+ "updated_at": "2026-12-14T16:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -888,28 +888,6 @@
     }
    ],
    "daily": 8
-  },
-  {
-   "market": "KRW-MANTRA",
-   "ticker": "MANTRA",
-   "name": "만트라",
-   "price": 1.84,
-   "t": 1797211851643,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797211200000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [],
