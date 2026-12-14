@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T13:41+09:00",
+ "updated_at": "2026-12-14T13:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -1704,8 +1704,6 @@
    "daily": 9
   }
  ],
- "new": [
-  "KRW-EDGE|strat|1|1797222600000"
- ],
+ "new": [],
  "listings": []
 }
