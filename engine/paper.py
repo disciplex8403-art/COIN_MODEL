@@ -12,6 +12,10 @@
         숏(허용 시): 10분봉 하방점수 ≥ 기준 + 하방 > 상방.
         청산: 손절 −5% · 추적 손절(+5% 넘은 뒤 최고점 대비 −5%) · 반대 점수 ≥ 기준(진입 30분 안에는 반대 조건 2개 이상일 때만) · 최대 12시간.
         08:50~09:20(일봉이 바뀌는 시간)에는 새로 진입하지 않음.
+단기 셋업 v4 (2026-12-14):
+        손절은 점검 사이 1분봉으로 확인해 손절가(갭이면 그 시가)에 체결 — 거래소에 걸어 둔 손절 주문처럼, 검증(research)과 같은 기준.
+        셋업 필터(숏 차단 · BTC 같은 방향 · 정배열·유동성)는 검증에서 고른 것만 씀. 거래대금 30억↑ · 한 번에 새 진입 2개 ·
+        같은 방향 3개 · 하루 −3%면 그날 진입 중단 · 손절한 코인 6시간 재진입 금지.
 숏(공매도, allow_short): 업비트 현물에는 없지만 모의로만 지원. 진입 금액(증거금)만큼 현금을 묶고 레버리지·대여 수수료는 계산하지 않는다.
 설정: docs/data/paper_config.json (앱에서 저장)  /  상태·기록: docs/data/paper.json
 """
@@ -48,6 +52,13 @@ LIVE_EXTRA = 10           # 진행 중인 10분봉(잠정)으로 진입할 때�
 CHASE_MAX = 8.0           # 2시간에 이미 ±8% 넘게 움직였으면 그 방향으로 새로 진입하지 않음 (눌림목 재출발만 예외)
                           #   연구: 2시간 +8% 뒤 거래량 폭발은 60분 뒤 평균 하락(단기 과열 반전) — 늦은 추격은 고점 매수
 TRANCHES = 3
+# 단기 셋업 v4 (2026-12-14) — 실전 모의 기록에서 드러난 문제 보완
+SETUP_MIN_VAL = 3e9       # 셋업 진입은 24시간 거래대금 30억↑ 코인만 (슬리피지)
+MAX_NEW_RUN = 2           # 한 번 판단에서 새 진입 최대 2개 (같은 분에 3개 숏 → 현금 0원이 됐던 문제)
+MAX_SAME_SIDE = 3         # 같은 방향(롱/숏) 동시 보유 최대 3개
+DAY_LOSS = 3.0            # 단기 봇: 오늘(09:00 KST 기준) 시작 자산 대비 −3%면 그날 새 진입 중단
+STOP_COOLDOWN_H = 6       # 손절한 코인은 6시간 동안 다시 들어가지 않음 (같은 코인 연속 손절 방지)
+M1_MAX = 200              # 손절 확인용 1분봉 최대 개수
 STABLE = {"USDT", "USDC", "USDS", "USD1", "DAI", "TUSD", "PYUSD", "USDE"}
 SIDE_KO = {"BUY": "매수", "SELL": "매도", "SHORT": "숏 진입", "COVER": "숏 청산"}
 
@@ -163,21 +174,33 @@ def candidates(cfg, st, now, watch, hits, all_t):
     return list(dict.fromkeys(list(st["positions"]) + list(watch) + recent + tops))
 
 
+def setup_block(cfg, x, flt, ds, se, b24):
+    """셋업이 켜졌어도 진입하지 않는 이유 (없으면 None). 필터는 검증(research.setup_keep)과 같은 규칙."""
+    if x["dir"] < 0 and not cfg.get("allow_short"):
+        return "이 봇은 숏 꺼짐"
+    if flt.get("dl_min") and (ds or 0) < flt["dl_min"]:
+        return f"일봉 매수점수 {ds:g} < {flt['dl_min']}"
+    if flt.get("v24_min") and (se["v24"] or 0) < flt["v24_min"]:
+        return f"24시간 변동폭 {se['v24']}% < {flt['v24_min']}%"
+    if flt.get("lock") and x["dir"] < 0 and se.get("lock"):
+        return "숏 차단 필터 (EMA20 위 · RSI 65↑ · 거래량 3배 중 하나)"
+    if flt.get("btc") and (b24 is None or x["dir"] * b24 < 0):
+        return "BTC 24시간 흐름이 반대 방향" + (f" ({b24:+.1f}%)" if b24 is not None else " (확인 실패)")
+    if flt.get("trend") and not (se.get("trend") or {}).get(x["dir"]):
+        return "10분봉 " + ("정배열" if x["dir"] > 0 else "역배열") + "·거래대금 100억 미달"
+    return None
+
+
 def setup_row(cfg, m, md, S):
     """단기 봇(셋업 방식) 후보 한 줄: 켜진 셋업 · 봇이 실제로 들어갈 수 있는지 · 이유."""
     bars = md.m10(m)
     se = SG.setup_eval(bars, S)
     ds = md.daily_closed_score(m)
+    b24 = btc_r24(md) if any((x.get("filter") or {}).get("btc") for x in se["fired"]) else None
     why, ok_l, ok_s, names = [], False, False, []
     for x in se["fired"]:
         flt, side = x.get("filter") or {}, "롱" if x["dir"] > 0 else "숏"
-        block = None
-        if x["dir"] < 0 and not cfg.get("allow_short"):
-            block = "이 봇은 숏 꺼짐"
-        elif flt.get("dl_min") and (ds or 0) < flt["dl_min"]:
-            block = f"일봉 매수점수 {ds:g} < {flt['dl_min']}"
-        elif flt.get("v24_min") and (se["v24"] or 0) < flt["v24_min"]:
-            block = f"24시간 변동폭 {se['v24']}% < {flt['v24_min']}%"
+        block = setup_block(cfg, x, flt, ds, se, b24)
         names.append(dict(name=x["name"], dir=x["dir"], ok=block is None))
         why.append(f"{side} 셋업 '{x['name']}' — " + (f"진입 대상 · 청산: {SG.EXITS[x['exit']]['label']}" if block is None else f"켜졌지만 진입 안 함 ({block})"))
         ok_l |= block is None and x["dir"] > 0
@@ -190,7 +213,8 @@ def setup_row(cfg, m, md, S):
     if se["v24"] is not None:
         why.append(f"24시간 변동폭 {se['v24']}%" + (f" · 2시간 등락 {r2h:+.1f}%" if r2h is not None else ""))
     return dict(score=100 if (ok_l or ok_s) else 0, buy=100 if ok_l else 0, sell=100 if ok_s else 0, daily=ds, why=why,
-                setups=se["fired"], set_names=names, ema20=se["ema20"], v24=se["v24"], r2h=r2h)
+                setups=se["fired"], set_names=names, ema20=se["ema20"], v24=se["v24"], r2h=r2h,
+                lock=se.get("lock"), trend=se.get("trend"), b24=b24)
 
 
 def evaluate(cfg, m, md, S, held=False):
@@ -241,6 +265,7 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
     short = cfg.get("mode") == "short"
     iso = now.astimezone(KST).isoformat(timespec="minutes")
     pos = st["positions"]
+    m1 = getattr(md, "m1", None)
     rows = []
     for m in candidates(cfg, st, now, watch, hits, all_t):
         p = prices.get(m)
@@ -262,6 +287,9 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
 
     def cooled(m):
         ls = st.get("last_sell", {}).get(m)
+        lst = st.get("last_stop", {}).get(m)
+        if short and lst and now - datetime.fromisoformat(lst) < timedelta(hours=STOP_COOLDOWN_H):
+            return False
         return not ls or now - datetime.fromisoformat(ls) >= timedelta(hours=SHORT_COOLDOWN_H if short else COOLDOWN_H)
 
     B, Sl = cfg["buy_score"], cfg["sell_score"]
@@ -272,6 +300,10 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
             if p is None:
                 continue
             is_short = q.get("side") == "SHORT"
+            why, fill = check_stop(cfg, q, now, m1, m)
+            if why:
+                trades.append(close(cfg, st, m, fill, now, why, by.get(m)))
+                continue
             why, g = price_exit(cfg, q, p)
             held_d = (now - datetime.fromisoformat(q["t"])).total_seconds() / 86400
             r = by.get(m, {})
@@ -305,17 +337,22 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
         slot = eq * cfg["pos_pct"] / 100
         sets_mode = short and bool((S.get("short") or {}).get("setups"))
         if sets_mode:                                           # 단기: 검증으로 고른 셋업으로 진입 (롱·숏), 셋업별 청산 방식
+            val24 = {t["market"]: t.get("acc_trade_price_24h") or 0 for t in (all_t or [])}
+            halt = day_halt(st, now, equity())
+            n_new = 0
             for r in sorted([r for r in rows if r.get("setups")], key=lambda r: -max(x.get("win") or 0 for x in r["setups"])):
                 m = r["market"]
+                if halt or n_new >= MAX_NEW_RUN:
+                    break
                 if m in pos or len(pos) >= cfg["max_pos"] or not cooled(m) or in_block(now):
+                    continue
+                if val24 and val24.get(m, 0) < SETUP_MIN_VAL:     # 거래대금 30억 미만 (시세 목록이 있을 때만 확인)
                     continue
                 for x in sorted(r["setups"], key=lambda x: -(x.get("win") or 0)):
                     flt = x.get("filter") or {}
-                    if x["dir"] < 0 and not cfg.get("allow_short"):
+                    if setup_block(cfg, x, flt, r.get("daily") or 0, r, r.get("b24")):
                         continue
-                    if flt.get("v24_min") and (r.get("v24") or 0) < flt["v24_min"]:
-                        continue
-                    if flt.get("dl_min") and (r.get("daily") or 0) < flt["dl_min"]:
+                    if sum(1 for q_ in pos.values() if (q_.get("side") == "SHORT") == (x["dir"] < 0)) >= MAX_SAME_SIDE:
                         continue
                     ex = SG.EXITS[x["exit"]]
                     budget = min(st["cash"], slot)
@@ -330,8 +367,10 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                                   max_h=ex["max_h"], exit=dict(stop_loss=ex["stop_loss"], take_profit=ex["take_profit"], trail=ex["trail"]))
                     pos[m] = dict(base_q, side="SHORT", collateral=budget - fee, trough=px) if side == "SHORT" else dict(base_q, tl=iso, pl=px, n=1, peak=px)
                     first = f"셋업 '{x['name']}' ({'롱' if x['dir'] > 0 else '숏'}) · 검증 승률 {x.get('win')}%, 평균 {x.get('avg')}% · 청산: {ex['label']}"
+                    pos[m]["chk"] = int(now.timestamp())
                     trades.append(dict(t=iso, bot=cfg.get("name"), mode=cfg.get("mode"), market=m, name=r["name"], side=side, price=px, qty=qty,
                                        amount=round(budget - fee), fee=round(fee), reason=[first] + r["why"], score=r["score"]))
+                    n_new += 1
                     break
         for r in sorted([r for r in rows if r.get("score") is not None and not sets_mode], key=lambda r: -(r["buy"] - r["sell"])):
             m, b, s = r["market"], r["buy"], r["sell"]
@@ -421,6 +460,66 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
     return trades
 
 
+def day_halt(st, now, eq):
+    """단기 봇 하루 손실 한도: 오늘(09:00 KST 기준) 처음 판단할 때 자산을 기억하고, −DAY_LOSS% 아래면 True (그날 새 진입 중단)."""
+    day = str((now.astimezone(KST) - timedelta(hours=9)).date())
+    d0 = st.get("day0")
+    if not d0 or d0[0] != day:
+        st["day0"] = d0 = [day, round(eq)]
+    return eq <= d0[1] * (1 - DAY_LOSS / 100)
+
+
+def stop_level(cfg, q):
+    sl = {**cfg, **(q.get("exit") or {})}["stop_loss"]
+    return (q["entry"] * (1 + sl / 100) if q.get("side") == "SHORT" else q["entry"] * (1 - sl / 100)), sl
+
+
+def stop_fill(cfg, q, bars, since):
+    """점검 사이(1분봉)에 손절가를 건드렸는지 확인 → 체결가 (거래소에 걸어 둔 손절 주문처럼).
+    지난 점검 뒤 새로 시작한 봉이 손절가 너머에서 열렸으면(갭) 그 시가, 아니면 손절가. 안 건드렸으면 None.
+    research.py 검증도 손절가 그대로 체결로 계산하므로, 실전 모의와 검증이 같은 기준이 된다."""
+    lvl, _ = stop_level(cfg, q)
+    short = q.get("side") == "SHORT"
+    for b in bars or []:
+        if b["t"] + 60 <= since:                     # 지난 점검 전에 끝난 봉
+            continue
+        if short and b["h"] >= lvl:
+            return max(lvl, b["o"]) if b["t"] >= since else lvl
+        if not short and b["l"] <= lvl:
+            return min(lvl, b["o"]) if b["t"] >= since else lvl
+    return None
+
+
+def check_stop(cfg, q, now, m1, m):
+    """1분봉으로 손절 체결 확인. (이유, 체결가) 또는 (None, None). 확인한 시각은 q['chk'] 에 남김."""
+    since = q.get("chk") or now.timestamp() - 60       # 예전 포지션은 지금부터 확인 (지난 일을 소급해 손절하지 않음)
+    q["chk"] = int(now.timestamp())
+    if m1 is None:
+        return None, None
+    try:
+        n = min(M1_MAX, int((now.timestamp() - since) // 60) + 2)
+        bars = [b for b in m1(m, n) if b["t"] <= now.timestamp()]
+    except Exception:  # noqa: 1분봉 실패 시 현재가 점검으로
+        return None, None
+    px = stop_fill(cfg, q, bars, since)
+    if px is None:
+        return None, None
+    lvl, sl = stop_level(cfg, q)
+    g = ((q["entry"] - px) / q["entry"] if q.get("side") == "SHORT" else px / q["entry"] - 1) * 100
+    return f"손절: 손절가 {lvl:.4g} 도달 (1분봉 확인, 체결 {g:+.1f}% · 기준 −{sl:g}%)", px
+
+
+def btc_r24(md):
+    """BTC 24시간 등락(%) — 10분봉 145개로 계산. 실패하면 None."""
+    if not hasattr(md, "_btc24"):
+        try:
+            b = md.m10("KRW-BTC")
+            md._btc24 = (b[-1]["c"] / b[-145]["c"] - 1) * 100 if isinstance(b, list) and len(b) >= 145 else None
+        except Exception:  # noqa
+            md._btc24 = None
+    return md._btc24
+
+
 def price_exit(cfg, q, p):
     """가격만 보는 청산 조건 (손절·익절·수익 보호). 최고가/최저가도 갱신. (이유 또는 None, 현재 수익률 %)
     포지션에 셋업별 청산 값(q["exit"] = {stop_loss, take_profit, trail})이 있으면 그것을 씀."""
@@ -464,16 +563,23 @@ def close(cfg, st, m, p, now, why, r=None):
     st["cash"] += back_cash
     pnl = back_cash - q["cost"]
     st.setdefault("last_sell", {})[m] = iso
+    if why.startswith("손절"):
+        st.setdefault("last_stop", {})[m] = iso
     return dict(t=iso, bot=cfg.get("name"), mode=cfg.get("mode"), market=m, name=q["name"], side=side, price=px, qty=q["qty"], amount=round(amt), fee=round(fee),
                 pnl=round(pnl), pnl_pct=round(pnl / q["cost"] * 100, 2), hold_days=round(held_d, 1),
                 reason=[why] + (r.get("why") or [])[:3], score=r.get("score"))
 
 
-def guard(cfg, st, now, prices):
-    """5분 가격 점검: 보유 포지션의 손절·익절·수익 보호만 확인 (신호 판단은 10분마다 step 에서)."""
+def guard(cfg, st, now, prices, m1=None):
+    """5분 가격 점검: 보유 포지션의 손절·익절·수익 보호만 확인 (신호 판단은 10분마다 step 에서).
+    m1(market, n): 1분봉 공급자 — 있으면 점검 사이에 손절가를 건드렸는지 확인해 손절가로 체결."""
     trades = []
     if cfg["enabled"]:
         for m in list(st["positions"]):
+            why, fill = check_stop(cfg, st["positions"][m], now, m1, m)
+            if why:
+                trades.append(close(cfg, st, m, fill, now, why))
+                continue
             p = prices.get(m)
             if p is None:
                 continue

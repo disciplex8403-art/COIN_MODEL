@@ -278,6 +278,70 @@ class TestGuardCli(unittest.TestCase):
             self.assertIn("5분 점검", f.read())
 
 
+class TestSetupV4(unittest.TestCase):
+    """단기 셋업 v4: 손절가 체결(1분봉) · 필터 · 진입 제한 · 하루 손실 한도 · 손절 후 재진입 금지."""
+    SET_S = dict(code="M_PULLBACK", dir=-1, name="하락장 반등 실패 뒤 재하락", exit="trend", filter={}, win=51, avg=0.6)
+
+    def test_stop_fill_level_and_gap(self):
+        q = dict(entry=100.0, side="SHORT", exit=dict(stop_loss=5.0, take_profit=0, trail=5))
+        t0 = 1_000_000
+        bars = [dict(t=t0, o=101, h=104, l=100, c=103), dict(t=t0 + 60, o=103, h=106, l=102, c=105)]
+        self.assertAlmostEqual(P.stop_fill({}, q, bars, t0), 105.0)            # 손절가에서 체결 (현재가 −10%가 아님)
+        gap = [dict(t=t0 + 60, o=109, h=111, l=108, c=110)]
+        self.assertEqual(P.stop_fill({}, q, gap, t0), 109)                     # 손절가 너머에서 열리면 그 시가
+        self.assertIsNone(P.stop_fill({}, q, bars[:1], t0))
+        ql = dict(entry=100.0, exit=dict(stop_loss=3.0, take_profit=0, trail=5))
+        self.assertAlmostEqual(P.stop_fill({}, ql, [dict(t=t0, o=99, h=99, l=95, c=96)], t0), 97.0)
+
+    def test_guard_uses_1m_and_cooldown(self):
+        b = Bot(dict(mode="short", initial_cash=1_000_000, allow_short=True))
+        TestSetups.run_(TestSetups(), b, NOW, 50.0, [TestSetups.SET_S])
+        q = b.st["positions"]["KRW-B"]
+        e = q["entry"]
+        m1 = lambda m, n: [dict(t=int(NOW.timestamp()) + 120, o=e * 1.01, h=e * 1.04, l=e, c=e * 1.03)]  # noqa: E731 (손절 2%)
+        t = P.guard(b.cfg, b.st, NOW + timedelta(minutes=5), {"KRW-B": e * 1.10}, m1)
+        self.assertIn("1분봉 확인", t[0]["reason"][0])
+        self.assertGreater(t[0]["pnl_pct"], -2.5)                                # −10%가 아니라 손절가 근처 체결
+        self.assertIn("KRW-B", b.st["last_stop"])
+        self.assertEqual(TestSetups.run_(TestSetups(), b, NOW + timedelta(hours=3), 50.0, [TestSetups.SET_S]), [])   # 6시간 재진입 금지
+
+    def test_filters_block(self):
+        se = dict(v24=12, lock=True, trend={1: False, -1: True})
+        cfg = dict(allow_short=True)
+        self.assertIn("숏 차단", P.setup_block(cfg, self.SET_S, {"lock": True}, 0, se, None))
+        self.assertIsNone(P.setup_block(cfg, self.SET_S, {"lock": True}, 0, dict(se, lock=False), None))
+        self.assertIn("BTC", P.setup_block(cfg, self.SET_S, {"btc": True}, 0, se, 1.5))
+        self.assertIsNone(P.setup_block(cfg, self.SET_S, {"btc": True}, 0, se, -1.5))
+        self.assertIsNone(P.setup_block(cfg, self.SET_S, {"trend": True}, 0, se, None))
+
+    def test_max_new_per_run_and_day_halt(self):
+        S2 = dict(S, short=dict(S["short"], setups=[self.SET_S]))
+        b = Bot(dict(mode="short", initial_cash=1_000_000, allow_short=True, pos_pct=10, max_pos=8))
+        MDX.L, MDX.M, MDX.D = {}, {}, {}
+        ms = ["KRW-A", "KRW-B", "KRW-C"]
+        with mock.patch.object(P.SG, "setup_eval", lambda bars, S_: dict(fired=[self.SET_S], ema20=None, v24=12, lock=False, trend={})):
+            t = P.step(b.cfg, b.st, NOW, ms, [], {m: 50.0 for m in ms}, NAMES, MDX, [], S2)
+        self.assertEqual(len(t), P.MAX_NEW_RUN)
+        st = P.fresh_state(b.cfg, NOW)
+        self.assertFalse(P.day_halt(st, NOW, 1_000_000))
+        self.assertTrue(P.day_halt(st, NOW + timedelta(hours=1), 960_000))
+        self.assertFalse(P.day_halt(st, NOW + timedelta(days=1), 960_000))     # 다음 날은 새 기준
+
+
+class TestShortLock(unittest.TestCase):
+    def test_lock_and_research_keep(self):
+        from engine import features as FT, research as R
+        bars = [dict(t=i * 600, o=100 - i * 0.1, h=100 - i * 0.1 + 0.05, l=100 - i * 0.1 - 0.2, c=100 - i * 0.1 - 0.15, v=10.0) for i in range(80)]
+        self.assertFalse(FT.short_lock(bars)[-1])                               # 꾸준한 하락: 숏 허용
+        bars[-1] = dict(bars[-1], v=50.0)
+        self.assertTrue(FT.short_lock(bars)[-1])                                # 거래량 3배↑: 숏 금지
+        r = dict(v24=12, lk=True, btc=-2.0, fl={1: 0, -1: 0})
+        self.assertFalse(R.setup_keep(r, -1, {"lock": True}))
+        self.assertTrue(R.setup_keep(dict(r, lk=False), -1, {"lock": True, "btc": True}))
+        self.assertFalse(R.setup_keep(r, 1, {"btc": True}))
+        self.assertEqual(set(dict(R.SETUP_FILTERS)), set(P.SG.FLT))           # 검증 필터 이름 = 봇 필터 이름
+
+
 if __name__ == "__main__":
     unittest.main()
 

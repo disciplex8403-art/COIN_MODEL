@@ -264,6 +264,27 @@ def daily_flags(d, h4=None, btc=None):
     return F
 
 
+LOCK_RSI, LOCK_VOL, LOCK_LOOK = 65.0, 3.0, 3     # 숏 차단 필터 기준 (단기 셋업 v4)
+
+
+def short_lock(b):
+    """숏 차단 필터 (봉마다 True = 숏 진입 금지): 종가가 EMA20 위 / RSI(14) 65↑ / 직전 3봉 안에 거래량이 그 직전 20봉 평균의 3배↑.
+    상승 힘이 살아 있는 코인에 역추세 숏이 들어가는 것을 막는다. research.py 검증과 paper.py 실매매가 같은 함수를 쓴다."""
+    n = len(b)
+    c = [x["c"] for x in b]
+    v = [x["v"] for x in b]
+    e20, r = ind.ema(c, 20), ind.rsi(c)
+    spike = [False] * n
+    for k in range(20, n):
+        av = sum(v[k - 20:k]) / 20
+        spike[k] = bool(av) and v[k] >= LOCK_VOL * av
+    out = [False] * n
+    for i in range(n):
+        out[i] = bool((e20[i] is not None and c[i] > e20[i]) or (r[i] is not None and r[i] >= LOCK_RSI)
+                      or any(spike[max(0, i - LOCK_LOOK + 1):i + 1]))
+    return out
+
+
 def m10_flags(b, day_bars=144, bar_min=10):
     """10분봉(또는 5분봉) [{t,o,h,l,c,v}] 시간순 → {code: {1: [bool], -1: [bool]}} (단기 조건, 상방=1 / 하방=-1).
     day_bars: 24시간에 해당하는 봉 수 (10분봉 144, 5분봉 288). 그 밖의 봉 개수(20·48·12)는 봉 단위 그대로."""

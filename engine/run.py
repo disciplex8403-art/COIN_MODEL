@@ -172,6 +172,10 @@ class MarketData:
         live = dict(cur[-1], v=cur[-1]["v"] * k, val=cur[-1].get("val", 0) * k)
         return [b for b in raw if b["t"] + 600 <= ts] + [live]
 
+    def m1(self, m, n=30):
+        """1분봉 (손절가 도달 확인용, 시간순)."""
+        return movers.to_bars(self._fm(m, 1, n))
+
     def closed_daily(self, m):
         return upbit.closed_only(self.daily(m), self.now.date())
 

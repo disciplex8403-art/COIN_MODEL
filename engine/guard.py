@@ -11,7 +11,7 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from . import upbit, notify, net, paper
+from . import upbit, notify, net, paper, movers
 from .run import load, save, write_trade_csvs, MarketData
 
 
@@ -61,11 +61,12 @@ def main(argv=None, fetch=None, now=None):
     trades = []
     if ms:
         prices = (fetch or upbit.fetch_tickers)(ms)
+        m1 = None if fetch is not None else (lambda m, n: movers.to_bars(upbit.fetch_minutes(m, 1, n)))
         for cfg in cfgs:
             st = doc["bots"].get(cfg["id"])
             if not st or st.get("reset_id") != cfg["reset_id"]:
                 continue
-            trades += paper.guard(cfg, st, now, prices)
+            trades += paper.guard(cfg, st, now, prices, m1)
     if shorts and fetch is None:                    # 단기 봇: 진행 중인 10분봉으로 한 번 더 판단
         trades += short_step(a, doc, shorts, now)
     if not trades:                                 # 거래가 없으면 파일을 저장하지 않음 (불필요한 커밋 방지)

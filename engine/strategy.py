@@ -286,7 +286,9 @@ SETUP_MIN = dict(n=50, win=40.0, avg=0.2)   # 채택 기준: 검증 거래 50건
 SETUP_NAMES = {("M_PULLBACK", 1): "상승장 눌림 뒤 재상승", ("M_PULLBACK", -1): "하락장 반등 실패 뒤 재하락",
                ("M_PANIC", 1): "투매 뒤 힘 빠짐(반등)", ("M_PANIC", -1): "급등 뒤 힘 빠짐(되밀림)",
                ("M_EXHAUST", 1): "급락 뒤 꺾임(반등)", ("M_EXHAUST", -1): "급등 뒤 꺾임(하락)"}
-FLT = {"전체": {}, "24h 변동폭 10%↑": {"v24_min": 10}, "일봉 15↑": {"dl_min": 15}}
+FLT = {"전체": {}, "24h 변동폭 10%↑": {"v24_min": 10}, "일봉 15↑": {"dl_min": 15},      # research.SETUP_FILTERS 와 같은 이름
+       "숏 차단 필터": {"lock": True}, "BTC 같은 방향": {"btc": True}, "정배열·유동성": {"trend": True},
+       "숏 차단+BTC": {"lock": True, "btc": True}, "일봉 15↑+BTC": {"dl_min": 15, "btc": True}}
 
 
 def pick_setups(act):
@@ -309,7 +311,7 @@ def setup_eval(bars, S, i=None):
     """단기 셋업(검증으로 고른 진입 패턴) 중 마지막 마감 봉에서 켜진 것 + 평균선(EMA20)·24시간 변동폭."""
     sets = (S.get("short") or {}).get("setups") or []
     if not bars or len(bars) < 60 or not sets:
-        return dict(fired=[], ema20=None, v24=None)
+        return dict(fired=[], ema20=None, v24=None, lock=False, trend={1: False, -1: False})
     F = FT.m10_flags(bars)
     i = len(bars) - 1 if i is None else i
     from . import indicators as ind
@@ -318,7 +320,8 @@ def setup_eval(bars, S, i=None):
     lo = min(b["l"] for b in seg)
     v24 = (max(b["h"] for b in seg) / lo - 1) * 100 if lo else 0
     fired = [x for x in sets if F.get(x["code"], {}).get(x["dir"], [False] * (i + 1))[i]]
-    return dict(fired=fired, ema20=e20[i], v24=round(v24, 1))
+    return dict(fired=fired, ema20=e20[i], v24=round(v24, 1), lock=FT.short_lock(bars)[i],
+                trend={d: bool(F.get("X_TREND", {}).get(d, [False] * (i + 1))[i]) for d in (1, -1)})
 
 
 def main(argv=None):

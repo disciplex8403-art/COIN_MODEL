@@ -221,12 +221,15 @@ def short_rows(data10, dscore=None, dsell=None, bar_min=10, since=None):
     k = 10 // bar_min
     day = 144 * k
     rows = []
+    bb = data10.get("KRW-BTC") or []                 # BTC 24시간 등락 (시장 국면 필터 검증용)
+    btc24 = {bb[j]["t"]: pct(bb[j]["c"], bb[j - day]["c"]) for j in range(day, len(bb))}
     for m, b in data10.items():
         if len(b) < 300:
             continue
         ds = (dscore or {}).get(m, {})
         dss = (dsell or {}).get(m, {})
         F = FT.m10_flags(b, day_bars=day, bar_min=bar_min)
+        LK = FT.short_lock(b)
         codes = list(F)
         n = len(b)
         for i in range(day + 6, n - 24 * k):
@@ -241,7 +244,8 @@ def short_rows(data10, dscore=None, dsell=None, bar_min=10, since=None):
             on = {d: sum(1 << j for j, k in enumerate(codes) if F[k][d][i] and not F[k][d][i - 1]) for d in (1, -1)}
             rows.append(dict(m=m, i=i, t=b[i]["t"], c=b[i]["c"], fl=fl, fw=fw, on=on, r3=pct(b[i + 3 * k]["c"], b[i]["c"]), r6=pct(b[i + 6 * k]["c"], b[i]["c"]),
                              r12=pct(b[i + 12 * k]["c"], b[i]["c"]), r24=pct(b[i + 24 * k]["c"], b[i]["c"]), hot=hot, split=i / n, v24=v24,
-                             dl=ds.get(b[i]["d"] - timedelta(days=1), 0), dsl=dss.get(b[i]["d"] - timedelta(days=1), 0)))
+                             dl=ds.get(b[i]["d"] - timedelta(days=1), 0), dsl=dss.get(b[i]["d"] - timedelta(days=1), 0),
+                             lk=LK[i], btc=btc24.get(b[i]["t"])))
     return rows
 
 
@@ -395,6 +399,25 @@ def short_sim_mr(rows, fn, bars_data, ema20, sl=3.0, max_bars=12, tp=None, dl_mi
     return dict(n=len(trades), win=rate([x > 0 for x in trades]), avg=avg(trades), total=round(sum(trades), 1) if trades else 0)
 
 
+# 단기 셋업 필터 (strategy.FLT 와 이름이 같아야 봇이 씀). lock = 숏 차단 필터, btc = BTC 24시간 등락이 같은 방향, trend = 10분봉 정배열(역배열)+거래대금 100억↑
+SETUP_FILTERS = (("전체", {}), ("24h 변동폭 10%↑", {"v24_min": 10}), ("일봉 15↑", {"dl_min": 15}),
+                 ("숏 차단 필터", {"lock": True}), ("BTC 같은 방향", {"btc": True}), ("정배열·유동성", {"trend": True}),
+                 ("숏 차단+BTC", {"lock": True, "btc": True}), ("일봉 15↑+BTC", {"dl_min": 15, "btc": True}))
+
+
+def setup_keep(r, d, kw):
+    """셋업 필터 통과 여부 (paper.setup_row 의 실시간 판정과 같은 규칙)."""
+    if kw.get("v24_min") and r["v24"] < kw["v24_min"]:
+        return False
+    if kw.get("lock") and d < 0 and r.get("lk"):
+        return False
+    if kw.get("btc") and (r.get("btc") is None or d * r["btc"] < 0):
+        return False
+    if kw.get("trend") and not (r["fl"][d] >> MCODES.index("X_TREND") & 1):
+        return False
+    return True
+
+
 # ───────────────────────── 실행
 def main(argv=None):
     ap = argparse.ArgumentParser()
@@ -422,7 +445,7 @@ def main(argv=None):
         data[m] = (d, h4)
     btc = data["KRW-BTC"][0] if "KRW-BTC" in data else upbit.closed_only(upbit.fetch_daily("KRW-BTC", a.days), today)
     data10 = {}
-    for m in list(dict.fromkeys(uni[:a.n10] + uni[a.n:] + ["KRW-KAT", "KRW-TRUST", "KRW-ZETA", "KRW-AXIS", "KRW-MPLX"])):
+    for m in list(dict.fromkeys(["KRW-BTC"] + uni[:a.n10] + uni[a.n:] + ["KRW-KAT", "KRW-TRUST", "KRW-ZETA", "KRW-AXIS", "KRW-MPLX"])):
         data10[m] = cached(f"{a.cache}/m10_{a.days10}_{m}.json", lambda: fetch_minutes_range(m, 10, a.days10 * 144))
     fetch_s = round(time.time() - t0)
 
@@ -631,13 +654,13 @@ def main(argv=None):
         j_ = MCODES.index(k)
         for d in (1, -1):
             f = (lambda j_, d: lambda r: ((100, 0) if d > 0 else (0, 100)) if r["fl"][d] >> j_ & 1 else (0, 0))(j_, d)
-            for flt, kw in (("전체", {}), ("24h 변동폭 10%↑", {"v24_min": 10}), ("일봉 15↑", {"dl_min": 15} if d > 0 else None)):
-                if kw is None:
+            for flt, kw in SETUP_FILTERS:
+                if (kw.get("lock") and d > 0) or (kw.get("dl_min") and d < 0):
                     continue
                 side = "롱" if d > 0 else "숏"
-                rs = s_te if "v24_min" not in kw else [r for r in s_te if r["v24"] >= kw["v24_min"]]
+                rs = [r for r in s_te if setup_keep(r, d, kw)]
                 tr = short_sim(rs, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0)
-                mr = short_sim_mr(s_te, f, data10, ema20, **kw)
+                mr = short_sim_mr(rs, f, data10, ema20, dl_min=kw.get("dl_min"))
                 q = short_sim(rs, f, 50, 0, 2.0, 2.0, 12, bars_data=data10, dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0)
                 for ex, x in (("추세(손절5·추적5·12h)", tr), ("되돌림(평균선 복귀·손절3·2h)", mr), ("빠른(익절2·손절2·2h)", q)):
                     act_cmp[f"{side}|{k}|{flt}|{ex}"] = dict(x, per_day=round(x["n"] / te_days, 1))
