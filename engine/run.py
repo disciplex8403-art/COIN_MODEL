@@ -206,7 +206,7 @@ def v2_judge(v, th):
         out.append(("LSELL", 24, f"장기 매도 구간: 매도점수 {L['sell']:g} (매수 {L['buy']:g})", L["sell_on"]))
     if v.get("setup") is not None:                 # 단기: 셋업 방식 (점수표 대신)
         for x in v["setup"]["fired"]:
-            if x.get("dl_min") and v.get("daily_closed", 0) < x["dl_min"]:
+            if x.get("block") or (x.get("dl_min") and v.get("daily_closed", 0) < x["dl_min"]):
                 continue
             side = "롱" if x["dir"] > 0 else "숏"
             out.append((f"SET{x['dir']}", 2, f"단기 {side} 셋업: {x['name']} (검증 승률 {x['win']}%, 평균 {x['avg']:+g}%)", []))
@@ -395,7 +395,10 @@ def main(argv=None):
                            daily_closed=md.daily_closed_score(m), th=dict(long=md.S["long"], short=md.S["short"]))
             if md.S["short"].get("setups"):
                 se = strategy.setup_eval(md.m10(m), md.S)
-                r["v2"]["setup"] = dict(fired=[dict(name=x["name"], dir=x["dir"], win=x["win"], avg=x["avg"], dl_min=(x.get("filter") or {}).get("dl_min")) for x in se["fired"]], v24=se["v24"])
+                ds, b24 = r["v2"]["daily_closed"], paper.btc_r24(md)
+                r["v2"]["setup"] = dict(fired=[dict(name=x["name"], dir=x["dir"], win=x["win"], avg=x["avg"], dl_min=(x.get("filter") or {}).get("dl_min"),
+                                                    filter=x.get("filter_label"), block=paper.setup_block(dict(allow_short=True), x, x.get("filter") or {}, ds, se, b24))
+                                               for x in se["fired"]], v24=se["v24"])
         except Exception as ex:  # noqa
             net.LOG.append(f"전략 점수 계산 실패({r['market']}): {type(ex).__name__}")
     v2_alerts(results, sent, now, a)

@@ -145,13 +145,32 @@
     res.r24 = i >= dayBars ? (bars[i].c / bars[i - dayBars].c - 1) * 100 : null;
     return res;
   }
-  // 단기 봇 셋업: 마지막 봉에서 켜진 셋업 (엔진 strategy.setup_eval 과 같음)
-  function setupsAt(bars, S, i, barMin = 10) {
+  // 숏 차단 필터 (엔진 features.short_lock 과 같음): 종가 EMA20 위 / RSI 65↑ / 직전 3봉 안 거래량 20봉 평균 3배↑
+  function shortLock(bars, i) {
+    const c = bars.map(b => b.c), v = bars.map(b => b.v), e20 = ema(c, 20), r = rsi(c);
+    if ((e20[i] != null && c[i] > e20[i]) || (r[i] != null && r[i] >= 65)) return true;
+    for (let k = Math.max(20, i - 2); k <= i; k++) { let s = 0; for (let j = k - 20; j < k; j++) s += v[j]; if (s && v[k] >= 3 * s / 20) return true }
+    return false;
+  }
+  // 셋업 필터 (엔진 paper.setup_block 과 같은 규칙). 진입 안 하면 이유, 하면 null. btc24 = BTC 24시간 등락(%) (모르면 null)
+  function setupBlock(x, F, lock, v24, btc24) {
+    const f = x.filter || {};
+    if (f.v24_min && v24 < f.v24_min) return `24시간 변동폭 ${v24.toFixed(1)}% < ${f.v24_min}%`;
+    if (f.lock && x.dir < 0 && lock) return "숏 차단 필터";
+    if (f.btc && (btc24 == null || x.dir * btc24 < 0)) return btc24 == null ? "BTC 흐름 확인 못 함" : `BTC 24시간 ${btc24 > 0 ? "+" : ""}${btc24.toFixed(1)}% (반대 방향)`;
+    if (f.trend && !F[x.dir].includes("X_TREND")) return x.dir > 0 ? "10분봉 정배열·거래대금 100억 미달" : "10분봉 역배열·거래대금 100억 미달";
+    return null;
+  }
+  // 단기 봇 셋업: 마지막 봉에서 켜진 셋업 (엔진 strategy.setup_eval 과 같음). fired = 필터까지 통과(봇이 들어갈 것), blocked = 켜졌지만 필터 미달
+  function setupsAt(bars, S, i, barMin = 10, btc24 = null) {
     const sets = (S && S.short && S.short.setups) || [], n = bars.length; i = i == null ? n - 1 : i;
-    if (!sets.length || n < 60) return { fired: [], v24: null };
+    if (!sets.length || n < 60) return { fired: [], blocked: [], v24: null };
     const dayBars = 144 * (10 / barMin), F = flagsAt(bars, i, dayBars, barMin), seg = bars.slice(Math.max(0, i - 144), i + 1);
     const lo = Math.min(...seg.map(b => b.l)), v24 = lo ? (Math.max(...seg.map(b => b.h)) / lo - 1) * 100 : 0;
-    return { fired: sets.filter(x => F[x.dir].includes(x.code) && !((x.filter || {}).v24_min > v24)), v24 };
+    const on = sets.filter(x => F[x.dir].includes(x.code)), lock = on.some(x => x.dir < 0) ? shortLock(bars, i) : false;
+    const fired = [], blocked = [];
+    for (const x of on) { const why = setupBlock(x, F, lock, v24, btc24); if (why) blocked.push({ ...x, block: why }); else fired.push(x) }
+    return { fired, blocked, v24 };
   }
-  g.Strat10 = { flagsAt, eval: evalBars, setups: setupsAt, CODES };
+  g.Strat10 = { flagsAt, eval: evalBars, setups: setupsAt, shortLock, CODES };
 })(typeof window !== "undefined" ? window : globalThis);

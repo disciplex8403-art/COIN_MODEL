@@ -213,6 +213,38 @@ class TestSetupPick(unittest.TestCase):
         self.assertEqual(P[1]["filter"], {"dl_min": 15})
         self.assertEqual(P[0]["name"], "하락장 반등 실패 뒤 재하락")
 
+    def test_setup_filters_python_and_js(self):
+        """숏 차단 필터·셋업 필터(정배열·유동성, BTC, 숏 차단): 엔진(paper.setup_block)과 앱(strategy10.js)이 같은 결과."""
+        from engine import paper as PP
+        random.seed(5)
+        bars, p = [], 100.0
+        for i in range(360):
+            o = p
+            p *= 1 + random.gauss(0, 0.006) + random.choice([0] * 20 + [0.05, -0.05, 0.08, -0.08])
+            v = random.lognormvariate(6, 0.7)
+            bars.append(dict(t=i * 600, o=o, h=max(o, p) * 1.003, l=min(o, p) * 0.997, c=p, v=v, val=v * p * 3e5))
+        sets = [dict(code=k, dir=d, filter=f) for k in ("M_PULLBACK", "V_BB_REVERT", "M_PANIC") for d in (1, -1)
+                for f in ({"trend": True}, {"btc": True}, {"lock": True}, {"lock": True, "btc": True})]
+        S = dict(short=dict(setups=sets))
+        py, lk = {}, FT.short_lock(bars)
+        for i in range(80, len(bars)):
+            se = SG.setup_eval(bars[:i + 1], S)
+            py[i] = sorted(f"{x['code']}{x['dir']}{json.dumps(x['filter'], sort_keys=True)}" for x in se["fired"]
+                           if not PP.setup_block(dict(allow_short=True), x, x["filter"], 0, se, -1.2))
+        js = os.path.join(ROOT, "docs", "strategy10.js")
+        code = f"""require({json.dumps(js)});const b={json.dumps(bars)},S={json.dumps(S)},o={{}},k={{}};
+for(let i=80;i<b.length;i++){{const bb=b.slice(0,i+1);o[i]=Strat10.setups(bb,S,null,10,-1.2).fired.map(x=>x.code+x.dir+JSON.stringify(Object.fromEntries(Object.entries(x.filter).sort()))).sort();k[i]=Strat10.shortLock(bb,i)}}
+process.stdout.write(JSON.stringify({{o,k}}));"""
+        try:
+            r = subprocess.run(["node", "-e", code], check=True, capture_output=True, timeout=120, text=True)
+        except (FileNotFoundError, subprocess.CalledProcessError) as e:
+            self.skipTest(f"node 실행 불가: {e}")
+        jr = json.loads(r.stdout)
+        self.assertEqual([i for i in range(80, len(bars)) if jr["k"][str(i)] != lk[i]][:5], [])
+        self.assertEqual([i for i in py if sorted(x.replace(": ", ":").replace(", ", ",") for x in py[i]) != jr["o"][str(i)]][:5], [])
+        self.assertGreater(sum(map(len, py.values())), 3)
+        self.assertTrue(any(lk) and not all(lk))
+
     def test_setups_python_and_js(self):
         random.seed(11)
         bars, p = [], 100.0
