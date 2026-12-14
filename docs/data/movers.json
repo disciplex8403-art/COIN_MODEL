@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T09:50+09:00",
+ "updated_at": "2026-12-14T10:00+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-MANTRA",
+   "ticker": "MANTRA",
+   "name": "만트라",
+   "price": 1.85,
+   "t": 1797210058180,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797209400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-USDS",
+   "ticker": "USDS",
+   "name": "유에스디에스",
+   "price": 2461.0,
+   "t": 1797210058180,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797209400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 51.2% · 평균 +0.6%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-EUL",
    "ticker": "EUL",
@@ -2475,9 +2519,8 @@
   }
  ],
  "new": [
-  "KRW-EUL|strat|1|1797208800000",
-  "KRW-ARK|strat|1|1797208800000",
-  "KRW-AXIS|strat|-1|1797208800000"
+  "KRW-MANTRA|strat|-1|1797209400000",
+  "KRW-USDS|strat|-1|1797209400000"
  ],
  "listings": []
 }
