@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T20:10+09:00",
+ "updated_at": "2026-12-15T20:20+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-BSV",
+   "ticker": "BSV",
+   "name": "비트코인에스브이",
+   "price": 19370.0,
+   "t": 1797333644733,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797333000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "급등 뒤 힘 빠짐(되밀림)",
+   "conds": [
+    {
+     "name": "급등 뒤 힘 빠짐(되밀림) · 검증 승률 46.7% · 평균 +0.25%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
@@ -847,7 +869,7 @@
   }
  ],
  "new": [
-  "KRW-RITUAL|strat|-1|1797332400000"
+  "KRW-BSV|strat|-1|1797333000000"
  ],
  "listings": []
 }
