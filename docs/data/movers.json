@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T11:50+09:00",
+ "updated_at": "2026-12-15T12:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-NEAR",
+   "ticker": "NEAR",
+   "name": "니어프로토콜",
+   "price": 3063.0,
+   "t": 1797303663239,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797303000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 55.8% · 평균 +0.7%",
+     "w": 100
+    }
+   ],
+   "daily": 10
+  },
   {
    "market": "KRW-TRUMP",
    "ticker": "TRUMP",
@@ -428,6 +450,8 @@
    "daily": 0
   }
  ],
- "new": [],
+ "new": [
+  "KRW-NEAR|strat|-1|1797303000000"
+ ],
  "listings": []
 }
