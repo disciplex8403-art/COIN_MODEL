@@ -34,7 +34,7 @@
     for (let i = n - 1; i < c.length; i++) { const seg = c.slice(i - n + 1, i + 1), m = mean(seg), sd = Math.sqrt(seg.reduce((s, x) => s + (x - m) ** 2, 0) / n); up[i] = m + k * sd; lo[i] = m - k * sd; w[i] = m ? 4 * sd / m : 0 }
     return [up, lo, w];
   }
-  const CODES = ["V_BB_REVERT", "V_RSI_EXT", "V_STRETCH", "V_RETEST", "X_VOLSPIKE", "X_BOXBRK", "X_WICK", "X_TREND", "X_SQZ", "X_NOTFAR", "M_RET", "M_EMA", "M_RVOL", "M_BRKVOL", "M_RSI", "M_MACD", "M_BRK", "M_ATRBRK", "M_FLOW", "M_PULLBACK", "M_SCORE80", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC"];
+  const CODES = ["V_BB_REVERT", "V_RSI_EXT", "V_STRETCH", "V_RETEST", "X_VOLSPIKE", "X_BOXBRK", "X_WICK", "X_TREND", "X_SQZ", "X_NOTFAR", "M_RET", "M_EMA", "M_RVOL", "M_BRKVOL", "M_RSI", "M_MACD", "M_BRK", "M_ATRBRK", "M_FLOW", "M_PULLBACK", "M_SCORE80", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC", "M_TURN", "M_PB5", "M_SQZ2", "V_RSI30"];
 
   function flagsAt(b, i, dayBars = 144, barMin = 10) {
     const out = { 1: [], "-1": [] }, n = b.length;
@@ -114,6 +114,26 @@
         }
         if (d < 0 && c[i] < lo48 && v48r >= 3 && c[i] < o[i] && body >= 0.65) on("M_SQZ_BRK");
       }
+      // 로직표 v2: 추세 전환 초입 · 5% 눌림 · 수축 돌파 · RSI 30 재돌파 (engine/features.py 와 같음)
+      if (i >= 61 && e60[i - 1] != null && r[i] != null) {
+        if (d > 0 && e20[i - 1] <= e60[i - 1] && c[i] > e20[i] && c[i] > Math.max(...h.slice(i - 12, i)) && r[i] < 70 && c[i] > o[i]) on("M_TURN");
+        if (d < 0 && e20[i - 1] >= e60[i - 1] && c[i] < e20[i] && c[i] < Math.min(...l.slice(i - 12, i)) && r[i] > 30 && c[i] < o[i]) on("M_TURN");
+      }
+      if (i >= dayBars && e20[i] != null && r[i] != null) {
+        const r24 = (c[i] / c[i - dayBars] - 1) * 100;
+        if (d > 0 && r24 >= 5 && l[i] <= e20[i] * 1.005 && c[i] > e20[i] && c[i] > h[i - 1] && r[i] >= 40 && r[i] <= 65) on("M_PB5");
+        if (d < 0 && r24 <= -5 && h[i] >= e20[i] * 0.995 && c[i] < e20[i] && c[i] < l[i - 1] && r[i] >= 35 && r[i] <= 60) on("M_PB5");
+      }
+      if (i >= 70 && bw20[i - 1] != null && r[i] != null && d * (c[i] - o[i]) > 0 && v[i] >= 2.5 * av) {
+        const ws = bw20.slice(i - 50, i).filter(x => x != null).sort((a, b) => a - b), bd = Math.abs(c[i] - o[i]), wick = d > 0 ? h[i] - c[i] : c[i] - l[i];
+        if (ws.length && bw20[i - 1] <= ws[Math.floor(0.25 * (ws.length - 1))] && wick <= 0.5 * bd &&
+            ((d > 0 && c[i] > Math.max(...h.slice(i - 36, i)) && r[i] < 70) || (d < 0 && c[i] < Math.min(...l.slice(i - 36, i)) && r[i] > 30))) on("M_SQZ2");
+      }
+      if (i >= 20 && r[i] != null && r[i - 1] != null && r.slice(i - 5, i).every(x => x != null)) {
+        const w5 = r.slice(i - 5, i);
+        if (d > 0 && Math.min(...w5) <= 25 && r[i - 1] < 30 && 30 <= r[i] && c[i] > h[i - 1]) on("V_RSI30");
+        if (d < 0 && Math.max(...w5) >= 75 && r[i - 1] > 70 && 70 >= r[i] && c[i] < l[i - 1]) on("V_RSI30");
+      }
       if (i >= 12) {
         const r12 = (c[i] / c[i - 12] - 1) * 100, uw = (h[i] - Math.max(o[i], c[i])) / rng, lw = (Math.min(o[i], c[i]) - l[i]) / rng, v48 = mean(v.slice(i - 48, i)) || 1e-12;
         if (d < 0 && r12 >= 8 && v[i] / v48 >= 3.5 && uw >= 0.55) on("M_EXHAUST");
@@ -153,23 +173,26 @@
     return false;
   }
   // 셋업 필터 (엔진 paper.setup_block 과 같은 규칙). 진입 안 하면 이유, 하면 null. btc24 = BTC 24시간 등락(%) (모르면 null)
-  function setupBlock(x, F, lock, v24, btc24) {
+  function setupBlock(x, F, lock, v24, btc24, btcUp) {
     const f = x.filter || {};
+    if (x.dir < 0 && (btc24 || 0) > 2 && btcUp) return `BTC 강세 중 숏 금지 (24시간 +${btc24.toFixed(1)}% · EMA20 상승)`;
     if (f.v24_min && v24 < f.v24_min) return `24시간 변동폭 ${v24.toFixed(1)}% < ${f.v24_min}%`;
     if (f.lock && x.dir < 0 && lock) return "숏 차단 필터";
     if (f.btc && (btc24 == null || x.dir * btc24 < 0)) return btc24 == null ? "BTC 흐름 확인 못 함" : `BTC 24시간 ${btc24 > 0 ? "+" : ""}${btc24.toFixed(1)}% (반대 방향)`;
+    if (f.regime && !(btc24 != null && (x.dir > 0 ? (btc24 >= -2 || btcUp) : btc24 <= 2)))
+      return (x.dir > 0 ? "BTC 레짐 미달 (롱: BTC 24시간 −2%↑ 또는 EMA20 상승)" : "BTC 레짐 미달 (숏: BTC 24시간 +2% 이하)") + (btc24 != null ? ` · 지금 ${btc24 > 0 ? "+" : ""}${btc24.toFixed(1)}%` : " · BTC 확인 실패");
     if (f.trend && !F[x.dir].includes("X_TREND")) return x.dir > 0 ? "10분봉 정배열·거래대금 100억 미달" : "10분봉 역배열·거래대금 100억 미달";
     return null;
   }
   // 단기 봇 셋업: 마지막 봉에서 켜진 셋업 (엔진 strategy.setup_eval 과 같음). fired = 필터까지 통과(봇이 들어갈 것), blocked = 켜졌지만 필터 미달
-  function setupsAt(bars, S, i, barMin = 10, btc24 = null) {
+  function setupsAt(bars, S, i, barMin = 10, btc24 = null, btcUp = null) {
     const sets = (S && S.short && S.short.setups) || [], n = bars.length; i = i == null ? n - 1 : i;
     if (!sets.length || n < 60) return { fired: [], blocked: [], v24: null };
     const dayBars = 144 * (10 / barMin), F = flagsAt(bars, i, dayBars, barMin), seg = bars.slice(Math.max(0, i - 144), i + 1);
     const lo = Math.min(...seg.map(b => b.l)), v24 = lo ? (Math.max(...seg.map(b => b.h)) / lo - 1) * 100 : 0;
     const on = sets.filter(x => F[x.dir].includes(x.code)), lock = on.some(x => x.dir < 0) ? shortLock(bars, i) : false;
     const fired = [], blocked = [];
-    for (const x of on) { const why = setupBlock(x, F, lock, v24, btc24); if (why) blocked.push({ ...x, block: why }); else fired.push(x) }
+    for (const x of on) { const why = setupBlock(x, F, lock, v24, btc24, btcUp); if (why) blocked.push({ ...x, block: why }); else fired.push(x) }
     return { fired, blocked, v24 };
   }
   g.Strat10 = { flagsAt, eval: evalBars, setups: setupsAt, shortLock, CODES };

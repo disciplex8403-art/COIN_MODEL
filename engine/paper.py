@@ -23,6 +23,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 
 from . import strategy as SG
+from . import indicators as ind
 
 KST = timezone(timedelta(hours=9))
 CFG_V = 3           # 설정 형식 (점수 방식·배점 단위가 바뀌면 올림 → 예전 기준값은 새 기본값으로 바꿈)
@@ -59,6 +60,8 @@ MAX_SAME_SIDE = 3         # 같은 방향(롱/숏) 동시 보유 최대 3개
 DAY_LOSS = 3.0            # 단기 봇: 오늘(09:00 KST 기준) 시작 자산 대비 −3%면 그날 새 진입 중단
 STOP_COOLDOWN_H = 6       # 손절한 코인은 6시간 동안 다시 들어가지 않음 (같은 코인 연속 손절 방지)
 M1_MAX = 200              # 손절 확인용 1분봉 최대 개수
+BE_LOCK = 0.2             # 본전 방어 손절선: 진입가 대비 +0.2% (셋업 청산 '추세+본전': +4% 닿으면 켜짐)
+REGIME = dict(long_min=-2.0, short_max=2.0)   # BTC 레짐 (research.REGIME 과 같음)
 STABLE = {"USDT", "USDC", "USDS", "USD1", "DAI", "TUSD", "PYUSD", "USDE"}
 SIDE_KO = {"BUY": "매수", "SELL": "매도", "SHORT": "숏 진입", "COVER": "숏 청산"}
 
@@ -174,10 +177,13 @@ def candidates(cfg, st, now, watch, hits, all_t):
     return list(dict.fromkeys(list(st["positions"]) + list(watch) + recent + tops))
 
 
-def setup_block(cfg, x, flt, ds, se, b24):
-    """셋업이 켜졌어도 진입하지 않는 이유 (없으면 None). 필터는 검증(research.setup_keep)과 같은 규칙."""
+def setup_block(cfg, x, flt, ds, se, b24, bup=None):
+    """셋업이 켜졌어도 진입하지 않는 이유 (없으면 None). 필터는 검증(research.setup_keep)과 같은 규칙.
+    b24 = BTC 24시간 등락(%), bup = BTC 10분봉 EMA20 상승 중인지."""
     if x["dir"] < 0 and not cfg.get("allow_short"):
         return "이 봇은 숏 꺼짐"
+    if x["dir"] < 0 and (b24 or 0) > REGIME["short_max"] and bup:
+        return f"BTC 강세 중 숏 금지 (24시간 {b24:+.1f}% · EMA20 상승)"
     if flt.get("dl_min") and (ds or 0) < flt["dl_min"]:
         return f"일봉 매수점수 {ds:g} < {flt['dl_min']}"
     if flt.get("v24_min") and (se["v24"] or 0) < flt["v24_min"]:
@@ -186,6 +192,9 @@ def setup_block(cfg, x, flt, ds, se, b24):
         return "숏 차단 필터 (EMA20 위 · RSI 65↑ · 거래량 3배 중 하나)"
     if flt.get("btc") and (b24 is None or x["dir"] * b24 < 0):
         return "BTC 24시간 흐름이 반대 방향" + (f" ({b24:+.1f}%)" if b24 is not None else " (확인 실패)")
+    if flt.get("regime") and not regime_ok(x["dir"], b24, bup):
+        return ("BTC 레짐 미달 (롱: BTC 24시간 −2%↑ 또는 EMA20 상승)" if x["dir"] > 0 else "BTC 레짐 미달 (숏: BTC 24시간 +2% 이하)") + \
+            (f" · 지금 {b24:+.1f}%" if b24 is not None else " · BTC 확인 실패")
     if flt.get("trend") and not (se.get("trend") or {}).get(x["dir"]):
         return "10분봉 " + ("정배열" if x["dir"] > 0 else "역배열") + "·거래대금 100억 미달"
     return None
@@ -196,11 +205,12 @@ def setup_row(cfg, m, md, S):
     bars = md.m10(m)
     se = SG.setup_eval(bars, S)
     ds = md.daily_closed_score(m)
-    b24 = btc_r24(md) if any((x.get("filter") or {}).get("btc") for x in se["fired"]) else None
+    b24 = btc_r24(md) if se["fired"] else None
+    bup = btc_up(md) if se["fired"] else None
     why, ok_l, ok_s, names = [], False, False, []
     for x in se["fired"]:
         flt, side = x.get("filter") or {}, "롱" if x["dir"] > 0 else "숏"
-        block = setup_block(cfg, x, flt, ds, se, b24)
+        block = setup_block(cfg, x, flt, ds, se, b24, bup)
         names.append(dict(name=x["name"], dir=x["dir"], ok=block is None))
         why.append(f"{side} 셋업 '{x['name']}' — " + (f"진입 대상 · 청산: {SG.EXITS[x['exit']]['label']}" if block is None else f"켜졌지만 진입 안 함 ({block})"))
         ok_l |= block is None and x["dir"] > 0
@@ -214,7 +224,7 @@ def setup_row(cfg, m, md, S):
         why.append(f"24시간 변동폭 {se['v24']}%" + (f" · 2시간 등락 {r2h:+.1f}%" if r2h is not None else ""))
     return dict(score=100 if (ok_l or ok_s) else 0, buy=100 if ok_l else 0, sell=100 if ok_s else 0, daily=ds, why=why,
                 setups=se["fired"], set_names=names, ema20=se["ema20"], v24=se["v24"], r2h=r2h,
-                lock=se.get("lock"), trend=se.get("trend"), b24=b24)
+                lock=se.get("lock"), trend=se.get("trend"), b24=b24, bup=bup)
 
 
 def evaluate(cfg, m, md, S, held=False):
@@ -350,7 +360,7 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                     continue
                 for x in sorted(r["setups"], key=lambda x: -(x.get("win") or 0)):
                     flt = x.get("filter") or {}
-                    if setup_block(cfg, x, flt, r.get("daily") or 0, r, r.get("b24")):
+                    if setup_block(cfg, x, flt, r.get("daily") or 0, r, r.get("b24"), r.get("bup")):
                         continue
                     if sum(1 for q_ in pos.values() if (q_.get("side") == "SHORT") == (x["dir"] < 0)) >= MAX_SAME_SIDE:
                         continue
@@ -364,7 +374,7 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                     qty = (budget - fee) / px
                     st["cash"] -= budget
                     base_q = dict(name=r["name"], qty=qty, entry=px, cost=budget, t=iso, score=r["score"], reason=r["why"], style=x["exit"], setup=x["name"],
-                                  max_h=ex["max_h"], exit=dict(stop_loss=ex["stop_loss"], take_profit=ex["take_profit"], trail=ex["trail"]))
+                                  max_h=ex["max_h"], exit=dict(stop_loss=ex["stop_loss"], take_profit=ex["take_profit"], trail=ex["trail"], be=ex.get("be")))
                     pos[m] = dict(base_q, side="SHORT", collateral=budget - fee, trough=px) if side == "SHORT" else dict(base_q, tl=iso, pl=px, n=1, peak=px)
                     first = f"셋업 '{x['name']}' ({'롱' if x['dir'] > 0 else '숏'}) · 검증 승률 {x.get('win')}%, 평균 {x.get('avg')}% · 청산: {ex['label']}"
                     pos[m]["chk"] = int(now.timestamp())
@@ -469,8 +479,20 @@ def day_halt(st, now, eq):
     return eq <= d0[1] * (1 - DAY_LOSS / 100)
 
 
+def be_armed(cfg, q):
+    """본전 방어가 켜졌는지: 셋업 청산에 be(%)가 있고 최고 수익이 그 이상이었으면 True."""
+    be = {**cfg, **(q.get("exit") or {})}.get("be")
+    if not be:
+        return False
+    pk = (q["entry"] - q.get("trough", q["entry"])) / q["entry"] * 100 if q.get("side") == "SHORT" else (q.get("peak", q["entry"]) / q["entry"] - 1) * 100
+    return pk >= be
+
+
 def stop_level(cfg, q):
+    """손절선 (가격, 기준 %). 본전 방어가 켜지면 진입가 +0.2% (숏은 −0.2%)."""
     sl = {**cfg, **(q.get("exit") or {})}["stop_loss"]
+    if be_armed(cfg, q):
+        return (q["entry"] * (1 - BE_LOCK / 100) if q.get("side") == "SHORT" else q["entry"] * (1 + BE_LOCK / 100)), -BE_LOCK
     return (q["entry"] * (1 + sl / 100) if q.get("side") == "SHORT" else q["entry"] * (1 - sl / 100)), sl
 
 
@@ -506,18 +528,36 @@ def check_stop(cfg, q, now, m1, m):
         return None, None
     lvl, sl = stop_level(cfg, q)
     g = ((q["entry"] - px) / q["entry"] if q.get("side") == "SHORT" else px / q["entry"] - 1) * 100
+    if sl < 0:
+        return f"본전 방어: 손절선 {lvl:.4g}(진입가 +{BE_LOCK:g}%) 도달 (1분봉 확인, 체결 {g:+.1f}%)", px
     return f"손절: 손절가 {lvl:.4g} 도달 (1분봉 확인, 체결 {g:+.1f}% · 기준 −{sl:g}%)", px
 
 
 def btc_r24(md):
-    """BTC 24시간 등락(%) — 10분봉 145개로 계산. 실패하면 None."""
+    """BTC 24시간 등락(%) — 10분봉 145개로 계산. 실패하면 None. (BTC 10분봉 EMA20 상승 여부는 md._btcup 에)"""
     if not hasattr(md, "_btc24"):
+        md._btc24 = md._btcup = None
         try:
             b = md.m10("KRW-BTC")
-            md._btc24 = (b[-1]["c"] / b[-145]["c"] - 1) * 100 if isinstance(b, list) and len(b) >= 145 else None
+            if isinstance(b, list) and len(b) >= 145:
+                md._btc24 = (b[-1]["c"] / b[-145]["c"] - 1) * 100
+                e = ind.ema([x["c"] for x in b], 20)
+                md._btcup = bool(e[-1] is not None and e[-2] is not None and e[-1] > e[-2])
         except Exception:  # noqa
-            md._btc24 = None
+            md._btc24 = md._btcup = None
     return md._btc24
+
+
+def regime_ok(d, b24, bup):
+    """BTC 레짐 필터: 롱 = BTC 24h −2%↑ 또는 EMA20 상승 / 숏 = BTC 24h +2% 이하."""
+    if b24 is None:
+        return False
+    return (b24 >= REGIME["long_min"] or bool(bup)) if d > 0 else b24 <= REGIME["short_max"]
+
+
+def btc_up(md):
+    btc_r24(md)
+    return getattr(md, "_btcup", None)
 
 
 def price_exit(cfg, q, p):
@@ -534,6 +574,8 @@ def price_exit(cfg, q, p):
         back = p <= q["peak"] * (1 - cfg["trail"] / 100)
     if g <= -cfg["stop_loss"]:
         return f"손절: 평균 매수가 대비 {g:+.1f}% (기준 −{cfg['stop_loss']:g}%)", g
+    if cfg.get("be") and pk >= cfg["be"] and g <= BE_LOCK:
+        return f"본전 방어: 최고 {pk:+.1f}%까지 갔다가 본전(+{BE_LOCK:g}%)으로 밀림 (현재 {g:+.1f}%)", g
     tp = cfg.get("take_profit") or 0
     if tp and g >= tp:
         return f"익절: 평균 매수가 대비 {g:+.1f}% (기준 +{tp:g}%)", g

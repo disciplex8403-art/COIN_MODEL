@@ -328,6 +328,53 @@ class TestSetupV4(unittest.TestCase):
         self.assertFalse(P.day_halt(st, NOW + timedelta(days=1), 960_000))     # 다음 날은 새 기준
 
 
+class TestLogicV2(unittest.TestCase):
+    """로직표 v2 (2026-12-15): 본전 방어 · BTC 레짐 · BTC 강세 중 숏 금지 · 새 셋업 플래그."""
+    def test_break_even(self):
+        q = dict(entry=100.0, exit=dict(stop_loss=5.0, take_profit=0.0, trail=5.0, be=4.0))
+        cfg = dict(mode="short", stop_loss=5.0, take_profit=0.0, trail=5.0)
+        self.assertIsNone(P.price_exit(cfg, q, 104.5)[0])                         # +4.5%: 켜짐
+        why, g = P.price_exit(cfg, q, 100.1)
+        self.assertIn("본전 방어", why)                                           # 본전 근처로 밀리면 청산 (−5% 손절까지 안 감)
+        self.assertEqual(P.stop_level(cfg, q)[0], 100.2)
+        t0 = 1_000_000
+        self.assertEqual(P.stop_fill(cfg, q, [dict(t=t0, o=101, h=101, l=99, c=99.5)], t0), 100.2)
+        qs = dict(entry=100.0, side="SHORT", trough=95.5, exit=dict(stop_loss=5.0, take_profit=0.0, trail=5.0, be=4.0))
+        self.assertAlmostEqual(P.stop_level(cfg, qs)[0], 99.8)
+        qn = dict(entry=100.0, peak=103.0, exit=dict(stop_loss=5.0, take_profit=0.0, trail=5.0, be=4.0))
+        self.assertIsNone(P.price_exit(cfg, qn, 100.1)[0])                        # +4% 못 닿았으면 그대로
+
+    def test_regime_and_short_block(self):
+        se = dict(v24=12, lock=False, trend={1: True, -1: True})
+        L = dict(code="M_TURN", dir=1, name="x")
+        S_ = dict(code="M_PULLBACK", dir=-1, name="y")
+        cfg = dict(allow_short=True)
+        self.assertIsNone(P.setup_block(cfg, L, {"regime": True}, 0, se, -1.5, False))   # 반등 초입: BTC 24h −1.5%도 롱 허용
+        self.assertIsNone(P.setup_block(cfg, L, {"regime": True}, 0, se, -4.0, True))    # −4%라도 EMA20 상승이면 허용
+        self.assertIn("레짐", P.setup_block(cfg, L, {"regime": True}, 0, se, -4.0, False))
+        self.assertIn("반대 방향", P.setup_block(cfg, L, {"btc": True}, 0, se, -1.5, False))  # 예전 필터는 막았음
+        self.assertIn("BTC 강세", P.setup_block(cfg, S_, {}, 0, se, 2.5, True))          # 필터 없는 숏도 BTC 강세면 금지
+        self.assertIsNone(P.setup_block(cfg, S_, {}, 0, se, 2.5, False))
+        from engine import research as R
+        self.assertFalse(R.setup_keep(dict(v24=10, btc=2.5, bup=True, fl={1: 0, -1: 0}), -1, {}))
+        self.assertTrue(R.setup_keep(dict(v24=10, btc=-1.5, bup=False, fl={1: 0, -1: 0}), 1, {"regime": True}))
+        self.assertEqual(set(dict(R.SETUP_FILTERS)), set(P.SG.FLT))
+        self.assertIn("trend_be", {P.SG.pick_setups({"롱|M_TURN|BTC 레짐|추세+본전(+4%→본전·손절5·추적5·12h)": dict(n=60, win=45, avg=0.5)})[0]["exit"]})
+
+    def test_turn_flag(self):
+        from engine import features as FT
+        bars, p = [], 100.0
+        for i in range(200):                               # 꾸준한 하락 (EMA20 < EMA60)
+            o = p
+            p *= 0.998
+            bars.append(dict(t=i * 600, o=o, h=o * 1.001, l=p * 0.999, c=p, v=10.0))
+        o = p
+        bars.append(dict(t=200 * 600, o=o, h=o * 1.045, l=o, c=o * 1.04, v=30.0))   # EMA20 위 + 2시간 고점 돌파 양봉
+        F = FT.m10_flags(bars)
+        self.assertTrue(F["M_TURN"][1][-1])
+        self.assertFalse(F["M_TURN"][1][-2])
+
+
 class TestShortLock(unittest.TestCase):
     def test_lock_and_research_keep(self):
         from engine import features as FT, research as R

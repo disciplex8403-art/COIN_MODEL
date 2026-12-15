@@ -15,7 +15,7 @@ import statistics as stt
 import time
 from datetime import date, datetime, timedelta, timezone
 
-from . import upbit, net, features as FT
+from . import upbit, net, features as FT, indicators as ind
 
 STABLE = {"USDT", "USDC", "USDS", "USD1", "DAI", "TUSD", "PYUSD", "USDE"}
 KST = timezone(timedelta(hours=9))
@@ -223,6 +223,8 @@ def short_rows(data10, dscore=None, dsell=None, bar_min=10, since=None):
     rows = []
     bb = data10.get("KRW-BTC") or []                 # BTC 24시간 등락 (시장 국면 필터 검증용)
     btc24 = {bb[j]["t"]: pct(bb[j]["c"], bb[j - day]["c"]) for j in range(day, len(bb))}
+    be20 = ind.ema([x["c"] for x in bb], 20) if bb else []
+    btcup = {bb[j]["t"]: be20[j] > be20[j - 1] for j in range(1, len(bb)) if be20[j] is not None and be20[j - 1] is not None}
     for m, b in data10.items():
         if len(b) < 300:
             continue
@@ -245,7 +247,7 @@ def short_rows(data10, dscore=None, dsell=None, bar_min=10, since=None):
             rows.append(dict(m=m, i=i, t=b[i]["t"], c=b[i]["c"], fl=fl, fw=fw, on=on, r3=pct(b[i + 3 * k]["c"], b[i]["c"]), r6=pct(b[i + 6 * k]["c"], b[i]["c"]),
                              r12=pct(b[i + 12 * k]["c"], b[i]["c"]), r24=pct(b[i + 24 * k]["c"], b[i]["c"]), hot=hot, split=i / n, v24=v24,
                              dl=ds.get(b[i]["d"] - timedelta(days=1), 0), dsl=dss.get(b[i]["d"] - timedelta(days=1), 0),
-                             lk=LK[i], btc=btc24.get(b[i]["t"])))
+                             lk=LK[i], btc=btc24.get(b[i]["t"]), bup=btcup.get(b[i]["t"])))
     return rows
 
 
@@ -288,7 +290,7 @@ def short_eval(rows, train, fn, label):
     return res
 
 
-def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, cooldown=6, hot_only=False, trail=None, bars_data=None, dl_min=None, long_only=False, short_only=False, ds_min=None):
+def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, cooldown=6, hot_only=False, trail=None, bars_data=None, dl_min=None, long_only=False, short_only=False, ds_min=None, be=None):
     """다음 봉부터 고가·저가로 익절/손절(·추적) 확인, 아니면 bars 봉 뒤 종가 청산. 같은 코인은 cooldown 봉 동안 재진입 안 함.
     hot_only: 24시간 같은 방향 ±8% 장에서만 진입."""
     trades, last = [], {}
@@ -312,6 +314,9 @@ def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, coold
             fav, adv = (pct(hh, e), pct(ll, e)) if d > 0 else (-pct(ll, e), -pct(hh, e))
             if adv <= -sl:
                 ret = -sl
+                break
+            if be and best >= be and adv <= BE_LOCK:              # 본전 방어: 앞선 봉에서 +be% 닿았으면 손절선 = 진입가 +0.2%
+                ret = BE_LOCK
                 break
             if tp and fav >= tp:
                 ret = tp
@@ -402,7 +407,17 @@ def short_sim_mr(rows, fn, bars_data, ema20, sl=3.0, max_bars=12, tp=None, dl_mi
 # 단기 셋업 필터 (strategy.FLT 와 이름이 같아야 봇이 씀). lock = 숏 차단 필터, btc = BTC 24시간 등락이 같은 방향, trend = 10분봉 정배열(역배열)+거래대금 100억↑
 SETUP_FILTERS = (("전체", {}), ("24h 변동폭 10%↑", {"v24_min": 10}), ("일봉 15↑", {"dl_min": 15}),
                  ("숏 차단 필터", {"lock": True}), ("BTC 같은 방향", {"btc": True}), ("정배열·유동성", {"trend": True}),
-                 ("숏 차단+BTC", {"lock": True, "btc": True}), ("일봉 15↑+BTC", {"dl_min": 15, "btc": True}))
+                 ("숏 차단+BTC", {"lock": True, "btc": True}), ("일봉 15↑+BTC", {"dl_min": 15, "btc": True}),
+                 ("BTC 레짐", {"regime": True}), ("정배열·유동성+BTC 레짐", {"trend": True, "regime": True}))
+BE_LOCK = 0.2                                   # 본전 방어 손절선 (진입가 대비 +0.2%, 수수료 본전)
+REGIME = dict(long_min=-2.0, short_max=2.0)     # BTC 레짐: 롱 = BTC 24h −2%↑ 또는 EMA20 상승 / 숏 = BTC 24h +2%↓
+
+
+def regime_ok(d, b24, bup):
+    """BTC 레짐 필터 (paper 와 같은 규칙)."""
+    if b24 is None:
+        return False
+    return (b24 >= REGIME["long_min"] or bool(bup)) if d > 0 else b24 <= REGIME["short_max"]
 
 
 def setup_keep(r, d, kw):
@@ -411,7 +426,11 @@ def setup_keep(r, d, kw):
         return False
     if kw.get("lock") and d < 0 and r.get("lk"):
         return False
+    if d < 0 and (r.get("btc") or 0) > REGIME["short_max"] and r.get("bup"):     # 공통: BTC 강세(24h +2% 초과 + EMA20 상승) 중 새 숏 금지
+        return False
     if kw.get("btc") and (r.get("btc") is None or d * r["btc"] < 0):
+        return False
+    if kw.get("regime") and not regime_ok(d, r.get("btc"), r.get("bup")):
         return False
     if kw.get("trend") and not (r["fl"][d] >> MCODES.index("X_TREND") & 1):
         return False
@@ -648,7 +667,8 @@ def main(argv=None):
         combo_cmp[f"숏|{nm_}|-"] = short_sim(s_te, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, short_only=True)
     # ── 단기 활발 매매 후보: 셋업별 (방향 · 변동성 필터 · 청산 방식)
     te_days = max(1, (max(r["t"] for r in s_te) - min(r["t"] for r in s_te)) / 86400) if s_te else 1
-    setups = ["V_BB_REVERT", "V_RSI_EXT", "V_STRETCH", "V_RETEST", "M_PULLBACK", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC", "M_BRKVOL"]
+    setups = ["V_BB_REVERT", "V_RSI_EXT", "V_STRETCH", "V_RETEST", "M_PULLBACK", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC", "M_BRKVOL",
+              "M_TURN", "M_PB5", "M_SQZ2", "V_RSI30"]
     act_cmp = {}
     for k in setups:
         j_ = MCODES.index(k)
@@ -662,7 +682,8 @@ def main(argv=None):
                 tr = short_sim(rs, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0)
                 mr = short_sim_mr(rs, f, data10, ema20, dl_min=kw.get("dl_min"))
                 q = short_sim(rs, f, 50, 0, 2.0, 2.0, 12, bars_data=data10, dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0)
-                for ex, x in (("추세(손절5·추적5·12h)", tr), ("되돌림(평균선 복귀·손절3·2h)", mr), ("빠른(익절2·손절2·2h)", q)):
+                tb = short_sim(rs, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0, be=4.0)
+                for ex, x in (("추세(손절5·추적5·12h)", tr), ("추세+본전(+4%→본전·손절5·추적5·12h)", tb), ("되돌림(평균선 복귀·손절3·2h)", mr), ("빠른(익절2·손절2·2h)", q)):
                     act_cmp[f"{side}|{k}|{flt}|{ex}"] = dict(x, per_day=round(x["n"] / te_days, 1))
     pk_stats = {}
     for d in (1, -1):
@@ -677,7 +698,7 @@ def main(argv=None):
     emp_uf = {}
     for k in mcodes:
         x = st_f[f"{k}|1"]
-        e = 0.0 if not x["n"] or x["hit"] is None or k in ("M_EXHAUST", "M_PANIC", "M_HOT_RSI") else \
+        e = 0.0 if not x["n"] or x["hit"] is None or k in ("M_EXHAUST", "M_PANIC", "M_HOT_RSI", "M_TURN", "M_PB5", "M_SQZ2", "V_RSI30") else \
             max(0.0, (x["hit"] - x["base"]) + 5 * ((x["avg"] or 0) - (x["base_avg"] or 0)))
         emp_uf[k] = e * min(1.0, x["n"] / 30)
     tot = sum(emp_uf.values()) or 1

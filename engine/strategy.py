@@ -59,6 +59,10 @@ PLAIN = {
     "M_EXHAUST": ("급등(급락) 뒤 꺾임", "2시간 ±8% 움직인 뒤 거래량 3.5배 + 반대쪽 긴 꼬리"),
     "M_SCORE80": ("급등락 점수 80점", "예전 특이 코인 점수표(거래량·변동률·가속) 80점 이상"),
     "M_SQZ_BRK": ("잠잠하다 터진 돌파(이탈)", "좁게 눌려 있다가 8시간 최고가(최저가)를 거래량 3배 장대봉으로 뚫음"),
+    "M_TURN": ("추세 전환 초입", "평균선이 아래(위)였던 코인이 EMA20 위(아래)로 올라서며 2시간 최고가(최저가)를 뚫음"),
+    "M_PB5": ("눌림 뒤 재출발(5%)", "하루 새 5%↑(↓) 움직인 코인이 EMA20까지 눌렸다가 다시 같은 방향으로 출발"),
+    "M_SQZ2": ("수축 뒤 6시간 고점 돌파", "볼린저 폭이 좁아진 뒤 6시간 최고가(최저가)를 거래량 2.5배 꼬리 짧은 봉으로 뚫음"),
+    "V_RSI30": ("과매도 RSI 30 재돌파", "RSI 25 아래까지 빠졌다가 30을 다시 넘으며 직전 봉 고가 돌파"),
     "V_BB_REVERT": ("밴드 밖으로 튀었다 복귀", "볼린저밴드 밖으로 과하게 빠졌다(올랐다)가 다시 안으로 들어오는 봉"),
     "V_RSI_EXT": ("과매도(과매수) 뒤 반전", "RSI 25 이하(75 이상)에서 돌아서는 봉"),
     "V_STRETCH": ("평균선에서 너무 벌어진 뒤 반등", "20봉 평균선에서 평소 변동폭 2.5배 넘게 벌어졌다가 되돌아오는 봉"),
@@ -277,6 +281,7 @@ def m10_eval(bars, S, i=None):
 
 EXITS = {   # 셋업별 청산 방식 (research.py 모의와 같은 값)
     "trend": dict(label="추세(손절5·추적5·최대 12시간)", stop_loss=5.0, take_profit=0.0, trail=5.0, max_h=12),
+    "trend_be": dict(label="추세+본전(+4% 닿으면 손절선을 본전으로·손절5·추적5·최대 12시간)", stop_loss=5.0, take_profit=0.0, trail=5.0, max_h=12, be=4.0),
     "mr": dict(label="되돌림(평균선 복귀 청산·손절3·최대 2시간)", stop_loss=3.0, take_profit=0.0, trail=50.0, max_h=2),
     "quick": dict(label="빠른(익절2·손절2·최대 2시간)", stop_loss=2.0, take_profit=2.0, trail=50.0, max_h=2),
 }
@@ -285,10 +290,15 @@ EXITS = {   # 셋업별 청산 방식 (research.py 모의와 같은 값)
 SETUP_MIN = dict(n=50, win=40.0, avg=0.2)   # 채택 기준: 검증 거래 50건↑, 승률 40%↑, 비용 뺀 평균 +0.2%↑
 SETUP_NAMES = {("M_PULLBACK", 1): "상승장 눌림 뒤 재상승", ("M_PULLBACK", -1): "하락장 반등 실패 뒤 재하락",
                ("M_PANIC", 1): "투매 뒤 힘 빠짐(반등)", ("M_PANIC", -1): "급등 뒤 힘 빠짐(되밀림)",
-               ("M_EXHAUST", 1): "급락 뒤 꺾임(반등)", ("M_EXHAUST", -1): "급등 뒤 꺾임(하락)"}
+               ("M_EXHAUST", 1): "급락 뒤 꺾임(반등)", ("M_EXHAUST", -1): "급등 뒤 꺾임(하락)",
+               ("M_TURN", 1): "하락 추세 이탈 & 정배열 초입", ("M_TURN", -1): "상승 추세 이탈 & 역배열 초입",
+               ("M_PB5", 1): "오른 코인 눌림 뒤 재상승(5%)", ("M_PB5", -1): "내린 코인 반등 뒤 재하락(5%)",
+               ("M_SQZ2", 1): "수축 뒤 6시간 고점 돌파", ("M_SQZ2", -1): "수축 뒤 6시간 저점 이탈",
+               ("V_RSI30", 1): "과매도 RSI 30 재돌파", ("V_RSI30", -1): "과매수 RSI 70 재이탈"}
 FLT = {"전체": {}, "24h 변동폭 10%↑": {"v24_min": 10}, "일봉 15↑": {"dl_min": 15},      # research.SETUP_FILTERS 와 같은 이름
        "숏 차단 필터": {"lock": True}, "BTC 같은 방향": {"btc": True}, "정배열·유동성": {"trend": True},
-       "숏 차단+BTC": {"lock": True, "btc": True}, "일봉 15↑+BTC": {"dl_min": 15, "btc": True}}
+       "숏 차단+BTC": {"lock": True, "btc": True}, "일봉 15↑+BTC": {"dl_min": 15, "btc": True},
+       "BTC 레짐": {"regime": True}, "정배열·유동성+BTC 레짐": {"trend": True, "regime": True}}
 
 
 def pick_setups(act):
@@ -299,7 +309,7 @@ def pick_setups(act):
         if x["n"] < SETUP_MIN["n"] or (x["win"] or 0) < SETUP_MIN["win"] or (x["avg"] or 0) < SETUP_MIN["avg"]:
             continue
         d = 1 if side == "롱" else -1
-        style = "trend" if ex.startswith("추세") else "mr" if ex.startswith("되돌림") else "quick"
+        style = "trend_be" if ex.startswith("추세+본전") else "trend" if ex.startswith("추세") else "mr" if ex.startswith("되돌림") else "quick"
         k = (code, d)
         if k not in best or x["avg"] > best[k]["avg"] + 1e-9:
             best[k] = dict(code=code, dir=d, name=SETUP_NAMES.get((code, d)) or PLAIN.get(code, (code,))[0], filter=FLT.get(flt, {}), filter_label=flt, exit=style,

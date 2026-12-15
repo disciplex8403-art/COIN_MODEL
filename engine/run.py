@@ -395,9 +395,9 @@ def main(argv=None):
                            daily_closed=md.daily_closed_score(m), th=dict(long=md.S["long"], short=md.S["short"]))
             if md.S["short"].get("setups"):
                 se = strategy.setup_eval(md.m10(m), md.S)
-                ds, b24 = r["v2"]["daily_closed"], paper.btc_r24(md)
+                ds, b24, bup = r["v2"]["daily_closed"], paper.btc_r24(md), paper.btc_up(md)
                 r["v2"]["setup"] = dict(fired=[dict(name=x["name"], dir=x["dir"], win=x["win"], avg=x["avg"], dl_min=(x.get("filter") or {}).get("dl_min"),
-                                                    filter=x.get("filter_label"), block=paper.setup_block(dict(allow_short=True), x, x.get("filter") or {}, ds, se, b24))
+                                                    filter=x.get("filter_label"), block=paper.setup_block(dict(allow_short=True), x, x.get("filter") or {}, ds, se, b24, bup))
                                                for x in se["fired"]], v24=se["v24"])
         except Exception as ex:  # noqa
             net.LOG.append(f"전략 점수 계산 실패({r['market']}): {type(ex).__name__}")

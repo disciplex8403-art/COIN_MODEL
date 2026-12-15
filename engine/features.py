@@ -73,6 +73,11 @@ COND = {
     "X_NOTFAR": ("short", "BOTH", "로직표 v2", "EMA20 이격 4.5% 이내", "가격이 EMA20 위(아래)에 있되 4.5% 이내 (끝물 추격 방지)", 5, "엑셀 v2"),
     "M_HOT_RSI": ("short", "BOTH", "과열 소진", "과열 지표 반전 후보", "12봉 ±8%↑ 이동 + 거래량 3.5배 + RSI 78↑(22↓) — 꼬리 없이도 (예전 '단기 과열 고점' 조건 그대로)", 0, "기존(검증용)"),
     "M_PANIC": ("short", "BOTH", "과열 소진", "투매(급등) 후 소진", "직전 봉 12봉 ±8% + 거래량 3.5배, 이번 봉 거래량 45%↓ + 극점 방어", 0, "기존"),
+    # 로직표 v2 (2026-12-15, 반등장 롱 포착) — 단기 봇 셋업 후보. 점수 배점은 0 (셋업으로만 씀)
+    "M_TURN": ("short", "BOTH", "추세 전환", "하락 추세 이탈 & 정배열 초입", "직전 봉까지 EMA20≤EMA60(역추세)인데 이번 봉이 EMA20 위 + 직전 12봉 최고가 돌파 양봉 마감, RSI 70 미만 (하방은 반대)", 0, "신규"),
+    "M_PB5": ("short", "BOTH", "추세 눌림", "눌림 뒤 재출발(5%)", "24시간 ±5%↑ 장에서 저가가 EMA20 근처(0.5% 안)까지 눌린 뒤 EMA20 위 + 직전 봉 고가 돌파 마감, RSI 40~65 (하방은 반대)", 0, "신규"),
+    "M_SQZ2": ("short", "BOTH", "돌파", "수축 뒤 6시간 고점 돌파", "볼린저 폭이 직전 50봉 하위 25%로 수축 → 직전 36봉 최고가를 거래량 2.5배·윗꼬리가 몸통 절반 이하 양봉으로 돌파, RSI 70 미만 (하방은 반대)", 0, "신규"),
+    "V_RSI30": ("short", "BOTH", "되돌림", "과매도 RSI 30 재돌파", "최근 5봉 안에 RSI 25 이하였다가 RSI가 30을 다시 넘고 직전 봉 고가 돌파 마감 (하방: 75↑ 뒤 70 아래 + 직전 봉 저가 이탈)", 0, "신규"),
 }
 NOT_TESTABLE = {"호가 불균형": "근접 호가 매수/매도 잔량 비율 (엑셀 7점) — 과거 호가 기록이 없어 검증 불가, 반영 보류"}
 
@@ -414,6 +419,30 @@ def m10_flags(b, day_bars=144, bar_min=10):
                             F["M_SQZ_BRK"][d][i] = True
                 if d < 0 and c[i] < lo48 and v48r >= 3 and c[i] < o[i] and body >= 0.65:
                     F["M_SQZ_BRK"][d][i] = True
+            # 로직표 v2: 추세 전환 초입 · 5% 눌림 · 수축 돌파 · RSI 30 재돌파
+            if i >= 61 and e60[i - 1] is not None and r[i] is not None:
+                if d > 0 and e20[i - 1] <= e60[i - 1] and c[i] > e20[i] and c[i] > max(h[i - 12:i]) and r[i] < 70 and c[i] > o[i]:
+                    F["M_TURN"][d][i] = True
+                if d < 0 and e20[i - 1] >= e60[i - 1] and c[i] < e20[i] and c[i] < min(l[i - 12:i]) and r[i] > 30 and c[i] < o[i]:
+                    F["M_TURN"][d][i] = True
+            if i >= day_bars and e20[i] is not None and r[i] is not None:
+                r24 = (c[i] / c[i - day_bars] - 1) * 100
+                if d > 0 and r24 >= 5 and l[i] <= e20[i] * 1.005 and c[i] > e20[i] and c[i] > h[i - 1] and 40 <= r[i] <= 65:
+                    F["M_PB5"][d][i] = True
+                if d < 0 and r24 <= -5 and h[i] >= e20[i] * 0.995 and c[i] < e20[i] and c[i] < l[i - 1] and 35 <= r[i] <= 60:
+                    F["M_PB5"][d][i] = True
+            if i >= 70 and bw20[i - 1] is not None and r[i] is not None and d * (c[i] - o[i]) > 0 and v[i] >= 2.5 * av:
+                ws = sorted(x for x in bw20[i - 50:i] if x is not None)
+                bd = abs(c[i] - o[i])
+                wick = (h[i] - c[i]) if d > 0 else (c[i] - l[i])
+                if ws and bw20[i - 1] <= ws[int(0.25 * (len(ws) - 1))] and wick <= 0.5 * bd:
+                    if (d > 0 and c[i] > max(h[i - 36:i]) and r[i] < 70) or (d < 0 and c[i] < min(l[i - 36:i]) and r[i] > 30):
+                        F["M_SQZ2"][d][i] = True
+            if i >= 20 and r[i] is not None and r[i - 1] is not None and all(x is not None for x in r[i - 5:i]):
+                if d > 0 and min(r[i - 5:i]) <= 25 and r[i - 1] < 30 <= r[i] and c[i] > h[i - 1]:
+                    F["V_RSI30"][d][i] = True
+                if d < 0 and max(r[i - 5:i]) >= 75 and r[i - 1] > 70 >= r[i] and c[i] < l[i - 1]:
+                    F["V_RSI30"][d][i] = True
             # 기존: 단기 과열 반전 (d 방향 = 반전 후 예상 방향). 상승 과열 → 하방(-1)
             if i >= 12:
                 r12 = (c[i] / c[i - 12] - 1) * 100

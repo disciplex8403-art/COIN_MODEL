@@ -224,16 +224,22 @@ class TestSetupPick(unittest.TestCase):
             v = random.lognormvariate(6, 0.7)
             bars.append(dict(t=i * 600, o=o, h=max(o, p) * 1.003, l=min(o, p) * 0.997, c=p, v=v, val=v * p * 3e5))
         sets = [dict(code=k, dir=d, filter=f) for k in ("M_PULLBACK", "V_BB_REVERT", "M_PANIC") for d in (1, -1)
-                for f in ({"trend": True}, {"btc": True}, {"lock": True}, {"lock": True, "btc": True})]
+                for f in ({"trend": True}, {"btc": True}, {"lock": True}, {"lock": True, "btc": True}, {"regime": True}, {})]
         S = dict(short=dict(setups=sets))
-        py, lk = {}, FT.short_lock(bars)
+        lk = FT.short_lock(bars)
+        for b24, bup in ((-1.2, None), (2.5, True), (-2.5, True), (-2.5, False)):
+            self._filters_one(bars, S, lk, b24, bup)
+
+    def _filters_one(self, bars, S, lk, b24, bup):
+        from engine import paper as PP
+        py = {}
         for i in range(80, len(bars)):
             se = SG.setup_eval(bars[:i + 1], S)
             py[i] = sorted(f"{x['code']}{x['dir']}{json.dumps(x['filter'], sort_keys=True)}" for x in se["fired"]
-                           if not PP.setup_block(dict(allow_short=True), x, x["filter"], 0, se, -1.2))
+                           if not PP.setup_block(dict(allow_short=True), x, x["filter"], 0, se, b24, bup))
         js = os.path.join(ROOT, "docs", "strategy10.js")
         code = f"""require({json.dumps(js)});const b={json.dumps(bars)},S={json.dumps(S)},o={{}},k={{}};
-for(let i=80;i<b.length;i++){{const bb=b.slice(0,i+1);o[i]=Strat10.setups(bb,S,null,10,-1.2).fired.map(x=>x.code+x.dir+JSON.stringify(Object.fromEntries(Object.entries(x.filter).sort()))).sort();k[i]=Strat10.shortLock(bb,i)}}
+for(let i=80;i<b.length;i++){{const bb=b.slice(0,i+1);o[i]=Strat10.setups(bb,S,null,10,{b24},{"true" if bup else "false" if bup is False else "null"}).fired.map(x=>x.code+x.dir+JSON.stringify(Object.fromEntries(Object.entries(x.filter).sort()))).sort();k[i]=Strat10.shortLock(bb,i)}}
 process.stdout.write(JSON.stringify({{o,k}}));"""
         try:
             r = subprocess.run(["node", "-e", code], check=True, capture_output=True, timeout=120, text=True)

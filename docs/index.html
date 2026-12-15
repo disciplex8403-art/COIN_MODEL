@@ -401,11 +401,13 @@ async function topMarkets(n){
   const top=t.slice(0,n),mv=t.slice(n).filter(x=>x.acc_trade_price_24h>=1e9).sort((a,b)=>Math.abs(b.signed_change_rate)-Math.abs(a.signed_change_rate)).slice(0,15);
   return top.concat(mv); // 거래대금 상위 + 오늘 등락 폭 상위 15 (조용하던 코인의 급등·급락)
 }
-let BTC24={t:0,v:null};
+let BTC24={t:0,v:null,up:null};
 async function btc24(){ // BTC 24시간 등락(%) — 셋업 'BTC 같은 방향' 필터용 (5분 캐시)
   if(Date.now()-BTC24.t<300e3)return BTC24.v;
-  try{const b=CS.toBars(await upget(`/candles/minutes/10?market=KRW-BTC&count=200`)).filter(x=>x.t/1000+600<=Date.now()/1000);BTC24={t:Date.now(),v:b.length>=145?(b.at(-1).c/b.at(-145).c-1)*100:null}}catch(e){BTC24={t:Date.now(),v:null}}
-  return BTC24.v;
+  try{const b=CS.toBars(await upget(`/candles/minutes/10?market=KRW-BTC&count=200`)).filter(x=>x.t/1000+600<=Date.now()/1000);
+    let e=null,ep=null;const k=2/21;b.forEach((x,i)=>{if(i<19)return;if(i===19){e=b.slice(0,20).reduce((s,y)=>s+y.c,0)/20;return}ep=e;e=x.c*k+e*(1-k)});
+    BTC24={t:Date.now(),v:b.length>=145?(b.at(-1).c/b.at(-145).c-1)*100:null,up:ep!=null?e>ep:null}}catch(e){BTC24={t:Date.now(),v:null,up:null}}
+  return BTC24;
 }
 async function analyze(tk){ // 단기 전략표 조건 (엔진 movers.scan 과 같은 계산)
   if(!STRAT)await loadStrat();if(!STRAT)return[];
@@ -420,8 +422,8 @@ async function analyze(tk){ // 단기 전략표 조건 (엔진 movers.scan 과 �
       if(e[key]>=Math.min(100,th[key]+x)&&e[key]>e[oth])out.push({...base,stage,barT:bt*1000,dir:d,score:e[key],label:d>0?"상방":"하방",th:Math.min(100,th[key]+x),r2h:e.r2h,r24:e.r24,
         conds:e[key+"_on"].filter(c=>c.w>0).map(c=>({name:c.name,w:c.w}))});
   }
-  const b24=(STRAT.short.setups||[]).some(x=>(x.filter||{}).btc)?await btc24():null;
-  if(closed.length>=60)for(const x of Strat10.setups(closed,STRAT,null,10,b24).fired) // 단기 봇 셋업 (마감 봉, 봇과 같은 필터 통과)
+  const b24=(STRAT.short.setups||[]).length?await btc24():{v:null,up:null};
+  if(closed.length>=60)for(const x of Strat10.setups(closed,STRAT,null,10,b24.v,b24.up).fired) // 단기 봇 셋업 (마감 봉, 봇과 같은 필터 통과)
     out.push({...base,stage:"close",barT:closed.at(-1).t*1000,dir:x.dir,score:100,label:`셋업 ${x.dir>0?"롱":"숏"}`,th:100,setup:x.name,
       conds:[{name:`${x.name} · 검증 승률 ${x.win}% · 평균 ${x.avg>0?"+":""}${x.avg}%${x.filter_label&&x.filter_label!=="전체"?` · 필터: ${x.filter_label}`:""}${(x.filter||{}).dl_min?` · 일봉 ${x.filter.dl_min}↑ 코인만 봇 진입`:""}`,w:100}]});
   return out;
@@ -814,7 +816,7 @@ function ppStrat(S){ // 기준 점수 기본값 = 전략표 기준 (엔진과 �
   if(!S||!S.long)return;if(!STRAT)STRAT=S;try{if($("pp_mode"))ppVis($("pp_mode").value||"long")}catch(e){}Object.assign(PP_DEFS.long,{buy_score:S.long.buy_th,sell_score:S.long.sell_th,daily_min:S.long.short_daily_min});
   Object.assign(PP_DEFS.short,{buy_score:S.short.up_th,sell_score:S.short.down_th,daily_min:S.long.short_daily_min})}
 const PP_HELP={long:"일봉·4시간봉 조건 점수(전략표 '장기 매수·매도' 배점 합산). 매수점수가 기준 이상이고 매도점수보다 높으면 한 코인 몫을 3번에 나눠 매집(추가 매수는 하루 뒤, 5%↓ 또는 점수 +10). 매도점수가 기준 이상이면 정리. 손절은 평균가 −20%, 수익 중 최고가 대비 −15% 되밀리면 정리. 후보 = 즐겨찾기 + 거래대금 상위 20 + 특이 코인.",
-  short_set:"전략표 '단기 봇 셋업' 중 하나가 마감된 10분봉에서 켜지고 셋업별 필터(정배열·유동성, BTC 같은 방향 등)까지 맞으면 진입(롱·숏). 청산은 셋업마다 정해진 방식(추세형: 손절 −5%·최고점 대비 −5%·최대 12시간 / 되돌림형: 평균선 복귀·손절 −3%·최대 2시간). 손절은 점검 사이 1분봉으로 확인해 손절가에서 체결. 진입 제한: 24시간 거래대금 30억↑ · 한 번에 새 진입 2개 · 같은 방향 3개 · 하루 −3%면 그날 진입 중단 · 손절한 코인 6시간 재진입 금지. 숏 셋업은 '숏 허용'을 켜야 씀. 아래 손절·익절·점수 기준은 단기 셋업 방식에선 쓰지 않아 숨겼습니다. 후보 = 즐겨찾기 + 거래대금 상위 30 + 오늘 등락 폭 상위 15 + 특이 코인.",
+  short_set:"전략표 '단기 봇 셋업' 중 하나가 마감된 10분봉에서 켜지고 셋업별 필터(정배열·유동성, BTC 같은 방향 등)까지 맞으면 진입(롱·숏). 청산은 셋업마다 정해진 방식(추세형: 손절 −5%·최고점 대비 −5%·최대 12시간 / 되돌림형: 평균선 복귀·손절 −3%·최대 2시간). 손절은 점검 사이 1분봉으로 확인해 손절가에서 체결. '추세+본전' 셋업은 +4%에 닿으면 손절선을 본전(+0.2%)으로 올림. BTC가 24시간 +2% 넘게 오르며 EMA20 상승 중이면 새 숏 금지. 진입 제한: 24시간 거래대금 30억↑ · 한 번에 새 진입 2개 · 같은 방향 3개 · 하루 −3%면 그날 진입 중단 · 손절한 코인 6시간 재진입 금지. 숏 셋업은 '숏 허용'을 켜야 씀. 아래 손절·익절·점수 기준은 단기 셋업 방식에선 쓰지 않아 숨겼습니다. 후보 = 즐겨찾기 + 거래대금 상위 30 + 오늘 등락 폭 상위 15 + 특이 코인.",
   short:"10분봉 상방 점수(전략표 '단기 상방')가 기준 이상이고, 전날까지 일봉 매수점수가 '일봉 최소' 이상인 코인(추세가 살아 있는 코인)만 삼. 연구 결과 10분봉 상승 신호만 보고 사면 평균 손해였고, 일봉 추세가 받쳐 줄 때만 이익이었습니다. 손절 −5%, +5% 넘은 뒤 최고점 대비 −5% 되밀리면 정리, 최대 12시간. 하방 점수가 기준 이상이면 정리(진입 30분 안엔 하방 조건 2개↑일 때만). 숏 허용 시 하방 점수로 숏."};
 const PP_FIELDS=[["initial_cash","투자금(시작 금액, 원)"],["pos_pct","한 코인 몫(총자산 %, 장기는 3번에 나눠 매수)"],["max_pos","최대 보유 코인 수"],["stop_loss","손절(평균가 대비 %)"],["take_profit","익절(%, 0 = 끔 · 추적 손절 사용)"],["trail","추적 손절: 최고가 대비 되밀림(%)"],["max_hold_days","최대 보유 기간(일, 소수 가능)"],["buy_score","매수(상방) 점수 기준"],["sell_score","매도(하방) 점수 기준"],["daily_min","단기: 일봉 매수점수 최소"]];
 function ppMigrate(d){if(!d)return null;if(d.bots)return d;return{bots:{bot1:d},order:["bot1"],last_run:d.last_run}} // 예전(봇 하나) 형식
