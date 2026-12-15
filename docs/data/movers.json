@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T01:41+09:00",
+ "updated_at": "2026-12-16T01:51+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-TAIKO",
+   "ticker": "TAIKO",
+   "name": "타이코",
+   "price": 68.8,
+   "t": 1797353469284,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797352800000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 56.4% · 평균 +0.92%",
+     "w": 100
+    }
+   ],
+   "daily": 49
+  },
   {
    "market": "KRW-NEAR",
    "ticker": "NEAR",
@@ -624,54 +646,10 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-ETH",
-   "ticker": "ETH",
-   "name": "이더리움",
-   "price": 1886000.0,
-   "t": 1797331849652,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797331200000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "밴드 밖으로 튀었다 복귀",
-   "conds": [
-    {
-     "name": "밴드 밖으로 튀었다 복귀 · 검증 승률 54.2% · 평균 +0.25%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-TAIKO",
-   "ticker": "TAIKO",
-   "name": "타이코",
-   "price": 68.5,
-   "t": 1797331849652,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797331200000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 55.8% · 평균 +0.7%",
-     "w": 100
-    }
-   ],
-   "daily": 26
   }
  ],
  "new": [
-  "KRW-NEAR|strat|-1|1797352200000"
+  "KRW-TAIKO|strat|-1|1797352800000"
  ],
  "listings": []
 }
