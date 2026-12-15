@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T19:50+09:00",
+ "updated_at": "2026-12-15T20:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -824,9 +824,6 @@
    "daily": 10
   }
  ],
- "new": [
-  "KRW-ETH|strat|-1|1797331200000",
-  "KRW-TAIKO|strat|-1|1797331200000"
- ],
+ "new": [],
  "listings": []
 }
