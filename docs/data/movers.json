@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T22:41+09:00",
+ "updated_at": "2026-12-15T22:51+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 54.8,
+   "t": 1797342671771,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797342000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 56.4% · 평균 +0.92%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-CFX",
    "ticker": "CFX",
@@ -756,35 +778,10 @@
     }
    ],
    "daily": 26
-  },
-  {
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 55.1,
-   "t": 1797321048683,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797320400000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "밴드 밖으로 튀었다 복귀",
-   "conds": [
-    {
-     "name": "밴드 밖으로 튀었다 복귀 · 검증 승률 54.2% · 평균 +0.25%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-CFX|strat|1|1797341400000",
-  "KRW-TAIKO|strat|-1|1797341400000",
-  "KRW-RITUAL|strat|-1|1797341400000",
-  "KRW-USDS|strat|-1|1797341400000"
+  "KRW-RITUAL|strat|-1|1797342000000"
  ],
  "listings": []
 }
