@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T07:31+09:00",
+ "updated_at": "2026-12-16T07:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 53.1,
+   "t": 1797374457606,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797373800000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 56.4% · 평균 +0.92%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-MIRA",
    "ticker": "MIRA",
@@ -824,6 +846,8 @@
    "daily": 11
   }
  ],
- "new": [],
+ "new": [
+  "KRW-RITUAL|strat|-1|1797373800000"
+ ],
  "listings": []
 }
