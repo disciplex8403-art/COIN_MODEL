@@ -125,7 +125,7 @@
    {
     "code": "M_HOT_RSI",
     "dir": 1,
-    "name": "단숨에 과열",
+    "name": "급락 과매도 뒤 반등",
     "filter": {},
     "filter_label": "전체",
     "exit": "quick",
