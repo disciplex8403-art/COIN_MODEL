@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T18:30+09:00",
+ "updated_at": "2026-12-15T18:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -736,11 +736,6 @@
    "daily": 10
   }
  ],
- "new": [
-  "KRW-XRP|strat|-1|1797326400000",
-  "KRW-TAIKO|strat|-1|1797326400000",
-  "KRW-RITUAL|strat|-1|1797326400000",
-  "KRW-ONDO|strat|-1|1797326400000"
- ],
+ "new": [],
  "listings": []
 }
