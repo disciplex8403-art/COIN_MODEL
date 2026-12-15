@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T21:41+09:00",
+ "updated_at": "2026-12-15T21:51+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -744,28 +744,6 @@
    "kind": "strat",
    "stage": "close",
    "barT": 1797317400000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 55.8% · 평균 +0.7%",
-     "w": 100
-    }
-   ],
-   "daily": 10
-  },
-  {
-   "market": "KRW-NEAR",
-   "ticker": "NEAR",
-   "name": "니어프로토콜",
-   "price": 3092.0,
-   "t": 1797317458291,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797316800000,
    "dir": -1,
    "score": 100,
    "label": "셋업 숏",
