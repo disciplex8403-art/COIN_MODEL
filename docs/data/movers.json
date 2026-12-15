@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T07:40+09:00",
+ "updated_at": "2026-12-16T07:51+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-MIRA",
+   "ticker": "MIRA",
+   "name": "미라네트워크",
+   "price": 39.0,
+   "t": 1797375072023,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797374400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 56.4% · 평균 +0.92%",
+     "w": 100
+    }
+   ],
+   "daily": 37
+  },
+  {
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 52.5,
+   "t": 1797375072023,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797374400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 56.4% · 평균 +0.92%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-DRV",
+   "ticker": "DRV",
+   "name": "디라이브",
+   "price": 420.0,
+   "t": 1797375072023,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797374400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "수축 뒤 6시간 고점 돌파",
+   "conds": [
+    {
+     "name": "수축 뒤 6시간 고점 돌파 · 검증 승률 44.6% · 평균 +1.15%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-RITUAL",
    "ticker": "RITUAL",
@@ -800,54 +866,12 @@
     }
    ],
    "daily": 49
-  },
-  {
-   "market": "KRW-TAIKO",
-   "ticker": "TAIKO",
-   "name": "타이코",
-   "price": 68.8,
-   "t": 1797353469284,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797352800000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 56.4% · 평균 +0.92%",
-     "w": 100
-    }
-   ],
-   "daily": 49
-  },
-  {
-   "market": "KRW-NEAR",
-   "ticker": "NEAR",
-   "name": "니어프로토콜",
-   "price": 3092.0,
-   "t": 1797352875735,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797352200000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "내린 코인 반등 뒤 재하락(5%)",
-   "conds": [
-    {
-     "name": "내린 코인 반등 뒤 재하락(5%) · 검증 승률 54.1% · 평균 +0.41%",
-     "w": 100
-    }
-   ],
-   "daily": 11
   }
  ],
  "new": [
-  "KRW-RITUAL|strat|-1|1797373800000"
+  "KRW-MIRA|strat|-1|1797374400000",
+  "KRW-RITUAL|strat|-1|1797374400000",
+  "KRW-DRV|strat|1|1797374400000"
  ],
  "listings": []
 }
