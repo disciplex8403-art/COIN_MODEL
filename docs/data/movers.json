@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T00:01+09:00",
+ "updated_at": "2026-12-17T00:11+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-ORBS",
+   "ticker": "ORBS",
+   "name": "오브스",
+   "price": 7.67,
+   "t": 1797433874048,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797433200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "이탈 뒤 되돌림 저항",
+   "conds": [
+    {
+     "name": "이탈 뒤 되돌림 저항 · 검증 승률 53.6% · 평균 +0.29%",
+     "w": 100
+    }
+   ],
+   "daily": 14
+  },
+  {
+   "market": "KRW-ZRX",
+   "ticker": "ZRX",
+   "name": "제로엑스",
+   "price": 85.1,
+   "t": 1797433874048,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797433200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "이탈 뒤 되돌림 저항",
+   "conds": [
+    {
+     "name": "이탈 뒤 되돌림 저항 · 검증 승률 53.6% · 평균 +0.29%",
+     "w": 100
+    }
+   ],
+   "daily": 29
+  },
   {
    "market": "KRW-LIT",
    "ticker": "LIT",
@@ -781,7 +825,8 @@
   }
  ],
  "new": [
-  "KRW-LIT|strat|-1|1797432600000"
+  "KRW-ORBS|strat|-1|1797433200000",
+  "KRW-ZRX|strat|-1|1797433200000"
  ],
  "listings": []
 }
