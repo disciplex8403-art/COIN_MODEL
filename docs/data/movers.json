@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T18:01+09:00",
+ "updated_at": "2026-12-16T18:11+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-O",
+   "ticker": "O",
+   "name": "오원익스체인지",
+   "price": 1272.0,
+   "t": 1797412276136,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797411600000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "거래량 2배 저점 이탈",
+   "conds": [
+    {
+     "name": "거래량 2배 저점 이탈 · 검증 승률 61.3% · 평균 +0.85%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-TRAC",
+   "ticker": "TRAC",
+   "name": "오리진트레일",
+   "price": 290.0,
+   "t": 1797412276136,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797411600000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 69.0% · 평균 +1.92%",
+     "w": 100
+    }
+   ],
+   "daily": 28
+  },
+  {
+   "market": "KRW-DATA",
+   "ticker": "DATA",
+   "name": "데이터네트워크",
+   "price": 81.0,
+   "t": 1797412276136,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797411600000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "수축 뒤 6시간 저점 이탈",
+   "conds": [
+    {
+     "name": "수축 뒤 6시간 저점 이탈 · 검증 승률 60.5% · 평균 +1.83%",
+     "w": 100
+    }
+   ],
+   "daily": 29
+  },
   {
    "market": "KRW-MEME2",
    "ticker": "MEME2",
@@ -2736,320 +2802,12 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-CFX",
-   "ticker": "CFX",
-   "name": "콘플럭스",
-   "price": 96.0,
-   "t": 1797390674797,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797390000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 43.2% · 평균 +1.53%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-CFG",
-   "ticker": "CFG",
-   "name": "센트리퓨즈",
-   "price": 74.2,
-   "t": 1797390674797,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797390000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 42.4% · 평균 +1.52%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-STRK",
-   "ticker": "STRK",
-   "name": "스타크넷",
-   "price": 60.2,
-   "t": 1797390674797,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797390000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 43.2% · 평균 +1.53%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-DATA",
-   "ticker": "DATA",
-   "name": "데이터네트워크",
-   "price": 85.3,
-   "t": 1797390674797,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797390000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "ADX 추세 눌림목(상승)",
-   "conds": [
-    {
-     "name": "ADX 추세 눌림목(상승) · 검증 승률 44.4% · 평균 +0.79%",
-     "w": 100
-    }
-   ],
-   "daily": 40
-  },
-  {
-   "market": "KRW-BIRB",
-   "ticker": "BIRB",
-   "name": "문버드",
-   "price": 94.6,
-   "t": 1797390674797,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797390000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "돌파 뒤 눌림 지지",
-   "conds": [
-    {
-     "name": "돌파 뒤 눌림 지지 · 검증 승률 48.6% · 평균 +0.72%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-LA",
-   "ticker": "LA",
-   "name": "라그랑주",
-   "price": 42.3,
-   "t": 1797390674797,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797390000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "돌파 뒤 눌림 지지",
-   "conds": [
-    {
-     "name": "돌파 뒤 눌림 지지 · 검증 승률 48.6% · 평균 +0.72%",
-     "w": 100
-    }
-   ],
-   "daily": 32
-  },
-  {
-   "market": "KRW-ALGO",
-   "ticker": "ALGO",
-   "name": "알고랜드",
-   "price": 136.0,
-   "t": 1797390674797,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797390000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 42.4% · 평균 +1.52%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-TRUMP",
-   "ticker": "TRUMP",
-   "name": "오피셜트럼프",
-   "price": 1087.0,
-   "t": 1797390674797,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797390000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "돌파 뒤 눌림 지지",
-   "conds": [
-    {
-     "name": "돌파 뒤 눌림 지지 · 검증 승률 48.6% · 평균 +0.72%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-POLYX",
-   "ticker": "POLYX",
-   "name": "폴리매쉬",
-   "price": 29.9,
-   "t": 1797390674797,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797390000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "돌파 뒤 눌림 지지",
-   "conds": [
-    {
-     "name": "돌파 뒤 눌림 지지 · 검증 승률 48.6% · 평균 +0.72%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-CFG",
-   "ticker": "CFG",
-   "name": "센트리퓨즈",
-   "price": 73.7,
-   "t": 1797390086550,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797389400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 42.4% · 평균 +1.52%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 1301.0,
-   "t": 1797390086550,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797389400000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "잠잠하다 터진 돌파(이탈)",
-   "conds": [
-    {
-     "name": "잠잠하다 터진 돌파(이탈) · 검증 승률 54.4% · 평균 +0.94%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-STRK",
-   "ticker": "STRK",
-   "name": "스타크넷",
-   "price": 59.9,
-   "t": 1797390086550,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797389400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 43.2% · 평균 +1.53%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-ZRX",
-   "ticker": "ZRX",
-   "name": "제로엑스",
-   "price": 92.5,
-   "t": 1797390086550,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797389400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 43.2% · 평균 +1.53%",
-     "w": 100
-    }
-   ],
-   "daily": 32
-  },
-  {
-   "market": "KRW-KAIA",
-   "ticker": "KAIA",
-   "name": "카이아",
-   "price": 39.1,
-   "t": 1797390086550,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797389400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "돌파 뒤 눌림 지지",
-   "conds": [
-    {
-     "name": "돌파 뒤 눌림 지지 · 검증 승률 48.6% · 평균 +0.72%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-MEME2|strat|-1|1797411000000",
-  "KRW-DATA|strat|-1|1797411000000",
-  "KRW-TAIKO|strat|-1|1797411000000"
+  "KRW-O|strat|-1|1797411600000",
+  "KRW-TRAC|strat|-1|1797411600000",
+  "KRW-DATA|strat|-1|1797411600000"
  ],
  "listings": []
 }
