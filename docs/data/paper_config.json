@@ -18,6 +18,25 @@
       "v": 3,
       "th_ver": "2026-12-16T13:48+09:00",
       "daily_min": 47
+    },
+    {
+      "id": "botmxpqeslq",
+      "name": "봇 2",
+      "mode": "short",
+      "enabled": true,
+      "allow_short": false,
+      "initial_cash": 5000000,
+      "pos_pct": 10,
+      "max_pos": 5,
+      "stop_loss": 5,
+      "take_profit": 0,
+      "trail": 5,
+      "max_hold_days": 0.5,
+      "buy_score": 55,
+      "sell_score": 12,
+      "daily_min": 47,
+      "v": 3,
+      "reset_id": "1797401441870"
     }
   ]
 }
