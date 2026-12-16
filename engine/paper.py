@@ -559,9 +559,40 @@ def stop_fill(cfg, q, bars, since):
     return None
 
 
+def bar_exit(cfg, q, b, fresh):
+    """1분봉 하나로 청산 조건 확인 (검증 research.short_sim 과 같은 순서: 손절·본전 → 익절 → 최고가 갱신 → 추적).
+    fresh: 이 봉이 지난 점검 뒤에 시작했는지 (그래야 갭 시가 체결을 씀). (이유, 체결가) 또는 (None, None)."""
+    c = {**cfg, **(q.get("exit") or {})}
+    short = q.get("side") == "SHORT"
+    e = q["entry"]
+    lvl, sl = stop_level(cfg, q)                                   # 1) 손절 / 본전 방어 (앞선 봉까지의 최고 수익 기준)
+    if (short and b["h"] >= lvl) or (not short and b["l"] <= lvl):
+        px = (max(lvl, b["o"]) if short else min(lvl, b["o"])) if fresh else lvl
+        g = ((e - px) / e if short else px / e - 1) * 100
+        if sl < 0:
+            return f"본전 방어: 손절선 {lvl:.4g}(진입가 +{-sl:g}%) 도달 (1분봉 확인, 체결 {g:+.1f}%)", px
+        return f"손절: 손절가 {lvl:.4g} 도달 (1분봉 확인, 체결 {g:+.1f}% · 기준 −{sl:g}%)", px
+    tp = c.get("take_profit") or 0                                 # 2) 익절 (걸어 둔 지정가처럼)
+    if tp:
+        tpx = e * (1 - tp / 100) if short else e * (1 + tp / 100)
+        if (short and b["l"] <= tpx) or (not short and b["h"] >= tpx):
+            px = (min(tpx, b["o"]) if short else max(tpx, b["o"])) if fresh else tpx
+            g = ((e - px) / e if short else px / e - 1) * 100
+            return f"익절: 목표가 {tpx:.4g} 도달 (1분봉 확인, 체결 {g:+.1f}% · 기준 +{tp:g}%)", px
+    if short:                                                       # 3) 최고 수익 갱신 (봉의 고가·저가)
+        q["trough"] = min(q.get("trough", e), b["l"])
+    else:
+        q["peak"] = max(q.get("peak", e), b["h"])
+    why, _ = price_exit(cfg, q, b["c"])                             # 4) 봉 마감가로 추적 손절·본전 방어
+    if why:
+        return why + " (1분봉 마감 확인)", b["c"]
+    return None, None
+
+
 def check_stop(cfg, q, now, m1, m):
-    """1분봉으로 손절 체결 확인. (이유, 체결가) 또는 (None, None). 확인한 시각은 q['chk'] 에 남김."""
-    since = q.get("chk") or now.timestamp() - 60       # 예전 포지션은 지금부터 확인 (지난 일을 소급해 손절하지 않음)
+    """지난 점검 뒤 1분봉을 차례로 보며 손절·본전 방어·익절·추적 손절을 확인 → (이유, 체결가) 또는 (None, None).
+    거래소에 걸어 둔 손절·익절 주문처럼 그 가격(갭이면 시가)에, 추적 손절은 그 1분봉 마감가에 체결. 확인한 시각은 q['chk'] 에 남김."""
+    since = q.get("chk") or now.timestamp() - 60       # 예전 포지션은 지금부터 확인 (지난 일을 소급해 청산하지 않음)
     q["chk"] = int(now.timestamp())
     if m1 is None:
         return None, None
@@ -570,14 +601,22 @@ def check_stop(cfg, q, now, m1, m):
         bars = [b for b in m1(m, n) if b["t"] <= now.timestamp()]
     except Exception:  # noqa: 1분봉 실패 시 현재가 점검으로
         return None, None
-    px = stop_fill(cfg, q, bars, since)
-    if px is None:
-        return None, None
-    lvl, sl = stop_level(cfg, q)
-    g = ((q["entry"] - px) / q["entry"] if q.get("side") == "SHORT" else px / q["entry"] - 1) * 100
-    if sl < 0:
-        return f"본전 방어: 손절선 {lvl:.4g}(진입가 +{-sl:g}%) 도달 (1분봉 확인, 체결 {g:+.1f}%)", px
-    return f"손절: 손절가 {lvl:.4g} 도달 (1분봉 확인, 체결 {g:+.1f}% · 기준 −{sl:g}%)", px
+    for b in bars:
+        if b["t"] + 60 <= since:                        # 지난 점검 전에 끝난 봉
+            continue
+        if b["t"] + 60 > now.timestamp():               # 아직 안 끝난 봉: 손절·익절가만 확인 (마감가 판단은 다음 점검에)
+            lvl, _ = stop_level(cfg, q)
+            short = q.get("side") == "SHORT"
+            if (short and b["h"] >= lvl) or (not short and b["l"] <= lvl):
+                return bar_exit(cfg, q, dict(b, c=b["c"]), b["t"] >= since)
+            tp = {**cfg, **(q.get("exit") or {})}.get("take_profit") or 0
+            if tp and ((short and b["l"] <= q["entry"] * (1 - tp / 100)) or (not short and b["h"] >= q["entry"] * (1 + tp / 100))):
+                return bar_exit(cfg, q, b, b["t"] >= since)
+            continue
+        why, px = bar_exit(cfg, q, b, b["t"] >= since)
+        if why:
+            return why, px
+    return None, None
 
 
 def btc_r24(md):

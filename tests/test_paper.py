@@ -457,6 +457,41 @@ class TestConfirmAdx(unittest.TestCase):
         self.assertGreater(a[-1], 25)                                # 꾸준한 상승 추세 = ADX 높음
 
 
+class TestMinuteExits(unittest.TestCase):
+    """1분봉으로 손절·본전 방어·익절·추적 손절 확인 (점검 사이 움직임)."""
+    E = dict(stop_loss=3.5, take_profit=9.5, trail=2.0, be=3.0, be_lock=0.3, trail_at=5.0)
+    CFG = dict(mode="short", stop_loss=5.0, take_profit=0.0, trail=5.0)
+
+    def run_(self, q, bars, t0):
+        now = datetime.fromtimestamp(t0 + 60 * (len(bars) + 1), timezone.utc)
+        q["chk"] = t0
+        return P.check_stop(self.CFG, q, now, lambda m, n: [dict(b, t=t0 + 60 * k) for k, b in enumerate(bars)], "KRW-X")
+
+    def test_take_profit_between_checks(self):
+        why, px = self.run_(dict(entry=100.0, exit=dict(self.E)), [dict(o=100, h=103, l=99.5, c=102), dict(o=102, h=110, l=101, c=104)], 1_000_000)
+        self.assertIn("익절", why)
+        self.assertAlmostEqual(px, 109.5)                       # 점검 때 104로 내려왔어도 목표가 체결
+
+    def test_trailing_between_checks(self):
+        why, px = self.run_(dict(entry=100.0, exit=dict(self.E)), [dict(o=100, h=107, l=100, c=106.5), dict(o=106.5, h=106.6, l=104.5, c=104.6),
+                                                                    dict(o=104.6, h=106, l=104.5, c=105.8)], 1_000_000)
+        self.assertIn("추적", why)
+        self.assertAlmostEqual(px, 104.6)                       # 고점 107에서 2% 넘게 밀린 1분봉 마감가
+
+    def test_break_even_between_checks(self):
+        why, px = self.run_(dict(entry=100.0, exit=dict(self.E)), [dict(o=100, h=104, l=100, c=103.5), dict(o=103.5, h=103.6, l=99.8, c=100.5)], 1_000_000)
+        self.assertIn("본전", why)
+        self.assertAlmostEqual(px, 100.3)                       # 앞 봉에서 +4% → 손절선 +0.3%
+
+    def test_short_side_and_nothing(self):
+        q = dict(entry=100.0, side="SHORT", exit=dict(self.E))
+        why, px = self.run_(q, [dict(o=100, h=100.5, l=90, c=91)], 1_000_000)
+        self.assertIn("익절", why)
+        self.assertAlmostEqual(px, 90.5)
+        why, px = self.run_(dict(entry=100.0, exit=dict(self.E)), [dict(o=100, h=101, l=99, c=100.5)], 1_000_000)
+        self.assertIsNone(why)
+
+
 class TestShortLock(unittest.TestCase):
     def test_lock_and_research_keep(self):
         from engine import features as FT, research as R
