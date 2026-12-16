@@ -1512,6 +1512,12 @@
   "english": "Status Network Token"
  },
  {
+  "market": "KRW-BNB",
+  "ticker": "BNB",
+  "korean": "비앤비",
+  "english": "BNB"
+ },
+ {
   "market": "KRW-SOL",
   "ticker": "SOL",
   "korean": "솔라나",
