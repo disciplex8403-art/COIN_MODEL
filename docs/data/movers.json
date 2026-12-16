@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T04:01+09:00",
+ "updated_at": "2026-12-17T04:11+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -516,8 +516,6 @@
    "daily": 29
   }
  ],
- "new": [
-  "KRW-CFG|strat|-1|1797447000000"
- ],
+ "new": [],
  "listings": []
 }
