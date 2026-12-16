@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T08:21+09:00",
+ "updated_at": "2026-12-17T08:31+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -648,13 +648,6 @@
    "daily": 0
   }
  ],
- "new": [
-  "KRW-ORBS|strat|1|1797462000000",
-  "KRW-ORBS|strat|1|1797462600000",
-  "KRW-ZRX|strat|1|1797462600000",
-  "KRW-RITUAL|strat|1|1797462000000",
-  "KRW-PROS|strat|1|1797462000000",
-  "KRW-TRAC|strat|1|1797462600000"
- ],
+ "new": [],
  "listings": []
 }
