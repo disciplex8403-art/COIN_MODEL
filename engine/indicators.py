@@ -64,6 +64,38 @@ def atr(h, l, c, n=14):
     return out
 
 
+def adx(h, l, c, n=14):
+    """ADX (Wilder). 앞 2n−1 개는 None. docs/strategy10.js 의 adx 와 같은 계산."""
+    N = len(c)
+    out = [None] * N
+    if N < 2 * n + 1:
+        return out
+    tr, pdm, mdm = [0.0] * N, [0.0] * N, [0.0] * N
+    for i in range(1, N):
+        up, dn = h[i] - h[i - 1], l[i - 1] - l[i]
+        pdm[i] = up if up > dn and up > 0 else 0.0
+        mdm[i] = dn if dn > up and dn > 0 else 0.0
+        tr[i] = max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1]))
+
+    def dx(a, p, m):
+        if a == 0:
+            return 0.0
+        pd_, md_ = 100 * p / a, 100 * m / a
+        return 0.0 if pd_ + md_ == 0 else 100 * abs(pd_ - md_) / (pd_ + md_)
+    a, p, m = sum(tr[1:n + 1]), sum(pdm[1:n + 1]), sum(mdm[1:n + 1])
+    d = [0.0] * N
+    d[n] = dx(a, p, m)
+    for i in range(n + 1, N):
+        a, p, m = a - a / n + tr[i], p - p / n + pdm[i], m - m / n + mdm[i]
+        d[i] = dx(a, p, m)
+    x = sum(d[n:2 * n]) / n
+    out[2 * n - 1] = x
+    for i in range(2 * n, N):
+        x = (x * (n - 1) + d[i]) / n
+        out[i] = x
+    return out
+
+
 def crossed_up(a, b, i=-1):
     """a 가 b 를 아래에서 위로 돌파 (i 번째 봉에서)."""
     try:

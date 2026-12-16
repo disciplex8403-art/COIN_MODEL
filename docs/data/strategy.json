@@ -1040,7 +1040,19 @@
   "M_TURN|-1": 0,
   "M_PB5|-1": 0,
   "M_SQZ2|-1": 0,
-  "V_RSI30|-1": 1
+  "V_RSI30|-1": 1,
+  "M_ADXPB|1": 0.0,
+  "M_ADXPB|-1": 0.0,
+  "M_SQZ2_C|1": 0.0,
+  "M_SQZ2_C|-1": 0.0,
+  "M_SQZ_BRK_C|1": 0.0,
+  "M_SQZ_BRK_C|-1": 0.0,
+  "M_BRKVOL_C|1": 0.0,
+  "M_BRKVOL_C|-1": 0.0,
+  "M_TURN_C|1": 0.0,
+  "M_TURN_C|-1": 0.0,
+  "M_HOT_RSI_C|1": 0.0,
+  "M_HOT_RSI_C|-1": 0.0
  },
  "conds": [
   {

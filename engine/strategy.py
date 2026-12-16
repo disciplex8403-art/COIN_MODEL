@@ -59,6 +59,7 @@ PLAIN = {
     "M_EXHAUST": ("급등(급락) 뒤 꺾임", "2시간 ±8% 움직인 뒤 거래량 3.5배 + 반대쪽 긴 꼬리"),
     "M_SCORE80": ("급등락 점수 80점", "예전 특이 코인 점수표(거래량·변동률·가속) 80점 이상"),
     "M_SQZ_BRK": ("잠잠하다 터진 돌파(이탈)", "좁게 눌려 있다가 8시간 최고가(최저가)를 거래량 3배 장대봉으로 뚫음"),
+    "M_ADXPB": ("ADX 추세 눌림목", "ADX 25↑ 추세가 강한 코인이 EMA20까지 눌렸다가 추세 방향으로 다시 출발"),
     "M_TURN": ("추세 전환 초입", "평균선이 아래(위)였던 코인이 EMA20 위(아래)로 올라서며 2시간 최고가(최저가)를 뚫음"),
     "M_PB5": ("눌림 뒤 재출발(5%)", "하루 새 5%↑(↓) 움직인 코인이 EMA20까지 눌렸다가 다시 같은 방향으로 출발"),
     "M_SQZ2": ("수축 뒤 6시간 고점 돌파", "볼린저 폭이 좁아진 뒤 6시간 최고가(최저가)를 거래량 2.5배 꼬리 짧은 봉으로 뚫음"),
@@ -297,7 +298,11 @@ SETUP_NAMES = {("M_PULLBACK", 1): "상승장 눌림 뒤 재상승", ("M_PULLBACK
                ("V_RSI30", 1): "과매도 RSI 30 재돌파", ("V_RSI30", -1): "과매수 RSI 70 재이탈",
                ("M_HOT_RSI", 1): "급락 과매도 뒤 반등", ("M_HOT_RSI", -1): "급등 과열 뒤 꺾임",
                ("M_BRKVOL", 1): "거래량 2배 고점 돌파", ("M_BRKVOL", -1): "거래량 2배 저점 이탈",
-               ("V_RETEST", 1): "돌파 뒤 눌림 지지", ("V_RETEST", -1): "이탈 뒤 되돌림 저항"}
+               ("V_RETEST", 1): "돌파 뒤 눌림 지지", ("V_RETEST", -1): "이탈 뒤 되돌림 저항",
+               ("M_ADXPB", 1): "ADX 추세 눌림목(상승)", ("M_ADXPB", -1): "ADX 추세 눌림목(하락)"}
+for (_k, _d), _nm in list(SETUP_NAMES.items()):                      # 확인 진입 셋업 이름 = 원래 이름 + (확인 진입)
+    if _k in FT.CONF_BASE:
+        SETUP_NAMES[(_k + "_C", _d)] = _nm + " (확인 진입)"
 FLT = {"전체": {}, "24h 변동폭 10%↑": {"v24_min": 10}, "일봉 15↑": {"dl_min": 15},      # research.SETUP_FILTERS 와 같은 이름
        "숏 차단 필터": {"lock": True}, "BTC 같은 방향": {"btc": True}, "정배열·유동성": {"trend": True},
        "숏 차단+BTC": {"lock": True, "btc": True}, "일봉 15↑+BTC": {"dl_min": 15, "btc": True},
@@ -333,6 +338,15 @@ EXIT_T = {
     ("V_BB_REVERT", -1): dict(stop_loss=2.5, be=2.0, be_lock=0.2, trail_at=3.5, trail=1.2, take_profit=6.5, max_h=6),
     ("V_BB_REVERT", 1): dict(stop_loss=2.5, be=2.0, be_lock=0.2, trail_at=3.5, trail=1.2, take_profit=6.5, max_h=6),
 }
+TABLE_F[("M_ADXPB", 1)] = dict(btr=1, v24_min=12, v24_max=50, trend=True)
+TABLE_F[("M_ADXPB", -1)] = dict(btr=-1, v24_min=12, v24_max=50, trend=True)
+EXIT_T[("M_ADXPB", 1)] = EXIT_T[("M_ADXPB", -1)] = dict(stop_loss=3.5, be=3.0, be_lock=0.3, trail_at=5.5, trail=2.0, take_profit=10.0, max_h=10)
+for (_k, _d) in list(TABLE_F):                                      # 확인 진입 셋업은 원래 셋업의 표 조건·표 청산을 그대로 씀
+    if _k in FT.CONF_BASE:
+        TABLE_F[(_k + "_C", _d)] = TABLE_F[(_k, _d)]
+for (_k, _d) in list(EXIT_T):
+    if _k in FT.CONF_BASE:
+        EXIT_T[(_k + "_C", _d)] = EXIT_T[(_k, _d)]
 TABLE_FLT = "로직표 12-16 조건"
 TABLE_EX = "표 청산"
 

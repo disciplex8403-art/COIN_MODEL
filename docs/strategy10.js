@@ -19,6 +19,18 @@
     for (let i = n + 1; i < c.length; i++) { a = (a * (n - 1) + tr[i]) / n; o[i] = a }
     return o;
   }
+  function adx(h, l, c, n = 14) { // ADX (Wilder) — engine/indicators.py adx 와 같은 계산
+    const N = c.length, out = Array(N).fill(null); if (N < 2 * n + 1) return out;
+    const tr = Array(N).fill(0), pdm = Array(N).fill(0), mdm = Array(N).fill(0);
+    for (let i = 1; i < N; i++) { const up = h[i] - h[i - 1], dn = l[i - 1] - l[i]; pdm[i] = up > dn && up > 0 ? up : 0; mdm[i] = dn > up && dn > 0 ? dn : 0; tr[i] = Math.max(h[i] - l[i], Math.abs(h[i] - c[i - 1]), Math.abs(l[i] - c[i - 1])) }
+    const dx = (a, p, m) => { if (a === 0) return 0; const pd = 100 * p / a, md = 100 * m / a; return pd + md === 0 ? 0 : 100 * Math.abs(pd - md) / (pd + md) };
+    let a = 0, p = 0, m = 0; for (let i = 1; i <= n; i++) { a += tr[i]; p += pdm[i]; m += mdm[i] }
+    const d = Array(N).fill(0); d[n] = dx(a, p, m);
+    for (let i = n + 1; i < N; i++) { a = a - a / n + tr[i]; p = p - p / n + pdm[i]; m = m - m / n + mdm[i]; d[i] = dx(a, p, m) }
+    let x = 0; for (let i = n; i < 2 * n; i++) x += d[i]; x /= n; out[2 * n - 1] = x;
+    for (let i = 2 * n; i < N; i++) { x = (x * (n - 1) + d[i]) / n; out[i] = x }
+    return out;
+  }
   function macd(c) {
     const ef = ema(c, 12), es = ema(c, 26), m = ef.map((a, i) => a == null || es[i] == null ? null : a - es[i]);
     const first = m.findIndex(x => x != null), sg = Array(c.length).fill(null);
@@ -34,16 +46,17 @@
     for (let i = n - 1; i < c.length; i++) { const seg = c.slice(i - n + 1, i + 1), m = mean(seg), sd = Math.sqrt(seg.reduce((s, x) => s + (x - m) ** 2, 0) / n); up[i] = m + k * sd; lo[i] = m - k * sd; w[i] = m ? 4 * sd / m : 0 }
     return [up, lo, w];
   }
-  const CODES = ["V_BB_REVERT", "V_RSI_EXT", "V_STRETCH", "V_RETEST", "X_VOLSPIKE", "X_BOXBRK", "X_WICK", "X_TREND", "X_SQZ", "X_NOTFAR", "M_RET", "M_EMA", "M_RVOL", "M_BRKVOL", "M_RSI", "M_MACD", "M_BRK", "M_ATRBRK", "M_FLOW", "M_PULLBACK", "M_SCORE80", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC", "M_TURN", "M_PB5", "M_SQZ2", "V_RSI30"];
+  const CODES = ["V_BB_REVERT", "V_RSI_EXT", "V_STRETCH", "V_RETEST", "X_VOLSPIKE", "X_BOXBRK", "X_WICK", "X_TREND", "X_SQZ", "X_NOTFAR", "M_RET", "M_EMA", "M_RVOL", "M_BRKVOL", "M_RSI", "M_MACD", "M_BRK", "M_ATRBRK", "M_FLOW", "M_PULLBACK", "M_SCORE80", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC", "M_TURN", "M_PB5", "M_SQZ2", "V_RSI30", "M_ADXPB", "M_SQZ2_C", "M_SQZ_BRK_C", "M_BRKVOL_C", "M_TURN_C", "M_HOT_RSI_C"];
+  const CONF_BASE = ["M_SQZ2", "M_SQZ_BRK", "M_BRKVOL", "M_TURN", "M_HOT_RSI"];
 
-  function flagsAt(b, i, dayBars = 144, barMin = 10) {
+  function flagsAt(b, i, dayBars = 144, barMin = 10, noConf = false) {
     const out = { 1: [], "-1": [] }, n = b.length;
     if (i < 50 || i >= n) return out;
     const o = b.map(x => x.o), h = b.map(x => x.h), l = b.map(x => x.l), c = b.map(x => x.c), v = b.map(x => x.v);
     const e9 = ema(c, 9), e21 = ema(c, 21), r = rsi(c), [m, sg, hist] = macd(c), at = atr(h, l, c), va20 = sma(v, 20);
     const ret = [0]; for (let k = 1; k < n; k++) ret.push(c[k - 1] ? (c[k] / c[k - 1] - 1) * 100 : 0);
     const val = b.map(x => x.val || x.c * x.v), minval = 3e7 * barMin / 10;
-    const e20 = ema(c, 20), e60 = ema(c, 60), [bu, bl, bw20] = bb(c);
+    const e20 = ema(c, 20), e60 = ema(c, 60), [bu, bl, bw20] = bb(c), ax = adx(h, l, c);
     let val144 = 0; for (let k = Math.max(0, i - dayBars + 1); k <= i; k++) val144 += val[k];
     const bbw = Array(n).fill(null);
     for (let k = Math.max(47, i - 150); k <= i; k++) { const seg = c.slice(k - 47, k + 1), mu = mean(seg); bbw[k] = mu ? 4 * Math.sqrt(seg.reduce((s, x) => s + (x - mu) ** 2, 0) / 48) / mu : 0 }
@@ -114,6 +127,11 @@
         }
         if (d < 0 && c[i] < lo48 && v48r >= 3 && c[i] < o[i] && body >= 0.65) on("M_SQZ_BRK");
       }
+      // 로직표 12-16: ADX 추세 눌림목
+      if (i >= 61 && e60[i] != null && ax[i] != null && ax[i] >= 25) {
+        if (d > 0 && e20[i] > e60[i] && Math.min(l[i], l[i - 1]) <= e20[i] * 1.003 && c[i] > e20[i] && c[i] > h[i - 1] && c[i] > o[i]) on("M_ADXPB");
+        if (d < 0 && e20[i] < e60[i] && Math.max(h[i], h[i - 1]) >= e20[i] * 0.997 && c[i] < e20[i] && c[i] < l[i - 1] && c[i] < o[i]) on("M_ADXPB");
+      }
       // 로직표 v2: 추세 전환 초입 · 5% 눌림 · 수축 돌파 · RSI 30 재돌파 (engine/features.py 와 같음)
       if (i >= 61 && e60[i - 1] != null && r[i] != null) {
         if (d > 0 && e20[i - 1] <= e60[i - 1] && c[i] > e20[i] && c[i] > Math.max(...h.slice(i - 12, i)) && r[i] < 70 && c[i] > o[i]) on("M_TURN");
@@ -143,6 +161,20 @@
         if (pv >= 3.5 && v[i] <= 0.45 * v[i - 1]) {
           if (d > 0 && p12 <= -8 && l[i] >= l[i - 1] && (c[i] >= o[i] || lw >= 0.45)) on("M_PANIC");
           if (d < 0 && p12 >= 8 && h[i] <= h[i - 1] && (c[i] <= o[i] || uw >= 0.45)) on("M_PANIC");
+        }
+      }
+    }
+    if (!noConf) { // 확인 진입: 셋업이 켜진 봉(가장 최근 1~2봉 전) 뒤 봉들이 그 봉 중간값 너머에서 버티고 이번 봉이 같은 방향 마감 (engine/features.py 와 같음)
+      const prev = [flagsAt(b, i - 1, dayBars, barMin, true), flagsAt(b, i - 2, dayBars, barMin, true)];
+      for (const d of [1, -1]) for (const k of CONF_BASE) {
+        for (let q = 0; q < 2; q++) {
+          const j = i - 1 - q;
+          if (!prev[q][d].includes(k)) continue;
+          const mid = (o[j] + c[j]) / 2;
+          let ok = d * (c[i] - o[i]) > 0;
+          for (let t = j + 1; t <= i && ok; t++) if (!(d * (c[t] - mid) > 0)) ok = false;
+          if (ok) out[d].push(k + "_C");
+          break;
         }
       }
     }

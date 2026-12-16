@@ -692,7 +692,7 @@ def main(argv=None):
     # ── 단기 활발 매매 후보: 셋업별 (방향 · 변동성 필터 · 청산 방식)
     te_days = max(1, (max(r["t"] for r in s_te) - min(r["t"] for r in s_te)) / 86400) if s_te else 1
     setups = ["V_BB_REVERT", "V_RSI_EXT", "V_STRETCH", "V_RETEST", "M_PULLBACK", "M_SQZ_BRK", "M_EXHAUST", "M_HOT_RSI", "M_PANIC", "M_BRKVOL",
-              "M_TURN", "M_PB5", "M_SQZ2", "V_RSI30"]
+              "M_TURN", "M_PB5", "M_SQZ2", "V_RSI30", "M_ADXPB"] + [k + "_C" for k in FT.CONF_BASE]
     act_cmp = {}
     for k in setups:
         j_ = MCODES.index(k)
@@ -729,7 +729,7 @@ def main(argv=None):
     emp_uf = {}
     for k in mcodes:
         x = st_f[f"{k}|1"]
-        e = 0.0 if not x["n"] or x["hit"] is None or k in ("M_EXHAUST", "M_PANIC", "M_HOT_RSI", "M_TURN", "M_PB5", "M_SQZ2", "V_RSI30") else \
+        e = 0.0 if not x["n"] or x["hit"] is None or k in ("M_EXHAUST", "M_PANIC", "M_HOT_RSI", "M_TURN", "M_PB5", "M_SQZ2", "V_RSI30", "M_ADXPB") or k.endswith("_C") else \
             max(0.0, (x["hit"] - x["base"]) + 5 * ((x["avg"] or 0) - (x["base_avg"] or 0)))
         emp_uf[k] = e * min(1.0, x["n"] / 30)
     tot = sum(emp_uf.values()) or 1

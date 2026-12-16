@@ -78,6 +78,8 @@ COND = {
     "M_PB5": ("short", "BOTH", "추세 눌림", "눌림 뒤 재출발(5%)", "24시간 ±5%↑ 장에서 저가가 EMA20 근처(0.5% 안)까지 눌린 뒤 EMA20 위 + 직전 봉 고가 돌파 마감, RSI 40~65 (하방은 반대)", 0, "신규"),
     "M_SQZ2": ("short", "BOTH", "돌파", "수축 뒤 6시간 고점 돌파", "볼린저 폭이 직전 50봉 하위 25%로 수축 → 직전 36봉 최고가를 거래량 2.5배·윗꼬리가 몸통 절반 이하 양봉으로 돌파, RSI 70 미만 (하방은 반대)", 0, "신규"),
     "V_RSI30": ("short", "BOTH", "되돌림", "과매도 RSI 30 재돌파", "최근 5봉 안에 RSI 25 이하였다가 RSI가 30을 다시 넘고 직전 봉 고가 돌파 마감 (하방: 75↑ 뒤 70 아래 + 직전 봉 저가 이탈)", 0, "신규"),
+    # 로직표 12-16 신규: ADX 추세 눌림목 (점수 배점 0, 셋업으로만)
+    "M_ADXPB": ("short", "BOTH", "추세 눌림", "ADX 추세 눌림목", "10분봉 정배열(EMA20>EMA60)·ADX(14) 25↑ 추세에서 EMA20 근처(0.3% 안)까지 눌린 뒤 EMA20 위 + 직전 봉 고가 돌파 양봉 마감 (하방은 반대)", 0, "신규"),
 }
 NOT_TESTABLE = {"호가 불균형": "근접 호가 매수/매도 잔량 비율 (엑셀 7점) — 과거 호가 기록이 없어 검증 불가, 반영 보류"}
 
@@ -269,6 +271,12 @@ def daily_flags(d, h4=None, btc=None):
     return F
 
 
+# 로직표 12-16: '확인 진입' — 셋업이 켜진 봉 뒤 1~2봉이 그 봉 중간값((시가+종가)/2) 너머에서 버티고, 이번 봉이 같은 방향으로 마감하면 진입
+CONF_BASE = ("M_SQZ2", "M_SQZ_BRK", "M_BRKVOL", "M_TURN", "M_HOT_RSI")
+for _k in CONF_BASE:
+    COND[_k + "_C"] = ("short", "BOTH", "확인 진입", COND[_k][3] + " (확인 진입)", COND[_k][4] + " → 다음 1~2봉이 그 봉 중간값 너머에서 버티고 같은 방향 마감", 0, "신규")
+
+
 LOCK_RSI, LOCK_VOL, LOCK_LOOK = 65.0, 3.0, 3     # 숏 차단 필터 기준 (단기 셋업 v4)
 
 
@@ -310,6 +318,7 @@ def m10_flags(b, day_bars=144, bar_min=10):
     val = [x.get("val") or x["c"] * x["v"] for x in b]
     e20, e60 = ind.ema(c, 20), ind.ema(c, 60)
     bu, _bm, bl, bw20 = bbands(c, 20, 2.0)
+    ax = ind.adx(h, l, c)
     val144 = [0.0] * n
     acc = 0.0
     for k in range(n):
@@ -419,6 +428,12 @@ def m10_flags(b, day_bars=144, bar_min=10):
                             F["M_SQZ_BRK"][d][i] = True
                 if d < 0 and c[i] < lo48 and v48r >= 3 and c[i] < o[i] and body >= 0.65:
                     F["M_SQZ_BRK"][d][i] = True
+            # 로직표 12-16: ADX 추세 눌림목
+            if i >= 61 and e60[i] is not None and ax[i] is not None and ax[i] >= 25:
+                if d > 0 and e20[i] > e60[i] and min(l[i], l[i - 1]) <= e20[i] * 1.003 and c[i] > e20[i] and c[i] > h[i - 1] and c[i] > o[i]:
+                    F["M_ADXPB"][d][i] = True
+                if d < 0 and e20[i] < e60[i] and max(h[i], h[i - 1]) >= e20[i] * 0.997 and c[i] < e20[i] and c[i] < l[i - 1] and c[i] < o[i]:
+                    F["M_ADXPB"][d][i] = True
             # 로직표 v2: 추세 전환 초입 · 5% 눌림 · 수축 돌파 · RSI 30 재돌파
             if i >= 61 and e60[i - 1] is not None and r[i] is not None:
                 if d > 0 and e20[i - 1] <= e60[i - 1] and c[i] > e20[i] and c[i] > max(h[i - 12:i]) and r[i] < 70 and c[i] > o[i]:
@@ -464,6 +479,15 @@ def m10_flags(b, day_bars=144, bar_min=10):
                         F["M_PANIC"][d][i] = True
                     if d < 0 and p12 >= 8 and h[i] <= h[i - 1] and (c[i] <= o[i] or uw >= 0.45):
                         F["M_PANIC"][d][i] = True
+    for k in CONF_BASE:                                # 확인 진입 (가장 최근에 켜진 봉 기준)
+        for d in (1, -1):
+            for i in range(51, n):
+                for j in (i - 1, i - 2):
+                    if F[k][d][j]:
+                        mid = (o[j] + c[j]) / 2
+                        if all(d * (c[t] - mid) > 0 for t in range(j + 1, i + 1)) and d * (c[i] - o[i]) > 0:
+                            F[k + "_C"][d][i] = True
+                        break
     return F
 
 

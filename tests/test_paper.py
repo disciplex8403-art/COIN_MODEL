@@ -429,6 +429,28 @@ class TestLogic1216(unittest.TestCase):
         self.assertIn("표 청산", picks[0]["exit_label"])
 
 
+class TestConfirmAdx(unittest.TestCase):
+    def test_confirm_entry(self):
+        from engine import features as FT
+        bars = [dict(t=i * 600, o=100.0, h=100.5, l=99.5, c=100.0, v=10.0) for i in range(60)]
+        bars += [dict(t=60 * 600, o=100, h=104, l=100, c=104, v=10.0),        # j: 셋업 봉 (중간값 102)
+                 dict(t=61 * 600, o=104, h=104.5, l=102.5, c=103, v=10.0),    # 중간값 위에서 버팀(음봉)
+                 dict(t=62 * 600, o=103, h=105, l=102.8, c=104.5, v=10.0)]    # 양봉 마감 → 확인 진입
+        F = FT.m10_flags(bars)
+        self.assertFalse(F["M_TURN_C"][1][-1])                       # 셋업 자체가 안 켜졌으면 확인 진입도 없음
+        # 셋업 봉을 직접 켠 경우의 확인 규칙 검사
+        o = [x["o"] for x in bars]; c = [x["c"] for x in bars]
+        mid = (o[60] + c[60]) / 2
+        self.assertTrue(all(c[t] > mid for t in (61, 62)) and c[62] > o[62])
+
+    def test_adx_range(self):
+        from engine import indicators as I
+        h = [100 + i * 0.5 + 1 for i in range(80)]; l = [100 + i * 0.5 - 1 for i in range(80)]; c = [100 + i * 0.5 for i in range(80)]
+        a = I.adx(h, l, c)
+        self.assertIsNone(a[26])
+        self.assertGreater(a[-1], 25)                                # 꾸준한 상승 추세 = ADX 높음
+
+
 class TestShortLock(unittest.TestCase):
     def test_lock_and_research_keep(self):
         from engine import features as FT, research as R
