@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T13:31+09:00",
+ "updated_at": "2026-12-16T13:41+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,116 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-O",
+   "ticker": "O",
+   "name": "오원익스체인지",
+   "price": 1326.0,
+   "t": 1797396072509,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797395400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 60.5% · 평균 +1.33%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-STRK",
+   "ticker": "STRK",
+   "name": "스타크넷",
+   "price": 60.9,
+   "t": 1797396072509,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797395400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 42.4% · 평균 +1.52%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-LSK",
+   "ticker": "LSK",
+   "name": "리스크",
+   "price": 161.0,
+   "t": 1797396072509,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797395400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 42.4% · 평균 +1.52%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-KAIA",
+   "ticker": "KAIA",
+   "name": "카이아",
+   "price": 39.7,
+   "t": 1797396072509,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797395400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 42.4% · 평균 +1.52%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-SAFE",
+   "ticker": "SAFE",
+   "name": "세이프",
+   "price": 76.7,
+   "t": 1797396072509,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797395400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "ADX 추세 눌림목(상승)",
+   "conds": [
+    {
+     "name": "ADX 추세 눌림목(상승) · 검증 승률 44.4% · 평균 +0.79%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-O",
    "ticker": "O",
@@ -1878,42 +1988,14 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 53.1,
-   "t": 1797374457606,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797373800000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 56.4% · 평균 +0.92%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-O|strat|-1|1797394800000",
-  "KRW-MEME2|strat|-1|1797394800000",
-  "KRW-STRK|strat|1|1797394800000",
-  "KRW-ENA|strat|-1|1797394800000",
-  "KRW-RITUAL|strat|1|1797394800000",
-  "KRW-FLUID|strat|1|1797394800000",
-  "KRW-PONS|strat|1|1797394800000",
-  "KRW-TIA|strat|1|1797394800000",
-  "KRW-USDS|strat|1|1797394200000",
-  "KRW-KAIA|strat|1|1797394200000",
-  "KRW-KAIA|strat|1|1797394800000"
+  "KRW-O|strat|-1|1797395400000",
+  "KRW-STRK|strat|1|1797395400000",
+  "KRW-LSK|strat|1|1797395400000",
+  "KRW-KAIA|strat|1|1797395400000",
+  "KRW-SAFE|strat|1|1797395400000"
  ],
  "listings": []
 }
