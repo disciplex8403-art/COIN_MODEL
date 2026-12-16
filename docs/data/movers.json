@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T21:51+09:00",
+ "updated_at": "2026-12-16T22:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -1944,33 +1944,8 @@
     }
    ],
    "daily": 42
-  },
-  {
-   "market": "KRW-STRK",
-   "ticker": "STRK",
-   "name": "스타크넷",
-   "price": 57.3,
-   "t": 1797403864389,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797403200000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "이탈 뒤 되돌림 저항",
-   "conds": [
-    {
-     "name": "이탈 뒤 되돌림 저항 · 검증 승률 53.6% · 평균 +0.29%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
- "new": [
-  "KRW-STRK|strat|-1|1797424800000",
-  "KRW-ZRX|strat|-1|1797424800000"
- ],
+ "new": [],
  "listings": []
 }
