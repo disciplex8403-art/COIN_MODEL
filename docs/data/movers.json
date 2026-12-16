@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T01:51+09:00",
+ "updated_at": "2026-12-17T02:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -582,8 +582,6 @@
    "daily": 0
   }
  ],
- "new": [
-  "KRW-ORBS|strat|-1|1797439200000"
- ],
+ "new": [],
  "listings": []
 }
