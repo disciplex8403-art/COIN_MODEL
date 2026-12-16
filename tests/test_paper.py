@@ -510,6 +510,21 @@ class TestWideStops(unittest.TestCase):
         self.assertEqual(R.SL_ATR, P.SG.EXITS["trend_atr"]["sl_atr"])
 
 
+class TestBotFiles(unittest.TestCase):
+    def test_deleted_bot_csv_removed(self):
+        import tempfile
+        from engine import run as RN
+        d = tempfile.mkdtemp()
+        for fn in ("paper_trades_bot1.csv", "paper_trades_gone.csv", "paper_trades.csv"):
+            open(os.path.join(d, fn), "w").close()
+        RN.write_trade_csvs(d, [dict(id="bot1")], {"bot1": dict(trades=[])})
+        self.assertEqual(sorted(os.listdir(d)), ["paper_trades.csv", "paper_trades_bot1.csv"])   # 삭제된 봇 파일만 지움
+
+    def test_commitcheck_deleted_file(self):
+        from engine import commitcheck as CC
+        self.assertEqual(CC.meaningful(["docs/data/paper_trades_x.csv"], lambda p: "a", lambda p: None), "docs/data/paper_trades_x.csv")
+
+
 class TestShortLock(unittest.TestCase):
     def test_lock_and_research_keep(self):
         from engine import features as FT, research as R

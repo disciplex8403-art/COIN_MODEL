@@ -272,7 +272,11 @@ def run_paper(a, now, coins, hits, all_t, prices, by_id, md=None):
 
 
 def write_trade_csvs(data, cfgs, bots):
-    """매매기록 파일 (GitHub 에서도 바로 열람·다운로드 가능): 봇별 CSV"""
+    """매매기록 파일 (GitHub 에서도 바로 열람·다운로드 가능): 봇별 CSV. 삭제된 봇의 파일은 지움."""
+    keep = {f"paper_trades_{c['id']}.csv" for c in cfgs}
+    for fn in os.listdir(data):
+        if fn.startswith("paper_trades_") and fn.endswith(".csv") and fn not in keep and fn != "paper_trades.csv":
+            os.remove(os.path.join(data, fn))
     for cfg in cfgs:
         if cfg["id"] not in bots:
             continue

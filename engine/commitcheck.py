@@ -33,7 +33,7 @@ def meaningful(paths, head_text, new_text):
     """paths 중 하나라도 휘발성 값 외에 바뀌었으면 그 경로를 돌려준다."""
     for p in paths:
         old, new = head_text(p), new_text(p)
-        if old is None or not p.endswith(".json"):
+        if old is None or new is None or not p.endswith(".json"):
             return p
         try:
             if strip(json.loads(old)) != strip(json.loads(new)):
@@ -55,8 +55,11 @@ def main():
         return r.stdout if r.returncode == 0 else None
 
     def new_text(p):
-        with open(p, encoding="utf-8") as f:
-            return f.read()
+        try:
+            with open(p, encoding="utf-8") as f:
+                return f.read()
+        except OSError:                                  # 지워진 파일 (삭제한 봇의 매매기록 등) = 의미 있는 변경
+            return None
     hit = meaningful(paths, head_text, new_text)
     if hit:
         print("의미 있는 변경:", hit)
