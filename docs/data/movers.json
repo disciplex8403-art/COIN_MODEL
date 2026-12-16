@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T23:20+09:00",
+ "updated_at": "2026-12-16T23:31+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -1020,120 +1020,8 @@
     }
    ],
    "daily": 29
-  },
-  {
-   "market": "KRW-CFX",
-   "ticker": "CFX",
-   "name": "콘플럭스",
-   "price": 93.5,
-   "t": 1797409273780,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797408600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 29
-  },
-  {
-   "market": "KRW-CFG",
-   "ticker": "CFG",
-   "name": "센트리퓨즈",
-   "price": 71.7,
-   "t": 1797409273780,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797408600000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "거래량 2배 저점 이탈",
-   "conds": [
-    {
-     "name": "거래량 2배 저점 이탈 · 검증 승률 61.3% · 평균 +0.85%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 1313.0,
-   "t": 1797409273780,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797408600000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "내린 코인 반등 뒤 재하락(5%)",
-   "conds": [
-    {
-     "name": "내린 코인 반등 뒤 재하락(5%) · 검증 승률 67.3% · 평균 +1.57%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-ORBS",
-   "ticker": "ORBS",
-   "name": "오브스",
-   "price": 7.72,
-   "t": 1797409273780,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797408600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 45.6% · 평균 +1.31%",
-     "w": 100
-    }
-   ],
-   "daily": 14
-  },
-  {
-   "market": "KRW-VVV",
-   "ticker": "VVV",
-   "name": "베니스토큰",
-   "price": 33140.0,
-   "t": 1797409273780,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797408600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
- "new": [
-  "KRW-LIT|strat|-1|1797430200000"
- ],
+ "new": [],
  "listings": []
 }
