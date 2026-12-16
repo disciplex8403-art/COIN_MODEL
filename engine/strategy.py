@@ -375,6 +375,9 @@ def pick_setups(act):
                            exit_label=exit_label_t(EXIT_T[k]) if style == "table" else EXITS[style]["label"], n=x["n"], win=x["win"], avg=x["avg"], per_day=x.get("per_day"))
             if style == "table":
                 best[k]["exit_p"] = dict(EXIT_T[k])
+    for (code, d) in list(best):                                         # 확인 진입은 원래 셋업도 채택됐고 그보다 못하면 뺌 (같은 움직임 중복)
+        if code.endswith("_C") and (code[:-2], d) in best and best[(code[:-2], d)]["avg"] >= best[(code, d)]["avg"]:
+            del best[(code, d)]
     return sorted(best.values(), key=lambda x: -x["avg"])
 
 

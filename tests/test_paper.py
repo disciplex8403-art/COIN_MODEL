@@ -443,6 +443,12 @@ class TestConfirmAdx(unittest.TestCase):
         mid = (o[60] + c[60]) / 2
         self.assertTrue(all(c[t] > mid for t in (61, 62)) and c[62] > o[62])
 
+    def test_confirm_dedupe(self):
+        picks = P.SG.pick_setups({"숏|M_SQZ2|BTC 같은 방향|추세(손절5·추적5·12h)": dict(n=68, win=51, avg=1.8),
+                                  "숏|M_SQZ2_C|전체|추세(손절5·추적5·12h)": dict(n=56, win=41, avg=0.45),
+                                  "롱|M_TURN_C|전체|추세(손절5·추적5·12h)": dict(n=60, win=45, avg=0.5)})
+        self.assertEqual(sorted(x["code"] for x in picks), ["M_SQZ2", "M_TURN_C"])
+
     def test_adx_range(self):
         from engine import indicators as I
         h = [100 + i * 0.5 + 1 for i in range(80)]; l = [100 + i * 0.5 - 1 for i in range(80)]; c = [100 + i * 0.5 for i in range(80)]

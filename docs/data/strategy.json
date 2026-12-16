@@ -197,19 +197,6 @@
     "per_day": 2.4
    },
    {
-    "code": "M_SQZ2_C",
-    "dir": -1,
-    "name": "수축 뒤 6시간 저점 이탈 (확인 진입)",
-    "filter": {},
-    "filter_label": "전체",
-    "exit": "trend_be",
-    "exit_label": "추세+본전(+4% 닿으면 손절선을 본전으로·손절5·추적5·최대 12시간)",
-    "n": 56,
-    "win": 41.1,
-    "avg": 0.45,
-    "per_day": 1.0
-   },
-   {
     "code": "V_RETEST",
     "dir": -1,
     "name": "이탈 뒤 되돌림 저항",
@@ -252,22 +239,6 @@
     "win": 41.2,
     "avg": 0.34,
     "per_day": 3.6
-   },
-   {
-    "code": "M_BRKVOL_C",
-    "dir": -1,
-    "name": "거래량 2배 저점 이탈 (확인 진입)",
-    "filter": {
-     "trend": true,
-     "regime": true
-    },
-    "filter_label": "정배열·유동성+BTC 레짐",
-    "exit": "trend",
-    "exit_label": "추세(손절5·추적5·최대 12시간)",
-    "n": 102,
-    "win": 48.0,
-    "avg": 0.24,
-    "per_day": 1.8
    }
   ]
  },
