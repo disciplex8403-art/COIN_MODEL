@@ -172,7 +172,7 @@
    {
     "code": "M_BRKVOL",
     "dir": -1,
-    "name": "거래량 2배 돌파",
+    "name": "거래량 2배 저점 이탈",
     "filter": {
      "trend": true,
      "regime": true
@@ -188,7 +188,7 @@
    {
     "code": "M_BRKVOL",
     "dir": 1,
-    "name": "거래량 2배 돌파",
+    "name": "거래량 2배 고점 돌파",
     "filter": {
      "dl_min": 15
     },
@@ -219,7 +219,7 @@
    {
     "code": "V_RETEST",
     "dir": -1,
-    "name": "돌파 뒤 눌림 지지",
+    "name": "이탈 뒤 되돌림 저항",
     "filter": {
      "trend": true,
      "regime": true
