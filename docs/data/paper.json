@@ -22,7 +22,7 @@
       "매수 · 지지선 반등 (아랫꼬리) 33점",
       "매도 · 단기 급락 가속 (10분) 24점"
      ],
-     "chk": 1797432067
+     "chk": 1797432398
     },
     "KRW-TRUST": {
      "name": "인튜이션",
@@ -39,7 +39,7 @@
       "매수점수 73: 골든크로스(37), 장기 평균선 회복(18), 거래량 실린 20일 신고가(18) (장중 잠정)",
       "매도점수 0: 없음 (마감된 일봉 기준)"
      ],
-     "chk": 1797432067
+     "chk": 1797432398
     },
     "KRW-TAIKO": {
      "name": "타이코",
@@ -56,7 +56,7 @@
       "매수점수 49: 많이 빠진 뒤 반등 시작(26), 지지선 아랫꼬리 반등(12), 평소 범위 아래로 빠졌다 복귀(11)",
       "매도점수 42: 비트코인 약세 + 더 약함(16), 20일 신저가(15), 내리는 날 거래가 더 많음(11) (마감된 일봉 기준)"
      ],
-     "chk": 1797432067
+     "chk": 1797432398
     },
     "KRW-ONDO": {
      "name": "온도파이낸스",
@@ -73,7 +73,7 @@
       "매수점수 49: 많이 빠진 뒤 반등 시작(26), 지지선 아랫꼬리 반등(12), 평소 범위 아래로 빠졌다 복귀(11)",
       "매도점수 42: 비트코인 약세 + 더 약함(16), 20일 신저가(15), 내리는 날 거래가 더 많음(11) (마감된 일봉 기준)"
      ],
-     "chk": 1797432067
+     "chk": 1797432398
     }
    },
    "trades": [
@@ -984,7 +984,7 @@
     {
      "market": "KRW-TRUST",
      "name": "인튜이션",
-     "price": 97.5,
+     "price": 96.0,
      "held": true,
      "score": 38,
      "buy": 38,
@@ -998,7 +998,7 @@
     {
      "market": "KRW-LIT",
      "name": "라이터",
-     "price": 2910.0,
+     "price": 2904.0,
      "held": false,
      "score": 43,
      "buy": 43,
@@ -1011,7 +1011,7 @@
     {
      "market": "KRW-CFX",
      "name": "콘플럭스",
-     "price": 47.3,
+     "price": 47.5,
      "held": false,
      "score": 29,
      "buy": 29,
@@ -1024,7 +1024,7 @@
     {
      "market": "KRW-DOS",
      "name": "댑오에스",
-     "price": 70.8,
+     "price": 70.6,
      "held": true,
      "score": 28,
      "buy": 28,
@@ -1038,7 +1038,7 @@
     {
      "market": "KRW-XRP",
      "name": "엑스알피(리플)",
-     "price": 1000.0,
+     "price": 1001.0,
      "held": false,
      "score": 28,
      "buy": 28,
@@ -1051,7 +1051,7 @@
     {
      "market": "KRW-ARK",
      "name": "아크",
-     "price": 204.0,
+     "price": 205.0,
      "held": false,
      "score": 28,
      "buy": 28,
@@ -1064,7 +1064,7 @@
     {
      "market": "KRW-VTHO",
      "name": "비토르토큰",
-     "price": 0.503,
+     "price": 0.505,
      "held": false,
      "score": 28,
      "buy": 28,
@@ -1077,7 +1077,7 @@
     {
      "market": "KRW-ZRX",
      "name": "제로엑스",
-     "price": 85.5,
+     "price": 85.7,
      "held": false,
      "score": 29,
      "buy": 29,
@@ -1090,7 +1090,7 @@
     {
      "market": "KRW-SOL",
      "name": "솔라나",
-     "price": 75000.0,
+     "price": 74900.0,
      "held": false,
      "score": 29,
      "buy": 29,
@@ -1103,7 +1103,7 @@
     {
      "market": "KRW-DATA",
      "name": "데이터네트워크",
-     "price": 80.0,
+     "price": 80.4,
      "held": false,
      "score": 29,
      "buy": 29,
@@ -1116,7 +1116,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 59739000.0,
+     "price": 59825000.0,
      "held": false,
      "score": 28,
      "buy": 28,
@@ -1129,7 +1129,7 @@
     {
      "market": "KRW-ETH",
      "name": "이더리움",
-     "price": 1843000.0,
+     "price": 1847000.0,
      "held": false,
      "score": 28,
      "buy": 28,
@@ -1140,22 +1140,9 @@
      ]
     },
     {
-     "market": "KRW-CAP",
-     "name": "캡",
-     "price": 169.0,
-     "held": false,
-     "score": 15,
-     "buy": 15,
-     "sell": 0,
-     "why": [
-      "매수점수 15: 평소 범위 아래로 빠졌다 복귀(14), 돈이 들어오기 시작(1)",
-      "매도점수 0: 없음 (마감된 일봉 기준)"
-     ]
-    },
-    {
      "market": "KRW-IMX",
      "name": "이뮤터블엑스",
-     "price": 98.5,
+     "price": 98.4,
      "held": false,
      "score": 49,
      "buy": 49,
@@ -1194,9 +1181,22 @@
      "m10_up": 0
     },
     {
+     "market": "KRW-FF",
+     "name": "팔콘파이낸스",
+     "price": 57.4,
+     "held": false,
+     "score": 42,
+     "buy": 42,
+     "sell": 31,
+     "why": [
+      "매수점수 42: 많이 빠진 뒤 반등 시작(28), 평소 범위 아래로 빠졌다 복귀(14)",
+      "매도점수 31: 20일 신저가(31) (마감된 일봉 기준)"
+     ]
+    },
+    {
      "market": "KRW-ORBS",
      "name": "오브스",
-     "price": 7.69,
+     "price": 7.68,
      "held": false,
      "score": 14,
      "buy": 14,
@@ -1209,7 +1209,7 @@
     {
      "market": "KRW-STRK",
      "name": "스타크넷",
-     "price": 55.2,
+     "price": 55.3,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -1235,7 +1235,7 @@
     {
      "market": "KRW-CFG",
      "name": "센트리퓨즈",
-     "price": 70.0,
+     "price": 69.5,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -1261,7 +1261,7 @@
     {
      "market": "KRW-NEAR",
      "name": "니어프로토콜",
-     "price": 2985.0,
+     "price": 2981.0,
      "held": false,
      "score": 42,
      "buy": 42,
@@ -1287,7 +1287,7 @@
     {
      "market": "KRW-TRUMP",
      "name": "오피셜트럼프",
-     "price": 1104.0,
+     "price": 1106.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -1313,7 +1313,7 @@
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1377.0,
+     "price": 1420.0,
      "held": false,
      "score": 1,
      "buy": 1,
@@ -1330,7 +1330,7 @@
     "KRW-ZETA": "2026-12-10T09:00+09:00",
     "KRW-CFX": "2026-12-16T20:25+09:00"
    },
-   "last_run": "2026-12-16T23:41+09:00",
+   "last_run": "2026-12-16T23:46+09:00",
    "enabled": true,
    "config": {
     "enabled": true,
@@ -1353,9 +1353,9 @@
     "name": "봇 1"
    },
    "summary": {
-    "equity": 9447631,
+    "equity": 9423761,
     "cash": 5107354,
-    "ret_pct": -5.52,
+    "ret_pct": -5.76,
     "n_trades": 19,
     "n_sells": 7,
     "win_rate": 28.6,
@@ -1403,7 +1403,7 @@
      "side": "SHORT",
      "collateral": 699650.0,
      "trough": 54.7,
-     "chk": 1797432067
+     "chk": 1797432398
     },
     "KRW-KAIA": {
      "name": "카이아",
@@ -1434,7 +1434,7 @@
      "pl": 39.1391,
      "n": 1,
      "peak": 39.8,
-     "chk": 1797432067
+     "chk": 1797432398
     },
     "KRW-MIRA": {
      "name": "미라네트워크",
@@ -1465,7 +1465,7 @@
      "side": "SHORT",
      "collateral": 699053.0871308092,
      "trough": 33.6,
-     "chk": 1797432067
+     "chk": 1797432398
     },
     "KRW-FF": {
      "name": "팔콘파이낸스",
@@ -1496,7 +1496,7 @@
      "pl": 52.45239999999999,
      "n": 1,
      "peak": 58.6,
-     "chk": 1797432067
+     "chk": 1797432398
     }
    },
    "trades": [
@@ -1698,7 +1698,7 @@
     {
      "market": "KRW-STRK",
      "name": "스타크넷",
-     "price": 55.2,
+     "price": 55.3,
      "held": true,
      "score": 0,
      "buy": 0,
@@ -1728,7 +1728,7 @@
     {
      "market": "KRW-KAIA",
      "name": "카이아",
-     "price": 38.9,
+     "price": 39.1,
      "held": true,
      "score": 0,
      "buy": 0,
@@ -1741,7 +1741,7 @@
      ],
      "setups": [],
      "set_names": [],
-     "ema20": 38.722812997776664,
+     "ema20": 38.72281299808066,
      "v24": 9.5,
      "r2h": 0.7772020725388629,
      "lock": true,
@@ -1753,7 +1753,7 @@
      "bup": null,
      "btr": null,
      "b1h": null,
-     "atr": 0.9213101118351839
+     "atr": 0.9213101071261283
     },
     {
      "market": "KRW-MIRA",
@@ -1788,7 +1788,7 @@
     {
      "market": "KRW-FF",
      "name": "팔콘파이낸스",
-     "price": 57.5,
+     "price": 57.4,
      "held": true,
      "score": 0,
      "buy": 0,
@@ -1841,7 +1841,7 @@
     {
      "market": "KRW-BTC",
      "name": "비트코인",
-     "price": 59739000.0,
+     "price": 59825000.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -1871,7 +1871,7 @@
     {
      "market": "KRW-XRP",
      "name": "엑스알피(리플)",
-     "price": 1000.0,
+     "price": 1001.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -1901,7 +1901,7 @@
     {
      "market": "KRW-ETH",
      "name": "이더리움",
-     "price": 1843000.0,
+     "price": 1847000.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -1931,7 +1931,7 @@
     {
      "market": "KRW-O",
      "name": "오원익스체인지",
-     "price": 1377.0,
+     "price": 1420.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -1986,7 +1986,7 @@
     {
      "market": "KRW-LIT",
      "name": "라이터",
-     "price": 2910.0,
+     "price": 2904.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2016,7 +2016,7 @@
     {
      "market": "KRW-CFX",
      "name": "콘플럭스",
-     "price": 47.3,
+     "price": 47.5,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2046,7 +2046,7 @@
     {
      "market": "KRW-ARK",
      "name": "아크",
-     "price": 204.0,
+     "price": 205.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2076,7 +2076,7 @@
     {
      "market": "KRW-VTHO",
      "name": "비토르토큰",
-     "price": 0.503,
+     "price": 0.505,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2159,7 +2159,7 @@
     {
      "market": "KRW-CFG",
      "name": "센트리퓨즈",
-     "price": 70.0,
+     "price": 69.5,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2189,7 +2189,7 @@
     {
      "market": "KRW-SOL",
      "name": "솔라나",
-     "price": 75000.0,
+     "price": 74900.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2219,7 +2219,7 @@
     {
      "market": "KRW-IMX",
      "name": "이뮤터블엑스",
-     "price": 98.5,
+     "price": 98.4,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2249,7 +2249,7 @@
     {
      "market": "KRW-NEAR",
      "name": "니어프로토콜",
-     "price": 2985.0,
+     "price": 2981.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2302,7 +2302,7 @@
     {
      "market": "KRW-ORBS",
      "name": "오브스",
-     "price": 7.69,
+     "price": 7.68,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2368,7 +2368,7 @@
      ],
      "setups": [],
      "set_names": [],
-     "ema20": 136.08618106610038,
+     "ema20": 136.08618106460008,
      "v24": 7.8,
      "r2h": 0.0,
      "lock": false,
@@ -2380,12 +2380,12 @@
      "bup": null,
      "btr": null,
      "b1h": null,
-     "atr": 1.1159992575193667
+     "atr": 1.1159993383350755
     },
     {
      "market": "KRW-TRUMP",
      "name": "오피셜트럼프",
-     "price": 1104.0,
+     "price": 1106.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2443,39 +2443,9 @@
      "atr": 0.5352747700708438
     },
     {
-     "market": "KRW-CAP",
-     "name": "캡",
-     "price": 169.0,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 0,
-     "daily": 15,
-     "why": [
-      "켜진 셋업 없음 — 셋업이 나올 때까지 대기",
-      "일봉 매수점수(어제까지) 15점 — 롱 셋업 '상승장 눌림 뒤 재상승'은 15점↑ 코인만",
-      "24시간 변동폭 21.1% · 2시간 등락 +0.0%"
-     ],
-     "setups": [],
-     "set_names": [],
-     "ema20": 168.999722857216,
-     "v24": 21.1,
-     "r2h": 0.0,
-     "lock": true,
-     "trend": {
-      "1": false,
-      "-1": false
-     },
-     "b24": null,
-     "bup": null,
-     "btr": null,
-     "b1h": null,
-     "atr": 0.7504039539171795
-    },
-    {
      "market": "KRW-DATA",
      "name": "데이터네트워크",
-     "price": 80.0,
+     "price": 80.4,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2533,6 +2503,36 @@
      "atr": 1.493303317874244
     },
     {
+     "market": "KRW-CAP",
+     "name": "캡",
+     "price": 169.0,
+     "held": false,
+     "score": 0,
+     "buy": 0,
+     "sell": 0,
+     "daily": 15,
+     "why": [
+      "켜진 셋업 없음 — 셋업이 나올 때까지 대기",
+      "일봉 매수점수(어제까지) 15점 — 롱 셋업 '상승장 눌림 뒤 재상승'은 15점↑ 코인만",
+      "24시간 변동폭 21.1% · 2시간 등락 +0.0%"
+     ],
+     "setups": [],
+     "set_names": [],
+     "ema20": 168.999722857216,
+     "v24": 21.1,
+     "r2h": 0.0,
+     "lock": true,
+     "trend": {
+      "1": false,
+      "-1": false
+     },
+     "b24": null,
+     "bup": null,
+     "btr": null,
+     "b1h": null,
+     "atr": 0.7504039539171795
+    },
+    {
      "market": "KRW-MEME2",
      "name": "밈코인",
      "price": 0.459,
@@ -2565,7 +2565,7 @@
     {
      "market": "KRW-RITUAL",
      "name": "리추얼",
-     "price": 46.1,
+     "price": 46.2,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2595,7 +2595,7 @@
     {
      "market": "KRW-WLFI",
      "name": "월드리버티파이낸셜",
-     "price": 8.56,
+     "price": 8.55,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2625,7 +2625,7 @@
     {
      "market": "KRW-FLUID",
      "name": "플루이드",
-     "price": 1289.0,
+     "price": 1297.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2655,7 +2655,7 @@
     {
      "market": "KRW-RED",
      "name": "레드스톤",
-     "price": 102.0,
+     "price": 103.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2743,6 +2743,36 @@
      "atr": 0.5296466940898649
     },
     {
+     "market": "KRW-ELSA",
+     "name": "헤이엘사",
+     "price": 131.0,
+     "held": false,
+     "score": 0,
+     "buy": 0,
+     "sell": 0,
+     "daily": 1,
+     "why": [
+      "켜진 셋업 없음 — 셋업이 나올 때까지 대기",
+      "일봉 매수점수(어제까지) 1점 — 롱 셋업 '상승장 눌림 뒤 재상승'은 15점↑ 코인만",
+      "24시간 변동폭 11.5% · 2시간 등락 +0.0%"
+     ],
+     "setups": [],
+     "set_names": [],
+     "ema20": 132.89343788885984,
+     "v24": 11.5,
+     "r2h": 0.0,
+     "lock": false,
+     "trend": {
+      "1": false,
+      "-1": false
+     },
+     "b24": null,
+     "bup": null,
+     "btr": null,
+     "b1h": null,
+     "atr": 0.9550381639151648
+    },
+    {
      "market": "KRW-TAIKO",
      "name": "타이코",
      "price": 63.3,
@@ -2771,36 +2801,6 @@
      "btr": null,
      "b1h": null,
      "atr": 1.0950165466139596
-    },
-    {
-     "market": "KRW-ELSA",
-     "name": "헤이엘사",
-     "price": 132.0,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 0,
-     "daily": 1,
-     "why": [
-      "켜진 셋업 없음 — 셋업이 나올 때까지 대기",
-      "일봉 매수점수(어제까지) 1점 — 롱 셋업 '상승장 눌림 뒤 재상승'은 15점↑ 코인만",
-      "24시간 변동폭 11.5% · 2시간 등락 +0.0%"
-     ],
-     "setups": [],
-     "set_names": [],
-     "ema20": 132.89343788897827,
-     "v24": 11.5,
-     "r2h": 0.0,
-     "lock": false,
-     "trend": {
-      "1": false,
-      "-1": false
-     },
-     "b24": null,
-     "bup": null,
-     "btr": null,
-     "b1h": null,
-     "atr": 0.9550381916700552
     },
     {
      "market": "KRW-TRAC",
@@ -2860,7 +2860,7 @@
     {
      "market": "KRW-PROM",
      "name": "프롬",
-     "price": 6330.0,
+     "price": 6295.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -2873,7 +2873,7 @@
      ],
      "setups": [],
      "set_names": [],
-     "ema20": 6270.419676857459,
+     "ema20": 6270.419676945501,
      "v24": 10.1,
      "r2h": 0.79617834394905,
      "lock": true,
@@ -2885,7 +2885,7 @@
      "bup": null,
      "btr": null,
      "b1h": null,
-     "atr": 0.7313142494070083
+     "atr": 0.7313142928151297
     },
     {
      "market": "KRW-ALGO",
@@ -2920,7 +2920,7 @@
     {
      "market": "KRW-STX",
      "name": "스택스",
-     "price": 233.0,
+     "price": 234.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -3001,9 +3001,39 @@
      "atr": 0.7003168921517231
     },
     {
+     "market": "KRW-TRUST",
+     "name": "인튜이션",
+     "price": 96.0,
+     "held": false,
+     "score": 0,
+     "buy": 0,
+     "sell": 0,
+     "daily": 38,
+     "why": [
+      "켜진 셋업 없음 — 셋업이 나올 때까지 대기",
+      "일봉 매수점수(어제까지) 38점 — 롱 셋업 '상승장 눌림 뒤 재상승'은 15점↑ 코인만",
+      "24시간 변동폭 15.7% · 2시간 등락 -6.9%"
+     ],
+     "setups": [],
+     "set_names": [],
+     "ema20": 101.65775316642564,
+     "v24": 15.7,
+     "r2h": -6.857142857142861,
+     "lock": false,
+     "trend": {
+      "1": false,
+      "-1": false
+     },
+     "b24": null,
+     "bup": null,
+     "btr": null,
+     "b1h": null,
+     "atr": 1.3390688245576856
+    },
+    {
      "market": "KRW-VVV",
      "name": "베니스토큰",
-     "price": 32600.0,
+     "price": 32740.0,
      "held": false,
      "score": 0,
      "buy": 0,
@@ -3052,59 +3082,6 @@
      "btr": -1,
      "b1h": -0.47681765892532146,
      "atr": 1.0512279673301663
-    },
-    {
-     "market": "KRW-EGLD",
-     "name": "멀티버스엑스",
-     "price": 3763.0,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 0,
-     "daily": 0,
-     "why": [
-      "롱 셋업 '거래량 2배 고점 돌파' — 켜졌지만 진입 안 함 (일봉 매수점수 0 < 15)",
-      "일봉 매수점수(어제까지) 0점 — 롱 셋업 '상승장 눌림 뒤 재상승'은 15점↑ 코인만",
-      "24시간 변동폭 10.4% · 2시간 등락 +0.9%"
-     ],
-     "setups": [
-      {
-       "code": "M_BRKVOL",
-       "dir": 1,
-       "name": "거래량 2배 고점 돌파",
-       "filter": {
-        "dl_min": 15,
-        "btc": true
-       },
-       "filter_label": "일봉 15↑+BTC",
-       "exit": "trend7",
-       "exit_label": "추세 손절7(손절7·추적5·최대 12시간)",
-       "n": 100,
-       "win": 41.0,
-       "avg": 0.68,
-       "per_day": 1.8
-      }
-     ],
-     "set_names": [
-      {
-       "name": "거래량 2배 고점 돌파",
-       "dir": 1,
-       "ok": false
-      }
-     ],
-     "ema20": 3728.835577655821,
-     "v24": 10.4,
-     "r2h": 0.8558438085049414,
-     "lock": true,
-     "trend": {
-      "1": false,
-      "-1": false
-     },
-     "b24": -2.099220992209927,
-     "bup": false,
-     "btr": -1,
-     "b1h": -0.47681765892532146,
-     "atr": 0.7000198649533028
     },
     {
      "market": "KRW-AXL",
@@ -3167,6 +3144,59 @@
      "atr": 0.7265712510411357
     },
     {
+     "market": "KRW-EGLD",
+     "name": "멀티버스엑스",
+     "price": 3771.0,
+     "held": false,
+     "score": 0,
+     "buy": 0,
+     "sell": 0,
+     "daily": 0,
+     "why": [
+      "롱 셋업 '거래량 2배 고점 돌파' — 켜졌지만 진입 안 함 (일봉 매수점수 0 < 15)",
+      "일봉 매수점수(어제까지) 0점 — 롱 셋업 '상승장 눌림 뒤 재상승'은 15점↑ 코인만",
+      "24시간 변동폭 10.4% · 2시간 등락 +0.9%"
+     ],
+     "setups": [
+      {
+       "code": "M_BRKVOL",
+       "dir": 1,
+       "name": "거래량 2배 고점 돌파",
+       "filter": {
+        "dl_min": 15,
+        "btc": true
+       },
+       "filter_label": "일봉 15↑+BTC",
+       "exit": "trend7",
+       "exit_label": "추세 손절7(손절7·추적5·최대 12시간)",
+       "n": 100,
+       "win": 41.0,
+       "avg": 0.68,
+       "per_day": 1.8
+      }
+     ],
+     "set_names": [
+      {
+       "name": "거래량 2배 고점 돌파",
+       "dir": 1,
+       "ok": false
+      }
+     ],
+     "ema20": 3728.835577655821,
+     "v24": 10.4,
+     "r2h": 0.8558438085049414,
+     "lock": true,
+     "trend": {
+      "1": false,
+      "-1": false
+     },
+     "b24": -2.099220992209927,
+     "bup": false,
+     "btr": -1,
+     "b1h": -0.47681765892532146,
+     "atr": 0.7000198649533028
+    },
+    {
      "market": "KRW-SAFE",
      "name": "세이프",
      "price": 76.6,
@@ -3197,69 +3227,9 @@
      "atr": 0.4494692931122499
     },
     {
-     "market": "KRW-ARB",
-     "name": "아비트럼",
-     "price": 136.0,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 0,
-     "daily": 15,
-     "why": [
-      "켜진 셋업 없음 — 셋업이 나올 때까지 대기",
-      "일봉 매수점수(어제까지) 15점 — 롱 셋업 '상승장 눌림 뒤 재상승'은 15점↑ 코인만",
-      "24시간 변동폭 6.2% · 2시간 등락 +0.0%"
-     ],
-     "setups": [],
-     "set_names": [],
-     "ema20": 135.5119577744886,
-     "v24": 6.2,
-     "r2h": 0.0,
-     "lock": true,
-     "trend": {
-      "1": false,
-      "-1": false
-     },
-     "b24": null,
-     "bup": null,
-     "btr": null,
-     "b1h": null,
-     "atr": 0.6453274122666298
-    },
-    {
-     "market": "KRW-TRUST",
-     "name": "인튜이션",
-     "price": 97.5,
-     "held": false,
-     "score": 0,
-     "buy": 0,
-     "sell": 0,
-     "daily": 38,
-     "why": [
-      "켜진 셋업 없음 — 셋업이 나올 때까지 대기",
-      "일봉 매수점수(어제까지) 38점 — 롱 셋업 '상승장 눌림 뒤 재상승'은 15점↑ 코인만",
-      "24시간 변동폭 15.7% · 2시간 등락 -6.9%"
-     ],
-     "setups": [],
-     "set_names": [],
-     "ema20": 101.65775316642564,
-     "v24": 15.7,
-     "r2h": -6.857142857142861,
-     "lock": false,
-     "trend": {
-      "1": false,
-      "-1": false
-     },
-     "b24": null,
-     "bup": null,
-     "btr": null,
-     "b1h": null,
-     "atr": 1.3390688245576856
-    },
-    {
      "market": "KRW-ZRX",
      "name": "제로엑스",
-     "price": 85.5,
+     "price": 85.7,
      "held": false,
      "score": 100,
      "buy": 0,
@@ -3295,7 +3265,7 @@
        "ok": true
       }
      ],
-     "ema20": 86.25280216453982,
+     "ema20": 86.25280216439376,
      "v24": 16.7,
      "r2h": -1.497695852534564,
      "lock": false,
@@ -3307,7 +3277,7 @@
      "bup": false,
      "btr": -1,
      "b1h": -0.47681765892532146,
-     "atr": 0.5831956284733171
+     "atr": 0.5831956191892254
     }
    ],
    "last_sell": {
@@ -3339,15 +3309,15 @@
     "name": "봇 2"
    },
    "summary": {
-    "equity": 10164621,
+    "equity": 10166603,
     "cash": 6602820,
-    "ret_pct": 1.65,
+    "ret_pct": 1.67,
     "n_trades": 6,
     "n_sells": 1,
     "win_rate": 100.0,
     "realized": 4844
    },
-   "last_run": "2026-12-16T23:41+09:00",
+   "last_run": "2026-12-16T23:46+09:00",
    "last_guard": "2026-12-16T20:25+09:00"
   }
  },
@@ -3939,5 +3909,5 @@
    "sell": 0
   }
  },
- "last_run": "2026-12-16T23:41+09:00"
+ "last_run": "2026-12-16T23:46+09:00"
 }
