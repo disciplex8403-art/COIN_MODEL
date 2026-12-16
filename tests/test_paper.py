@@ -375,6 +375,60 @@ class TestLogicV2(unittest.TestCase):
         self.assertFalse(F["M_TURN"][1][-2])
 
 
+class TestLogic1216(unittest.TestCase):
+    """로직표 12-16: 셋업별 청산(손절·본전·추적 시작·익절·조기 정리) · 변동폭 비중 · 손절 2회 정지 · 공통 필터."""
+    E = dict(stop_loss=3.5, take_profit=9.5, trail=2.0, be=3.0, be_lock=0.3, trail_at=5.0, early_h=6, early_min=1.5)
+
+    def test_exit_params(self):
+        cfg = dict(mode="short", stop_loss=5.0, take_profit=0.0, trail=5.0)
+        q = dict(entry=100.0, exit=dict(self.E))
+        self.assertIn("손절", P.price_exit(cfg, dict(q), 96.4)[0])                      # −3.6% → 손절 3.5
+        q1 = dict(q)
+        self.assertIsNone(P.price_exit(cfg, q1, 104.0)[0])                              # +4%: 본전 켜짐, 추적은 +5%부터
+        self.assertIsNone(P.price_exit(cfg, q1, 102.5)[0])                              # 추적 아직 안 켜짐 (최고 +4%)
+        self.assertIn("본전", P.price_exit(cfg, q1, 100.2)[0])                          # +0.3% 아래로 밀리면 본전 방어
+        self.assertAlmostEqual(P.stop_level(cfg, q1)[0], 100.3)
+        q2 = dict(q)
+        P.price_exit(cfg, q2, 106.0)
+        self.assertIn("추적", P.price_exit(cfg, q2, 103.8)[0])                          # +6% 뒤 2% 되밀림
+        self.assertIn("익절", P.price_exit(cfg, dict(q), 109.6)[0])
+
+    def test_early_exit_and_pause(self):
+        b = Bot(dict(mode="short", initial_cash=1_000_000, allow_short=True))
+        s_ = dict(TestSetups.SET_S, exit="table", exit_label="표 청산", exit_p=dict(self.E, max_h=12))
+        TestSetups.run_(TestSetups(), b, NOW, 50.0, [s_])
+        q = b.st["positions"]["KRW-B"]
+        self.assertEqual(q["exit"]["trail_at"], 5.0)
+        self.assertEqual(q["max_h"], 12)
+        t = TestSetups.run_(TestSetups(), b, NOW + timedelta(hours=6, minutes=10), 50.1, [s_])
+        self.assertTrue(any("조기 정리" in x["reason"][0] for x in t if x.get("side") in ("COVER", "SELL")))
+        st = P.fresh_state(b.cfg, NOW)
+        st["stops"] = [(NOW - timedelta(hours=1)).isoformat(), (NOW - timedelta(minutes=30)).isoformat()]
+        self.assertTrue(P.stop_paused(st, NOW))
+        self.assertFalse(P.stop_paused(st, NOW + timedelta(hours=7)))
+        self.assertEqual(P.vol_size(20), 1.0)
+        self.assertEqual(P.vol_size(40), 0.7)
+        self.assertEqual(P.vol_size(60), 0.4)
+
+    def test_common_and_table_filters(self):
+        cfg = dict(allow_short=True)
+        S_ = dict(code="M_PULLBACK", dir=-1, name="y")
+        L = dict(code="M_SQZ2", dir=1, name="x")
+        se = dict(v24=20, r2h=4.4, lock=False, trend={1: True, -1: True})
+        self.assertIn("2시간 등락", P.setup_block(cfg, S_, {"r2h_max": 2.5}, 0, se, -1.0, False))   # 니어 −5.2% 사례 (2h +4.4%)
+        self.assertIsNone(P.setup_block(cfg, S_, {"r2h_max": 2.5}, 0, dict(se, r2h=1.0), -1.0, False))
+        self.assertIn("변동폭", P.setup_block(cfg, L, {}, 0, dict(se, v24=74.7), 0.5, True))           # 콘플럭스 74.7% 사례
+        self.assertIn("변동폭", P.setup_block(cfg, L, {}, 0, dict(se, v24=6.0), 0.5, True))
+        self.assertIn("1시간", P.setup_block(cfg, L, {}, 0, se, 0.5, True, 1, -1.8))
+        self.assertIn("정배열", P.setup_block(cfg, L, {"btr": 1}, 0, se, 0.5, True, -1, 0.2))
+        self.assertIsNone(P.setup_block(cfg, L, {"btr": 1, "v24_max": 45}, 0, se, 0.5, True, 1, 0.2))
+        picks = P.SG.pick_setups({"숏|M_PULLBACK|로직표 12-16 조건|표 청산": dict(n=80, win=55, avg=0.9)})
+        self.assertEqual(picks[0]["exit"], "table")
+        self.assertEqual(picks[0]["exit_p"]["stop_loss"], 3.5)
+        self.assertEqual(picks[0]["filter"]["r2h_max"], 2.5)
+        self.assertIn("표 청산", picks[0]["exit_label"])
+
+
 class TestShortLock(unittest.TestCase):
     def test_lock_and_research_keep(self):
         from engine import features as FT, research as R

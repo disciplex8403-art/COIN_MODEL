@@ -86,11 +86,13 @@ def scan(tickers, by_id, md, S, now):
         if se_sets:                                    # 단기 봇 셋업 (검증 통과한 진입 패턴) — 마감된 봉 기준, 봇과 같은 필터 통과한 것만
             from . import paper
             b24, bup = paper.btc_r24(md), paper.btc_up(md)
+            btr, b1h = paper.btc_more(md)
             for i in range(len(bars) - LOOKBACK_BARS, len(bars)):
                 se = SG.setup_eval(bars[:i + 1], S)
+                se["r2h"] = (bars[i]["c"] / bars[i - 12]["c"] - 1) * 100 if i >= 12 else None
                 for x in se["fired"]:
                     flt = {k: v for k, v in (x.get("filter") or {}).items() if k != "dl_min"}     # 일봉 점수는 봇이 진입 때 확인
-                    if paper.setup_block(dict(allow_short=True), x, flt, 0, se, b24, bup):
+                    if paper.setup_block(dict(allow_short=True), x, flt, 0, se, b24, bup, btr, b1h):
                         continue
                     hits.append({**base, "kind": "strat", "stage": "close", "barT": bars[i]["t"] * 1000, "dir": x["dir"], "score": 100,
                                  "label": f"셋업 {'롱' if x['dir'] > 0 else '숏'}", "th": 100, "setup": x["name"],

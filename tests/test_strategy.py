@@ -224,22 +224,24 @@ class TestSetupPick(unittest.TestCase):
             v = random.lognormvariate(6, 0.7)
             bars.append(dict(t=i * 600, o=o, h=max(o, p) * 1.003, l=min(o, p) * 0.997, c=p, v=v, val=v * p * 3e5))
         sets = [dict(code=k, dir=d, filter=f) for k in ("M_PULLBACK", "V_BB_REVERT", "M_PANIC") for d in (1, -1)
-                for f in ({"trend": True}, {"btc": True}, {"lock": True}, {"lock": True, "btc": True}, {"regime": True}, {})]
+                for f in ({"trend": True}, {"btc": True}, {"lock": True}, {"lock": True, "btc": True}, {"regime": True}, {},
+                          {"r2h_max": 2.5, "b24_max": 1.5}, {"v24_min": 10, "v24_max": 45, "btr": 1}, {"btr": -1, "b24_min": -1}, {"r2h_max": 8})]
         S = dict(short=dict(setups=sets))
         lk = FT.short_lock(bars)
-        for b24, bup in ((-1.2, None), (2.5, True), (-2.5, True), (-2.5, False)):
-            self._filters_one(bars, S, lk, b24, bup)
+        for b24, bup, btr, b1h in ((-1.2, None, None, None), (2.5, True, 1, 0.4), (-2.5, True, -1, -1.8), (-2.5, False, 1, 2.0)):
+            self._filters_one(bars, S, lk, b24, bup, btr, b1h)
 
-    def _filters_one(self, bars, S, lk, b24, bup):
+    def _filters_one(self, bars, S, lk, b24, bup, btr=None, b1h=None):
         from engine import paper as PP
         py = {}
         for i in range(80, len(bars)):
             se = SG.setup_eval(bars[:i + 1], S)
+            se["r2h"] = (bars[i]["c"] / bars[i - 12]["c"] - 1) * 100
             py[i] = sorted(f"{x['code']}{x['dir']}{json.dumps(x['filter'], sort_keys=True)}" for x in se["fired"]
-                           if not PP.setup_block(dict(allow_short=True), x, x["filter"], 0, se, b24, bup))
+                           if not PP.setup_block(dict(allow_short=True), x, x["filter"], 0, se, b24, bup, btr, b1h))
         js = os.path.join(ROOT, "docs", "strategy10.js")
         code = f"""require({json.dumps(js)});const b={json.dumps(bars)},S={json.dumps(S)},o={{}},k={{}};
-for(let i=80;i<b.length;i++){{const bb=b.slice(0,i+1);o[i]=Strat10.setups(bb,S,null,10,{b24},{"true" if bup else "false" if bup is False else "null"}).fired.map(x=>x.code+x.dir+JSON.stringify(Object.fromEntries(Object.entries(x.filter).sort()))).sort();k[i]=Strat10.shortLock(bb,i)}}
+for(let i=80;i<b.length;i++){{const bb=b.slice(0,i+1);o[i]=Strat10.setups(bb,S,null,10,{b24},{"true" if bup else "false" if bup is False else "null"},{json.dumps(btr)},{json.dumps(b1h)}).fired.map(x=>x.code+x.dir+JSON.stringify(Object.fromEntries(Object.entries(x.filter).sort()))).sort();k[i]=Strat10.shortLock(bb,i)}}
 process.stdout.write(JSON.stringify({{o,k}}));"""
         try:
             r = subprocess.run(["node", "-e", code], check=True, capture_output=True, timeout=120, text=True)
@@ -263,7 +265,7 @@ process.stdout.write(JSON.stringify({{o,k}}));"""
         py = {i: sorted(f"{x['code']}{x['dir']}" for x in SG.setup_eval(bars[:i + 1], S)["fired"]) for i in range(80, len(bars))}
         js = os.path.join(ROOT, "docs", "strategy10.js")
         code = f"""require({json.dumps(js)});const b={json.dumps(bars)},S={json.dumps(S)},o={{}};
-for(let i=80;i<b.length;i++)o[i]=Strat10.setups(b.slice(0,i+1),S).fired.map(x=>x.code+x.dir).sort();
+for(let i=80;i<b.length;i++){{const z=Strat10.setups(b.slice(0,i+1),S);o[i]=z.fired.concat(z.blocked).map(x=>x.code+x.dir).sort()}}
 process.stdout.write(JSON.stringify(o));"""
         try:
             r = subprocess.run(["node", "-e", code], check=True, capture_output=True, timeout=60, text=True)

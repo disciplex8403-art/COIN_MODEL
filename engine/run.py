@@ -394,10 +394,13 @@ def main(argv=None):
             r["v2"] = dict(long=strategy.long_eval(md.daily(m), md.h4(m), md.btc(), md.S), short=strategy.m10_eval(md.m10(m), md.S),
                            daily_closed=md.daily_closed_score(m), th=dict(long=md.S["long"], short=md.S["short"]))
             if md.S["short"].get("setups"):
-                se = strategy.setup_eval(md.m10(m), md.S)
+                b10 = md.m10(m)
+                se = strategy.setup_eval(b10, md.S)
+                se["r2h"] = (b10[-1]["c"] / b10[-13]["c"] - 1) * 100 if b10 and len(b10) > 13 else None
                 ds, b24, bup = r["v2"]["daily_closed"], paper.btc_r24(md), paper.btc_up(md)
+                btr, b1h = paper.btc_more(md)
                 r["v2"]["setup"] = dict(fired=[dict(name=x["name"], dir=x["dir"], win=x["win"], avg=x["avg"], dl_min=(x.get("filter") or {}).get("dl_min"),
-                                                    filter=x.get("filter_label"), block=paper.setup_block(dict(allow_short=True), x, x.get("filter") or {}, ds, se, b24, bup))
+                                                    filter=x.get("filter_label"), block=paper.setup_block(dict(allow_short=True), x, x.get("filter") or {}, ds, se, b24, bup, btr, b1h))
                                                for x in se["fired"]], v24=se["v24"])
         except Exception as ex:  # noqa
             net.LOG.append(f"전략 점수 계산 실패({r['market']}): {type(ex).__name__}")

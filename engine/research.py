@@ -15,7 +15,7 @@ import statistics as stt
 import time
 from datetime import date, datetime, timedelta, timezone
 
-from . import upbit, net, features as FT, indicators as ind
+from . import upbit, net, features as FT, indicators as ind, strategy as SG
 
 STABLE = {"USDT", "USDC", "USDS", "USD1", "DAI", "TUSD", "PYUSD", "USDE"}
 KST = timezone(timedelta(hours=9))
@@ -225,6 +225,9 @@ def short_rows(data10, dscore=None, dsell=None, bar_min=10, since=None):
     btc24 = {bb[j]["t"]: pct(bb[j]["c"], bb[j - day]["c"]) for j in range(day, len(bb))}
     be20 = ind.ema([x["c"] for x in bb], 20) if bb else []
     btcup = {bb[j]["t"]: be20[j] > be20[j - 1] for j in range(1, len(bb)) if be20[j] is not None and be20[j - 1] is not None}
+    be60 = ind.ema([x["c"] for x in bb], 60) if bb else []
+    btctr = {bb[j]["t"]: (1 if be20[j] > be60[j] else -1) for j in range(len(bb)) if be60[j] is not None}
+    btc1h = {bb[j]["t"]: pct(bb[j]["c"], bb[j - 6 * k]["c"]) for j in range(6 * k, len(bb))}
     for m, b in data10.items():
         if len(b) < 300:
             continue
@@ -247,7 +250,8 @@ def short_rows(data10, dscore=None, dsell=None, bar_min=10, since=None):
             rows.append(dict(m=m, i=i, t=b[i]["t"], c=b[i]["c"], fl=fl, fw=fw, on=on, r3=pct(b[i + 3 * k]["c"], b[i]["c"]), r6=pct(b[i + 6 * k]["c"], b[i]["c"]),
                              r12=pct(b[i + 12 * k]["c"], b[i]["c"]), r24=pct(b[i + 24 * k]["c"], b[i]["c"]), hot=hot, split=i / n, v24=v24,
                              dl=ds.get(b[i]["d"] - timedelta(days=1), 0), dsl=dss.get(b[i]["d"] - timedelta(days=1), 0),
-                             lk=LK[i], btc=btc24.get(b[i]["t"]), bup=btcup.get(b[i]["t"])))
+                             lk=LK[i], btc=btc24.get(b[i]["t"]), bup=btcup.get(b[i]["t"]), btr=btctr.get(b[i]["t"]), b1h=btc1h.get(b[i]["t"]),
+                             r2h=pct(b[i]["c"], b[i - 12 * k]["c"])))
     return rows
 
 
@@ -290,7 +294,8 @@ def short_eval(rows, train, fn, label):
     return res
 
 
-def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, cooldown=6, hot_only=False, trail=None, bars_data=None, dl_min=None, long_only=False, short_only=False, ds_min=None, be=None):
+def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, cooldown=6, hot_only=False, trail=None, bars_data=None, dl_min=None, long_only=False, short_only=False, ds_min=None, be=None,
+              be_lock=None, trail_at=None, early=None, early_min=None):
     """다음 봉부터 고가·저가로 익절/손절(·추적) 확인, 아니면 bars 봉 뒤 종가 청산. 같은 코인은 cooldown 봉 동안 재진입 안 함.
     hot_only: 24시간 같은 방향 ±8% 장에서만 진입."""
     trades, last = [], {}
@@ -309,21 +314,24 @@ def short_sim(rows, fn, th, gap, tp=3.0, sl=2.0, bars=6, allow_short=True, coold
         last[r["m"]] = r["i"]
         e = r["c"]
         ret, best = None, 0.0
-        for x in bars_data[r["m"]][r["i"] + 1:r["i"] + 1 + bars]:
+        bl = BE_LOCK if be_lock is None else be_lock
+        for kb, x in enumerate(bars_data[r["m"]][r["i"] + 1:r["i"] + 1 + bars], 1):
             hh, ll, cc = x["h"], x["l"], x["c"]
             fav, adv = (pct(hh, e), pct(ll, e)) if d > 0 else (-pct(ll, e), -pct(hh, e))
             if adv <= -sl:
                 ret = -sl
                 break
-            if be and best >= be and adv <= BE_LOCK:              # 본전 방어: 앞선 봉에서 +be% 닿았으면 손절선 = 진입가 +0.2%
-                ret = BE_LOCK
+            if be and best >= be and adv <= bl:                   # 본전 방어: 앞선 봉에서 +be% 닿았으면 손절선 = 진입가 +be_lock%
+                ret = bl
                 break
             if tp and fav >= tp:
                 ret = tp
                 break
             best = max(best, fav)
             ret = d * pct(cc, e)
-            if trail and best >= trail and ret <= best - trail:
+            if trail and best >= (trail_at or trail) and ret <= best - trail:
+                break
+            if early and kb == early and best < early_min:          # 조기 정리: early 봉 안에 최고 수익이 early_min% 못 감
                 break
         trades.append(ret - COST)
     return dict(n=len(trades), win=rate([x > 0 for x in trades]), avg=avg(trades), total=round(sum(trades), 1) if trades else 0)
@@ -411,6 +419,8 @@ SETUP_FILTERS = (("전체", {}), ("24h 변동폭 10%↑", {"v24_min": 10}), ("�
                  ("BTC 레짐", {"regime": True}), ("정배열·유동성+BTC 레짐", {"trend": True, "regime": True}))
 BE_LOCK = 0.2                                   # 본전 방어 손절선 (진입가 대비 +0.2%, 수수료 본전)
 REGIME = dict(long_min=-2.0, short_max=2.0)     # BTC 레짐: 롱 = BTC 24h −2%↑ 또는 EMA20 상승 / 숏 = BTC 24h +2%↓
+BTC_1H = 1.5                                    # 공통: BTC 1시간 등락이 진입 반대 방향으로 1.5% 넘으면 보류
+VOL_BAND = (10.0, 70.0)                         # 공통: 24시간 변동폭 이 범위 밖은 진입 안 함
 
 
 def regime_ok(d, b24, bup):
@@ -427,6 +437,20 @@ def setup_keep(r, d, kw):
     if kw.get("lock") and d < 0 and r.get("lk"):
         return False
     if d < 0 and (r.get("btc") or 0) > REGIME["short_max"] and r.get("bup"):     # 공통: BTC 강세(24h +2% 초과 + EMA20 상승) 중 새 숏 금지
+        return False
+    if r.get("b1h") is not None and d * r["b1h"] < -BTC_1H:                       # 공통: BTC 1시간 ±1.5% 넘게 반대로 급변 중이면 보류
+        return False
+    if not (VOL_BAND[0] <= r["v24"] <= VOL_BAND[1]):                               # 공통: 24시간 변동폭 10~70% 코인만 (로직표 12-16 비중표 0% 구간)
+        return False
+    if kw.get("v24_max") and r["v24"] > kw["v24_max"]:
+        return False
+    if kw.get("r2h_max") is not None and (r.get("r2h") or 0) > kw["r2h_max"]:
+        return False
+    if kw.get("b24_min") is not None and (r.get("btc") is None or r["btc"] < kw["b24_min"]):
+        return False
+    if kw.get("b24_max") is not None and (r.get("btc") is None or r["btc"] > kw["b24_max"]):
+        return False
+    if kw.get("btr") and r.get("btr") != kw["btr"]:
         return False
     if kw.get("btc") and (r.get("btc") is None or d * r["btc"] < 0):
         return False
@@ -674,7 +698,8 @@ def main(argv=None):
         j_ = MCODES.index(k)
         for d in (1, -1):
             f = (lambda j_, d: lambda r: ((100, 0) if d > 0 else (0, 100)) if r["fl"][d] >> j_ & 1 else (0, 0))(j_, d)
-            for flt, kw in SETUP_FILTERS:
+            tf = [(SG.TABLE_FLT, SG.TABLE_F[(k, d)])] if (k, d) in SG.TABLE_F else []
+            for flt, kw in list(SETUP_FILTERS) + tf:
                 if (kw.get("lock") and d > 0) or (kw.get("dl_min") and d < 0):
                     continue
                 side = "롱" if d > 0 else "숏"
@@ -683,7 +708,13 @@ def main(argv=None):
                 mr = short_sim_mr(rs, f, data10, ema20, dl_min=kw.get("dl_min"))
                 q = short_sim(rs, f, 50, 0, 2.0, 2.0, 12, bars_data=data10, dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0)
                 tb = short_sim(rs, f, 50, 0, None, 5, 72, trail=5, bars_data=data10, dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0, be=4.0)
-                for ex, x in (("추세(손절5·추적5·12h)", tr), ("추세+본전(+4%→본전·손절5·추적5·12h)", tb), ("되돌림(평균선 복귀·손절3·2h)", mr), ("빠른(익절2·손절2·2h)", q)):
+                exs = [("추세(손절5·추적5·12h)", tr), ("추세+본전(+4%→본전·손절5·추적5·12h)", tb), ("되돌림(평균선 복귀·손절3·2h)", mr), ("빠른(익절2·손절2·2h)", q)]
+                if (k, d) in SG.EXIT_T:
+                    e_ = SG.EXIT_T[(k, d)]
+                    exs.append((SG.TABLE_EX, short_sim(rs, f, 50, 0, e_["take_profit"], e_["stop_loss"], int(e_["max_h"] * 6), trail=e_["trail"], bars_data=data10,
+                                                     dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0, be=e_["be"], be_lock=e_["be_lock"],
+                                                     trail_at=e_["trail_at"], early=int(e_["early_h"] * 6) if e_.get("early_h") else None, early_min=e_.get("early_min"))))
+                for ex, x in exs:
                     act_cmp[f"{side}|{k}|{flt}|{ex}"] = dict(x, per_day=round(x["n"] / te_days, 1))
     pk_stats = {}
     for d in (1, -1):

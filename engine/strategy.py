@@ -302,6 +302,44 @@ FLT = {"전체": {}, "24h 변동폭 10%↑": {"v24_min": 10}, "일봉 15↑": {"
        "BTC 레짐": {"regime": True}, "정배열·유동성+BTC 레짐": {"trend": True, "regime": True}}
 
 
+# ── 로직표 12-16 (사용자 '단기매매 개선전략표'): 셋업별 진입 조건·청산. research 가 기존 필터·청산과 비교해 나은 것만 채택.
+# 필터 키: v24_min/v24_max = 24시간 변동폭(%) 범위 · r2h_max = 직전 2시간 등락(%) 상한 · b24_min/b24_max = BTC 24시간 등락(%) 범위
+#          btr = BTC 10분봉 EMA20 vs EMA60 방향(1 정배열/−1 역배열) · trend = 10분봉 정배열(롱)/역배열(숏)+거래대금 100억↑ · dl_min = 일봉 매수점수
+TABLE_F = {
+    ("M_SQZ2", 1): dict(v24_min=10, v24_max=45, btr=1),
+    ("M_SQZ2", -1): dict(b24_max=0, btr=-1, trend=True),
+    ("M_EXHAUST", -1): dict(v24_max=60, b24_max=1.5, r2h_max=20),
+    ("M_PULLBACK", -1): dict(trend=True, b24_max=1.5, r2h_max=2.5),
+    ("M_TURN", 1): dict(trend=True, btr=1, dl_min=15),
+    ("M_PB5", -1): dict(trend=True, btr=-1, r2h_max=2.0),
+    ("M_SQZ_BRK", 1): dict(v24_min=10, v24_max=40, b24_min=-1, r2h_max=8),
+    ("M_HOT_RSI", 1): dict(v24_max=80),
+    ("V_BB_REVERT", -1): dict(trend=True, r2h_max=3),
+    ("V_BB_REVERT", 1): dict(dl_min=20, b24_min=0),
+}
+# 청산 키: stop_loss 손절% · be/be_lock = +be% 닿으면 손절선을 +be_lock%로 · trail_at/trail = +trail_at%부터 최고점 대비 trail% 되밀리면 청산
+#          take_profit 전량 익절% · max_h 최대 보유 · early_h/early_min = early_h 시간 안에 최고 수익이 early_min% 못 가면 정리
+EXIT_T = {
+    ("M_SQZ2", 1): dict(stop_loss=3.5, be=3.0, be_lock=0.3, trail_at=5.0, trail=2.0, take_profit=9.5, max_h=12, early_h=6, early_min=1.5),
+    ("M_SQZ2", -1): dict(stop_loss=3.5, be=3.0, be_lock=0.3, trail_at=5.5, trail=2.0, take_profit=10.0, max_h=10),
+    ("M_EXHAUST", -1): dict(stop_loss=4.0, be=3.5, be_lock=0.3, trail_at=6.0, trail=2.2, take_profit=9.5, max_h=12, early_h=4, early_min=1.0),
+    ("M_PULLBACK", -1): dict(stop_loss=3.5, be=3.0, be_lock=0.3, trail_at=5.0, trail=1.8, take_profit=9.0, max_h=8),
+    ("M_TURN", 1): dict(stop_loss=3.0, be=2.5, be_lock=0.3, trail_at=4.5, trail=1.8, take_profit=8.5, max_h=12, early_h=6, early_min=1.0),
+    ("M_PB5", -1): dict(stop_loss=3.0, be=2.5, be_lock=0.3, trail_at=4.5, trail=1.5, take_profit=8.0, max_h=8),
+    ("M_SQZ_BRK", 1): dict(stop_loss=3.5, be=3.0, be_lock=0.3, trail_at=5.5, trail=2.0, take_profit=10.0, max_h=10),
+    ("M_HOT_RSI", 1): dict(stop_loss=2.5, be=2.0, be_lock=0.3, trail_at=4.0, trail=1.2, take_profit=6.0, max_h=3),
+    ("V_BB_REVERT", -1): dict(stop_loss=2.5, be=2.0, be_lock=0.2, trail_at=3.5, trail=1.2, take_profit=6.5, max_h=6),
+    ("V_BB_REVERT", 1): dict(stop_loss=2.5, be=2.0, be_lock=0.2, trail_at=3.5, trail=1.2, take_profit=6.5, max_h=6),
+}
+TABLE_FLT = "로직표 12-16 조건"
+TABLE_EX = "표 청산"
+
+
+def exit_label_t(e):
+    s = f"표 청산(손절{e['stop_loss']:g}·+{e['be']:g}% 본전(+{e['be_lock']:g})·+{e['trail_at']:g}%부터 {e['trail']:g}% 추적·익절{e['take_profit']:g}·최대 {e['max_h']:g}시간"
+    return s + (f"·{e['early_h']:g}시간 안 +{e['early_min']:g}% 못 가면 정리)" if e.get("early_h") else ")")
+
+
 def pick_setups(act):
     """research act_cmp → 단기 봇이 쓸 셋업 (셋업·방향마다 가장 나은 필터·청산 하나)."""
     best = {}
@@ -310,11 +348,17 @@ def pick_setups(act):
         if x["n"] < SETUP_MIN["n"] or (x["win"] or 0) < SETUP_MIN["win"] or (x["avg"] or 0) < SETUP_MIN["avg"]:
             continue
         d = 1 if side == "롱" else -1
-        style = "trend_be" if ex.startswith("추세+본전") else "trend" if ex.startswith("추세") else "mr" if ex.startswith("되돌림") else "quick"
+        style = "table" if ex.startswith(TABLE_EX) else "trend_be" if ex.startswith("추세+본전") else "trend" if ex.startswith("추세") else \
+            "mr" if ex.startswith("되돌림") else "quick"
         k = (code, d)
+        if style == "table" and k not in EXIT_T:
+            continue
+        flt_d = dict(TABLE_F.get(k, {}), table=True) if flt == TABLE_FLT else FLT.get(flt, {})
         if k not in best or x["avg"] > best[k]["avg"] + 1e-9:
-            best[k] = dict(code=code, dir=d, name=SETUP_NAMES.get((code, d)) or PLAIN.get(code, (code,))[0], filter=FLT.get(flt, {}), filter_label=flt, exit=style,
-                           exit_label=EXITS[style]["label"], n=x["n"], win=x["win"], avg=x["avg"], per_day=x.get("per_day"))
+            best[k] = dict(code=code, dir=d, name=SETUP_NAMES.get((code, d)) or PLAIN.get(code, (code,))[0], filter=flt_d, filter_label=flt, exit=style,
+                           exit_label=exit_label_t(EXIT_T[k]) if style == "table" else EXITS[style]["label"], n=x["n"], win=x["win"], avg=x["avg"], per_day=x.get("per_day"))
+            if style == "table":
+                best[k]["exit_p"] = dict(EXIT_T[k])
     return sorted(best.values(), key=lambda x: -x["avg"])
 
 
