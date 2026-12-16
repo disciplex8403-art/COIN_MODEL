@@ -282,6 +282,9 @@ def m10_eval(bars, S, i=None):
 
 EXITS = {   # 셋업별 청산 방식 (research.py 모의와 같은 값)
     "trend": dict(label="추세(손절5·추적5·최대 12시간)", stop_loss=5.0, take_profit=0.0, trail=5.0, max_h=12),
+    "trend7": dict(label="추세 손절7(손절7·추적5·최대 12시간)", stop_loss=7.0, take_profit=0.0, trail=5.0, max_h=12),
+    "trend10": dict(label="추세 손절10(손절10·추적5·최대 12시간)", stop_loss=10.0, take_profit=0.0, trail=5.0, max_h=12),
+    "trend_atr": dict(label="추세 ATR손절(10분봉 ATR×3, 3~10%·추적5·최대 12시간)", stop_loss=5.0, take_profit=0.0, trail=5.0, max_h=12, sl_atr=(3.0, 3.0, 10.0)),
     "trend_be": dict(label="추세+본전(+4% 닿으면 손절선을 본전으로·손절5·추적5·최대 12시간)", stop_loss=5.0, take_profit=0.0, trail=5.0, max_h=12, be=4.0),
     "mr": dict(label="되돌림(평균선 복귀 청산·손절3·최대 2시간)", stop_loss=3.0, take_profit=0.0, trail=50.0, max_h=2),
     "quick": dict(label="빠른(익절2·손절2·최대 2시간)", stop_loss=2.0, take_profit=2.0, trail=50.0, max_h=2),
@@ -364,7 +367,8 @@ def pick_setups(act):
         if x["n"] < SETUP_MIN["n"] or (x["win"] or 0) < SETUP_MIN["win"] or (x["avg"] or 0) < SETUP_MIN["avg"]:
             continue
         d = 1 if side == "롱" else -1
-        style = "table" if ex.startswith(TABLE_EX) else "trend_be" if ex.startswith("추세+본전") else "trend" if ex.startswith("추세") else \
+        style = "table" if ex.startswith(TABLE_EX) else "trend7" if ex.startswith("손절7 ") else "trend10" if ex.startswith("손절10 ") else \
+            "trend_atr" if ex.startswith("ATR손절") else "trend_be" if ex.startswith("추세+본전") else "trend" if ex.startswith("추세") else \
             "mr" if ex.startswith("되돌림") else "quick"
         k = (code, d)
         if style == "table" and k not in EXIT_T:

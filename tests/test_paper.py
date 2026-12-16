@@ -492,6 +492,24 @@ class TestMinuteExits(unittest.TestCase):
         self.assertIsNone(why)
 
 
+class TestWideStops(unittest.TestCase):
+    def test_pick_and_atr_entry(self):
+        picks = P.SG.pick_setups({"숏|M_PULLBACK|전체|손절7 추세(추적5·12h)": dict(n=80, win=55, avg=0.9),
+                                  "롱|M_TURN|전체|손절10 추세(추적5·12h)": dict(n=80, win=45, avg=0.6),
+                                  "롱|M_PB5|전체|ATR손절 추세(ATR×3·3~10%·추적5·12h)": dict(n=80, win=45, avg=0.7)})
+        self.assertEqual({x["code"]: x["exit"] for x in picks}, {"M_PULLBACK": "trend7", "M_TURN": "trend10", "M_PB5": "trend_atr"})
+        b = Bot(dict(mode="short", initial_cash=1_000_000, allow_short=True))
+        s_ = dict(TestSetups.SET_S, exit="trend_atr")
+        TestSetups.run_(TestSetups(), b, NOW, 50.0, [s_])
+        q = b.st["positions"]["KRW-B"]
+        self.assertGreaterEqual(q["exit"]["stop_loss"], 3.0)                   # ATR 모르면 최소 3%
+        self.assertLessEqual(q["exit"]["stop_loss"], 10.0)
+
+    def test_research_atr_sl(self):
+        from engine import research as R
+        self.assertEqual(R.SL_ATR, P.SG.EXITS["trend_atr"]["sl_atr"])
+
+
 class TestShortLock(unittest.TestCase):
     def test_lock_and_research_keep(self):
         from engine import features as FT, research as R

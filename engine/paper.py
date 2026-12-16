@@ -232,6 +232,8 @@ def setup_row(cfg, m, md, S):
     bup = btc_up(md) if se["fired"] else None
     btr, b1h = btc_more(md) if se["fired"] else (None, None)
     r2h = (bars[-1]["c"] / bars[-13]["c"] - 1) * 100 if bars and len(bars) > 13 else None
+    at_ = ind.atr([x["h"] for x in bars], [x["l"] for x in bars], [x["c"] for x in bars]) if bars and len(bars) > 15 else [None]
+    atr_pct = at_[-1] / bars[-1]["c"] * 100 if at_[-1] and bars[-1]["c"] else None
     se["r2h"] = r2h
     why, ok_l, ok_s, names = [], False, False, []
     for x in se["fired"]:
@@ -249,7 +251,7 @@ def setup_row(cfg, m, md, S):
         why.append(f"24시간 변동폭 {se['v24']}%" + (f" · 2시간 등락 {r2h:+.1f}%" if r2h is not None else ""))
     return dict(score=100 if (ok_l or ok_s) else 0, buy=100 if ok_l else 0, sell=100 if ok_s else 0, daily=ds, why=why,
                 setups=se["fired"], set_names=names, ema20=se["ema20"], v24=se["v24"], r2h=r2h,
-                lock=se.get("lock"), trend=se.get("trend"), b24=b24, bup=bup, btr=btr, b1h=b1h)
+                lock=se.get("lock"), trend=se.get("trend"), b24=b24, bup=bup, btr=btr, b1h=b1h, atr=atr_pct)
 
 
 def evaluate(cfg, m, md, S, held=False):
@@ -394,7 +396,11 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                         continue
                     if sum(1 for q_ in pos.values() if (q_.get("side") == "SHORT") == (x["dir"] < 0)) >= MAX_SAME_SIDE:
                         continue
-                    ex = dict(x["exit_p"], label=x.get("exit_label")) if x.get("exit_p") else SG.EXITS[x["exit"]]
+                    ex = dict(x["exit_p"], label=x.get("exit_label")) if x.get("exit_p") else dict(SG.EXITS[x["exit"]])
+                    if ex.get("sl_atr"):                                  # ATR 기준 손절: 진입 때 이 코인 10분봉 ATR% × 배수 (범위 제한)
+                        mul, lo, hi = ex["sl_atr"]
+                        ex["stop_loss"] = round(min(max(mul * (r.get("atr") or 0), lo), hi), 2)
+                        ex["label"] = ex["label"] + f" → 이번 손절 {ex['stop_loss']:g}%"
                     budget = min(st["cash"], slot * vol_size(r.get("v24")))
                     if budget < MIN_ORDER:
                         break
