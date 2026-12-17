@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T17:31+09:00",
+ "updated_at": "2026-12-17T17:41+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-ARK",
+   "ticker": "ARK",
+   "name": "아크",
+   "price": 189.0,
+   "t": 1797496871917,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797496200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "밴드 밖으로 튀었다 복귀",
+   "conds": [
+    {
+     "name": "밴드 밖으로 튀었다 복귀 · 검증 승률 67.9% · 평균 +1.37%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-LIT",
    "ticker": "LIT",
@@ -1790,36 +1812,10 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 1560.0,
-   "t": 1797475268912,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797474600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 1
   }
  ],
  "new": [
-  "KRW-LIT|strat|1|1797495600000",
-  "KRW-ENA|strat|1|1797495600000",
-  "KRW-POWR|strat|1|1797495600000",
-  "KRW-GRVT|strat|1|1797495600000",
-  "KRW-AVNT|strat|1|1797495600000"
+  "KRW-ARK|strat|-1|1797496200000"
  ],
  "listings": []
 }
