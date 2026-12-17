@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T05:32+09:00",
+ "updated_at": "2026-12-18T05:41+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-ENA",
+   "ticker": "ENA",
+   "name": "에테나",
+   "price": 161.0,
+   "t": 1797540061742,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797539400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-FIL",
+   "ticker": "FIL",
+   "name": "파일코인",
+   "price": 604.0,
+   "t": 1797540061742,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797539400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 28
+  },
   {
    "market": "KRW-ENA",
    "ticker": "ENA",
@@ -2802,101 +2846,11 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-WLD",
-   "ticker": "WLD",
-   "name": "월드코인",
-   "price": 297.0,
-   "t": 1797518461029,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797517800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "거래량 2배 고점 돌파",
-   "conds": [
-    {
-     "name": "거래량 2배 고점 돌파 · 검증 승률 41.0% · 평균 +0.68%",
-     "w": 100
-    }
-   ],
-   "daily": 28
-  },
-  {
-   "market": "KRW-ARX",
-   "ticker": "ARX",
-   "name": "아르키움",
-   "price": 234.0,
-   "t": 1797518461029,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797517800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-FLUID",
-   "ticker": "FLUID",
-   "name": "플루이드",
-   "price": 1419.0,
-   "t": 1797518461029,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797517800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 45.6% · 평균 +1.31%",
-     "w": 100
-    }
-   ],
-   "daily": 28
-  },
-  {
-   "market": "KRW-MMT",
-   "ticker": "MMT",
-   "name": "모멘텀",
-   "price": 163.0,
-   "t": 1797518461029,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797517800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-ENA|strat|1|1797538800000",
-  "KRW-SKY|strat|1|1797538800000",
-  "KRW-XPL|strat|1|1797538800000",
-  "KRW-CHIP|strat|1|1797538800000"
+  "KRW-ENA|strat|1|1797539400000",
+  "KRW-FIL|strat|1|1797539400000"
  ],
  "listings": []
 }
