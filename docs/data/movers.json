@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T06:41+09:00",
+ "updated_at": "2026-12-18T06:51+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,94 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-ETH",
+   "ticker": "ETH",
+   "name": "이더리움",
+   "price": 2016000.0,
+   "t": 1797544262908,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797543600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 28
+  },
+  {
+   "market": "KRW-AVNT",
+   "ticker": "AVNT",
+   "name": "베란타",
+   "price": 75.3,
+   "t": 1797544262908,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797543600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 29
+  },
+  {
+   "market": "KRW-FLUID",
+   "ticker": "FLUID",
+   "name": "플루이드",
+   "price": 1473.0,
+   "t": 1797544262908,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797543600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 45.6% · 평균 +1.31%",
+     "w": 100
+    }
+   ],
+   "daily": 28
+  },
+  {
+   "market": "KRW-FCT2",
+   "ticker": "FCT2",
+   "name": "피르마체인",
+   "price": 7.21,
+   "t": 1797544262908,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797543600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-EGLD",
    "ticker": "EGLD",
@@ -2563,9 +2651,10 @@
   }
  ],
  "new": [
-  "KRW-EGLD|strat|1|1797543000000",
-  "KRW-ARX|strat|1|1797543000000",
-  "KRW-LINK|strat|1|1797543000000"
+  "KRW-ETH|strat|1|1797543600000",
+  "KRW-AVNT|strat|1|1797543600000",
+  "KRW-FLUID|strat|1|1797543600000",
+  "KRW-FCT2|strat|1|1797543600000"
  ],
  "listings": []
 }
