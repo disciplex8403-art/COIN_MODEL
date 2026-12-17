@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T20:21+09:00",
+ "updated_at": "2026-12-17T20:31+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 62.2,
+   "t": 1797507065410,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797506400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "거래량 2배 고점 돌파",
+   "conds": [
+    {
+     "name": "거래량 2배 고점 돌파 · 검증 승률 41.0% · 평균 +0.68%",
+     "w": 100
+    }
+   ],
+   "daily": 42
+  },
+  {
+   "market": "KRW-LIT",
+   "ticker": "LIT",
+   "name": "라이터",
+   "price": 3366.0,
+   "t": 1797507065410,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797506400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 15
+  },
   {
    "market": "KRW-GRVT",
    "ticker": "GRVT",
@@ -2475,8 +2519,8 @@
   }
  ],
  "new": [
-  "KRW-GRVT|strat|1|1797505800000",
-  "KRW-ELSA|strat|1|1797505800000"
+  "KRW-FF|strat|1|1797506400000",
+  "KRW-LIT|strat|1|1797506400000"
  ],
  "listings": []
 }
