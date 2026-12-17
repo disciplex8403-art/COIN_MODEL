@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T22:01+09:00",
+ "updated_at": "2026-12-17T22:11+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 61.2,
+   "t": 1797513075042,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797512400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 42
+  },
+  {
+   "market": "KRW-AVNT",
+   "ticker": "AVNT",
+   "name": "베란타",
+   "price": 74.8,
+   "t": 1797513075042,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797512400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 29
+  },
+  {
+   "market": "KRW-STRK",
+   "ticker": "STRK",
+   "name": "스타크넷",
+   "price": 57.0,
+   "t": 1797513075042,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797512400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "거래량 2배 고점 돌파",
+   "conds": [
+    {
+     "name": "거래량 2배 고점 돌파 · 검증 승률 41.0% · 평균 +0.68%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-HUNT",
    "ticker": "HUNT",
@@ -2516,122 +2582,12 @@
     }
    ],
    "daily": 28
-  },
-  {
-   "market": "KRW-BARD",
-   "ticker": "BARD",
-   "name": "롬바드",
-   "price": 111.0,
-   "t": 1797491467723,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797490800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-FF",
-   "ticker": "FF",
-   "name": "팔콘파이낸스",
-   "price": 55.9,
-   "t": 1797491467723,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797490800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 42
-  },
-  {
-   "market": "KRW-LIT",
-   "ticker": "LIT",
-   "name": "라이터",
-   "price": 3349.0,
-   "t": 1797491467723,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797490800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 15
-  },
-  {
-   "market": "KRW-SC",
-   "ticker": "SC",
-   "name": "시아코인",
-   "price": 0.692,
-   "t": 1797491467723,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797490800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "거래량 2배 고점 돌파",
-   "conds": [
-    {
-     "name": "거래량 2배 고점 돌파 · 검증 승률 41.0% · 평균 +0.68%",
-     "w": 100
-    }
-   ],
-   "daily": 28
-  },
-  {
-   "market": "KRW-POWR",
-   "ticker": "POWR",
-   "name": "파워렛저",
-   "price": 58.6,
-   "t": 1797490880642,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797490200000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "거래량 2배 고점 돌파",
-   "conds": [
-    {
-     "name": "거래량 2배 고점 돌파 · 검증 승률 41.0% · 평균 +0.68%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-HUNT|strat|1|1797511800000",
-  "KRW-AVNT|strat|1|1797511800000",
-  "KRW-STRK|strat|1|1797511800000"
+  "KRW-FF|strat|1|1797512400000",
+  "KRW-AVNT|strat|1|1797512400000",
+  "KRW-STRK|strat|1|1797512400000"
  ],
  "listings": []
 }
