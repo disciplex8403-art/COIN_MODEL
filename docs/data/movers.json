@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T19:41+09:00",
+ "updated_at": "2026-12-17T19:51+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,116 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 60.9,
+   "t": 1797504662839,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797504000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 42
+  },
+  {
+   "market": "KRW-HUNT",
+   "ticker": "HUNT",
+   "name": "헌트",
+   "price": 96.5,
+   "t": 1797504662839,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797504000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-LIT",
+   "ticker": "LIT",
+   "name": "라이터",
+   "price": 3379.0,
+   "t": 1797504662839,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797504000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 15
+  },
+  {
+   "market": "KRW-SKY",
+   "ticker": "SKY",
+   "name": "스카이프로토콜",
+   "price": 70.5,
+   "t": 1797504662839,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797504000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-MMT",
+   "ticker": "MMT",
+   "name": "모멘텀",
+   "price": 163.0,
+   "t": 1797504662839,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797504000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-FF",
    "ticker": "FF",
@@ -2340,214 +2450,14 @@
     }
    ],
    "daily": 1
-  },
-  {
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 1359.0,
-   "t": 1797482470816,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797481800000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "이탈 뒤 되돌림 저항",
-   "conds": [
-    {
-     "name": "이탈 뒤 되돌림 저항 · 검증 승률 53.6% · 평균 +0.29%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-BARD",
-   "ticker": "BARD",
-   "name": "롬바드",
-   "price": 112.0,
-   "t": 1797482470816,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797481200000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-BARD",
-   "ticker": "BARD",
-   "name": "롬바드",
-   "price": 112.0,
-   "t": 1797482470816,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797481800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-FF",
-   "ticker": "FF",
-   "name": "팔콘파이낸스",
-   "price": 55.4,
-   "t": 1797482470816,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797481200000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 42
-  },
-  {
-   "market": "KRW-ENA",
-   "ticker": "ENA",
-   "name": "에테나",
-   "price": 146.0,
-   "t": 1797482470816,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797481200000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "거래량 2배 고점 돌파",
-   "conds": [
-    {
-     "name": "거래량 2배 고점 돌파 · 검증 승률 41.0% · 평균 +0.68%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-HUNT",
-   "ticker": "HUNT",
-   "name": "헌트",
-   "price": 94.0,
-   "t": 1797482470816,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797481200000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-HUNT",
-   "ticker": "HUNT",
-   "name": "헌트",
-   "price": 94.0,
-   "t": 1797482470816,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797481800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-ELSA",
-   "ticker": "ELSA",
-   "name": "헤이엘사",
-   "price": 149.0,
-   "t": 1797482470816,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797481800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "거래량 2배 고점 돌파",
-   "conds": [
-    {
-     "name": "거래량 2배 고점 돌파 · 검증 승률 41.0% · 평균 +0.68%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-POWR",
-   "ticker": "POWR",
-   "name": "파워렛저",
-   "price": 55.7,
-   "t": 1797482470816,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797481800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 45.6% · 평균 +1.31%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-FF|strat|1|1797503400000",
-  "KRW-VTHO|strat|1|1797503400000",
-  "KRW-SKY|strat|1|1797503400000",
-  "KRW-MMT|strat|1|1797502800000",
-  "KRW-MMT|strat|1|1797503400000",
-  "KRW-VVV|strat|1|1797503400000",
-  "KRW-AAVE|strat|1|1797503400000"
+  "KRW-FF|strat|1|1797504000000",
+  "KRW-HUNT|strat|1|1797504000000",
+  "KRW-LIT|strat|1|1797504000000",
+  "KRW-SKY|strat|1|1797504000000",
+  "KRW-MMT|strat|1|1797504000000"
  ],
  "listings": []
 }
