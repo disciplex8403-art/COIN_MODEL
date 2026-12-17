@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T22:41+09:00",
+ "updated_at": "2026-12-17T22:50+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -2736,36 +2736,8 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-NMR",
-   "ticker": "NMR",
-   "name": "뉴메레르",
-   "price": 12130.0,
-   "t": 1797493857069,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797493200000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "거래량 2배 고점 돌파",
-   "conds": [
-    {
-     "name": "거래량 2배 고점 돌파 · 검증 승률 41.0% · 평균 +0.68%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
- "new": [
-  "KRW-HUNT|strat|1|1797514200000",
-  "KRW-LIT|strat|1|1797514200000",
-  "KRW-FLUID|strat|1|1797514200000",
-  "KRW-AAVE|strat|1|1797514200000",
-  "KRW-VVV|strat|1|1797514200000"
- ],
+ "new": [],
  "listings": []
 }
