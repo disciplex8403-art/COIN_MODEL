@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T13:20+09:00",
+ "updated_at": "2026-12-17T13:31+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-O",
+   "ticker": "O",
+   "name": "오원익스체인지",
+   "price": 1396.0,
+   "t": 1797481872943,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797481200000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "이탈 뒤 되돌림 저항",
+   "conds": [
+    {
+     "name": "이탈 뒤 되돌림 저항 · 검증 승률 53.6% · 평균 +0.29%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
   {
    "market": "KRW-O",
    "ticker": "O",
@@ -1812,54 +1834,10 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-ARK",
-   "ticker": "ARK",
-   "name": "아크",
-   "price": 194.0,
-   "t": 1797459668881,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797459000000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "밴드 밖으로 튀었다 복귀",
-   "conds": [
-    {
-     "name": "밴드 밖으로 튀었다 복귀 · 검증 승률 67.9% · 평균 +1.37%",
-     "w": 100
-    }
-   ],
-   "daily": 28
-  },
-  {
-   "market": "KRW-CFG",
-   "ticker": "CFG",
-   "name": "센트리퓨즈",
-   "price": 69.1,
-   "t": 1797459668881,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797459000000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 69.0% · 평균 +1.92%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-O|strat|-1|1797480600000"
+  "KRW-O|strat|-1|1797481200000"
  ],
  "listings": []
 }
