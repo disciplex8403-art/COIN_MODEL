@@ -708,6 +708,12 @@
   "english": "Haedal Protocol"
  },
  {
+  "market": "KRW-NOT",
+  "ticker": "NOT",
+  "korean": "낫코인",
+  "english": "Notcoin"
+ },
+ {
   "market": "KRW-WAL",
   "ticker": "WAL",
   "korean": "월러스",
