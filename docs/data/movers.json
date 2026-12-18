@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T23:41+09:00",
+ "updated_at": "2026-12-18T23:51+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -470,76 +470,8 @@
     }
    ],
    "daily": 1
-  },
-  {
-   "market": "KRW-HUNT",
-   "ticker": "HUNT",
-   "name": "헌트",
-   "price": 102.0,
-   "t": 1797583285845,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797582600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "ADX 추세 눌림목(상승)",
-   "conds": [
-    {
-     "name": "ADX 추세 눌림목(상승) · 검증 승률 49.1% · 평균 +0.27%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-AXIS",
-   "ticker": "AXIS",
-   "name": "액시스로보틱스",
-   "price": 89.2,
-   "t": 1797583285845,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797582600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "ADX 추세 눌림목(상승)",
-   "conds": [
-    {
-     "name": "ADX 추세 눌림목(상승) · 검증 승률 49.1% · 평균 +0.27%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-FLUID",
-   "ticker": "FLUID",
-   "name": "플루이드",
-   "price": 1483.0,
-   "t": 1797583285845,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797582600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "ADX 추세 눌림목(상승)",
-   "conds": [
-    {
-     "name": "ADX 추세 눌림목(상승) · 검증 승률 49.1% · 평균 +0.27%",
-     "w": 100
-    }
-   ],
-   "daily": 21
   }
  ],
- "new": [
-  "KRW-PIEVERSE|strat|-1|1797604200000"
- ],
+ "new": [],
  "listings": []
 }
