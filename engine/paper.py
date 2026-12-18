@@ -197,6 +197,8 @@ def setup_block(cfg, x, flt, ds, se, b24, bup=None, btr=None, b1h=None):
         return f"BTC 1시간 {b1h:+.1f}% 급변 (진입 반대 방향)"
     if v24 is not None and not (VOL_BAND[0] <= v24 <= VOL_BAND[1]):
         return f"24시간 변동폭 {v24}% (진입은 {VOL_BAND[0]:g}~{VOL_BAND[1]:g}%만)"
+    if flt.get("dl_max") is not None and (ds or 0) > flt["dl_max"]:
+        return f"일봉 매수점수 {ds:g} > {flt['dl_max']:g} (강세 코인 숏 금지)"
     if flt.get("v24_max") and v24 is not None and v24 > flt["v24_max"]:
         return f"24시간 변동폭 {v24}% > {flt['v24_max']:g}%"
     if flt.get("r2h_max") is not None and (r2h or 0) > flt["r2h_max"]:

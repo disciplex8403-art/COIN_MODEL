@@ -354,8 +354,46 @@ TABLE_FLT = "로직표 12-16 조건"
 TABLE_EX = "표 청산"
 
 
-def exit_label_t(e):
-    s = f"표 청산(손절{e['stop_loss']:g}·+{e['be']:g}% 본전(+{e['be_lock']:g})·+{e['trail_at']:g}%부터 {e['trail']:g}% 추적·익절{e['take_profit']:g}·최대 {e['max_h']:g}시간"
+# ── 로직표 12-18 (사용자 '전략표 개선안'): 숏은 약세 코인·약세장에서만, 손절 4~4.5%, +3.5%부터 2~2.5% 추적, 최대 6시간
+_S18 = dict(dl_max=15, v24_min=10, v24_max=35, b24_max=0)
+TABLE_F2 = {
+    ("M_BRKVOL", 1): dict(dl_min=15, b24_min=0, v24_min=10, v24_max=40),
+    ("M_PULLBACK", 1): dict(dl_min=15, b24_min=0, v24_min=10, v24_max=40),
+    ("M_PB5", 1): dict(dl_min=15, b24_min=0, v24_min=15, v24_max=40),
+    ("M_PULLBACK", -1): dict(_S18, r2h_max=2.0),
+    ("M_PB5", -1): dict(dl_max=15, v24_min=10, v24_max=35, btr=-1),
+    ("M_SQZ2", -1): dict(_S18),
+    ("V_BB_REVERT", -1): dict(_S18),
+    ("M_BRKVOL", -1): dict(_S18),
+    ("M_SQZ_BRK", -1): dict(_S18),
+}
+_L18 = dict(stop_loss=4.0, take_profit=0.0, trail_at=3.5, trail=2.0, max_h=6)
+_X18 = dict(stop_loss=4.5, take_profit=0.0, trail_at=3.5, trail=2.5, max_h=6)
+EXIT_T2 = {("M_BRKVOL", 1): dict(_L18), ("M_PULLBACK", 1): dict(_L18), ("M_PB5", 1): dict(_L18, stop_loss=3.5),
+           ("M_PULLBACK", -1): dict(_X18), ("M_PB5", -1): dict(_X18), ("M_SQZ2", -1): dict(_X18), ("V_BB_REVERT", -1): dict(_X18),
+           ("M_BRKVOL", -1): dict(_X18), ("M_SQZ_BRK", -1): dict(_X18, stop_loss=4.0)}
+TABLE_FLT2 = "로직표 12-18 조건"
+TABLE_EX2 = "표2 청산"
+EXCLUDE = {("V_RETEST", -1)}            # 사용자 결정(12-18): '이탈 뒤 되돌림 저항' 숏은 쓰지 않음
+
+
+def table_of(ex):
+    """청산 이름 → (표 이름, 청산표) 또는 None."""
+    if ex.startswith(TABLE_EX2):
+        return EXIT_T2
+    if ex.startswith(TABLE_EX):
+        return EXIT_T
+    return None
+
+
+def exit_label_t(e, tag="표 청산"):
+    s = f"{tag}(손절{e['stop_loss']:g}"
+    if e.get("be"):
+        s += f"·+{e['be']:g}% 본전(+{e['be_lock']:g})"
+    s += f"·+{e['trail_at']:g}%부터 {e['trail']:g}% 추적"
+    if e.get("take_profit"):
+        s += f"·익절{e['take_profit']:g}"
+    s += f"·최대 {e['max_h']:g}시간"
     return s + (f"·{e['early_h']:g}시간 안 +{e['early_min']:g}% 못 가면 정리)" if e.get("early_h") else ")")
 
 
@@ -367,18 +405,20 @@ def pick_setups(act):
         if x["n"] < SETUP_MIN["n"] or (x["win"] or 0) < SETUP_MIN["win"] or (x["avg"] or 0) < SETUP_MIN["avg"]:
             continue
         d = 1 if side == "롱" else -1
-        style = "table" if ex.startswith(TABLE_EX) else "trend7" if ex.startswith("손절7 ") else "trend10" if ex.startswith("손절10 ") else \
+        tbl = table_of(ex)
+        style = "table" if tbl is not None else "trend7" if ex.startswith("손절7 ") else "trend10" if ex.startswith("손절10 ") else \
             "trend_atr" if ex.startswith("ATR손절") else "trend_be" if ex.startswith("추세+본전") else "trend" if ex.startswith("추세") else \
             "mr" if ex.startswith("되돌림") else "quick"
         k = (code, d)
-        if style == "table" and k not in EXIT_T:
+        if k in EXCLUDE or (style == "table" and k not in tbl):
             continue
-        flt_d = dict(TABLE_F.get(k, {}), table=True) if flt == TABLE_FLT else FLT.get(flt, {})
+        flt_d = dict(TABLE_F.get(k, {}), table=True) if flt == TABLE_FLT else dict(TABLE_F2.get(k, {}), table="12-18") if flt == TABLE_FLT2 else FLT.get(flt, {})
         if k not in best or x["avg"] > best[k]["avg"] + 1e-9:
             best[k] = dict(code=code, dir=d, name=SETUP_NAMES.get((code, d)) or PLAIN.get(code, (code,))[0], filter=flt_d, filter_label=flt, exit=style,
-                           exit_label=exit_label_t(EXIT_T[k]) if style == "table" else EXITS[style]["label"], n=x["n"], win=x["win"], avg=x["avg"], per_day=x.get("per_day"))
+                           exit_label=exit_label_t(tbl[k], "표 청산 12-18" if tbl is EXIT_T2 else "표 청산 12-16") if style == "table" else EXITS[style]["label"],
+                           n=x["n"], win=x["win"], avg=x["avg"], per_day=x.get("per_day"))
             if style == "table":
-                best[k]["exit_p"] = dict(EXIT_T[k])
+                best[k]["exit_p"] = dict(tbl[k])
     for (code, d) in list(best):                                         # 확인 진입은 원래 셋업도 채택됐고 그보다 못하면 뺌 (같은 움직임 중복)
         if code.endswith("_C") and (code[:-2], d) in best and best[(code[:-2], d)]["avg"] >= best[(code, d)]["avg"]:
             del best[(code, d)]

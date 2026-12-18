@@ -162,22 +162,6 @@
     "win": 41.0,
     "avg": 0.68,
     "per_day": 1.8
-   },
-   {
-    "code": "V_RETEST",
-    "dir": -1,
-    "name": "이탈 뒤 되돌림 저항",
-    "filter": {
-     "trend": true,
-     "regime": true
-    },
-    "filter_label": "정배열·유동성+BTC 레짐",
-    "exit": "trend",
-    "exit_label": "추세(손절5·추적5·최대 12시간)",
-    "n": 304,
-    "win": 53.6,
-    "avg": 0.29,
-    "per_day": 5.5
    }
   ]
  },

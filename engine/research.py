@@ -446,6 +446,8 @@ def setup_keep(r, d, kw):
         return False
     if not (VOL_BAND[0] <= r["v24"] <= VOL_BAND[1]):                               # 공통: 24시간 변동폭 10~70% 코인만 (로직표 12-16 비중표 0% 구간)
         return False
+    if kw.get("dl_max") is not None and (r.get("dl") or 0) > kw["dl_max"]:              # 일봉 매수점수 상한 (강세 코인 숏 금지)
+        return False
     if kw.get("v24_max") and r["v24"] > kw["v24_max"]:
         return False
     if kw.get("r2h_max") is not None and (r.get("r2h") or 0) > kw["r2h_max"]:
@@ -702,7 +704,7 @@ def main(argv=None):
         j_ = MCODES.index(k)
         for d in (1, -1):
             f = (lambda j_, d: lambda r: ((100, 0) if d > 0 else (0, 100)) if r["fl"][d] >> j_ & 1 else (0, 0))(j_, d)
-            tf = [(SG.TABLE_FLT, SG.TABLE_F[(k, d)])] if (k, d) in SG.TABLE_F else []
+            tf = [(nm_, tb_[(k, d)]) for nm_, tb_ in ((SG.TABLE_FLT, SG.TABLE_F), (SG.TABLE_FLT2, SG.TABLE_F2)) if (k, d) in tb_]
             for flt, kw in list(SETUP_FILTERS) + tf:
                 if (kw.get("lock") and d > 0) or (kw.get("dl_min") and d < 0):
                     continue
@@ -718,10 +720,12 @@ def main(argv=None):
                 ta = short_sim(rs, f, 50, 0, None, 5, 72, trail=5, sl_atr=SL_ATR, **kw_)
                 exs = [("추세(손절5·추적5·12h)", tr), ("추세+본전(+4%→본전·손절5·추적5·12h)", tb), ("되돌림(평균선 복귀·손절3·2h)", mr), ("빠른(익절2·손절2·2h)", q),
                        ("손절7 추세(추적5·12h)", t7), ("손절10 추세(추적5·12h)", t10), ("ATR손절 추세(ATR×3·3~10%·추적5·12h)", ta)]
-                if (k, d) in SG.EXIT_T:
-                    e_ = SG.EXIT_T[(k, d)]
-                    exs.append((SG.TABLE_EX, short_sim(rs, f, 50, 0, e_["take_profit"], e_["stop_loss"], int(e_["max_h"] * 6), trail=e_["trail"], bars_data=data10,
-                                                     dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0, be=e_["be"], be_lock=e_["be_lock"],
+                for exn_, et_ in ((SG.TABLE_EX, SG.EXIT_T), (SG.TABLE_EX2, SG.EXIT_T2)):
+                    if (k, d) not in et_:
+                        continue
+                    e_ = et_[(k, d)]
+                    exs.append((exn_, short_sim(rs, f, 50, 0, e_["take_profit"], e_["stop_loss"], int(e_["max_h"] * 6), trail=e_["trail"], bars_data=data10,
+                                                     dl_min=kw.get("dl_min"), long_only=d > 0, short_only=d < 0, be=e_.get("be"), be_lock=e_.get("be_lock"),
                                                      trail_at=e_["trail_at"], early=int(e_["early_h"] * 6) if e_.get("early_h") else None, early_min=e_.get("early_min"))))
                 for ex, x in exs:
                     act_cmp[f"{side}|{k}|{flt}|{ex}"] = dict(x, per_day=round(x["n"] / te_days, 1))

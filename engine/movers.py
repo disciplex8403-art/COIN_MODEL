@@ -91,7 +91,7 @@ def scan(tickers, by_id, md, S, now):
                 se = SG.setup_eval(bars[:i + 1], S)
                 se["r2h"] = (bars[i]["c"] / bars[i - 12]["c"] - 1) * 100 if i >= 12 else None
                 for x in se["fired"]:
-                    flt = {k: v for k, v in (x.get("filter") or {}).items() if k != "dl_min"}     # 일봉 점수는 봇이 진입 때 확인
+                    flt = {k: v for k, v in (x.get("filter") or {}).items() if k not in ("dl_min", "dl_max")}     # 일봉 점수는 봇이 진입 때 확인
                     if paper.setup_block(dict(allow_short=True), x, flt, 0, se, b24, bup, btr, b1h):
                         continue
                     hits.append({**base, "kind": "strat", "stage": "close", "barT": bars[i]["t"] * 1000, "dir": x["dir"], "score": 100,

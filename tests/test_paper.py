@@ -525,6 +525,32 @@ class TestBotFiles(unittest.TestCase):
         self.assertEqual(CC.meaningful(["docs/data/paper_trades_x.csv"], lambda p: "a", lambda p: None), "docs/data/paper_trades_x.csv")
 
 
+class TestLogic1218(unittest.TestCase):
+    def test_table2_pick_and_exclude(self):
+        picks = P.SG.pick_setups({"숏|M_PULLBACK|로직표 12-18 조건|표2 청산": dict(n=80, win=55, avg=0.9),
+                                  "롱|M_BRKVOL|로직표 12-18 조건|표2 청산": dict(n=80, win=50, avg=0.8),
+                                  "숏|V_RETEST|전체|추세(손절5·추적5·12h)": dict(n=300, win=54, avg=0.5)})
+        by = {(x["code"], x["dir"]): x for x in picks}
+        self.assertNotIn(("V_RETEST", -1), by)                                   # 사용자 제외
+        x = by[("M_PULLBACK", -1)]
+        self.assertEqual(x["exit_p"]["stop_loss"], 4.5)
+        self.assertEqual(x["exit_p"]["max_h"], 6)
+        self.assertEqual(x["filter"]["dl_max"], 15)
+        self.assertIn("12-18", x["exit_label"])
+        self.assertEqual(by[("M_BRKVOL", 1)]["exit_p"]["stop_loss"], 4.0)
+
+    def test_dl_max_block(self):
+        S_ = dict(code="M_PULLBACK", dir=-1, name="y")
+        se = dict(v24=20, r2h=0.5, lock=False, trend={1: True, -1: True})
+        flt = P.SG.TABLE_F2[("M_PULLBACK", -1)]
+        self.assertIn("일봉 매수점수", P.setup_block(dict(allow_short=True), S_, flt, 49, se, -0.5, False))   # IMX 49점 사례
+        self.assertIn("변동폭", P.setup_block(dict(allow_short=True), S_, flt, 0, dict(se, v24=46.5), -0.5, False))  # 멀티버스엑스 46.5%
+        self.assertIn("BTC 24시간", P.setup_block(dict(allow_short=True), S_, flt, 0, se, 0.8, False))
+        self.assertIsNone(P.setup_block(dict(allow_short=True), S_, flt, 10, se, -0.5, False))
+        from engine import research as R
+        self.assertFalse(R.setup_keep(dict(v24=20, dl=49, btc=-0.5, r2h=0.5, fl={1: 0, -1: 0}), -1, flt))
+
+
 class TestShortLock(unittest.TestCase):
     def test_lock_and_research_keep(self):
         from engine import features as FT, research as R
