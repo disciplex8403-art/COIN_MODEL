@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T00:51+09:00",
+ "updated_at": "2026-12-19T01:01+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-ARX",
+   "ticker": "ARX",
+   "name": "아르키움",
+   "price": 281.0,
+   "t": 1797609682120,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797609000000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "급등 뒤 힘 빠짐(되밀림)",
+   "conds": [
+    {
+     "name": "급등 뒤 힘 빠짐(되밀림) · 검증 승률 50.0% · 평균 +0.83%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-NOT",
    "ticker": "NOT",
@@ -428,6 +450,8 @@
    "daily": 0
   }
  ],
- "new": [],
+ "new": [
+  "KRW-ARX|strat|-1|1797609000000"
+ ],
  "listings": []
 }
