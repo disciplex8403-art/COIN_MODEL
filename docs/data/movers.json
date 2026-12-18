@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:31+09:00",
+ "updated_at": "2026-12-18T15:41+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-NOT",
+   "ticker": "NOT",
+   "name": "낫코인",
+   "price": 0.385,
+   "t": 1797576080232,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797575400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "이탈 뒤 되돌림 저항",
+   "conds": [
+    {
+     "name": "이탈 뒤 되돌림 저항 · 검증 승률 53.6% · 평균 +0.29%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-EGLD",
    "ticker": "EGLD",
@@ -624,96 +646,10 @@
     }
    ],
    "daily": 28
-  },
-  {
-   "market": "KRW-AVNT",
-   "ticker": "AVNT",
-   "name": "베란타",
-   "price": 78.6,
-   "t": 1797554479173,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797553800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 29
-  },
-  {
-   "market": "KRW-ARX",
-   "ticker": "ARX",
-   "name": "아르키움",
-   "price": 248.0,
-   "t": 1797554479173,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797553800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-CP",
-   "ticker": "CP",
-   "name": "클러스터프로토콜",
-   "price": 6.21,
-   "t": 1797554479173,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797553800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-AXIS",
-   "ticker": "AXIS",
-   "name": "액시스로보틱스",
-   "price": 82.2,
-   "t": 1797554479173,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797553800000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.7% · 평균 +2.09%",
-     "w": 100
-    }
-   ],
-   "daily": 29
   }
  ],
- "new": [],
+ "new": [
+  "KRW-NOT|strat|-1|1797575400000"
+ ],
  "listings": []
 }
