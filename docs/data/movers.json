@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T21:21+09:00",
+ "updated_at": "2026-12-18T21:31+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-NOT",
+   "ticker": "NOT",
+   "name": "낫코인",
+   "price": 0.388,
+   "t": 1797597100278,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797596400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 63.6% · 평균 +1.24%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-NOT",
    "ticker": "NOT",
@@ -384,6 +406,8 @@
    "daily": 0
   }
  ],
- "new": [],
+ "new": [
+  "KRW-NOT|strat|-1|1797596400000"
+ ],
  "listings": []
 }
