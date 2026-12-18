@@ -374,7 +374,9 @@ EXIT_T2 = {("M_BRKVOL", 1): dict(_L18), ("M_PULLBACK", 1): dict(_L18), ("M_PB5",
            ("M_BRKVOL", -1): dict(_X18), ("M_SQZ_BRK", -1): dict(_X18, stop_loss=4.0)}
 TABLE_FLT2 = "로직표 12-18 조건"
 TABLE_EX2 = "표2 청산"
-EXCLUDE = {("V_RETEST", -1)}            # 사용자 결정(12-18): '이탈 뒤 되돌림 저항' 숏은 쓰지 않음
+EXCLUDE = {("V_RETEST", -1)}
+SHORT_SL_CAP = 7.0                      # 12-18 결정: 숏 손절 상한 (%)
+SHORT_SIZE = 0.5                        # 12-18 결정: 숏 투입 비중 = 롱의 절반            # 사용자 결정(12-18): '이탈 뒤 되돌림 저항' 숏은 쓰지 않음
 
 
 def table_of(ex):
@@ -420,6 +422,8 @@ def pick_setups(act):
             "mr" if ex.startswith("되돌림") else "quick"
         k = (code, d)
         if k in EXCLUDE or (style == "table" and k not in tbl):
+            continue
+        if d < 0 and style in ("trend10", "trend_atr"):              # 12-18 결정: 숏 손절은 7% 이하 청산만 (ATR 손절은 최대 10%라 제외)
             continue
         flt_d = dict(TABLE_F.get(k, {}), table=True) if flt == TABLE_FLT else dict(TABLE_F2.get(k, {}), table="12-18") if flt == TABLE_FLT2 else FLT.get(flt, {})
         if k not in best or x["avg"] > best[k]["avg"] + 1e-9:

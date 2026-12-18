@@ -403,7 +403,9 @@ def step(cfg, st, now, watch, hits, prices, names, md, all_t=None, S=None):
                         mul, lo, hi = ex["sl_atr"]
                         ex["stop_loss"] = round(min(max(mul * (r.get("atr") or 0), lo), hi), 2)
                         ex["label"] = ex["label"] + f" → 이번 손절 {ex['stop_loss']:g}%"
-                    budget = min(st["cash"], slot * vol_size(r.get("v24")))
+                    if x["dir"] < 0 and ex.get("stop_loss", 0) > SG.SHORT_SL_CAP:   # 숏 손절 상한 7%
+                        ex = dict(ex, stop_loss=SG.SHORT_SL_CAP, label=(ex.get("label") or "") + f" → 숏 손절 상한 {SG.SHORT_SL_CAP:g}%")
+                    budget = min(st["cash"], slot * vol_size(r.get("v24")) * (SG.SHORT_SIZE if x["dir"] < 0 else 1.0))
                     if budget < MIN_ORDER:
                         break
                     side = "BUY" if x["dir"] > 0 else "SHORT"
@@ -600,6 +602,9 @@ def bar_exit(cfg, q, b, fresh):
 def check_stop(cfg, q, now, m1, m):
     """지난 점검 뒤 1분봉을 차례로 보며 손절·본전 방어·익절·추적 손절을 확인 → (이유, 체결가) 또는 (None, None).
     거래소에 걸어 둔 손절·익절 주문처럼 그 가격(갭이면 시가)에, 추적 손절은 그 1분봉 마감가에 체결. 확인한 시각은 q['chk'] 에 남김."""
+    ex_ = q.get("exit") or {}
+    if q.get("side") == "SHORT" and (ex_.get("stop_loss") or 0) > SG.SHORT_SL_CAP:   # 이미 들고 있는 숏도 손절 상한 7%
+        q["exit"] = dict(ex_, stop_loss=SG.SHORT_SL_CAP)
     since = q.get("chk") or now.timestamp() - 60       # 예전 포지션은 지금부터 확인 (지난 일을 소급해 청산하지 않음)
     q["chk"] = int(now.timestamp())
     if m1 is None:

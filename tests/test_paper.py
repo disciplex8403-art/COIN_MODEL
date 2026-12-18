@@ -551,6 +551,21 @@ class TestLogic1218(unittest.TestCase):
         self.assertFalse(R.setup_keep(dict(v24=20, dl=49, btc=-0.5, r2h=0.5, fl={1: 0, -1: 0}), -1, flt))
 
 
+class TestShortCap(unittest.TestCase):
+    def test_short_half_size_and_cap(self):
+        b = Bot(dict(mode="short", initial_cash=1_000_000, allow_short=True, pos_pct=20))
+        s_ = dict(TestSetups.SET_S, exit="trend10")
+        TestSetups.run_(TestSetups(), b, NOW, 50.0, [s_])
+        q = b.st["positions"]["KRW-B"]
+        self.assertEqual(q["exit"]["stop_loss"], 7.0)
+        self.assertLessEqual(q["cost"], 1_000_000 * 0.20 * 0.5 + 1)                  # 숏은 절반 비중
+        picks = P.SG.pick_setups({"숏|M_PULLBACK|전체|손절10 추세(추적5·12h)": dict(n=80, win=69, avg=1.9),
+                                  "숏|M_PULLBACK|전체|손절7 추세(추적5·12h)": dict(n=80, win=67, avg=1.8),
+                                  "롱|M_PB5|전체|손절10 추세(추적5·12h)": dict(n=80, win=50, avg=1.1)})
+        by = {(x["code"], x["dir"]): x["exit"] for x in picks}
+        self.assertEqual(by, {("M_PULLBACK", -1): "trend7", ("M_PB5", 1): "trend10"})
+
+
 class TestShortLock(unittest.TestCase):
     def test_lock_and_research_keep(self):
         from engine import features as FT, research as R
