@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T09:31+09:00",
+ "updated_at": "2026-12-18T09:41+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
@@ -13,7 +13,7 @@
    },
    "나스닥선물(5일)": {
     "score": 1.0,
-    "note": "+5.61%"
+    "note": "+5.53%"
    },
    "VIX(5일)": {
     "score": 1.0,
@@ -27,7 +27,7 @@
    },
    "김치프리미엄": {
     "score": 0.0,
-    "note": "+0.08%"
+    "note": "-0.28%"
    }
   }
  },
@@ -38,7 +38,7 @@
    "name": "비트코인",
    "ticker": "BTC",
    "buy_price": 88180264,
-   "price": 61482000.0,
+   "price": 61303000.0,
    "status": {
     "close": 60769000.0,
     "date": "2026-12-17",
@@ -160,7 +160,13 @@
     },
     "short": {
      "up": 0,
-     "up_on": [],
+     "up_on": [
+      {
+       "code": "M_MACD",
+       "name": "추세 힘 커짐",
+       "w": 0
+      }
+     ],
      "down": 0,
      "down_on": [
       {
@@ -169,11 +175,6 @@
        "w": 0
       },
       {
-       "code": "V_RETEST",
-       "name": "돌파 뒤 눌림 지지",
-       "w": 0
-      },
-      {
        "code": "X_TREND",
        "name": "10분봉 정배열 + 거래 충분",
        "w": 0
@@ -184,398 +185,8 @@
        "w": 0
       }
      ],
-     "r24": 1.27,
-     "r2h": -0.48
-    },
-    "daily_closed": 28,
-    "th": {
-     "long": {
-      "buy_th": 56,
-      "sell_th": 48,
-      "short_daily_min": 47,
-      "win": 7
-     },
-     "short": {
-      "up_th": 55,
-      "down_th": 12,
-      "tf": 10,
-      "win_up": 1,
-      "win_down": 1,
-      "combo": "롱|눌림목|25",
-      "setups": [
-       {
-        "code": "M_PULLBACK",
-        "dir": 1,
-        "name": "상승장 눌림 뒤 재상승",
-        "filter": {
-         "dl_min": 15,
-         "btc": true
-        },
-        "filter_label": "일봉 15↑+BTC",
-        "exit": "trend",
-        "exit_label": "추세(손절5·추적5·최대 12시간)",
-        "n": 169,
-        "win": 49.7,
-        "avg": 2.09,
-        "per_day": 3.0
-       },
-       {
-        "code": "M_PULLBACK",
-        "dir": -1,
-        "name": "하락장 반등 실패 뒤 재하락",
-        "filter": {
-         "trend": true,
-         "b24_max": 1.5,
-         "r2h_max": 2.5,
-         "table": true
-        },
-        "filter_label": "로직표 12-16 조건",
-        "exit": "trend10",
-        "exit_label": "추세 손절10(손절10·추적5·최대 12시간)",
-        "n": 277,
-        "win": 69.0,
-        "avg": 1.92,
-        "per_day": 5.0
-       },
-       {
-        "code": "M_SQZ2",
-        "dir": -1,
-        "name": "수축 뒤 6시간 저점 이탈",
-        "filter": {
-         "btc": true
-        },
-        "filter_label": "BTC 같은 방향",
-        "exit": "trend10",
-        "exit_label": "추세 손절10(손절10·추적5·최대 12시간)",
-        "n": 76,
-        "win": 60.5,
-        "avg": 1.83,
-        "per_day": 1.4
-       },
-       {
-        "code": "M_PB5",
-        "dir": -1,
-        "name": "내린 코인 반등 뒤 재하락(5%)",
-        "filter": {
-         "trend": true,
-         "btr": -1,
-         "r2h_max": 2.0,
-         "table": true
-        },
-        "filter_label": "로직표 12-16 조건",
-        "exit": "trend10",
-        "exit_label": "추세 손절10(손절10·추적5·최대 12시간)",
-        "n": 196,
-        "win": 67.3,
-        "avg": 1.57,
-        "per_day": 3.5
-       },
-       {
-        "code": "V_BB_REVERT",
-        "dir": -1,
-        "name": "밴드 밖으로 튀었다 복귀",
-        "filter": {
-         "trend": true,
-         "regime": true
-        },
-        "filter_label": "정배열·유동성+BTC 레짐",
-        "exit": "trend10",
-        "exit_label": "추세 손절10(손절10·추적5·최대 12시간)",
-        "n": 106,
-        "win": 67.9,
-        "avg": 1.37,
-        "per_day": 1.9
-       },
-       {
-        "code": "M_PB5",
-        "dir": 1,
-        "name": "오른 코인 눌림 뒤 재상승(5%)",
-        "filter": {
-         "dl_min": 15,
-         "btc": true
-        },
-        "filter_label": "일봉 15↑+BTC",
-        "exit": "trend",
-        "exit_label": "추세(손절5·추적5·최대 12시간)",
-        "n": 149,
-        "win": 45.6,
-        "avg": 1.31,
-        "per_day": 2.7
-       },
-       {
-        "code": "M_BRKVOL",
-        "dir": -1,
-        "name": "거래량 2배 저점 이탈",
-        "filter": {
-         "trend": true,
-         "regime": true
-        },
-        "filter_label": "정배열·유동성+BTC 레짐",
-        "exit": "trend10",
-        "exit_label": "추세 손절10(손절10·추적5·최대 12시간)",
-        "n": 181,
-        "win": 61.3,
-        "avg": 0.85,
-        "per_day": 3.2
-       },
-       {
-        "code": "M_SQZ_BRK",
-        "dir": -1,
-        "name": "잠잠하다 터진 돌파(이탈)",
-        "filter": {
-         "trend": true,
-         "regime": true
-        },
-        "filter_label": "정배열·유동성+BTC 레짐",
-        "exit": "trend7",
-        "exit_label": "추세 손절7(손절7·추적5·최대 12시간)",
-        "n": 61,
-        "win": 55.7,
-        "avg": 0.84,
-        "per_day": 1.1
-       },
-       {
-        "code": "M_BRKVOL",
-        "dir": 1,
-        "name": "거래량 2배 고점 돌파",
-        "filter": {
-         "dl_min": 15,
-         "btc": true
-        },
-        "filter_label": "일봉 15↑+BTC",
-        "exit": "trend7",
-        "exit_label": "추세 손절7(손절7·추적5·최대 12시간)",
-        "n": 100,
-        "win": 41.0,
-        "avg": 0.68,
-        "per_day": 1.8
-       },
-       {
-        "code": "V_RETEST",
-        "dir": -1,
-        "name": "이탈 뒤 되돌림 저항",
-        "filter": {
-         "trend": true,
-         "regime": true
-        },
-        "filter_label": "정배열·유동성+BTC 레짐",
-        "exit": "trend",
-        "exit_label": "추세(손절5·추적5·최대 12시간)",
-        "n": 304,
-        "win": 53.6,
-        "avg": 0.29,
-        "per_day": 5.5
-       }
-      ]
-     }
-    },
-    "setup": {
-     "fired": [
-      {
-       "name": "이탈 뒤 되돌림 저항",
-       "dir": -1,
-       "win": 53.6,
-       "avg": 0.29,
-       "dl_min": null,
-       "filter": "정배열·유동성+BTC 레짐",
-       "block": "24시간 변동폭 4.6% (진입은 10~70%만)"
-      }
-     ],
-     "v24": 4.6
-    }
-   },
-   "score": {
-    "buy": 25,
-    "sell": 0,
-    "verdict": "신호 약함",
-    "regime": "down",
-    "conflict": false,
-    "lean": {
-     "일봉": "BUY"
-    },
-    "signals": [
-     {
-      "code": "B_SUPPORT",
-      "name": "지지선 반등 (아랫꼬리)",
-      "side": "BUY",
-      "group": "지지 반등",
-      "tf": "1d",
-      "score": 25,
-      "base": 44,
-      "tfw": 1.0,
-      "decay": 0.75,
-      "regime_w": 0.75
-     }
-    ]
-   }
-  },
-  {
-   "market": "KRW-XRP",
-   "name": "엑스알피(리플)",
-   "ticker": "XRP",
-   "buy_price": 1269,
-   "price": 1046.0,
-   "status": {
-    "close": 1033.0,
-    "date": "2026-12-17",
-    "rsi": 31.3,
-    "atr": 59.56851997629707,
-    "sma20": 1105.25,
-    "sma50": 1310.98,
-    "sma100": 1604.08,
-    "ema150": 1580.0656683052898,
-    "vs_sma50": "아래",
-    "vs_ema150": "아래",
-    "cross_20_100": "20일선<100일선"
-   },
-   "signals": [
-    {
-     "rule_id": 2,
-     "side": "BUY",
-     "text": "엑스알피(리플)의 RSI가 30 아래에서 위로 복귀했습니다 (RSI 25.8 → 31.3)",
-     "key": "2|buy|2026-12-17",
-     "ttl_hours": 720,
-     "stage": "close",
-     "rule": "평균회귀(RSI)",
-     "code": "B_OVERSOLD_EXIT",
-     "name": "과매도 탈출 (RSI 30 회복)",
-     "base": 34
-    },
-    {
-     "rule_id": 1,
-     "side": "SELL",
-     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -17.6% — 손절 기준 -5% 도달 (현재가 1,046)",
-     "key": "1|stop|1269",
-     "ttl_hours": 8760,
-     "stage": "price",
-     "rule": "지정가격 도달",
-     "code": "P_STOP",
-     "name": "내 손절선 도달",
-     "base": 88
-    }
-   ],
-   "target": {
-    "base_date": "2026-12-17",
-    "close": 1033.0,
-    "price": 1033.0,
-    "atr": 59.56851997629707,
-    "score": -0.316,
-    "stance": "하락 우위",
-    "target_mid": 1023.6000147412957,
-    "target_high": 1071.2548307223333,
-    "target_low": 975.945198760258,
-    "next_resistance": {
-     "price": 1392.0,
-     "label": "월봉 저점"
-    },
-    "next_support": {
-     "price": 932.0,
-     "label": "30일 박스권 하단"
-    },
-    "factors": {
-     "trend": {
-      "score": -1.0,
-      "note": "종가>50일선:X 종가>150일EMA:X 20일선>100일선:X",
-      "weight": 0.35
-     },
-     "momentum": {
-      "score": -0.3,
-      "note": "RSI 31",
-      "weight": 0.15
-     },
-     "volume": {
-      "score": -0.2,
-      "note": "5일 -1.8%, 거래량 감소",
-      "weight": 0.1
-     },
-     "deriv": {
-      "score": 0.0,
-      "note": "펀딩비 0.0100%",
-      "weight": 0.1
-     },
-     "macro": {
-      "score": 0.37,
-      "note": "달러지수(5일) +0.34%, 미국10년물(5일) +0.85%, 나스닥선물(5일) +5.53%, VIX(5일) -22.3%",
-      "weight": 0.2
-     },
-     "sentiment": {
-      "score": 0.25,
-      "note": "공포탐욕지수 8, 김치프리미엄 +0.16%",
-      "weight": 0.1
-     }
-    },
-    "note": "다음 09:00(KST) 마감 기준 시나리오 추정치이며 투자 조언이 아닙니다."
-   },
-   "recent": [
-    {
-     "code": "P_STOP",
-     "side": "SELL",
-     "date": "2026-12-18",
-     "stage": "price",
-     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -17.6% — 손절 기준 -5% 도달 (현재가 1,046)",
-     "name": "내 손절선 도달",
-     "base": 88,
-     "age_days": 0
-    },
-    {
-     "code": "B_OVERSOLD_EXIT",
-     "side": "BUY",
-     "date": "2026-12-17",
-     "stage": "close",
-     "text": "엑스알피(리플)의 RSI가 30 아래에서 위로 복귀했습니다 (RSI 25.8 → 31.3)",
-     "name": "과매도 탈출 (RSI 30 회복)",
-     "base": 34,
-     "age_days": 0
-    }
-   ],
-   "deriv_source": "OKX",
-   "new_signals": [],
-   "v2": {
-    "long": {
-     "buy": 28,
-     "sell": 0,
-     "buy_on": [
-      {
-       "code": "LB_RSI_TURN",
-       "name": "많이 빠진 뒤 반등 시작",
-       "w": 28
-      },
-      {
-       "code": "LB_RSI4H",
-       "name": "4시간봉 바닥에서 반등",
-       "w": 0
-      },
-      {
-       "code": "LB_DEEP",
-       "name": "고점 대비 40%↓ 구간",
-       "w": 0
-      },
-      {
-       "code": "LB_MACD4H",
-       "name": "4시간봉 MACD 전환",
-       "w": 0
-      }
-     ],
-     "sell_on": []
-    },
-    "short": {
-     "up": 0,
-     "up_on": [],
-     "down": 0,
-     "down_on": [
-      {
-       "code": "X_TREND",
-       "name": "10분봉 정배열 + 거래 충분",
-       "w": 0
-      },
-      {
-       "code": "X_NOTFAR",
-       "name": "평균선에서 너무 멀지 않음",
-       "w": 0
-      }
-     ],
-     "r24": 4.19,
-     "r2h": 0.1
+     "r24": 0.87,
+     "r2h": -0.82
     },
     "daily_closed": 28,
     "th": {
@@ -761,61 +372,49 @@
     },
     "setup": {
      "fired": [],
-     "v24": 7.0
+     "v24": 4.1
     }
    },
    "score": {
-    "buy": 26,
-    "sell": 88,
-    "verdict": "매도 우위",
+    "buy": 25,
+    "sell": 0,
+    "verdict": "신호 약함",
     "regime": "down",
     "conflict": false,
     "lean": {
-     "일봉": "SELL"
+     "일봉": "BUY"
     },
     "signals": [
      {
-      "code": "P_STOP",
-      "name": "내 손절선 도달",
-      "side": "SELL",
-      "group": "내 포지션",
-      "tf": "pos",
-      "score": 88,
-      "base": 88,
-      "tfw": 1.0,
-      "decay": 1.0,
-      "regime_w": 1.0
-     },
-     {
-      "code": "B_OVERSOLD_EXIT",
-      "name": "과매도 탈출 (RSI 30 회복)",
+      "code": "B_SUPPORT",
+      "name": "지지선 반등 (아랫꼬리)",
       "side": "BUY",
-      "group": "과매도",
+      "group": "지지 반등",
       "tf": "1d",
-      "score": 26,
-      "base": 34,
+      "score": 25,
+      "base": 44,
       "tfw": 1.0,
-      "decay": 1.0,
+      "decay": 0.75,
       "regime_w": 0.75
      }
     ]
    }
   },
   {
-   "market": "KRW-ETH",
-   "name": "이더리움",
-   "ticker": "ETH",
-   "buy_price": 2200000,
-   "price": 1970000.0,
+   "market": "KRW-XRP",
+   "name": "엑스알피(리플)",
+   "ticker": "XRP",
+   "buy_price": 1269,
+   "price": 1045.0,
    "status": {
-    "close": 1949000.0,
+    "close": 1033.0,
     "date": "2026-12-17",
-    "rsi": 36.8,
-    "atr": 125990.85460852394,
-    "sma20": 2025900.0,
-    "sma50": 2421100.0,
-    "sma100": 2928740.0,
-    "ema150": 2803377.894892771,
+    "rsi": 31.3,
+    "atr": 59.56851997629707,
+    "sma20": 1105.25,
+    "sma50": 1310.98,
+    "sma100": 1604.08,
+    "ema150": 1580.0656683052898,
     "vs_sma50": "아래",
     "vs_ema150": "아래",
     "cross_20_100": "20일선<100일선"
@@ -824,7 +423,7 @@
     {
      "rule_id": 2,
      "side": "BUY",
-     "text": "이더리움의 RSI가 30 아래에서 위로 복귀했습니다 (RSI 28.6 → 36.8)",
+     "text": "엑스알피(리플)의 RSI가 30 아래에서 위로 복귀했습니다 (RSI 25.8 → 31.3)",
      "key": "2|buy|2026-12-17",
      "ttl_hours": 720,
      "stage": "close",
@@ -836,8 +435,8 @@
     {
      "rule_id": 1,
      "side": "SELL",
-     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -10.5% — 손절 기준 -5% 도달 (현재가 1,970,000)",
-     "key": "1|stop|2200000",
+     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -17.7% — 손절 기준 -5% 도달 (현재가 1,045)",
+     "key": "1|stop|1269",
      "ttl_hours": 8760,
      "stage": "price",
      "rule": "지정가격 도달",
@@ -848,20 +447,20 @@
    ],
    "target": {
     "base_date": "2026-12-17",
-    "close": 1949000.0,
-    "price": 1949000.0,
-    "atr": 125990.85460852394,
+    "close": 1033.0,
+    "price": 1033.0,
+    "atr": 59.56851997629707,
     "score": -0.316,
     "stance": "하락 우위",
-    "target_mid": 1929118.4891529465,
-    "target_high": 2029911.1728397657,
-    "target_low": 1828325.8054661273,
+    "target_mid": 1023.6000147412957,
+    "target_high": 1071.2548307223333,
+    "target_low": 975.945198760258,
     "next_resistance": {
-     "price": 2300000.0,
+     "price": 1392.0,
      "label": "월봉 저점"
     },
     "next_support": {
-     "price": 1744000.0,
+     "price": 932.0,
      "label": "30일 박스권 하단"
     },
     "factors": {
@@ -872,17 +471,17 @@
      },
      "momentum": {
       "score": -0.3,
-      "note": "RSI 37",
+      "note": "RSI 31",
       "weight": 0.15
      },
      "volume": {
       "score": -0.2,
-      "note": "5일 -1.2%, 거래량 감소",
+      "note": "5일 -1.8%, 거래량 감소",
       "weight": 0.1
      },
      "deriv": {
       "score": 0.0,
-      "note": "펀딩비 0.0047%",
+      "note": "펀딩비 0.0100%",
       "weight": 0.1
      },
      "macro": {
@@ -904,7 +503,7 @@
      "side": "SELL",
      "date": "2026-12-18",
      "stage": "price",
-     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -10.5% — 손절 기준 -5% 도달 (현재가 1,970,000)",
+     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -17.7% — 손절 기준 -5% 도달 (현재가 1,045)",
      "name": "내 손절선 도달",
      "base": 88,
      "age_days": 0
@@ -914,20 +513,10 @@
      "side": "BUY",
      "date": "2026-12-17",
      "stage": "close",
-     "text": "이더리움의 RSI가 30 아래에서 위로 복귀했습니다 (RSI 28.6 → 36.8)",
+     "text": "엑스알피(리플)의 RSI가 30 아래에서 위로 복귀했습니다 (RSI 25.8 → 31.3)",
      "name": "과매도 탈출 (RSI 30 회복)",
      "base": 34,
      "age_days": 0
-    },
-    {
-     "code": "B_SUPPORT",
-     "side": "BUY",
-     "date": "2026-12-16",
-     "stage": "close",
-     "text": "이더리움이(가) 30일 박스권 하단 1,744,000 부근에서 아랫꼬리(비율 52%)를 남기고 지지선 위에서 마감했습니다",
-     "name": "지지선 반등 (아랫꼬리)",
-     "base": 44,
-     "age_days": 1
     }
    ],
    "deriv_source": "OKX",
@@ -935,7 +524,7 @@
    "v2": {
     "long": {
      "buy": 28,
-     "sell": 6,
+     "sell": 0,
      "buy_on": [
       {
        "code": "LB_RSI_TURN",
@@ -945,11 +534,6 @@
       {
        "code": "LB_RSI4H",
        "name": "4시간봉 바닥에서 반등",
-       "w": 0
-      },
-      {
-       "code": "LB_VOL_DRY",
-       "name": "저점 다시 와도 매도 약함",
        "w": 0
       },
       {
@@ -963,44 +547,19 @@
        "w": 0
       }
      ],
-     "sell_on": [
-      {
-       "code": "LS_DOWNVOL",
-       "name": "내리는 날 거래가 더 많음",
-       "w": 6
-      },
-      {
-       "code": "LS_ATR_TRAIL",
-       "name": "고점에서 크게 밀림",
-       "w": 0
-      }
-     ]
+     "sell_on": []
     },
     "short": {
      "up": 0,
-     "up_on": [],
+     "up_on": [
+      {
+       "code": "M_MACD",
+       "name": "추세 힘 커짐",
+       "w": 0
+      }
+     ],
      "down": 0,
      "down_on": [
-      {
-       "code": "M_EMA",
-       "name": "짧은 평균선 정렬",
-       "w": 0
-      },
-      {
-       "code": "M_RVOL",
-       "name": "거래량 1.5배",
-       "w": 0
-      },
-      {
-       "code": "M_RSI",
-       "name": "힘이 같은 쪽으로",
-       "w": 0
-      },
-      {
-       "code": "V_RETEST",
-       "name": "돌파 뒤 눌림 지지",
-       "w": 0
-      },
       {
        "code": "X_TREND",
        "name": "10분봉 정배열 + 거래 충분",
@@ -1012,8 +571,8 @@
        "w": 0
       }
      ],
-     "r24": 5.35,
-     "r2h": -1.2
+     "r24": 3.88,
+     "r2h": 0.0
     },
     "daily_closed": 28,
     "th": {
@@ -1198,18 +757,441 @@
      }
     },
     "setup": {
-     "fired": [
+     "fired": [],
+     "v24": 6.8
+    }
+   },
+   "score": {
+    "buy": 26,
+    "sell": 88,
+    "verdict": "매도 우위",
+    "regime": "down",
+    "conflict": false,
+    "lean": {
+     "일봉": "SELL"
+    },
+    "signals": [
+     {
+      "code": "P_STOP",
+      "name": "내 손절선 도달",
+      "side": "SELL",
+      "group": "내 포지션",
+      "tf": "pos",
+      "score": 88,
+      "base": 88,
+      "tfw": 1.0,
+      "decay": 1.0,
+      "regime_w": 1.0
+     },
+     {
+      "code": "B_OVERSOLD_EXIT",
+      "name": "과매도 탈출 (RSI 30 회복)",
+      "side": "BUY",
+      "group": "과매도",
+      "tf": "1d",
+      "score": 26,
+      "base": 34,
+      "tfw": 1.0,
+      "decay": 1.0,
+      "regime_w": 0.75
+     }
+    ]
+   }
+  },
+  {
+   "market": "KRW-ETH",
+   "name": "이더리움",
+   "ticker": "ETH",
+   "buy_price": 2200000,
+   "price": 1964000.0,
+   "status": {
+    "close": 1949000.0,
+    "date": "2026-12-17",
+    "rsi": 36.8,
+    "atr": 125990.85460852394,
+    "sma20": 2025900.0,
+    "sma50": 2421100.0,
+    "sma100": 2928740.0,
+    "ema150": 2803377.894892771,
+    "vs_sma50": "아래",
+    "vs_ema150": "아래",
+    "cross_20_100": "20일선<100일선"
+   },
+   "signals": [
+    {
+     "rule_id": 2,
+     "side": "BUY",
+     "text": "이더리움의 RSI가 30 아래에서 위로 복귀했습니다 (RSI 28.6 → 36.8)",
+     "key": "2|buy|2026-12-17",
+     "ttl_hours": 720,
+     "stage": "close",
+     "rule": "평균회귀(RSI)",
+     "code": "B_OVERSOLD_EXIT",
+     "name": "과매도 탈출 (RSI 30 회복)",
+     "base": 34
+    },
+    {
+     "rule_id": 1,
+     "side": "SELL",
+     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -10.7% — 손절 기준 -5% 도달 (현재가 1,964,000)",
+     "key": "1|stop|2200000",
+     "ttl_hours": 8760,
+     "stage": "price",
+     "rule": "지정가격 도달",
+     "code": "P_STOP",
+     "name": "내 손절선 도달",
+     "base": 88
+    }
+   ],
+   "target": {
+    "base_date": "2026-12-17",
+    "close": 1949000.0,
+    "price": 1949000.0,
+    "atr": 125990.85460852394,
+    "score": -0.316,
+    "stance": "하락 우위",
+    "target_mid": 1929118.4891529465,
+    "target_high": 2029911.1728397657,
+    "target_low": 1828325.8054661273,
+    "next_resistance": {
+     "price": 2300000.0,
+     "label": "월봉 저점"
+    },
+    "next_support": {
+     "price": 1744000.0,
+     "label": "30일 박스권 하단"
+    },
+    "factors": {
+     "trend": {
+      "score": -1.0,
+      "note": "종가>50일선:X 종가>150일EMA:X 20일선>100일선:X",
+      "weight": 0.35
+     },
+     "momentum": {
+      "score": -0.3,
+      "note": "RSI 37",
+      "weight": 0.15
+     },
+     "volume": {
+      "score": -0.2,
+      "note": "5일 -1.2%, 거래량 감소",
+      "weight": 0.1
+     },
+     "deriv": {
+      "score": 0.0,
+      "note": "펀딩비 0.0047%",
+      "weight": 0.1
+     },
+     "macro": {
+      "score": 0.37,
+      "note": "달러지수(5일) +0.34%, 미국10년물(5일) +0.85%, 나스닥선물(5일) +5.53%, VIX(5일) -22.3%",
+      "weight": 0.2
+     },
+     "sentiment": {
+      "score": 0.25,
+      "note": "공포탐욕지수 8, 김치프리미엄 +0.16%",
+      "weight": 0.1
+     }
+    },
+    "note": "다음 09:00(KST) 마감 기준 시나리오 추정치이며 투자 조언이 아닙니다."
+   },
+   "recent": [
+    {
+     "code": "P_STOP",
+     "side": "SELL",
+     "date": "2026-12-18",
+     "stage": "price",
+     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -10.7% — 손절 기준 -5% 도달 (현재가 1,964,000)",
+     "name": "내 손절선 도달",
+     "base": 88,
+     "age_days": 0
+    },
+    {
+     "code": "B_OVERSOLD_EXIT",
+     "side": "BUY",
+     "date": "2026-12-17",
+     "stage": "close",
+     "text": "이더리움의 RSI가 30 아래에서 위로 복귀했습니다 (RSI 28.6 → 36.8)",
+     "name": "과매도 탈출 (RSI 30 회복)",
+     "base": 34,
+     "age_days": 0
+    },
+    {
+     "code": "B_SUPPORT",
+     "side": "BUY",
+     "date": "2026-12-16",
+     "stage": "close",
+     "text": "이더리움이(가) 30일 박스권 하단 1,744,000 부근에서 아랫꼬리(비율 52%)를 남기고 지지선 위에서 마감했습니다",
+     "name": "지지선 반등 (아랫꼬리)",
+     "base": 44,
+     "age_days": 1
+    }
+   ],
+   "deriv_source": "OKX",
+   "new_signals": [],
+   "v2": {
+    "long": {
+     "buy": 28,
+     "sell": 6,
+     "buy_on": [
       {
-       "name": "이탈 뒤 되돌림 저항",
-       "dir": -1,
-       "win": 53.6,
-       "avg": 0.29,
-       "dl_min": null,
-       "filter": "정배열·유동성+BTC 레짐",
-       "block": "24시간 변동폭 9.8% (진입은 10~70%만)"
+       "code": "LB_RSI_TURN",
+       "name": "많이 빠진 뒤 반등 시작",
+       "w": 28
+      },
+      {
+       "code": "LB_RSI4H",
+       "name": "4시간봉 바닥에서 반등",
+       "w": 0
+      },
+      {
+       "code": "LB_VOL_DRY",
+       "name": "저점 다시 와도 매도 약함",
+       "w": 0
+      },
+      {
+       "code": "LB_DEEP",
+       "name": "고점 대비 40%↓ 구간",
+       "w": 0
+      },
+      {
+       "code": "LB_MACD4H",
+       "name": "4시간봉 MACD 전환",
+       "w": 0
       }
      ],
-     "v24": 9.8
+     "sell_on": [
+      {
+       "code": "LS_DOWNVOL",
+       "name": "내리는 날 거래가 더 많음",
+       "w": 6
+      },
+      {
+       "code": "LS_ATR_TRAIL",
+       "name": "고점에서 크게 밀림",
+       "w": 0
+      }
+     ]
+    },
+    "short": {
+     "up": 0,
+     "up_on": [],
+     "down": 0,
+     "down_on": [
+      {
+       "code": "M_EMA",
+       "name": "짧은 평균선 정렬",
+       "w": 0
+      },
+      {
+       "code": "M_RSI",
+       "name": "힘이 같은 쪽으로",
+       "w": 0
+      },
+      {
+       "code": "X_WICK",
+       "name": "꼬리 짧은 장대봉",
+       "w": 0
+      },
+      {
+       "code": "X_TREND",
+       "name": "10분봉 정배열 + 거래 충분",
+       "w": 0
+      },
+      {
+       "code": "X_NOTFAR",
+       "name": "평균선에서 너무 멀지 않음",
+       "w": 0
+      }
+     ],
+     "r24": 4.69,
+     "r2h": -1.55
+    },
+    "daily_closed": 28,
+    "th": {
+     "long": {
+      "buy_th": 56,
+      "sell_th": 48,
+      "short_daily_min": 47,
+      "win": 7
+     },
+     "short": {
+      "up_th": 55,
+      "down_th": 12,
+      "tf": 10,
+      "win_up": 1,
+      "win_down": 1,
+      "combo": "롱|눌림목|25",
+      "setups": [
+       {
+        "code": "M_PULLBACK",
+        "dir": 1,
+        "name": "상승장 눌림 뒤 재상승",
+        "filter": {
+         "dl_min": 15,
+         "btc": true
+        },
+        "filter_label": "일봉 15↑+BTC",
+        "exit": "trend",
+        "exit_label": "추세(손절5·추적5·최대 12시간)",
+        "n": 169,
+        "win": 49.7,
+        "avg": 2.09,
+        "per_day": 3.0
+       },
+       {
+        "code": "M_PULLBACK",
+        "dir": -1,
+        "name": "하락장 반등 실패 뒤 재하락",
+        "filter": {
+         "trend": true,
+         "b24_max": 1.5,
+         "r2h_max": 2.5,
+         "table": true
+        },
+        "filter_label": "로직표 12-16 조건",
+        "exit": "trend10",
+        "exit_label": "추세 손절10(손절10·추적5·최대 12시간)",
+        "n": 277,
+        "win": 69.0,
+        "avg": 1.92,
+        "per_day": 5.0
+       },
+       {
+        "code": "M_SQZ2",
+        "dir": -1,
+        "name": "수축 뒤 6시간 저점 이탈",
+        "filter": {
+         "btc": true
+        },
+        "filter_label": "BTC 같은 방향",
+        "exit": "trend10",
+        "exit_label": "추세 손절10(손절10·추적5·최대 12시간)",
+        "n": 76,
+        "win": 60.5,
+        "avg": 1.83,
+        "per_day": 1.4
+       },
+       {
+        "code": "M_PB5",
+        "dir": -1,
+        "name": "내린 코인 반등 뒤 재하락(5%)",
+        "filter": {
+         "trend": true,
+         "btr": -1,
+         "r2h_max": 2.0,
+         "table": true
+        },
+        "filter_label": "로직표 12-16 조건",
+        "exit": "trend10",
+        "exit_label": "추세 손절10(손절10·추적5·최대 12시간)",
+        "n": 196,
+        "win": 67.3,
+        "avg": 1.57,
+        "per_day": 3.5
+       },
+       {
+        "code": "V_BB_REVERT",
+        "dir": -1,
+        "name": "밴드 밖으로 튀었다 복귀",
+        "filter": {
+         "trend": true,
+         "regime": true
+        },
+        "filter_label": "정배열·유동성+BTC 레짐",
+        "exit": "trend10",
+        "exit_label": "추세 손절10(손절10·추적5·최대 12시간)",
+        "n": 106,
+        "win": 67.9,
+        "avg": 1.37,
+        "per_day": 1.9
+       },
+       {
+        "code": "M_PB5",
+        "dir": 1,
+        "name": "오른 코인 눌림 뒤 재상승(5%)",
+        "filter": {
+         "dl_min": 15,
+         "btc": true
+        },
+        "filter_label": "일봉 15↑+BTC",
+        "exit": "trend",
+        "exit_label": "추세(손절5·추적5·최대 12시간)",
+        "n": 149,
+        "win": 45.6,
+        "avg": 1.31,
+        "per_day": 2.7
+       },
+       {
+        "code": "M_BRKVOL",
+        "dir": -1,
+        "name": "거래량 2배 저점 이탈",
+        "filter": {
+         "trend": true,
+         "regime": true
+        },
+        "filter_label": "정배열·유동성+BTC 레짐",
+        "exit": "trend10",
+        "exit_label": "추세 손절10(손절10·추적5·최대 12시간)",
+        "n": 181,
+        "win": 61.3,
+        "avg": 0.85,
+        "per_day": 3.2
+       },
+       {
+        "code": "M_SQZ_BRK",
+        "dir": -1,
+        "name": "잠잠하다 터진 돌파(이탈)",
+        "filter": {
+         "trend": true,
+         "regime": true
+        },
+        "filter_label": "정배열·유동성+BTC 레짐",
+        "exit": "trend7",
+        "exit_label": "추세 손절7(손절7·추적5·최대 12시간)",
+        "n": 61,
+        "win": 55.7,
+        "avg": 0.84,
+        "per_day": 1.1
+       },
+       {
+        "code": "M_BRKVOL",
+        "dir": 1,
+        "name": "거래량 2배 고점 돌파",
+        "filter": {
+         "dl_min": 15,
+         "btc": true
+        },
+        "filter_label": "일봉 15↑+BTC",
+        "exit": "trend7",
+        "exit_label": "추세 손절7(손절7·추적5·최대 12시간)",
+        "n": 100,
+        "win": 41.0,
+        "avg": 0.68,
+        "per_day": 1.8
+       },
+       {
+        "code": "V_RETEST",
+        "dir": -1,
+        "name": "이탈 뒤 되돌림 저항",
+        "filter": {
+         "trend": true,
+         "regime": true
+        },
+        "filter_label": "정배열·유동성+BTC 레짐",
+        "exit": "trend",
+        "exit_label": "추세(손절5·추적5·최대 12시간)",
+        "n": 304,
+        "win": 53.6,
+        "avg": 0.29,
+        "per_day": 5.5
+       }
+      ]
+     }
+    },
+    "setup": {
+     "fired": [],
+     "v24": 9.3
     }
    },
    "score": {
@@ -1268,7 +1250,7 @@
       "score": 6,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.29,
+      "decay": 0.27,
       "regime_w": 0.9
      }
     ]
@@ -1279,7 +1261,7 @@
    "name": "오원익스체인지",
    "ticker": "O",
    "buy_price": null,
-   "price": 1603.0,
+   "price": 1624.0,
    "status": {
     "close": 1598.0,
     "date": "2026-12-17",
@@ -1313,6 +1295,18 @@
      "key": "3|tp|2026-12-17|1690",
      "ttl_hours": 720,
      "stage": "close",
+     "rule": "지지·저항 + 아랫·윗꼬리",
+     "code": "S_RESIST",
+     "name": "저항선 돌파 실패 (윗꼬리)",
+     "base": 51
+    },
+    {
+     "rule_id": 3,
+     "side": "SELL",
+     "text": "오원익스체인지이(가) 주봉 고점 1,690에 도달했다가 돌파하지 못했습니다 — 상단 저항 익절 구간 [장중 현재가 기준·마감 시 달라질 수 있음]",
+     "key": "i|3|tp|2026-12-18|1690",
+     "ttl_hours": 720,
+     "stage": "live",
      "rule": "지지·저항 + 아랫·윗꼬리",
      "code": "S_RESIST",
      "name": "저항선 돌파 실패 (윗꼬리)",
@@ -1372,9 +1366,9 @@
     {
      "code": "S_RESIST",
      "side": "SELL",
-     "date": "2026-12-17",
-     "stage": "close",
-     "text": "오원익스체인지이(가) 주봉 고점 1,690에 도달했다가 돌파하지 못했습니다 — 상단 저항 익절 구간",
+     "date": "2026-12-18",
+     "stage": "live",
+     "text": "오원익스체인지이(가) 주봉 고점 1,690에 도달했다가 돌파하지 못했습니다 — 상단 저항 익절 구간 [장중 현재가 기준·마감 시 달라질 수 있음]",
      "name": "저항선 돌파 실패 (윗꼬리)",
      "base": 51,
      "age_days": 0
@@ -1401,7 +1395,23 @@
     }
    ],
    "deriv_source": "OKX",
-   "new_signals": [],
+   "new_signals": [
+    {
+     "rule_id": 3,
+     "side": "SELL",
+     "text": "오원익스체인지이(가) 주봉 고점 1,690에 도달했다가 돌파하지 못했습니다 — 상단 저항 익절 구간 [장중 현재가 기준·마감 시 달라질 수 있음]",
+     "key": "i|3|tp|2026-12-18|1690",
+     "ttl_hours": 720,
+     "stage": "live",
+     "rule": "지지·저항 + 아랫·윗꼬리",
+     "code": "S_RESIST",
+     "name": "저항선 돌파 실패 (윗꼬리)",
+     "base": 51
+    }
+   ],
+   "notified_via": [
+    "ntfy"
+   ],
    "v2": {
     "long": {
      "buy": 1,
@@ -1470,36 +1480,30 @@
        "w": 0
       },
       {
-       "code": "X_TREND",
-       "name": "10분봉 정배열 + 거래 충분",
+       "code": "M_RSI",
+       "name": "힘이 같은 쪽으로",
        "w": 0
       },
       {
-       "code": "X_NOTFAR",
-       "name": "평균선에서 너무 멀지 않음",
-       "w": 0
-      }
-     ],
-     "down": 0,
-     "down_on": [
-      {
-       "code": "M_MACD",
-       "name": "추세 힘 커짐",
-       "w": 0
-      },
-      {
-       "code": "M_FLOW",
-       "name": "사는(파는) 쪽이 셈",
+       "code": "M_BRK",
+       "name": "20봉 신고가(신저가)",
        "w": 0
       },
       {
        "code": "X_WICK",
        "name": "꼬리 짧은 장대봉",
        "w": 0
+      },
+      {
+       "code": "X_TREND",
+       "name": "10분봉 정배열 + 거래 충분",
+       "w": 0
       }
      ],
-     "r24": -10.65,
-     "r2h": 6.19
+     "down": 0,
+     "down_on": [],
+     "r24": -0.86,
+     "r2h": 9.19
     },
     "daily_closed": 1,
     "th": {
@@ -1685,12 +1689,12 @@
     },
     "setup": {
      "fired": [],
-     "v24": 96.9
+     "v24": 85.2
     }
    },
    "score": {
     "buy": 44,
-    "sell": 63,
+    "sell": 51,
     "verdict": "혼조 (관망)",
     "regime": "flat",
     "conflict": false,
@@ -1698,18 +1702,6 @@
      "일봉": "SELL"
     },
     "signals": [
-     {
-      "code": "S_RESIST",
-      "name": "저항선 돌파 실패 (윗꼬리)",
-      "side": "SELL",
-      "group": "저항 실패",
-      "tf": "1d",
-      "score": 51,
-      "base": 51,
-      "tfw": 1.0,
-      "decay": 1.0,
-      "regime_w": 1.0
-     },
      {
       "code": "B_SUPPORT",
       "name": "지지선 반등 (아랫꼬리)",
@@ -1719,6 +1711,18 @@
       "score": 44,
       "base": 44,
       "tfw": 1.0,
+      "decay": 1.0,
+      "regime_w": 1.0
+     },
+     {
+      "code": "S_RESIST",
+      "name": "저항선 돌파 실패 (윗꼬리)",
+      "side": "SELL",
+      "group": "저항 실패",
+      "tf": "1d",
+      "score": 36,
+      "base": 51,
+      "tfw": 0.7,
       "decay": 1.0,
       "regime_w": 1.0
      },
