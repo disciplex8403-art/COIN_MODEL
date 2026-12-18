@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T06:31+09:00",
+ "updated_at": "2026-12-19T06:41+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,28 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-O",
+   "ticker": "O",
+   "name": "오원익스체인지",
+   "price": 1046.0,
+   "t": 1797630068468,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797629400000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "거래량 2배 저점 이탈",
+   "conds": [
+    {
+     "name": "거래량 2배 저점 이탈 · 검증 승률 55.5% · 평균 +0.37%",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
   {
    "market": "KRW-NOT",
    "ticker": "NOT",
@@ -648,6 +670,8 @@
    "daily": 0
   }
  ],
- "new": [],
+ "new": [
+  "KRW-O|strat|-1|1797629400000"
+ ],
  "listings": []
 }
