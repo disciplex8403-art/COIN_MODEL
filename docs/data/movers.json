@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T12:41+09:00",
+ "updated_at": "2026-12-18T12:48+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -1880,8 +1880,6 @@
    "daily": 0
   }
  ],
- "new": [
-  "KRW-EGLD|strat|-1|1797564600000"
- ],
+ "new": [],
  "listings": []
 }
