@@ -397,6 +397,15 @@ def exit_label_t(e, tag="표 청산"):
     return s + (f"·{e['early_h']:g}시간 안 +{e['early_min']:g}% 못 가면 정리)" if e.get("early_h") else ")")
 
 
+def setup_name(code, d):
+    """셋업 이름 (확인 진입 '_C' 는 원래 이름 + (확인 진입))."""
+    if (code, d) in SETUP_NAMES:
+        return SETUP_NAMES[(code, d)]
+    if code.endswith("_C"):
+        return setup_name(code[:-2], d) + " (확인 진입)"
+    return PLAIN.get(code, (code,))[0]
+
+
 def pick_setups(act):
     """research act_cmp → 단기 봇이 쓸 셋업 (셋업·방향마다 가장 나은 필터·청산 하나)."""
     best = {}
@@ -414,7 +423,7 @@ def pick_setups(act):
             continue
         flt_d = dict(TABLE_F.get(k, {}), table=True) if flt == TABLE_FLT else dict(TABLE_F2.get(k, {}), table="12-18") if flt == TABLE_FLT2 else FLT.get(flt, {})
         if k not in best or x["avg"] > best[k]["avg"] + 1e-9:
-            best[k] = dict(code=code, dir=d, name=SETUP_NAMES.get((code, d)) or PLAIN.get(code, (code,))[0], filter=flt_d, filter_label=flt, exit=style,
+            best[k] = dict(code=code, dir=d, name=setup_name(code, d), filter=flt_d, filter_label=flt, exit=style,
                            exit_label=exit_label_t(tbl[k], "표 청산 12-18" if tbl is EXIT_T2 else "표 청산 12-16") if style == "table" else EXITS[style]["label"],
                            n=x["n"], win=x["win"], avg=x["avg"], per_day=x.get("per_day"))
             if style == "table":
