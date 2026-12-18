@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T01:01+09:00",
+ "updated_at": "2026-12-19T01:11+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,50 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-NOT",
+   "ticker": "NOT",
+   "name": "낫코인",
+   "price": 0.387,
+   "t": 1797610270328,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797609600000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "하락장 반등 실패 뒤 재하락",
+   "conds": [
+    {
+     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 63.6% · 평균 +1.24%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-ARX",
+   "ticker": "ARX",
+   "name": "아르키움",
+   "price": 277.0,
+   "t": 1797610270328,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797609600000,
+   "dir": -1,
+   "score": 100,
+   "label": "셋업 숏",
+   "th": 100,
+   "setup": "급등 뒤 힘 빠짐(되밀림)",
+   "conds": [
+    {
+     "name": "급등 뒤 힘 빠짐(되밀림) · 검증 승률 50.0% · 평균 +0.83%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-ARX",
    "ticker": "ARX",
@@ -404,54 +448,11 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-NOT",
-   "ticker": "NOT",
-   "name": "낫코인",
-   "price": 0.382,
-   "t": 1797588660467,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797587400000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 63.6% · 평균 +1.24%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 44.4,
-   "t": 1797588660467,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797588000000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "잠잠하다 터진 돌파(이탈) (확인 진입)",
-   "conds": [
-    {
-     "name": "잠잠하다 터진 돌파(이탈) (확인 진입) · 검증 승률 44.8% · 평균 +0.67%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-ARX|strat|-1|1797609000000"
+  "KRW-NOT|strat|-1|1797609600000",
+  "KRW-ARX|strat|-1|1797609600000"
  ],
  "listings": []
 }
