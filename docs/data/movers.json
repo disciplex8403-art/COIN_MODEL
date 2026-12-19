@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T17:31+09:00",
+ "updated_at": "2026-12-19T17:40+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,160 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-SOL",
+   "ticker": "SOL",
+   "name": "솔라나",
+   "price": 82050.0,
+   "t": 1797669658627,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797669000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "ADX 추세 눌림목(상승)",
+   "conds": [
+    {
+     "name": "ADX 추세 눌림목(상승) · 검증 승률 46.4% · 평균 +0.38%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
+  {
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 68.7,
+   "t": 1797669658627,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797669000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
+  {
+   "market": "KRW-BIRB",
+   "ticker": "BIRB",
+   "name": "문버드",
+   "price": 111.0,
+   "t": 1797669658627,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797669000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-TAO",
+   "ticker": "TAO",
+   "name": "비트텐서",
+   "price": 240700.0,
+   "t": 1797669658627,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797669000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 21
+  },
+  {
+   "market": "KRW-CASHCAT",
+   "ticker": "CASHCAT",
+   "name": "캐시캣",
+   "price": 71.0,
+   "t": 1797669658627,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797669000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
+  {
+   "market": "KRW-JTO",
+   "ticker": "JTO",
+   "name": "지토",
+   "price": 219.0,
+   "t": 1797669658627,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797669000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
+  {
+   "market": "KRW-MNT",
+   "ticker": "MNT",
+   "name": "맨틀",
+   "price": 282.0,
+   "t": 1797669658627,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797669000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
   {
    "market": "KRW-KAVA",
    "ticker": "KAVA",
@@ -3927,17 +4081,13 @@
   }
  ],
  "new": [
-  "KRW-KAVA|strat|1|1797668400000",
-  "KRW-DATA|strat|1|1797668400000",
-  "KRW-PONS|strat|1|1797668400000",
-  "KRW-PEPE|strat|1|1797668400000",
-  "KRW-BIRB|strat|1|1797668400000",
-  "KRW-TAO|strat|1|1797668400000",
-  "KRW-CASHCAT|strat|1|1797668400000",
-  "KRW-SOON|strat|1|1797667800000",
-  "KRW-SUI|strat|1|1797668400000",
-  "KRW-ENS|strat|1|1797667800000",
-  "KRW-ENS|strat|1|1797668400000"
+  "KRW-SOL|strat|1|1797669000000",
+  "KRW-FF|strat|1|1797669000000",
+  "KRW-BIRB|strat|1|1797669000000",
+  "KRW-TAO|strat|1|1797669000000",
+  "KRW-CASHCAT|strat|1|1797669000000",
+  "KRW-JTO|strat|1|1797669000000",
+  "KRW-MNT|strat|1|1797669000000"
  ],
  "listings": []
 }
