@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T17:01+09:00",
+ "updated_at": "2026-12-19T17:10+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,94 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-FF",
+   "ticker": "FF",
+   "name": "팔콘파이낸스",
+   "price": 70.4,
+   "t": 1797667858029,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797667200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "하락 추세 이탈 & 정배열 초입",
+   "conds": [
+    {
+     "name": "하락 추세 이탈 & 정배열 초입 · 검증 승률 45.5% · 평균 +0.52%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
+  {
+   "market": "KRW-ARX",
+   "ticker": "ARX",
+   "name": "아르키움",
+   "price": 283.0,
+   "t": 1797667858029,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797667200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "ADX 추세 눌림목(상승)",
+   "conds": [
+    {
+     "name": "ADX 추세 눌림목(상승) · 검증 승률 46.4% · 평균 +0.38%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-PEPE",
+   "ticker": "PEPE",
+   "name": "페페",
+   "price": 0.00581,
+   "t": 1797667858029,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797667200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-SUI",
+   "ticker": "SUI",
+   "name": "수이",
+   "price": 835.0,
+   "t": 1797667858029,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797667200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
   {
    "market": "KRW-ETH",
    "ticker": "ETH",
@@ -3572,103 +3660,13 @@
     }
    ],
    "daily": 17
-  },
-  {
-   "market": "KRW-EGLD",
-   "ticker": "EGLD",
-   "name": "멀티버스엑스",
-   "price": 3436.0,
-   "t": 1797645698750,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797645000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-KAVA",
-   "ticker": "KAVA",
-   "name": "카바",
-   "price": 39.6,
-   "t": 1797645698750,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797645000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
-     "w": 100
-    }
-   ],
-   "daily": 17
-  },
-  {
-   "market": "KRW-ARX",
-   "ticker": "ARX",
-   "name": "아르키움",
-   "price": 277.0,
-   "t": 1797645698750,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797645000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-STX",
-   "ticker": "STX",
-   "name": "스택스",
-   "price": 269.0,
-   "t": 1797645698750,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797645000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
-     "w": 100
-    }
-   ],
-   "daily": 17
   }
  ],
  "new": [
-  "KRW-ETH|strat|1|1797666600000",
-  "KRW-FF|strat|1|1797666600000",
-  "KRW-DOGE|strat|1|1797666600000",
-  "KRW-PONS|strat|1|1797666600000",
-  "KRW-ZRO|strat|1|1797666600000",
-  "KRW-PEPE|strat|1|1797666600000"
+  "KRW-FF|strat|1|1797667200000",
+  "KRW-ARX|strat|1|1797667200000",
+  "KRW-PEPE|strat|1|1797667200000",
+  "KRW-SUI|strat|1|1797667200000"
  ],
  "listings": []
 }
