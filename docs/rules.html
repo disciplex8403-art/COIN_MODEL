@@ -131,7 +131,7 @@ function sheets(S){
   const by=(S.dropped||[]).filter(d=>!useSet(S)||String(d.table).startsWith("장기")).map(d=>[d.table,d.name]);
   out.push({name:"뺀 조건",widths:[14,30],rows:[["표","조건"]].concat(by)});
   out.push({name:"예전 신호",widths:[36,70],rows:[["예전 신호","지금"]].concat((S.old_map||[]).map(x=>[x.old,x.new]))});
-  out.push({name:"안내",widths:[18,90],header:0,rows:[["코인신호 전략표",`검증 ${(S.research||"").slice(0,10)}`],
+  out.push({name:"안내",widths:[18,90],header:0,rows:[["코인도우미 전략표",`검증 ${(S.research||"").slice(0,10)}`],
     ["장기","켜진 조건 점수의 합(표마다 합계 100점). 같은 조건이 여러 번 켜져도 한 번만 셈"],
     ["기준",useSet(S)?`장기 매수 ${S.long.buy_th}↑ · 장기 매도 ${S.long.sell_th}↑ · 단기는 '단기 셋업' 시트의 셋업 중 하나가 켜지면 진입`:`장기 매수 ${S.long.buy_th}↑ · 장기 매도 ${S.long.sell_th}↑ · 단기 상방 ${S.short.up_th}↑ + 일봉 매수점수 ${S.long.short_daily_min}↑ · 단기 하방 ${S.short.down_th}↑`],
     ["주의","과거 기록이며 수익을 보장하지 않습니다. 검증 기간 대부분이 하락장이었습니다."]]});
@@ -140,7 +140,7 @@ function sheets(S){
 async function download(){
   const msg=document.getElementById("xlsx_msg");
   if(!SJ){msg.textContent="전략표를 아직 못 불러왔습니다.";return}
-  const bytes=XLSX.build(sheets(SJ)),name=`코인신호_전략표_${(SJ.research||"").slice(0,10).replace(/-/g,"")}.xlsx`,mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  const bytes=XLSX.build(sheets(SJ)),name=`코인도우미_전략표_${(SJ.research||"").slice(0,10).replace(/-/g,"")}.xlsx`,mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
   try{if(window.parent&&window.parent!==window&&window.parent.exportBinary){msg.textContent=await window.parent.exportBinary(name,mime,bytes);return}}catch(e){}
   const u=URL.createObjectURL(new Blob([bytes],{type:mime})),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
   msg.textContent=`${name} 다운로드했습니다.`;

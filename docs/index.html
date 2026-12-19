@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <!-- ui v4: 4개 탭(즐겨찾기 / 특이 코인 / 즐찾 신호 / 전략 설명) + 휴대폰 알림 -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>코인 신호</title>
+<title>코인도우미</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#2f5bea">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="코인신호">
+<meta name="apple-mobile-web-app-title" content="코인도우미">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mut:#6b7380;--bd:#e3e6ea;--buy:#0a8f4d;--sell:#d6322f;--ac:#2f5bea}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#181c22;--tx:#e8ebef;--mut:#8b94a1;--bd:#2a3039;--buy:#35c27a;--sell:#ff6b66;--ac:#7c9bff}}
@@ -75,7 +75,7 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
 </head>
 <body>
 <main>
-<div class="row"><h1 id="ttl">코인 신호</h1><button id="refresh" class="sm">↻ 새로고침</button></div>
+<div class="row"><h1 id="ttl">코인도우미</h1><button id="refresh" class="sm">↻ 새로고침</button></div>
 <div class="sub" id="upd">불러오는 중…</div>
 <div class="sub" id="msg" style="margin-top:2px"></div>
 
@@ -172,7 +172,8 @@ iframe.rules{width:100%;border:0;height:calc(100vh - 150px);background:var(--bg)
     <div class="sub" id="pp_msg"></div>
   </details>
   <details class="card"><summary>매매기록 내보내기</summary>
-    <div class="k" style="margin:6px 0">선택한 봇의 전체 매매기록을 파일로 저장하거나 카톡·드라이브 등으로 보냅니다. CSV는 엑셀에서 바로 열립니다.</div>
+    <div class="k" style="margin:6px 0">선택한 봇의 매매기록을 파일로 저장하거나 카톡·드라이브 등으로 보냅니다. CSV는 엑셀에서 바로 열립니다.</div>
+    <div class="set" style="grid-template-columns:1fr 150px;margin-bottom:6px"><span>기간 (최근)</span><select id="ex_days"><option value="1">1일</option><option value="7">7일</option><option value="30" selected>30일</option><option value="180">180일</option><option value="365">365일</option></select></div>
     <div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button id="ex_csv">CSV (엑셀)</button><button id="ex_json">JSON</button><button id="ex_txt">TXT</button><button id="ex_all">모든 봇 CSV</button></div>
     <div class="sub" id="ex_msg"></div>
     <div class="k" id="ex_gh" style="margin-top:4px"></div>
@@ -473,7 +474,7 @@ function beep(dir){
 const LN=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
 async function notifInit(){
   const n=LN();if(!n)return;
-  try{await n.createChannel({id:"alerts",name:"특이 코인·상장 알림",description:"코인신호 알림",importance:5,visibility:1,vibration:true})}catch(e){}
+  try{await n.createChannel({id:"alerts",name:"특이 코인·상장 알림",description:"코인도우미 알림",importance:5,visibility:1,vibration:true})}catch(e){}
   if(ls.get("pnotify")==="0")return;
   try{const p=await n.checkPermissions();if(p.display!=="granted")await n.requestPermissions()}catch(e){}
 }
@@ -606,8 +607,8 @@ function scanInit(){
   const tog=(id,key)=>{$(id).checked=ls.get(key)!=="0";$(id).onchange=()=>{ls.set(key,$(id).checked?"1":"0");unlockAudio();if(key==="pnotify"&&$(id).checked)notifInit()}};
   tog("autoscan","auto");tog("sound","sound");tog("pnotify","pnotify");
   scanInit2();
-  $("ntest").onclick=async()=>{unlockAudio();const ok=await pushNotify("코인신호 알림 테스트","특이 코인이 발견되면 이렇게 알려 드립니다.");
-    alarm("알림 테스트",ok?"휴대폰 알림창도 확인하세요.":(LN()?"휴대폰 알림이 꺼져 있습니다. 위 체크와 휴대폰 설정 > 앱 > 코인신호 > 알림을 확인하세요.":"이 환경에서는 휴대폰 알림을 쓸 수 없습니다 (설치한 앱에서 가능)."),"",1)};
+  $("ntest").onclick=async()=>{unlockAudio();const ok=await pushNotify("코인도우미 알림 테스트","특이 코인이 발견되면 이렇게 알려 드립니다.");
+    alarm("알림 테스트",ok?"휴대폰 알림창도 확인하세요.":(LN()?"휴대폰 알림이 꺼져 있습니다. 위 체크와 휴대폰 설정 > 앱 > 코인도우미 > 알림을 확인하세요.":"이 환경에서는 휴대폰 알림을 쓸 수 없습니다 (설치한 앱에서 가능)."),"",1)};
   $("scanbtn").onclick=()=>{unlockAudio();scan()};
   $("toast").onclick=()=>{hideToast();showTab(2)};
   $("s_save").onclick=()=>{const n=Math.max(5,Math.min(150,parseInt($("s_n").value)||30));ls.set("s_n",n);scanInit2();msg("스캔 설정 저장됨");renderMovers()};
@@ -884,16 +885,18 @@ function renderPaper(){
       el("details",{},el("summary",{},q.setup?`${sh?"숏 진입":"매수"} 이유 · 셋업 '${q.setup}' · 청산 ${({trend:"추세형",mr:"되돌림형",quick:"빠른형"})[q.style]||""}`:`${sh?"숏 진입":"매수"} 이유 (점수 ${Math.round(q.score)})`),el("ul",{class:"why"},...(q.reason||[]).map(x=>el("li",{},x))))))}
   B.append(pc_);
   // 매매 기록
-  const tr=[...(P.trades||[])].reverse().slice(0,40);
+  const tr=[...(P.trades||[])].reverse().slice(0,200),SHOW=10; // 최근 10건만 펼치고 나머지는 접기
   B.append(el("h2",{},"매매 기록 ",el("span",{class:"k"},`총 ${(P.trades||[]).length}건`)));
   const tc=el("div",{class:"card"});
   if(!tr.length)tc.append(el("div",{class:"k"},"아직 거래가 없습니다. 봇은 점수가 기준을 넘는 코인이 생길 때만 삽니다."));
-  for(const t of tr){const b=isOpen(t);
-    tc.append(el("div",{class:"hit"},el("div",{class:"row"},el("span",{},el("span",{class:"tag "+sideCls(t)},SIDE_KO[t.side]||t.side),el("b",{},t.name)),
+  const more=tr.length>SHOW?el("details",{},el("summary",{style:"margin-top:6px"},`이전 기록 ${tr.length-SHOW}건 더 보기${(P.trades||[]).length>tr.length?` (최근 ${tr.length}건까지 · 전체는 내보내기)`:""}`)):null;
+  for(const [ti,t] of tr.entries()){const b=isOpen(t);
+    (ti<SHOW?tc:more).append(el("div",{class:"hit"},el("div",{class:"row"},el("span",{},el("span",{class:"tag "+sideCls(t)},SIDE_KO[t.side]||t.side),el("b",{},t.name)),
         el("span",{class:"k"},t.t.slice(5,16).replace("T"," "))),
       el("div",{class:"num",style:"font-size:13.5px"},...(b?[`${won(t.amount)}원 @ ${fmt(t.price)}`]:[`@ ${fmt(t.price)} · 손익 `,el("span",{class:t.pnl>=0?"pu":"pd"},`${t.pnl>=0?"+":""}${won(t.pnl)}원 (${t.pnl_pct>=0?"+":""}${t.pnl_pct}%)`),` · ${t.hold_days}일 보유`])),
       el("div",{class:"k"},t.reason[0]),
       t.reason.length>1?el("details",{},el("summary",{},"판단 근거"),el("ul",{class:"why"},...t.reason.slice(1).map(x=>el("li",{},x)))):""))}
+  if(more)tc.append(more);
   B.append(tc);
   // 후보
   const cs=(P.candidates||[]).slice(0,12);
@@ -1047,13 +1050,16 @@ async function exportBinary(name,mime,bytes){ // 엑셀 등 바이너리 파일 
 window.exportBinary=exportBinary;
 async function ppExport(kind){
   const bots=ppBots(),b=bots.find(x=>x.id===ppSel),d=new Date(Date.now()+KST).toISOString().slice(0,10).replace(/-/g,"");
+  const days=+($("ex_days").value||30),since=Date.now()-days*86400e3,inP=t=>Date.parse(t.t)>=since,tag=`최근${days}일_${d}`; // 선택한 기간만
   const safe=s=>String(s).replace(/[^\w가-힣]+/g,"_");let r;
-  if(kind==="all"){const all=bots.flatMap(x=>tradesOf(x.id)).sort((a,c)=>a.t<c.t?-1:1);r=await exportFile(`모의투자_전체봇_${d}.csv`,"text/csv",toCSV(all))}
-  else{const tr=tradesOf(ppSel),P=paperDoc&&paperDoc.bots[ppSel];
-    if(!tr.length){$("ex_msg").textContent="이 봇은 아직 거래가 없습니다.";return}
-    if(kind==="csv")r=await exportFile(`모의투자_${safe(b.name)}_${d}.csv`,"text/csv",toCSV(tr));
-    else if(kind==="json")r=await exportFile(`모의투자_${safe(b.name)}_${d}.json`,"application/json",JSON.stringify({bot:b,summary:P&&P.summary,trades:tr},null,2));
-    else r=await exportFile(`모의투자_${safe(b.name)}_${d}.txt`,"text/plain",toTXT(tr,P))}
+  if(kind==="all"){const all=bots.flatMap(x=>tradesOf(x.id)).filter(inP).sort((a,c)=>a.t<c.t?-1:1);
+    if(!all.length){$("ex_msg").textContent=`최근 ${days}일 동안 거래가 없습니다.`;return}
+    r=await exportFile(`모의투자_전체봇_${tag}.csv`,"text/csv",toCSV(all))}
+  else{const tr=tradesOf(ppSel).filter(inP),P=paperDoc&&paperDoc.bots[ppSel];
+    if(!tr.length){$("ex_msg").textContent=`이 봇은 최근 ${days}일 동안 거래가 없습니다.`;return}
+    if(kind==="csv")r=await exportFile(`모의투자_${safe(b.name)}_${tag}.csv`,"text/csv",toCSV(tr));
+    else if(kind==="json")r=await exportFile(`모의투자_${safe(b.name)}_${tag}.json`,"application/json",JSON.stringify({bot:b,summary:P&&P.summary,trades:tr},null,2));
+    else r=await exportFile(`모의투자_${safe(b.name)}_${tag}.txt`,"text/plain",toTXT(tr,P))}
   $("ex_msg").textContent=r;
 }
 function notifyPaper(){ // 새 모의 거래 → 휴대폰 알림 (처음 열 때는 기록만)
