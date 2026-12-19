@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T15:41+09:00",
+ "updated_at": "2026-12-19T15:51+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
@@ -27,7 +27,7 @@
    },
    "김치프리미엄": {
     "score": 0.0,
-    "note": "+0.01%"
+    "note": "+0.08%"
    }
   }
  },
@@ -38,7 +38,7 @@
    "name": "비트코인",
    "ticker": "BTC",
    "buy_price": 88180264,
-   "price": 63740000.0,
+   "price": 63785000.0,
    "status": {
     "close": 61971000.0,
     "date": "2026-12-18",
@@ -179,34 +179,25 @@
        "w": 0
       },
       {
-       "code": "M_RSI",
-       "name": "힘이 같은 쪽으로",
+       "code": "X_NOTFAR",
+       "name": "평균선에서 너무 멀지 않음",
        "w": 0
-      },
+      }
+     ],
+     "down": 0,
+     "down_on": [
       {
-       "code": "M_FLOW",
-       "name": "사는(파는) 쪽이 셈",
+       "code": "M_MACD",
+       "name": "추세 힘 커짐",
        "w": 0
       },
       {
        "code": "X_WICK",
        "name": "꼬리 짧은 장대봉",
        "w": 0
-      },
-      {
-       "code": "X_NOTFAR",
-       "name": "평균선에서 너무 멀지 않음",
-       "w": 0
-      },
-      {
-       "code": "M_ADXPB",
-       "name": "ADX 추세 눌림목",
-       "w": 0
       }
      ],
-     "down": 0,
-     "down_on": [],
-     "r24": 4.85,
+     "r24": 4.52,
      "r2h": 0.25
     },
     "daily_closed": 17,
@@ -433,17 +424,7 @@
      }
     },
     "setup": {
-     "fired": [
-      {
-       "name": "ADX 추세 눌림목(상승)",
-       "dir": 1,
-       "win": 46.4,
-       "avg": 0.38,
-       "dl_min": null,
-       "filter": "BTC 같은 방향",
-       "block": "24시간 변동폭 7.0% (진입은 10~70%만)"
-      }
-     ],
+     "fired": [],
      "v24": 7.0
     }
    },
@@ -635,16 +616,6 @@
        "w": 0
       },
       {
-       "code": "M_FLOW",
-       "name": "사는(파는) 쪽이 셈",
-       "w": 0
-      },
-      {
-       "code": "X_WICK",
-       "name": "꼬리 짧은 장대봉",
-       "w": 0
-      },
-      {
        "code": "X_NOTFAR",
        "name": "평균선에서 너무 멀지 않음",
        "w": 0
@@ -652,8 +623,8 @@
      ],
      "down": 0,
      "down_on": [],
-     "r24": 3.77,
-     "r2h": 0.0
+     "r24": 3.67,
+     "r2h": 0.09
     },
     "daily_closed": 17,
     "th": {
@@ -925,7 +896,7 @@
    "name": "이더리움",
    "ticker": "ETH",
    "buy_price": 2200000,
-   "price": 2124000.0,
+   "price": 2123000.0,
    "status": {
     "close": 2053000.0,
     "date": "2026-12-18",
@@ -1086,45 +1057,15 @@
        "w": 0
       },
       {
-       "code": "M_RSI",
-       "name": "힘이 같은 쪽으로",
-       "w": 0
-      },
-      {
-       "code": "M_FLOW",
-       "name": "사는(파는) 쪽이 셈",
-       "w": 0
-      },
-      {
-       "code": "X_WICK",
-       "name": "꼬리 짧은 장대봉",
-       "w": 0
-      },
-      {
-       "code": "X_SQZ",
-       "name": "눌려 있다가 폭이 벌어짐",
-       "w": 0
-      },
-      {
        "code": "X_NOTFAR",
        "name": "평균선에서 너무 멀지 않음",
-       "w": 0
-      },
-      {
-       "code": "M_PB5",
-       "name": "눌림 뒤 재출발(5%)",
-       "w": 0
-      },
-      {
-       "code": "M_ADXPB",
-       "name": "ADX 추세 눌림목",
        "w": 0
       }
      ],
      "down": 0,
      "down_on": [],
-     "r24": 9.48,
-     "r2h": 0.66
+     "r24": 9.26,
+     "r2h": 0.62
     },
     "daily_closed": 17,
     "th": {
@@ -1350,31 +1291,12 @@
      }
     },
     "setup": {
-     "fired": [
-      {
-       "name": "오른 코인 눌림 뒤 재상승(5%)",
-       "dir": 1,
-       "win": 51.3,
-       "avg": 1.49,
-       "dl_min": null,
-       "filter": "BTC 같은 방향",
-       "block": null
-      },
-      {
-       "name": "ADX 추세 눌림목(상승)",
-       "dir": 1,
-       "win": 46.4,
-       "avg": 0.38,
-       "dl_min": null,
-       "filter": "BTC 같은 방향",
-       "block": null
-      }
-     ],
+     "fired": [],
      "v24": 10.4
     }
    },
    "score": {
-    "buy": 52,
+    "buy": 50,
     "sell": 29,
     "verdict": "매수 우위",
     "regime": "down",
@@ -1402,10 +1324,10 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 22,
+      "score": 20,
       "base": 40,
       "tfw": 0.6,
-      "decay": 1.0,
+      "decay": 0.93,
       "regime_w": 0.9
      },
      {
@@ -1438,10 +1360,10 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 15,
+      "score": 14,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.68,
+      "decay": 0.63,
       "regime_w": 0.9
      },
      {
@@ -1450,10 +1372,10 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 14,
+      "score": 13,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.64,
+      "decay": 0.59,
       "regime_w": 0.9
      }
     ]
@@ -1464,7 +1386,7 @@
    "name": "오원익스체인지",
    "ticker": "O",
    "buy_price": null,
-   "price": 882.0,
+   "price": 884.0,
    "status": {
     "close": 1070.0,
     "date": "2026-12-18",
@@ -1603,11 +1525,21 @@
      ]
     },
     "short": {
-     "up": 0,
+     "up": 44,
      "up_on": [
+      {
+       "code": "V_RSI_EXT",
+       "name": "과매도(과매수) 뒤 반전",
+       "w": 44
+      },
       {
        "code": "M_MACD",
        "name": "추세 힘 커짐",
+       "w": 0
+      },
+      {
+       "code": "X_WICK",
+       "name": "꼬리 짧은 장대봉",
        "w": 0
       }
      ],
@@ -1629,8 +1561,8 @@
        "w": 0
       }
      ],
-     "r24": -30.77,
-     "r2h": -4.75
+     "r24": -26.5,
+     "r2h": -2.43
     },
     "daily_closed": 5,
     "th": {
