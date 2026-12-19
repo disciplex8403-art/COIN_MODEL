@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T11:11+09:00",
+ "updated_at": "2026-12-19T11:21+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
@@ -27,7 +27,7 @@
    },
    "김치프리미엄": {
     "score": 0.0,
-    "note": "+0.04%"
+    "note": "-0.03%"
    }
   }
  },
@@ -38,7 +38,7 @@
    "name": "비트코인",
    "ticker": "BTC",
    "buy_price": 88180264,
-   "price": 63780000.0,
+   "price": 63744000.0,
    "status": {
     "close": 61971000.0,
     "date": "2026-12-18",
@@ -184,26 +184,10 @@
        "w": 0
       }
      ],
-     "down": 15,
-     "down_on": [
-      {
-       "code": "V_RSI_EXT",
-       "name": "과매도(과매수) 뒤 반전",
-       "w": 10
-      },
-      {
-       "code": "V_STRETCH",
-       "name": "평균선에서 너무 벌어진 뒤 반등",
-       "w": 5
-      },
-      {
-       "code": "X_SQZ",
-       "name": "눌려 있다가 폭이 벌어짐",
-       "w": 0
-      }
-     ],
-     "r24": 4.69,
-     "r2h": 2.61
+     "down": 0,
+     "down_on": [],
+     "r24": 5.05,
+     "r2h": 2.73
     },
     "daily_closed": 17,
     "th": {
@@ -616,21 +600,6 @@
        "w": 0
       },
       {
-       "code": "M_RVOL",
-       "name": "거래량 1.5배",
-       "w": 0
-      },
-      {
-       "code": "M_MACD",
-       "name": "추세 힘 커짐",
-       "w": 0
-      },
-      {
-       "code": "V_RETEST",
-       "name": "돌파 뒤 눌림 지지",
-       "w": 0
-      },
-      {
        "code": "X_NOTFAR",
        "name": "평균선에서 너무 멀지 않음",
        "w": 0
@@ -638,8 +607,8 @@
      ],
      "down": 0,
      "down_on": [],
-     "r24": 3.37,
-     "r2h": 2.39
+     "r24": 3.57,
+     "r2h": 2.38
     },
     "daily_closed": 17,
     "th": {
@@ -865,17 +834,7 @@
      }
     },
     "setup": {
-     "fired": [
-      {
-       "name": "돌파 뒤 눌림 지지",
-       "dir": 1,
-       "win": 44.4,
-       "avg": 0.23,
-       "dl_min": null,
-       "filter": "BTC 같은 방향",
-       "block": "24시간 변동폭 5.5% (진입은 10~70%만)"
-      }
-     ],
+     "fired": [],
      "v24": 5.5
     }
    },
@@ -921,7 +880,7 @@
    "name": "이더리움",
    "ticker": "ETH",
    "buy_price": 2200000,
-   "price": 2119000.0,
+   "price": 2118000.0,
    "status": {
     "close": 2053000.0,
     "date": "2026-12-18",
@@ -939,7 +898,7 @@
     {
      "rule_id": 2,
      "side": "SELL",
-     "text": "이더리움의 RSI가 50에 도달했습니다 (RSI 50.2) — 평균회귀 목표 달성 [장중 현재가 기준·마감 시 달라질 수 있음]",
+     "text": "이더리움의 RSI가 50에 도달했습니다 (RSI 50.1) — 평균회귀 목표 달성 [장중 현재가 기준·마감 시 달라질 수 있음]",
      "key": "i|2|sell50|2026-12-19",
      "ttl_hours": 720,
      "stage": "live",
@@ -1007,7 +966,7 @@
      "side": "SELL",
      "date": "2026-12-19",
      "stage": "live",
-     "text": "이더리움의 RSI가 50에 도달했습니다 (RSI 50.2) — 평균회귀 목표 달성 [장중 현재가 기준·마감 시 달라질 수 있음]",
+     "text": "이더리움의 RSI가 50에 도달했습니다 (RSI 50.1) — 평균회귀 목표 달성 [장중 현재가 기준·마감 시 달라질 수 있음]",
      "name": "반등 목표 도달 (RSI 50)",
      "base": 40,
      "age_days": 0
@@ -1089,8 +1048,8 @@
      ],
      "down": 0,
      "down_on": [],
-     "r24": 8.5,
-     "r2h": 2.71
+     "r24": 9.23,
+     "r2h": 2.57
     },
     "daily_closed": 17,
     "th": {
@@ -1321,7 +1280,7 @@
     }
    },
    "score": {
-    "buy": 55,
+    "buy": 54,
     "sell": 29,
     "verdict": "매수 우위",
     "regime": "down",
@@ -1354,18 +1313,6 @@
       "tfw": 1.0,
       "decay": 0.75,
       "regime_w": 0.75
-     },
-     {
-      "code": "B_SURGE",
-      "name": "단기 급등 가속 (10분)",
-      "side": "BUY",
-      "group": "단기 급등",
-      "tf": "10m",
-      "score": 17,
-      "base": 40,
-      "tfw": 0.6,
-      "decay": 0.79,
-      "regime_w": 0.9
      },
      {
       "code": "B_SUPPORT",
@@ -1433,10 +1380,22 @@
       "side": "BUY",
       "group": "단기 급등",
       "tf": "10m",
-      "score": 11,
+      "score": 12,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.5,
+      "decay": 0.54,
+      "regime_w": 0.9
+     },
+     {
+      "code": "B_SURGE",
+      "name": "단기 급등 가속 (10분)",
+      "side": "BUY",
+      "group": "단기 급등",
+      "tf": "10m",
+      "score": 10,
+      "base": 40,
+      "tfw": 0.6,
+      "decay": 0.46,
       "regime_w": 0.9
      }
     ]
@@ -1447,7 +1406,7 @@
    "name": "오원익스체인지",
    "ticker": "O",
    "buy_price": null,
-   "price": 963.0,
+   "price": 975.0,
    "status": {
     "close": 1070.0,
     "date": "2026-12-18",
@@ -1586,24 +1545,17 @@
      ]
     },
     "short": {
-     "up": 0,
-     "up_on": [],
-     "down": 0,
-     "down_on": [
+     "up": 73,
+     "up_on": [
       {
-       "code": "M_EMA",
-       "name": "짧은 평균선 정렬",
-       "w": 0
+       "code": "V_RSI_EXT",
+       "name": "과매도(과매수) 뒤 반전",
+       "w": 44
       },
       {
-       "code": "M_MACD",
-       "name": "추세 힘 커짐",
-       "w": 0
-      },
-      {
-       "code": "M_BRK",
-       "name": "20봉 신고가(신저가)",
-       "w": 0
+       "code": "V_STRETCH",
+       "name": "평균선에서 너무 벌어진 뒤 반등",
+       "w": 29
       },
       {
        "code": "M_FLOW",
@@ -1614,15 +1566,28 @@
        "code": "X_WICK",
        "name": "꼬리 짧은 장대봉",
        "w": 0
+      }
+     ],
+     "down": 0,
+     "down_on": [
+      {
+       "code": "M_EMA",
+       "name": "짧은 평균선 정렬",
+       "w": 0
       },
       {
        "code": "X_TREND",
        "name": "10분봉 정배열 + 거래 충분",
        "w": 0
+      },
+      {
+       "code": "X_NOTFAR",
+       "name": "평균선에서 너무 멀지 않음",
+       "w": 0
       }
      ],
-     "r24": -37.53,
-     "r2h": -5.41
+     "r24": -37.23,
+     "r2h": -1.92
     },
     "daily_closed": 5,
     "th": {
@@ -1854,7 +1819,7 @@
    },
    "score": {
     "buy": 33,
-    "sell": 58,
+    "sell": 56,
     "verdict": "매도 우위",
     "regime": "flat",
     "conflict": false,
@@ -1893,10 +1858,10 @@
       "side": "SELL",
       "group": "단기 급락",
       "tf": "10m",
-      "score": 10,
+      "score": 9,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.4,
+      "decay": 0.37,
       "regime_w": 1.0
      },
      {
@@ -1908,31 +1873,7 @@
       "score": 7,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.29,
-      "regime_w": 1.0
-     },
-     {
-      "code": "S_PLUNGE",
-      "name": "단기 급락 가속 (10분)",
-      "side": "SELL",
-      "group": "단기 급락",
-      "tf": "10m",
-      "score": 6,
-      "base": 40,
-      "tfw": 0.6,
       "decay": 0.27,
-      "regime_w": 1.0
-     },
-     {
-      "code": "S_PLUNGE",
-      "name": "단기 급락 가속 (10분)",
-      "side": "SELL",
-      "group": "단기 급락",
-      "tf": "10m",
-      "score": 6,
-      "base": 40,
-      "tfw": 0.6,
-      "decay": 0.25,
       "regime_w": 1.0
      }
     ]
