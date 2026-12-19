@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T09:01+09:00",
+ "updated_at": "2026-12-19T09:07+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -1924,14 +1924,6 @@
    "daily": 0
   }
  ],
- "new": [
-  "KRW-EGLD|strat|1|1797637800000",
-  "KRW-CP|strat|1|1797637800000",
-  "KRW-AXIS|strat|1|1797637800000",
-  "KRW-HUNT|strat|1|1797637800000",
-  "KRW-FF|strat|1|1797637800000",
-  "KRW-MVL|strat|1|1797637800000",
-  "KRW-CVC|strat|1|1797637800000"
- ],
+ "new": [],
  "listings": []
 }

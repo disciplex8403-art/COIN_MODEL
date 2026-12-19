@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T09:01+09:00",
+ "updated_at": "2026-12-19T09:07+09:00",
  "close_basis": "매일 09:00 KST 마감 일봉",
  "macro": {
   "macro": {
@@ -27,7 +27,7 @@
    },
    "김치프리미엄": {
     "score": 0.0,
-    "note": "-0.00%"
+    "note": "+0.11%"
    }
   }
  },
@@ -38,7 +38,7 @@
    "name": "비트코인",
    "ticker": "BTC",
    "buy_price": 88180264,
-   "price": 62023000.0,
+   "price": 62140000.0,
    "status": {
     "close": 61971000.0,
     "date": "2026-12-18",
@@ -141,23 +141,7 @@
     }
    ],
    "deriv_source": "OKX",
-   "new_signals": [
-    {
-     "rule_id": 2,
-     "side": "BUY",
-     "text": "비트코인의 RSI가 30 아래에서 위로 복귀했습니다 (RSI 27.4 → 31.0)",
-     "key": "2|buy|2026-12-18",
-     "ttl_hours": 720,
-     "stage": "close",
-     "rule": "평균회귀(RSI)",
-     "code": "B_OVERSOLD_EXIT",
-     "name": "과매도 탈출 (RSI 30 회복)",
-     "base": 34
-    }
-   ],
-   "notified_via": [
-    "ntfy"
-   ],
+   "new_signals": [],
    "v2": {
     "long": {
      "buy": 21,
@@ -491,7 +475,7 @@
    "name": "엑스알피(리플)",
    "ticker": "XRP",
    "buy_price": 1269,
-   "price": 1046.0,
+   "price": 1048.0,
    "status": {
     "close": 1045.0,
     "date": "2026-12-18",
@@ -509,7 +493,7 @@
     {
      "rule_id": 1,
      "side": "SELL",
-     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -17.6% — 손절 기준 -5% 도달 (현재가 1,046)",
+     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -17.4% — 손절 기준 -5% 도달 (현재가 1,048)",
      "key": "1|stop|1269",
      "ttl_hours": 8760,
      "stage": "price",
@@ -577,7 +561,7 @@
      "side": "SELL",
      "date": "2026-12-19",
      "stage": "price",
-     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -17.6% — 손절 기준 -5% 도달 (현재가 1,046)",
+     "text": "엑스알피(리플)이(가) 지정가(매수가 1,269) 대비 -17.4% — 손절 기준 -5% 도달 (현재가 1,048)",
      "name": "내 손절선 도달",
      "base": 88,
      "age_days": 0
@@ -597,9 +581,14 @@
    "new_signals": [],
    "v2": {
     "long": {
-     "buy": 4,
+     "buy": 21,
      "sell": 0,
      "buy_on": [
+      {
+       "code": "LB_RSI_TURN",
+       "name": "많이 빠진 뒤 반등 시작",
+       "w": 17
+      },
       {
        "code": "LB_HIGHER_LOW",
        "name": "저점이 높아짐",
@@ -917,7 +906,7 @@
    "name": "이더리움",
    "ticker": "ETH",
    "buy_price": 2200000,
-   "price": 2056000.0,
+   "price": 2065000.0,
    "status": {
     "close": 2053000.0,
     "date": "2026-12-18",
@@ -935,7 +924,7 @@
     {
      "rule_id": 1,
      "side": "SELL",
-     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -6.5% — 손절 기준 -5% 도달 (현재가 2,056,000)",
+     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -6.1% — 손절 기준 -5% 도달 (현재가 2,065,000)",
      "key": "1|stop|2200000",
      "ttl_hours": 8760,
      "stage": "price",
@@ -1003,7 +992,7 @@
      "side": "SELL",
      "date": "2026-12-19",
      "stage": "price",
-     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -6.5% — 손절 기준 -5% 도달 (현재가 2,056,000)",
+     "text": "이더리움이(가) 지정가(매수가 2,200,000) 대비 -6.1% — 손절 기준 -5% 도달 (현재가 2,065,000)",
      "name": "내 손절선 도달",
      "base": 88,
      "age_days": 0
@@ -1366,7 +1355,7 @@
    "name": "오원익스체인지",
    "ticker": "O",
    "buy_price": null,
-   "price": 1071.0,
+   "price": 1013.0,
    "status": {
     "close": 1070.0,
     "date": "2026-12-18",
@@ -1469,23 +1458,7 @@
     }
    ],
    "deriv_source": "OKX",
-   "new_signals": [
-    {
-     "rule_id": 3,
-     "side": "SELL",
-     "text": "오원익스체인지이(가) 주봉 고점 1,690에 도달했다가 돌파하지 못했습니다 — 상단 저항 익절 구간",
-     "key": "3|tp|2026-12-18|1690",
-     "ttl_hours": 720,
-     "stage": "close",
-     "rule": "지지·저항 + 아랫·윗꼬리",
-     "code": "S_RESIST",
-     "name": "저항선 돌파 실패 (윗꼬리)",
-     "base": 51
-    }
-   ],
-   "notified_via": [
-    "ntfy"
-   ],
+   "new_signals": [],
    "v2": {
     "long": {
      "buy": 4,
@@ -1790,7 +1763,7 @@
    },
    "score": {
     "buy": 33,
-    "sell": 69,
+    "sell": 68,
     "verdict": "매도 우위",
     "regime": "flat",
     "conflict": false,
@@ -1829,10 +1802,10 @@
       "side": "SELL",
       "group": "단기 급락",
       "tf": "10m",
-      "score": 19,
+      "score": 18,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.79,
+      "decay": 0.76,
       "regime_w": 1.0
      },
      {
@@ -1841,10 +1814,10 @@
       "side": "SELL",
       "group": "단기 급락",
       "tf": "10m",
-      "score": 18,
+      "score": 17,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.73,
+      "decay": 0.7,
       "regime_w": 1.0
      },
      {
@@ -1856,7 +1829,7 @@
       "score": 16,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.68,
+      "decay": 0.65,
       "regime_w": 1.0
      },
      {
@@ -1865,10 +1838,10 @@
       "side": "SELL",
       "group": "단기 급락",
       "tf": "10m",
-      "score": 15,
+      "score": 14,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.63,
+      "decay": 0.6,
       "regime_w": 1.0
      },
      {
@@ -1877,10 +1850,10 @@
       "side": "SELL",
       "group": "단기 급락",
       "tf": "10m",
-      "score": 12,
+      "score": 11,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.5,
+      "decay": 0.48,
       "regime_w": 1.0
      },
      {
@@ -1892,7 +1865,7 @@
       "score": 8,
       "base": 40,
       "tfw": 0.6,
-      "decay": 0.34,
+      "decay": 0.33,
       "regime_w": 1.0
      }
     ]
