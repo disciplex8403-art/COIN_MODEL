@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T10:41+09:00",
+ "updated_at": "2026-12-19T10:51+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-ONDO",
+   "ticker": "ONDO",
+   "name": "온도파이낸스",
+   "price": 304.0,
+   "t": 1797645080136,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797644400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
+  {
+   "market": "KRW-DRV",
+   "ticker": "DRV",
+   "name": "디라이브",
+   "price": 486.0,
+   "t": 1797645080136,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797644400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
+  {
+   "market": "KRW-PONS",
+   "ticker": "PONS",
+   "name": "폰즈",
+   "price": 213.0,
+   "t": 1797645080136,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797644400000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 5
+  },
   {
    "market": "KRW-ETH",
    "ticker": "ETH",
@@ -3132,60 +3198,12 @@
     }
    ],
    "daily": 4
-  },
-  {
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 1082.0,
-   "t": 1797623456205,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797622800000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 63.6% · 평균 +1.24%",
-     "w": 100
-    }
-   ],
-   "daily": 4
-  },
-  {
-   "market": "KRW-O",
-   "ticker": "O",
-   "name": "오원익스체인지",
-   "price": 1074.0,
-   "t": 1797622879761,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797622200000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 63.6% · 평균 +1.24%",
-     "w": 100
-    }
-   ],
-   "daily": 4
   }
  ],
  "new": [
-  "KRW-ETH|strat|1|1797643800000",
-  "KRW-MMT|strat|1|1797643800000",
-  "KRW-WLD|strat|1|1797643800000",
-  "KRW-ONDO|strat|1|1797643800000",
-  "KRW-ARX|strat|1|1797643800000",
-  "KRW-DRV|strat|1|1797643800000",
-  "KRW-STX|strat|1|1797643200000"
+  "KRW-ONDO|strat|1|1797644400000",
+  "KRW-DRV|strat|1|1797644400000",
+  "KRW-PONS|strat|1|1797644400000"
  ],
  "listings": []
 }
