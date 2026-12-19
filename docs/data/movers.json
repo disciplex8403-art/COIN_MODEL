@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T20:21+09:00",
+ "updated_at": "2026-12-19T20:26+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-MORPHO",
+   "ticker": "MORPHO",
+   "name": "모포",
+   "price": 2326.0,
+   "t": 1797679599079,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797678000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
+  {
+   "market": "KRW-MORPHO",
+   "ticker": "MORPHO",
+   "name": "모포",
+   "price": 2326.0,
+   "t": 1797679599079,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797678600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
+  {
+   "market": "KRW-UNI",
+   "ticker": "UNI",
+   "name": "유니스왑",
+   "price": 6100.0,
+   "t": 1797679599079,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797678600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
   {
    "market": "KRW-AXIS",
    "ticker": "AXIS",
@@ -4562,143 +4628,12 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-AXIS",
-   "ticker": "AXIS",
-   "name": "액시스로보틱스",
-   "price": 97.2,
-   "t": 1797657677958,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797657000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-MMT",
-   "ticker": "MMT",
-   "name": "모멘텀",
-   "price": 228.0,
-   "t": 1797657677958,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797657000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "돌파 뒤 눌림 지지",
-   "conds": [
-    {
-     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
-     "w": 100
-    }
-   ],
-   "daily": 4
-  },
-  {
-   "market": "KRW-KAVA",
-   "ticker": "KAVA",
-   "name": "카바",
-   "price": 40.1,
-   "t": 1797657677958,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797657000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
-     "w": 100
-    }
-   ],
-   "daily": 17
-  },
-  {
-   "market": "KRW-DATA",
-   "ticker": "DATA",
-   "name": "데이터네트워크",
-   "price": 85.2,
-   "t": 1797657677958,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797657000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
-     "w": 100
-    }
-   ],
-   "daily": 5
-  },
-  {
-   "market": "KRW-PEPE",
-   "ticker": "PEPE",
-   "name": "페페",
-   "price": 0.00559,
-   "t": 1797657677958,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797657000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-STRK",
-   "ticker": "STRK",
-   "name": "스타크넷",
-   "price": 62.2,
-   "t": 1797657677958,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797657000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-AXIS|strat|1|1797678600000",
-  "KRW-TAO|strat|1|1797678600000"
+  "KRW-MORPHO|strat|1|1797678000000",
+  "KRW-MORPHO|strat|1|1797678600000",
+  "KRW-UNI|strat|1|1797678600000"
  ],
  "listings": []
 }
