@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T16:01+09:00",
+ "updated_at": "2026-12-19T16:11+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,138 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-AXIS",
+   "ticker": "AXIS",
+   "name": "액시스로보틱스",
+   "price": 96.3,
+   "t": 1797664266305,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797663600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-KAVA",
+   "ticker": "KAVA",
+   "name": "카바",
+   "price": 40.0,
+   "t": 1797664266305,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797663600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
+  {
+   "market": "KRW-ZRO",
+   "ticker": "ZRO",
+   "name": "레이어제로",
+   "price": 986.0,
+   "t": 1797664266305,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797663600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
+  {
+   "market": "KRW-TAO",
+   "ticker": "TAO",
+   "name": "비트텐서",
+   "price": 238600.0,
+   "t": 1797664266305,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797663600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 21
+  },
+  {
+   "market": "KRW-STRK",
+   "ticker": "STRK",
+   "name": "스타크넷",
+   "price": 63.1,
+   "t": 1797664266305,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797663600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-SUI",
+   "ticker": "SUI",
+   "name": "수이",
+   "price": 835.0,
+   "t": 1797664266305,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797663600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "ADX 추세 눌림목(상승)",
+   "conds": [
+    {
+     "name": "ADX 추세 눌림목(상승) · 검증 승률 46.4% · 평균 +0.38%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
   {
    "market": "KRW-SC",
    "ticker": "SC",
@@ -3264,102 +3396,15 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-ETH",
-   "ticker": "ETH",
-   "name": "이더리움",
-   "price": 2101000.0,
-   "t": 1797642082695,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797641400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "돌파 뒤 눌림 지지",
-   "conds": [
-    {
-     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
-     "w": 100
-    }
-   ],
-   "daily": 17
-  },
-  {
-   "market": "KRW-CP",
-   "ticker": "CP",
-   "name": "클러스터프로토콜",
-   "price": 7.04,
-   "t": 1797642082695,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797641400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "돌파 뒤 눌림 지지",
-   "conds": [
-    {
-     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-KAVA",
-   "ticker": "KAVA",
-   "name": "카바",
-   "price": 39.4,
-   "t": 1797642082695,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797641400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
-     "w": 100
-    }
-   ],
-   "daily": 17
-  },
-  {
-   "market": "KRW-STRK",
-   "ticker": "STRK",
-   "name": "스타크넷",
-   "price": 61.6,
-   "t": 1797642082695,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797641400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-SC|strat|1|1797663000000",
-  "KRW-ZRO|strat|1|1797663000000",
-  "KRW-TAO|strat|1|1797663000000",
-  "KRW-STRK|strat|1|1797663000000",
-  "KRW-MNT|strat|1|1797663000000"
+  "KRW-AXIS|strat|1|1797663600000",
+  "KRW-KAVA|strat|1|1797663600000",
+  "KRW-ZRO|strat|1|1797663600000",
+  "KRW-TAO|strat|1|1797663600000",
+  "KRW-STRK|strat|1|1797663600000",
+  "KRW-SUI|strat|1|1797663600000"
  ],
  "listings": []
 }
