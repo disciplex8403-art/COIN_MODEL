@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T20:01+09:00",
+ "updated_at": "2026-12-19T20:11+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,94 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-IQ",
+   "ticker": "IQ",
+   "name": "아이큐",
+   "price": 0.919,
+   "t": 1797678668340,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797678000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
+  {
+   "market": "KRW-AXIS",
+   "ticker": "AXIS",
+   "name": "액시스로보틱스",
+   "price": 97.6,
+   "t": 1797678668340,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797678000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-RITUAL",
+   "ticker": "RITUAL",
+   "name": "리추얼",
+   "price": 46.9,
+   "t": 1797678668340,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797678000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-BIRB",
+   "ticker": "BIRB",
+   "name": "문버드",
+   "price": 114.0,
+   "t": 1797678668340,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797678000000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-ETH",
    "ticker": "ETH",
@@ -4653,10 +4741,10 @@
   }
  ],
  "new": [
-  "KRW-ETH|strat|1|1797677400000",
-  "KRW-MMT|strat|1|1797677400000",
-  "KRW-AXIS|strat|1|1797677400000",
-  "KRW-RITUAL|strat|1|1797677400000"
+  "KRW-IQ|strat|1|1797678000000",
+  "KRW-AXIS|strat|1|1797678000000",
+  "KRW-RITUAL|strat|1|1797678000000",
+  "KRW-BIRB|strat|1|1797678000000"
  ],
  "listings": []
 }
