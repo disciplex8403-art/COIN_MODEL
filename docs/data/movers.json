@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T13:01+09:00",
+ "updated_at": "2026-12-19T13:11+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,116 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 3512.0,
+   "t": 1797653468307,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797652800000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-SC",
+   "ticker": "SC",
+   "name": "시아코인",
+   "price": 0.743,
+   "t": 1797653468307,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797652800000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
+  {
+   "market": "KRW-ARX",
+   "ticker": "ARX",
+   "name": "아르키움",
+   "price": 278.0,
+   "t": 1797653468307,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797652800000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-PUMP",
+   "ticker": "PUMP",
+   "name": "펌프펀",
+   "price": 3.92,
+   "t": 1797653468307,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797652800000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-STRK",
+   "ticker": "STRK",
+   "name": "스타크넷",
+   "price": 62.1,
+   "t": 1797653468307,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797652800000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-MMT",
    "ticker": "MMT",
@@ -3641,10 +3751,11 @@
   }
  ],
  "new": [
-  "KRW-MMT|strat|1|1797652200000",
-  "KRW-DRV|strat|1|1797652200000",
-  "KRW-TRUST|strat|1|1797652200000",
-  "KRW-MON|strat|1|1797652200000"
+  "KRW-EGLD|strat|1|1797652800000",
+  "KRW-SC|strat|1|1797652800000",
+  "KRW-ARX|strat|1|1797652800000",
+  "KRW-PUMP|strat|1|1797652800000",
+  "KRW-STRK|strat|1|1797652800000"
  ],
  "listings": []
 }
