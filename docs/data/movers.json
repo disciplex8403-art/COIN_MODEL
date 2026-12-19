@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T18:41+09:00",
+ "updated_at": "2026-12-19T18:51+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,160 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-IQ",
+   "ticker": "IQ",
+   "name": "아이큐",
+   "price": 0.927,
+   "t": 1797673874603,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797673200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
+  {
+   "market": "KRW-SC",
+   "ticker": "SC",
+   "name": "시아코인",
+   "price": 0.739,
+   "t": 1797673874603,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797673200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
+  {
+   "market": "KRW-BIRB",
+   "ticker": "BIRB",
+   "name": "문버드",
+   "price": 116.0,
+   "t": 1797673874603,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797673200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-TAO",
+   "ticker": "TAO",
+   "name": "비트텐서",
+   "price": 243600.0,
+   "t": 1797673874603,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797673200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 21
+  },
+  {
+   "market": "KRW-IRYS",
+   "ticker": "IRYS",
+   "name": "아이리스",
+   "price": 18.3,
+   "t": 1797673874603,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797673200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "ADX 추세 눌림목(상승)",
+   "conds": [
+    {
+     "name": "ADX 추세 눌림목(상승) · 검증 승률 46.4% · 평균 +0.38%",
+     "w": 100
+    }
+   ],
+   "daily": 4
+  },
+  {
+   "market": "KRW-MNT",
+   "ticker": "MNT",
+   "name": "맨틀",
+   "price": 282.0,
+   "t": 1797673874603,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797672600000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
+  {
+   "market": "KRW-MNT",
+   "ticker": "MNT",
+   "name": "맨틀",
+   "price": 282.0,
+   "t": 1797673874603,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797673200000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "상승장 눌림 뒤 재상승",
+   "conds": [
+    {
+     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
+     "w": 100
+    }
+   ],
+   "daily": 17
+  },
   {
    "market": "KRW-MMT",
    "ticker": "MMT",
@@ -4342,128 +4496,16 @@
     }
    ],
    "daily": 0
-  },
-  {
-   "market": "KRW-RITUAL",
-   "ticker": "RITUAL",
-   "name": "리추얼",
-   "price": 46.6,
-   "t": 1797652269610,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797651600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "하락 추세 이탈 & 정배열 초입",
-   "conds": [
-    {
-     "name": "하락 추세 이탈 & 정배열 초입 · 검증 승률 45.5% · 평균 +0.52%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-PUMP",
-   "ticker": "PUMP",
-   "name": "펌프펀",
-   "price": 3.92,
-   "t": 1797652269610,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797651600000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "돌파 뒤 눌림 지지",
-   "conds": [
-    {
-     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
-     "w": 100
-    }
-   ],
-   "daily": 0
-  },
-  {
-   "market": "KRW-EGLD",
-   "ticker": "EGLD",
-   "name": "멀티버스엑스",
-   "price": 3461.0,
-   "t": 1797651677536,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797651000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
-     "w": 100
-    }
-   ],
-   "daily": 1
-  },
-  {
-   "market": "KRW-MMT",
-   "ticker": "MMT",
-   "name": "모멘텀",
-   "price": 216.0,
-   "t": 1797651677536,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797651000000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "상승장 눌림 뒤 재상승",
-   "conds": [
-    {
-     "name": "상승장 눌림 뒤 재상승 · 검증 승률 49.6% · 평균 +1.22%",
-     "w": 100
-    }
-   ],
-   "daily": 4
-  },
-  {
-   "market": "KRW-FIL",
-   "ticker": "FIL",
-   "name": "파일코인",
-   "price": 648.0,
-   "t": 1797651677536,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797650400000,
-   "dir": 1,
-   "score": 100,
-   "label": "셋업 롱",
-   "th": 100,
-   "setup": "오른 코인 눌림 뒤 재상승(5%)",
-   "conds": [
-    {
-     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
-     "w": 100
-    }
-   ],
-   "daily": 17
   }
  ],
  "new": [
-  "KRW-MMT|strat|1|1797672600000",
-  "KRW-IQ|strat|1|1797672600000",
-  "KRW-FF|strat|1|1797672600000",
-  "KRW-DATA|strat|1|1797672600000",
-  "KRW-DOGE|strat|1|1797672600000",
-  "KRW-ARX|strat|1|1797672600000",
-  "KRW-BIRB|strat|1|1797672600000",
-  "KRW-ZRO|strat|1|1797672600000",
-  "KRW-TAO|strat|1|1797672600000"
+  "KRW-IQ|strat|1|1797673200000",
+  "KRW-SC|strat|1|1797673200000",
+  "KRW-BIRB|strat|1|1797673200000",
+  "KRW-TAO|strat|1|1797673200000",
+  "KRW-IRYS|strat|1|1797673200000",
+  "KRW-MNT|strat|1|1797672600000",
+  "KRW-MNT|strat|1|1797673200000"
  ],
  "listings": []
 }
