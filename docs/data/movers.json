@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T12:11+09:00",
+ "updated_at": "2026-12-19T12:21+09:00",
  "bar_min": 10,
  "top_n": 30,
  "kind": "strat",
@@ -9,6 +9,72 @@
   "live_extra": 10
  },
  "hits": [
+  {
+   "market": "KRW-EGLD",
+   "ticker": "EGLD",
+   "name": "멀티버스엑스",
+   "price": 3450.0,
+   "t": 1797650481266,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797649800000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "오른 코인 눌림 뒤 재상승(5%)",
+   "conds": [
+    {
+     "name": "오른 코인 눌림 뒤 재상승(5%) · 검증 승률 51.3% · 평균 +1.49%",
+     "w": 100
+    }
+   ],
+   "daily": 1
+  },
+  {
+   "market": "KRW-PUMP",
+   "ticker": "PUMP",
+   "name": "펌프펀",
+   "price": 3.88,
+   "t": 1797650481266,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797649800000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
+  {
+   "market": "KRW-MON",
+   "ticker": "MON",
+   "name": "모나드",
+   "price": 12.6,
+   "t": 1797650481266,
+   "kind": "strat",
+   "stage": "close",
+   "barT": 1797649800000,
+   "dir": 1,
+   "score": 100,
+   "label": "셋업 롱",
+   "th": 100,
+   "setup": "돌파 뒤 눌림 지지",
+   "conds": [
+    {
+     "name": "돌파 뒤 눌림 지지 · 검증 승률 44.4% · 평균 +0.23%",
+     "w": 100
+    }
+   ],
+   "daily": 0
+  },
   {
    "market": "KRW-ETH",
    "ticker": "ETH",
@@ -3594,34 +3660,12 @@
     }
    ],
    "daily": 4
-  },
-  {
-   "market": "KRW-NOT",
-   "ticker": "NOT",
-   "name": "낫코인",
-   "price": 0.387,
-   "t": 1797628281725,
-   "kind": "strat",
-   "stage": "close",
-   "barT": 1797627600000,
-   "dir": -1,
-   "score": 100,
-   "label": "셋업 숏",
-   "th": 100,
-   "setup": "하락장 반등 실패 뒤 재하락",
-   "conds": [
-    {
-     "name": "하락장 반등 실패 뒤 재하락 · 검증 승률 63.6% · 평균 +1.24%",
-     "w": 100
-    }
-   ],
-   "daily": 0
   }
  ],
  "new": [
-  "KRW-ETH|strat|1|1797649200000",
-  "KRW-PIEVERSE|strat|1|1797649200000",
-  "KRW-STRK|strat|1|1797649200000"
+  "KRW-EGLD|strat|1|1797649800000",
+  "KRW-PUMP|strat|1|1797649800000",
+  "KRW-MON|strat|1|1797649800000"
  ],
  "listings": []
 }
